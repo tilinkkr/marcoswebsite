@@ -115,7 +115,9 @@ export default async function ArticlePage({ params }: Props) {
               reviewedBy: {
                 "@type": "Person",
                 name: post.reviewer_name,
-                url: post.reviewer_proof_url,
+                ...(post.reviewer_proof_url
+                  ? { url: post.reviewer_proof_url }
+                  : {}),
               },
             }),
         datePublished: post.published_at,
@@ -129,7 +131,8 @@ export default async function ArticlePage({ params }: Props) {
           .slice(0, 6)
           .join(", "),
         articleSection: post.category,
-        inLanguage: "en-IN",
+        inLanguage:
+          post.category === "KERALA & MALAYALAM" ? ["en-IN", "ml-IN"] : "en-IN",
         isAccessibleForFree: true,
         copyrightYear: 2026,
         copyrightHolder: { "@id": `${SITE_URL}/#organization` },

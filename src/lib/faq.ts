@@ -18,7 +18,11 @@ export function plainText(markdown: string): string {
  */
 export function extractFaqs(markdown: string): Faq[] {
   const faqs: Faq[] = [];
-  const blocks = markdown.split(/\r?\n\s*\r?\n/).map((block) => block.trim());
+  const normalized = markdown.replace(
+    /^(#{2,3}\s+[^\r\n]+)\r?\n(?!\r?\n)/gm,
+    "$1\n\n",
+  );
+  const blocks = normalized.split(/\r?\n\s*\r?\n/).map((block) => block.trim());
   let inFaqSection = false;
 
   for (let index = 0; index < blocks.length; index += 1) {

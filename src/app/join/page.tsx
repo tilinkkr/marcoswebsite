@@ -15,12 +15,14 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "./join.module.css";
 
 export const metadata: Metadata = {
-  title: "Join MARKOS ($100 Founding Pass): Daily Google Meet & Mentor Desk",
+  title: {
+    absolute: "Join MARKOS ($100 Pass): Daily Live Google Meet Desk",
+  },
   description:
-    "Join MARKOS for $100 (50% off $200): weekday live Google Meet streams, 0.5% funded-account risk rules, XAUUSD & NASDAQ (MNQ) reviews for India, Kerala & GCC traders.",
+    "Join MARKOS for $100 (50% off $200): weekday live Google Meet streams, 0.5% risk rules, XAUUSD & MNQ reviews for India, Kerala & GCC traders.",
   alternates: { canonical: "/join" },
   openGraph: {
-    title: "Join MARKOS ($100 Founding Pass) | MARKOS",
+    title: "Join MARKOS ($100 Pass): Daily Live Google Meet Desk",
     description:
       "Daily private Google Meet trading stream, mentor review, and funded-account risk discipline for India, Kerala & GCC traders.",
     url: "/join",

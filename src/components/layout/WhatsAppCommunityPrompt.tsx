@@ -27,9 +27,9 @@ const STORAGE_KEY = "markos-wa-prompt";
 const SESSION_KEY = POPUP_SESSION_KEY;
 const DISMISS_DAYS = 3;
 const CLICKED_DAYS = 30;
-const MIN_DELAY_MS = 4500;
-const ENGAGED_MS = 18000;
-const SCROLL_DEPTH = 0.14;
+const MIN_DELAY_MS = 10000;
+const ENGAGED_MS = 22000;
+const SCROLL_DEPTH = 0.28;
 const EXCLUDED_PREFIXES = ["/admin", "/join/checkout", "/api"];
 
 function readHiddenUntil(): number {
@@ -126,7 +126,7 @@ export function WhatsAppCommunityPrompt() {
     const onScroll = () => {
       const max =
         document.documentElement.scrollHeight - window.innerHeight || 1;
-      if (window.scrollY > 360 || window.scrollY / max >= SCROLL_DEPTH) {
+      if (window.scrollY > 750 || window.scrollY / max >= SCROLL_DEPTH) {
         fire("scroll_start");
       }
     };

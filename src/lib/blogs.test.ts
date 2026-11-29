@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { CURATED_BLOG_POSTS } from "@/content/curated-blogs";
+import { extractFaqs } from "@/lib/faq";
+
 import { blogCanonicalUrl, blogSitemapEntries } from "./blog-sitemap";
 
 describe("blog sitemap URLs", () => {
@@ -58,5 +61,22 @@ describe("blog sitemap URLs", () => {
         canonical_url: "https://example.com/insights/article",
       }),
     ).toBe("https://markos.in/insights/article");
+  });
+
+  it("enforces SEO, AEO FAQ & anti-stuffing standards across every curated blog", () => {
+    expect(CURATED_BLOG_POSTS.length).toBeGreaterThanOrEqual(29);
+    for (const post of CURATED_BLOG_POSTS) {
+      expect(post.seo_title.length, `${post.slug} seo_title`).toBeLessThanOrEqual(60);
+      expect(post.seo_description.length, `${post.slug} seo_description`).toBeLessThanOrEqual(155);
+      expect(post.seo_description.length, `${post.slug} seo_description min`).toBeGreaterThanOrEqual(110);
+      expect(post.tags.length, `${post.slug} tags`).toBeLessThanOrEqual(6);
+      for (const tag of post.tags) {
+        expect(tag.length, `${post.slug} tag "${tag}"`).toBeLessThanOrEqual(36);
+      }
+      expect(
+        extractFaqs(post.content_markdown).length,
+        `${post.slug} extracted FAQs`,
+      ).toBeGreaterThanOrEqual(3);
+    }
   });
 });

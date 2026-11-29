@@ -13,10 +13,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "./gcc.module.css";
 
-const title =
-  "Malayali Forex & Funded Account Community in GCC [2026]: Dubai, Saudi & Qatar";
+const title = "Malayali Forex & Funded Account Community in GCC";
 const description =
-  "Kerala-rooted forex, gold (XAUUSD) and funded-account trading community for Malayalis in Dubai/UAE, Saudi Arabia, Qatar, Kuwait, Oman & Bahrain. Live Malayalam/English Google Meet streams after work.";
+  "Kerala-rooted forex, XAUUSD & funded-account trading community for Malayalis in Dubai/UAE, Saudi, Qatar, Kuwait, Oman & Bahrain. Live evening desk.";
 
 export const metadata: Metadata = {
   title,

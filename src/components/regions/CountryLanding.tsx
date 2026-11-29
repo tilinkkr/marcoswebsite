@@ -15,8 +15,8 @@ export type RegionHub = { path: string; label: string };
 
 export function countryMetadata(country: GccCountry, hub: RegionHub): Metadata {
   const path = `${hub.path}/${country.slug}`;
-  const title = `Forex & Funded Account Trading in ${country.shortName} for Malayalis`;
-  const description = `Forex, gold (XAUUSD) and funded-account trading for Malayali traders in ${country.cities.slice(0, 2).join(" and ")}: ${country.shortName} regulators, session times in ${country.timeZone.split(" (")[0]}, prop-firm checks and a Malayalam WhatsApp community.`;
+  const title = `Forex & Funded Accounts in ${country.shortName} (Malayalis)`;
+  const description = `Forex, XAUUSD & funded accounts for Malayali traders in ${country.cities.slice(0, 2).join(" & ")}: ${country.shortName} regulators, ${country.goldPrime} gold hours & WhatsApp desk.`;
   return {
     title,
     description,
@@ -41,7 +41,7 @@ function faqs(country: GccCountry) {
     },
     {
       q: `Is there a Malayalam forex trading community in ${country.shortName}?`,
-      a: `Yes. MARKOS is a Kerala-based trading community with Malayali members in Kerala, the GCC, Canada and Australia. You can ask questions in Malayalam or English on WhatsApp and join weekday live sessions.`,
+      a: `Yes. MARKOS is a Kerala-based trading community with Malayali and Indian members across Kerala, India, the GCC, UK, USA, Canada and Australia. Ask questions in Malayalam or English on WhatsApp and join weekday live sessions.`,
     },
     ...(country.extraFaqs ?? []),
   ];
@@ -187,7 +187,7 @@ export function CountryLanding({
           </div>
           <p>
             {country.seasonNote ??
-              `In northern summer (roughly late March to late October) both sessions start one hour earlier in ${country.shortName} time.`}
+              `In northern summer (roughly late March to late October) both sessions start one hour earlier in ${country.shortName} time.`}{" "}
             Currency: {country.currency}. {country.currencyNote}
           </p>
         </section>

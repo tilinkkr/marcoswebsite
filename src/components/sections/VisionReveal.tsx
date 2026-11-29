@@ -113,7 +113,20 @@ export function VisionReveal() {
             gsap.set(atmosphere, { autoAlpha: 0.34, scale: 1 });
             gsap.set(art, { autoAlpha: 1, scale: 1.02, yPercent: 0 });
             gsap.set(seam, { autoAlpha: 0.14, scaleX: 1 });
-            gsap.set(opening, { display: "none" });
+            // Keep openingPrompt (the page's literal H1) visible for mobile-first indexing.
+            gsap.set(opening, {
+              position: "relative",
+              inset: "auto",
+              padding: "5.25rem 1.25rem 0",
+              autoAlpha: 1,
+              y: 0,
+            });
+            gsap.set(
+              opening.querySelectorAll(
+                `.${styles.openingEyebrow}, .${styles.openingHeadline}, .${styles.openingDock}`,
+              ),
+              { display: "none" },
+            );
             gsap.set([eyebrow, body, meta, cta, ...headlineLines], {
               clearProps: "all",
             });

@@ -21,7 +21,7 @@ export function generateStaticParams() {
 }
 
 function cityTitle(city: IndiaCity) {
-  return `Funded Account & Prop Firm Trading Group in ${city.name}${city.altName ? ` (${city.altName})` : ""}`;
+  return `Funded Trading Group in ${city.name}, ${city.state}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const path = `/india/${city.slug}`;
   const title = cityTitle(city);
-  const description = `Searching for funded firms groups in ${city.name} or funded trading groups near me? Join MARKOS's daily private Google Meet live trading stream for traders in ${city.neighborhoods.slice(0, 3).join(", ")} and across ${city.state}.`;
+  const description = `Join MARKOS's daily live Google Meet funded-account group in ${city.name} (${city.neighborhoods.slice(0, 2).join(", ")}) for XAUUSD, forex & 0.5% risk rules.`;
   return {
     title,
     description,

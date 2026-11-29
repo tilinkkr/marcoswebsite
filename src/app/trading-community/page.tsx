@@ -2,27 +2,83 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Trading Community for India, UAE & GCC: Join on WhatsApp",
+  title: "Trading Community for India, Kerala & GCC",
   description:
-    "Join the MARKOS trading community from India, Dubai or the GCC: weekday live screen shares, funded-account and prop-firm guidance, and trade review. Message us on WhatsApp.",
+    "Join MARKOS's weekday live Google Meet trading community across India, Kerala & GCC for XAUUSD prep, 0.5% risk discipline & honest trade reviews.",
   alternates: { canonical: "/trading-community" },
+  openGraph: {
+    title: "Trading Community for India, Kerala & GCC | MARKOS",
+    description:
+      "Join MARKOS's weekday live Google Meet trading community across India, Kerala & GCC for XAUUSD prep, 0.5% risk discipline & honest trade reviews.",
+    url: "/trading-community",
+  },
 };
+
+const communityFaqs = [
+  {
+    q: "What happens inside the MARKOS trading community every weekday?",
+    a: "Members join our private Google Meet live desk during the London-to-New-York overlap (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST) to review pre-market XAUUSD, forex and NASDAQ (MNQ) levels, enforce 0.5% fixed risk, and critique real trade logs.",
+  },
+  {
+    q: "Is MARKOS a signal group or SEBI-registered advisory?",
+    a: "No. MARKOS is strictly an educational trading community and peer desk. We are not registered with SEBI as an investment adviser or research analyst, never sell buy/sell calls, and never promise challenge passes or profits.",
+  },
+  {
+    q: "How do I join from India, Kerala, Dubai, or abroad?",
+    a: "Send one WhatsApp message to +91 91875 87488 in English or Malayalam. Our team walks you through our daily session schedule and $100 Founding Pass before you decide.",
+  },
+];
 
 export default function TradingCommunityPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, I am comparing trading communities. Could you explain the membership format, activities, and fees?",
+    "Hi MARKOS, I am comparing trading communities. Could you explain your weekday Google Meet format and fees?",
   );
   const gccWhatsapp = getWhatsAppUrl(
     "Hi MARKOS, I'm trading from the UAE/GCC. Can I join the community and live sessions?",
   );
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${absoluteUrl("/trading-community")}#webpage`,
+        url: absoluteUrl("/trading-community"),
+        name: "Trading Community for India, Kerala & GCC | MARKOS",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: communityFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Trading Community",
+            item: absoluteUrl("/trading-community"),
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className={styles.page}>
@@ -30,59 +86,74 @@ export default function TradingCommunityPage() {
       <main>
         <section className={styles.hero}>
           <div>
-            <p className={styles.eyebrow}>MARKOS / TRADING COMMUNITY</p>
+            <p className={styles.eyebrow}>
+              MARKOS / INDIA, KERALA &amp; GCC TRADING COMMUNITY
+            </p>
             <h1>
-              LEARN TOGETHER.
+              TRADING COMMUNITY FOR
               <br />
-              <span>KEEP YOUR OWN DECISIONS.</span>
+              <span>INDIA, KERALA &amp; THE GCC.</span>
             </h1>
             <p className={styles.lede}>
-              MARKOS is a trading community for market discussion, weekday live
-              screen shares, risk education, and reviewing decisions. It is a
-              place to study, not a signal service or a promise of funding.
+              MARKOS is a transparent trading community running weekday live
+              Google Meet sessions (6:30 PM IST / 5:00 PM Dubai GST) focused on
+              XAUUSD, forex, NASDAQ (MNQ), funded-account drawdown math, and
+              honest post-trade reviews in English and Malayalam.
             </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
+              {whatsapp ? (
+                <WhatsAppLink
+                  className={styles.action}
+                  href={whatsapp}
+                  placement="trading-community-hero"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-whatsapp-primary
+                >
+                  <WhatsAppIcon size={17} />
+                  <span>ASK ON WHATSAPP FIRST</span>
+                  <ArrowUpRight size={17} aria-hidden />
+                </WhatsAppLink>
+              ) : null}
+              <Link className={styles.action} href="/join">
+                VIEW $100 MEMBERSHIP <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </div>
           </div>
         </section>
+
         <section className={styles.section}>
           <div className={styles.paths}>
             <article className={styles.path}>
-              <p className={styles.label}>WHAT MEMBERS CAN EXPLORE</p>
+              <p className={styles.label}>WHAT MEMBERS EXPLORE</p>
               <h3>OBSERVE. DISCUSS. REVIEW.</h3>
               <p>
-                Follow market context and reasoning during live sessions,
-                discuss process with other traders, and learn to review a
-                decision separately from its outcome.
+                Follow live session reasoning during London and New York hours,
+                compare prop-firm rules honestly, and separate execution
+                discipline from single-trade outcomes.
               </p>
               <Link className={styles.action} href="/join">
                 SEE MEMBERSHIP DETAILS <ArrowUpRight size={17} aria-hidden />
               </Link>
             </article>
             <article className={styles.path}>
-              <p className={styles.label}>QUESTIONS BEFORE JOINING?</p>
-              <h3>ASK ABOUT THE FORMAT.</h3>
+              <p className={styles.label}>KERALA &amp; MALAYALAM DESK</p>
+              <h3>VERIFIED WHATSAPP ACCESS.</h3>
               <p>
-                Confirm what is included, current availability, fees, and
-                whether the learning format fits your needs before deciding.
+                Skip spam public Telegram channels. Connect directly with real
+                mentors across Ernakulam, Malappuram, Kozhikode, Bangalore and
+                Mumbai.
               </p>
-              {whatsapp ? (
-                <WhatsAppLink
-                  className={styles.action}
-                  href={whatsapp}
-                  placement="trading-community-landing"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  ASK ON WHATSAPP <ArrowUpRight size={17} aria-hidden />
-                </WhatsAppLink>
-              ) : null}
+              <Link className={styles.action} href="/kerala">
+                KERALA COMMUNITY HUB <ArrowUpRight size={17} aria-hidden />
+              </Link>
             </article>
             <article className={styles.path}>
               <p className={styles.label}>TRADING FROM DUBAI, UAE OR GCC?</p>
-              <h3>YOU&apos;RE WELCOME HERE.</h3>
+              <h3>AFTER-WORK GULF HOURS.</h3>
               <p>
-                Members join from India, the UAE and across the Gulf. Ask how
-                live sessions line up with your time zone (IST / GST) and how to
-                get started, one message is enough.
+                Members join from UAE, Saudi Arabia, Qatar, Kuwait, Oman and
+                Bahrain during 5:00 PM GST / 4:00 PM AST evening sessions.
               </p>
               <WhatsAppLink
                 className={styles.action}
@@ -90,51 +161,43 @@ export default function TradingCommunityPage() {
                 placement="trading-community-gcc"
                 target="_blank"
                 rel="noreferrer"
-                data-whatsapp-primary
               >
-                MESSAGE US FROM THE GCC <ArrowUpRight size={17} aria-hidden />
+                GCC WHATSAPP DESK <ArrowUpRight size={17} aria-hidden />
               </WhatsAppLink>
             </article>
           </div>
-          <div className={styles.sectionHeader}>
-            <p className={styles.label}>A COMMUNITY IS NOT A SHORTCUT</p>
-            <h2>COMPARE THE LEARNING ENVIRONMENT, NOT THE HYPE.</h2>
+
+          <div style={{ display: "grid", gap: "0.75rem", marginTop: "2rem" }}>
+            {communityFaqs.map((item) => (
+              <details
+                key={item.q}
+                style={{
+                  border: "1px solid rgb(243 241 236 / 14%)",
+                  borderRadius: "0.65rem",
+                  padding: "0.95rem 1.15rem",
+                  background: "#0c0f0d",
+                }}
+              >
+                <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+                  {item.q}
+                </summary>
+                <p style={{ margin: "0.65rem 0 0", lineHeight: 1.65 }}>
+                  {item.a}
+                </p>
+              </details>
+            ))}
           </div>
-          <ul className={styles.benefits}>
-            <li>
-              Ask whether live sessions explain decisions or issue copy-trades.
-            </li>
-            <li>
-              Check that risk, losses, and uncertainty are discussed openly.
-            </li>
-            <li>
-              Review membership terms, current fees, renewal, and cancellation.
-            </li>
-            <li>
-              Never share passwords, OTPs, or control of a trading account.
-            </li>
-          </ul>
+
           <p className={styles.legal}>
-            MARKOS provides education and community, not individual financial
-            advice, trade signals, guaranteed challenge passes, payouts, or
-            trading results. Participation does not remove market risk.
-          </p>
-          <p>
-            Want to understand the topics first? Visit our{" "}
-            <Link href="/trading-education">trading education overview</Link> or
-            browse <Link href="/insights">MARKOS Insights</Link>. Popular
-            questions:{" "}
-            <Link href="/funded-account-guide">what is a funded account</Link>,{" "}
-            <Link href="/insights/pass-funded-account-challenge-in-3-days">
-              passing a challenge in 3 days
-            </Link>
-            ,{" "}
-            <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-              top 10 prop firms compared
-            </Link>
-            .
+            Educational community only: MARKOS is not registered with SEBI as an
+            investment adviser or research analyst, does not provide signals,
+            and never guarantees challenge passes, payouts, or profits.
           </p>
         </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        />
       </main>
       <SiteFooter />
     </div>

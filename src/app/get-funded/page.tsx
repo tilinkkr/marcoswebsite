@@ -13,7 +13,7 @@ import local from "../gcc/gcc.module.css";
 
 const title = "Get a Funded Trading Account: India, Kerala & GCC";
 const description =
-  "Want a funded account? MARKOS helps traders in Kerala, India and the GCC choose the right prop firm, prepare for the challenge and avoid passing scams. Start with one WhatsApp message.";
+  "Choose the right funded account in India, Kerala & GCC: compare prop-firm rules, avoid passing scams, and prepare with MARKOS on WhatsApp.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },

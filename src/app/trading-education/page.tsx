@@ -14,8 +14,14 @@ import styles from "../marketing.module.css";
 export const metadata: Metadata = {
   title: "Forex Trading Malayalam Course & Live Classes",
   description:
-    "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders. Transparent risk-first syllabus.",
+    "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders with 0.5% risk rules.",
   alternates: { canonical: "/trading-education" },
+  openGraph: {
+    title: "Forex Trading Malayalam Course & Live Classes | MARKOS",
+    description:
+      "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders with 0.5% risk rules.",
+    url: "/trading-education",
+  },
 };
 
 const modules = [
@@ -58,6 +64,35 @@ export default function TradingEducationPage() {
           "Risk-first weekday live Google Meet classes covering XAUUSD, forex structure, drawdown management and funded-account preparation for India, Kerala and GCC traders.",
         inLanguage: ["en", "ml"],
         provider: { "@id": `${SITE_URL}/#organization` },
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: "online",
+          courseWorkload: "PT15H",
+        },
+        offers: {
+          "@type": "Offer",
+          price: "100",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl("/join"),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Trading Education",
+            item: absoluteUrl("/trading-education"),
+          },
+        ],
       },
       {
         "@type": "FAQPage",
@@ -122,6 +157,50 @@ export default function TradingEducationPage() {
               <li key={topic}>{topic}</li>
             ))}
           </ul>
+
+          <div
+            lang="ml"
+            style={{
+              margin: "1.5rem 0",
+              padding: "1.15rem 1.3rem",
+              border: "1px solid rgb(74 222 128 / 28%)",
+              borderRadius: "0.75rem",
+              background: "#0b110e",
+            }}
+          >
+            <p className={styles.label}>മലയാളം ക്ലാസുകൾ (MALAYALAM SUMMARY)</p>
+            <p style={{ margin: "0.45rem 0 0", lineHeight: 1.65 }}>
+              കേരളത്തിലെയും ഗൾഫിലെയും ട്രേഡർമാർക്കായി തിങ്കൾ മുതൽ വെള്ളി വരെ
+              വൈകുന്നേരം 6:30 PM IST (5:00 PM Dubai GST) ലൈവ് Google Meet
+              ക്ലാസുകൾ. ഫോറെക്സ്, XAUUSD (ഗോൾഡ്), 0.5% റിസ്ക് മാനേജ്മെന്റ്
+              എന്നിവ മലയാളത്തിലും ഇംഗ്ലീഷിലും പഠിക്കാം.
+            </p>
+          </div>
+
+          <div className={styles.sectionHeader} style={{ marginTop: "2rem" }}>
+            <p className={styles.label}>COURSE QUESTIONS</p>
+            <h2>FREQUENTLY ASKED QUESTIONS.</h2>
+          </div>
+          <div style={{ display: "grid", gap: "0.75rem", marginBottom: "1.5rem" }}>
+            {courseFaqs.map((item) => (
+              <details
+                key={item.q}
+                style={{
+                  border: "1px solid rgb(243 241 236 / 14%)",
+                  borderRadius: "0.65rem",
+                  padding: "0.95rem 1.15rem",
+                  background: "#0c0f0d",
+                }}
+              >
+                <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+                  {item.q}
+                </summary>
+                <p style={{ margin: "0.65rem 0 0", lineHeight: 1.65 }}>
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
           <p className={styles.legal}>
             Educational classes and peer review only: MARKOS is not registered
             with SEBI as an investment adviser or research analyst, and never

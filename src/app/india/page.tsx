@@ -11,10 +11,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title =
-  "Funded Trading Groups Near Me in India. Bangalore, Mumbai, Delhi & More";
+const title = "Funded Trading Groups in India: City Hubs";
 const description =
-  "Searching for funded firms groups in Bangalore, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Ahmedabad, Kolkata or Kochi? Join MARKOS's daily live Google Meet funded-account community on WhatsApp.";
+  "Join MARKOS's daily live Google Meet funded-account community across Bangalore, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata & Kochi.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },

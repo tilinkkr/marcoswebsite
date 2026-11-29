@@ -73,10 +73,8 @@ export const CLAUDE_AI_BLOG_POSTS: readonly BlogPost[] = [
       "I Backtested 10,000+ Trading Strategies with Claude Code, GPT & TradingView: What Nobody Tells You [2026]",
     excerpt:
       "How traders actually run 5,000 to 10,000+ strategy backtests using Claude Code, GPT, Astra and TradingView, why 85% win-rate strategies fail live, and the 5 Claude Code trading skills that actually survive drawdown.",
-    seo_title:
-      "I Backtested 10,000+ Strategies with Claude Code & TradingView [2026] | MARKOS",
-    seo_description:
-      "Tested 9,000 to 10,000+ trading strategies with Claude Code, GPT & TradingView? See the real pipeline, the 85% win-rate trap, 5 Claude Code trading skills, and honest risk rules.",
+    seo_title: "Backtest 10,000+ Strategies: Claude Code & TV [2026]",
+    seo_description: "How traders actually backtest 10,000+ strategies using Claude Code, Python & TradingView: the 85% win-rate trap, 5 real skills & drawdown checks.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -86,12 +84,11 @@ export const CLAUDE_AI_BLOG_POSTS: readonly BlogPost[] = [
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "i tested 9000+ strategies with claude code and tradingview",
-      "i backtested 10000+ strategies with claude gpt astra and tradingview",
-      "i backtested 5000+ strategies using claude code",
-      "more than 85 percent win rate trading strategies",
-      "5 trading skills for claude code",
-      "how my claude code skills replaced my trading skills",
+      "Claude Code Trading",
+      "Strategy Backtesting",
+      "TradingView Pine Script",
+      "Walk-Forward Testing",
+      "Prop Firm Drawdown",
     ],
     source_urls: [
       "https://www.anthropic.com/claude-code",
@@ -164,10 +161,8 @@ No. Claude Code dramatically speeds up coding, Pine Script debugging, and CSV jo
       "I Connected Claude Directly to TradingView & My Broker: The Real Results [2026 Setup]",
     excerpt:
       "Someone connected Claude directly to TradingView and their broker. Here is how MCP bridges, webhook alerts, read-only trade access, and a $50,000-style Claude trading terminal actually work safely.",
-    seo_title:
-      "Connect Claude Directly to TradingView & Broker: Real Results [2026] | MARKOS",
-    seo_description:
-      "Learn how to connect Claude directly to TradingView alerts, broker APIs and trade logs safely in 2026, turn Claude into a $50,000 research terminal, and avoid prop-firm bot bans.",
+    seo_title: "Connect Claude to TradingView & Broker Safely [2026]",
+    seo_description: "How to connect Claude to TradingView webhooks, MCP servers & read-only broker logs safely in 2026 without triggering prop-firm automated bot bans.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "PLATFORM SETUP",
@@ -177,12 +172,11 @@ No. Claude Code dramatically speeds up coding, Pine Script debugging, and CSV jo
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "i connected claude to tradingview here are the results",
-      "someone just connected claude directly to tradingview how can you do that",
-      "i connected claude fable 5.2 to my broker the results shocked me",
-      "claude now has access to your trades",
-      "turn claude into a 50000 dollar trading terminal",
-      "i gave claude a trading terminal here is what happened",
+      "Claude TradingView",
+      "TradingView Webhooks",
+      "MCP Trading Terminal",
+      "Broker API Safety",
+      "Prop Firm Compliance",
     ],
     source_urls: [
       "https://www.tradingview.com/support/solutions/43000529348-about-webhooks/",
@@ -223,7 +217,15 @@ Using Claude for chart analysis, TradingView webhook alerts, or read-only trade-
 
 ### Can Claude really replace a $50,000 institutional trading terminal?
 
-A Bloomberg terminal costs $25,000+ per year mainly for proprietary institutional data feeds and execution networks. Claude paired with free macro feeds, OpenBB/MCP tools, and TradingView cannot replicate institutional dark-pool feeds, but it gives solo retail and funded traders 80% of the macro synthesis and risk-auditing power at a tiny fraction of the cost.`,
+A Bloomberg terminal costs $25,000+ per year mainly for proprietary institutional data feeds and execution networks. Claude paired with free macro feeds, OpenBB/MCP tools, and TradingView cannot replicate institutional dark-pool feeds, but it gives solo retail and funded traders 80% of the macro synthesis and risk-auditing power at a tiny fraction of the cost.
+
+### What TradingView plan do I need for Claude webhook alerts?
+
+Paid TradingView plans unlock server-side webhook URLs for live alert forwarding. Traders on free TradingView plans can still export strategy tester and broker trade-log CSV files into Claude for clean weekly performance audits.
+
+### Is giving Claude read-only broker API keys safe?
+
+Read-only API keys cannot place, modify, or withdraw funds, making them safe for trade-journal auditing. Never enable live execution or withdrawal scopes on any LLM-connected API key.`,
   }),
 
   // =========================================================================
@@ -238,10 +240,8 @@ A Bloomberg terminal costs $25,000+ per year mainly for proprietary institutiona
       "Turn Claude Code Into a Master XAUUSD Gold Trader: 5 Prompts & Step-by-Step Guide [2026]",
     excerpt:
       "How to use Claude AI for XAUUSD gold trading, 5 copy-paste prompts to build a structured gold playbook, 3 steps to make Claude your personal trading coach, and how to test any YouTube video strategy honestly.",
-    seo_title:
-      "Turn Claude Code Into a Master XAUUSD Gold Trader: 5 Prompts [2026] | MARKOS",
-    seo_description:
-      "Step-by-step guide to using Claude AI for XAUUSD gold trading in India, Kerala & GCC: 5 real prompts, 3-step trading coach setup, and turning YouTube strategies into testable rules.",
+    seo_title: "Claude Code for XAUUSD Gold Trading: 5 Prompts [2026]",
+    seo_description: "Use Claude AI for XAUUSD gold trading in India & GCC: 5 copy-paste prompts for DXY bias, 0.5% lot sizing, YouTube strategy audits & coaching loops.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "XAUUSD & AI",
@@ -251,11 +251,11 @@ A Bloomberg terminal costs $25,000+ per year mainly for proprietary institutiona
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "how to use claude ai for xauusd trading",
-      "turn claude code into a master gold trader 5 prompts",
-      "3 steps to make claude your own trading coach",
-      "youtube video trading strategy with claude",
-      "how to use claude ai for building trading strategy",
+      "Claude AI XAUUSD",
+      "Gold Trading Prompts",
+      "XAUUSD Lot Sizing",
+      "AI Trading Coach",
+      "India GCC Gold",
     ],
     source_urls: [
       "https://www.anthropic.com/claude",
@@ -302,7 +302,15 @@ No. Neither Claude Code nor any other AI model can see live institutional order 
 
 ### How can traders in Kerala, India and Dubai/GCC trade XAUUSD safely?
 
-Focus on the highest-liquidity window (6:30 PM to 9:30 PM IST in India/Kerala; 5:00 PM to 8:00 PM GST in Dubai/UAE), cap risk at 0.25% to 0.5% per trade, verify local RBI/FEMA or UAE regulator requirements with a qualified adviser, and practice on demo or small challenges before scaling.`,
+Focus on the highest-liquidity window (6:30 PM to 9:30 PM IST in India/Kerala; 5:00 PM to 8:00 PM GST in Dubai/UAE), cap risk at 0.25% to 0.5% per trade, verify local RBI/FEMA or UAE regulator requirements with a qualified adviser, and practice on demo or small challenges before scaling.
+
+### How much is 0.10 lot on XAUUSD when sizing with Claude?
+
+On standard gold CFDs, 0.10 mini lot equals $10 per $1 gold price move. With a $5 stop loss, 0.10 lot risks exactly $50, matching a strict 0.5% risk limit on a $10,000 funded account.
+
+### Can Claude convert a YouTube XAUUSD strategy into TradingView Pine Script?
+
+Yes. Claude can extract entry, session, and stop-loss logic from a video transcript into non-repainting Pine Script v5, quickly revealing missing rules or curve-fitted assumptions before you risk capital.`,
   }),
 
   // =========================================================================
@@ -317,10 +325,8 @@ Focus on the highest-liquidity window (6:30 PM to 9:30 PM IST in India/Kerala; 5
       "Can a 24/7 Claude AI Forex & Day Trading Bot Really Make $3,000/Month or $1,500/Day? Honest 2026 Setup",
     excerpt:
       "Breaking down the viral 19-year-old Claude trading bot story, '$1,500/day while you sleep' skills, and how to actually architect a safe 24/7 AI forex and day-trading alert system without blowing prop-firm rules.",
-    seo_title:
-      "24/7 Claude AI Forex & Day Trading Bot: $3k/Mo Reality & Setup [2026] | MARKOS",
-    seo_description:
-      "Honest 2026 guide to building a 24/7 Claude AI forex & day trading system: debunking $1,500/day sleep-money hype, the 19-year-old bot viral story, real setup prompts, and prop-firm rules.",
+    seo_title: "24/7 Claude AI Forex Bot: $3k/Month Reality Check [2026]",
+    seo_description: "Can a 24/7 Claude AI forex bot make $3,000/month? Debunking $1,500/day sleep-money hype with a safe 3-layer alert workflow & prop-firm EA rules.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -330,14 +336,11 @@ Focus on the highest-liquidity window (6:30 PM to 9:30 PM IST in India/Kerala; 5
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "19 years old claude trading bot",
-      "how to build a claude fable trading bot that makes you 3k dollar month",
-      "how to build a 24/7 ai trading system with claude",
-      "build a 24/7 ai forex trading system",
-      "how to build a claude code day trading bot",
-      "day trading with ai",
-      "best day trader ai with claude code",
-      "this claude skill makes 1500 dollar per day while you sleep",
+      "Claude Forex Bot",
+      "AI Day Trading",
+      "Prop Firm Bot Rules",
+      "Trading Risk Math",
+      "24/7 Market Alerts",
     ],
     source_urls: [
       "https://www.anthropic.com/claude-code",
@@ -380,7 +383,15 @@ Policies vary strictly by firm. Many prop firms ban third-party public EAs, high
 
 ### What is the safest way to start day trading with AI in India or the GCC?
 
-Start by using Claude Code to build a pre-session checklist, news filter, and CSV trade-log reviewer while you practice manual 0.5% risk execution on a demo or small funded evaluation. Join a live mentor community so a real trader reviews your decisions alongside your AI metrics.`,
+Start by using Claude Code to build a pre-session checklist, news filter, and CSV trade-log reviewer while you practice manual 0.5% risk execution on a demo or small funded evaluation. Join a live mentor community so a real trader reviews your decisions alongside your AI metrics.
+
+### What capital is realistically needed to target $3,000 per month safely?
+
+At a disciplined 3% monthly return using 0.5% risk per trade, targeting $3,000 per month requires roughly $100,000 in verified funded capital. Trying to force $3,000 from a $500 personal account almost always ends in drawdown wipeout.
+
+### Why separate AI market scanning from manual order execution?
+
+LLM API latency, network retries, and unexpected news slippage can trigger duplicate orders or breach daily loss limits. Using AI strictly for pre-trade alerts while keeping execution manual protects your funded account.`,
   }),
 
   // =========================================================================
@@ -395,10 +406,8 @@ Start by using Claude Code to build a pre-session checklist, news filter, and CS
       "6 Claude AI Agents Turned $50 Into $4,378? I Rebuilt an AI Hedge Fund & Tested $500 [2026 Reality]",
     excerpt:
       "Why everyone is building multi-agent AI hedge funds with Claude Opus & Fable: rebuilding the 6-agent team, running 11 free AI trader roles, testing $500 honestly, and 10 quant finance prompts that work.",
-    seo_title:
-      "6 Claude Agents AI Hedge Fund ($50 to $4,378?) + 10 Quant Prompts [2026] | MARKOS",
-    seo_description:
-      "Can 6 Claude AI agents turn $50 into $4,378 or trade $500 like a hedge fund? See the real multi-agent architecture, 11 free AI trader personas, self-improving feedback loops, and 10 quant prompts.",
+    seo_title: "6 Claude AI Agents Hedge Fund ($50 Test) + 10 Prompts",
+    seo_description: "Can 6 Claude AI agents turn $50 into $4,378? Honest rebuild of a multi-agent AI research desk, feedback loops, and 10 quant prompts for traders.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "QUANT & AI",
@@ -408,13 +417,11 @@ Start by using Claude Code to build a pre-session checklist, news filter, and CS
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "6 claude agents turned 50 dollars into 4378",
-      "i built an ai hedge fund with opus 5.5",
-      "i built an ai hedge fund with claude fable",
-      "11 ai traders inside claude for free",
-      "i gave claude 500 dollar to trade here is what happened",
-      "how to self improve trading ai with fable 5.2",
-      "10 insane claude prompts for finance ai and quant",
+      "Multi-Agent AI Trading",
+      "Claude Quant Prompts",
+      "AI Hedge Fund",
+      "Risk Manager Agent",
+      "Trade Journal Audit",
     ],
     source_urls: [
       "https://www.anthropic.com/claude",
@@ -476,7 +483,15 @@ Without deterministic stop-loss code, position limits, and broker execution safe
 
 ### Do I need paid quant software to run a 6-agent Claude research workflow?
 
-No. You can run all 6 analyst roles (or 11 specialized trading personas) inside standard Claude Projects or Claude Code using structured markdown system prompts and free CSV exports from TradingView, MT5, or Tradovate.`,
+No. You can run all 6 analyst roles (or 11 specialized trading personas) inside standard Claude Projects or Claude Code using structured markdown system prompts and free CSV exports from TradingView, MT5, or Tradovate.
+
+### Why is a multi-agent Claude setup better than a single trading prompt?
+
+Splitting responsibilities across Macro, Technical, Bearish Devil's Advocate, and Chief Risk Officer roles eliminates single-prompt confirmation bias and forces every trade idea to survive explicit invalidation checks.
+
+### Can a 6-agent AI workflow guarantee passing a prop-firm challenge?
+
+No AI system can guarantee passing a challenge or producing profits. Multi-agent prompts work best as structured pre-trade risk checklists while human judgment manages sizing and daily loss caps.`,
   }),
 
   // =========================================================================
@@ -491,10 +506,8 @@ No. You can run all 6 analyst roles (or 11 specialized trading personas) inside 
       "Did Claude Just Kill Day Trading? How to Analyze the Entire Stock Market & Build Your Own Analyst [2026]",
     excerpt:
       "Why people say 'Claude just killed day trading', how to analyze the entire stock market using Claude Code, Antigravity or Codex, build your own stock analyst, and stay 100% compliant in India (SEBI) & US.",
-    seo_title:
-      "Did Claude Kill Day Trading? Stock Market Analyst Prompts [2026] | MARKOS",
-    seo_description:
-      "Did Claude just kill day trading? Learn how to analyze the entire stock market using Claude Code, Antigravity or Codex, build your own stock analyst, and automate research legally.",
+    seo_title: "Did Claude Kill Day Trading? Stock Analyst Guide [2026]",
+    seo_description: "Did Claude kill day trading? Build a Python + Claude stock market screener for NIFTY & S&P 500, audit earnings fast & follow SEBI API rules safely.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "MARKET RESEARCH",
@@ -504,11 +517,11 @@ No. You can run all 6 analyst roles (or 11 specialized trading personas) inside 
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "claude just killed traders",
-      "claude just killed day trading use these prompts",
-      "how to analyze the entire stock market using claude code or antigravity or codex",
-      "build your own stock analyst with claude",
-      "automate stocks trading with claude",
+      "Claude Stock Analyst",
+      "AI Market Screener",
+      "SEBI Algo Rules",
+      "Day Trading AI",
+      "NIFTY Research",
     ],
     source_urls: [
       "https://www.nseindia.com/static/invest/first-time-investor-getting-started",
@@ -550,7 +563,15 @@ Retail algorithmic trading on Indian stock exchanges (NSE/BSE) must follow SEBI'
 
 ### Which is better for building a stock market screener: Claude Code, Antigravity, or Codex?
 
-All three excel at writing Python screening scripts, parsing earnings PDFs, and debugging indicator logic. The deciding factor is not which coding agent you pick, but whether your underlying screening filters account for liquidity, volatility, and strict risk management.`,
+All three excel at writing Python screening scripts, parsing earnings PDFs, and debugging indicator logic. The deciding factor is not which coding agent you pick, but whether your underlying screening filters account for liquidity, volatility, and strict risk management.
+
+### Can Claude analyze live NSE NIFTY 500 and S&P 500 stocks?
+
+Claude does not stream live exchange ticks directly. Pair a lightweight Python script pulling daily OHLCV and volume CSVs with Claude to summarize top-10 earnings, sector leadership, and risk catalysts every morning.
+
+### Are AI stock briefings considered SEBI-registered investment advice?
+
+No. AI-generated market research summaries are strictly educational and must be verified against official exchange filings and your own risk management rules.`,
   }),
 
   // =========================================================================
@@ -565,10 +586,8 @@ All three excel at writing Python screening scripts, parsing earnings PDFs, and 
       "This Is a Goldmine: 7 Free GitHub Repos to Build Your Own AI Trading System with Claude [2026]",
     excerpt:
       "Stop paying $997 for recycled AI bot courses. Here are 7 battle-tested, free open-source GitHub repositories you can pair with Claude Code to build a real backtesting, research and risk system.",
-    seo_title:
-      "7 Free GitHub Repos to Build Your Own AI Trading System [2026] | MARKOS",
-    seo_description:
-      "Discover 7 free open-source GitHub repos (VectorBT, Backtrader, OpenBB, Freqtrade, CCXT, TA-Lib, TradingAgents) to pair with Claude Code for real trading research & risk audits.",
+    seo_title: "7 Free GitHub Repos for AI Trading with Claude [2026]",
+    seo_description: "7 free open-source GitHub repos (OpenBB, VectorBT, Backtrader, CCXT, TA-Lib, Freqtrade, TradingAgents) to pair with Claude Code for clean research.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "OPEN SOURCE & AI",
@@ -578,11 +597,11 @@ All three excel at writing Python screening scripts, parsing earnings PDFs, and 
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "this is a goldmine 7 free github repos to build your own ai trading system",
-      "free github repos ai trading",
-      "open source ai trading system claude",
-      "python backtesting github trading",
-      "claude code trading stack",
+      "GitHub Trading Repos",
+      "Open Source Quant",
+      "VectorBT Backtrader",
+      "OpenBB Claude Code",
+      "Python Trading Stack",
     ],
     source_urls: [
       "https://github.com/OpenBB-finance/OpenBB",
@@ -628,6 +647,14 @@ No. Connecting public GitHub bots directly to a prop-firm funded account can vio
 
 ### Do I need to be a senior programmer to use these 7 GitHub repos with Claude Code?
 
-No. Claude Code can help you install Python dependencies, explain each repository's folder structure, and build safe dry-run research notebooks step by step. Always verify what every script does before running it on your machine.`,
+No. Claude Code can help you install Python dependencies, explain each repository's folder structure, and build safe dry-run research notebooks step by step. Always verify what every script does before running it on your machine.
+
+### Which GitHub repo is best to start with for forex and gold backtesting?
+
+VectorBT is ideal for fast multi-parameter screening across historical CSV candles, while Backtrader is stronger for bar-by-bar spread, commission, and prop-firm drawdown verification.
+
+### Should I ever paste broker API keys into an open-source repo or Claude prompt?
+
+Never paste live API keys or credentials into prompts or tracked repository files. Store credentials strictly in local ignored environment files and test every script in dry-run or paper mode first.`,
   }),
 ];

@@ -267,7 +267,7 @@ export default function FAQPage() {
           <div>
             {groups.map((group) => (
               <section id={group.id} key={group.id} className={local.group}>
-                <p>{group.label}</p>
+                <h2>{group.label}</h2>
                 {group.items.map(([q, a]) => (
                   <details key={q}>
                     <summary>
@@ -301,6 +301,7 @@ export default function FAQPage() {
               "Hi MARKOS, I found your prop-firm rules FAQ. Could you explain what the education and membership include?",
             )}
             placement="faq-prop-rules"
+            data-whatsapp-primary
             target="_blank"
             rel="noopener noreferrer"
           >

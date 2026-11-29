@@ -9,13 +9,12 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./funded-account-guide.module.css";
 
 export const metadata: Metadata = {
-  title: "What Is a Funded Account? Prop Firms India Rules, Payouts & SEBI Reality",
+  title: "Funded Account Guide: Rules, Payouts & India Check",
   description:
-    "Are funded accounts legit in India? Compare prop firms India rules (FTMO, FundingPips weekly payouts, BrightFunded, Alpha Capital), SEBI reality, consistency rules, and how to buy safely.",
+    "Are funded accounts legit in India? Compare prop firms India rules (FTMO, FundingPips, BrightFunded, Alpha Capital), SEBI reality & consistency caps.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
-    title:
-      "What Is a Funded Account? Prop Firms India Rules, Payouts & SEBI Reality | MARKOS",
+    title: "Funded Account Guide: Rules, Payouts & India Check | MARKOS",
     description:
       "Clear 2026 guide to funded-account evaluations, prop firms India rules, consistency limits, payout requests, and pre-purchase checks.",
     url: "/funded-account-guide",

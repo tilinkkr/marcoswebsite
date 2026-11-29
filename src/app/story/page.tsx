@@ -13,10 +13,16 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "./story.module.css";
 
 export const metadata: Metadata = {
-  title: "Our Story: Why We Built MARKOS for India, Kerala & GCC Traders",
+  title: "Our Story: Built for India, Kerala & GCC Traders",
   description:
-    "How MARKOS started in Kerala to replace Telegram signal noise and illegal account passers with daily live Google Meet streams, 0.5% risk rules, and real mentor review across India & the GCC.",
+    "Why we built MARKOS in Kerala to replace Telegram signal hype and illegal passing services with daily Google Meet streams and 0.5% risk rules.",
   alternates: { canonical: "/story" },
+  openGraph: {
+    title: "Our Story: Built for India, Kerala & GCC Traders | MARKOS",
+    description:
+      "Why we built MARKOS in Kerala to replace Telegram signal hype and illegal passing services with daily Google Meet streams and 0.5% risk rules.",
+    url: "/story",
+  },
 };
 
 const PILLARS = [

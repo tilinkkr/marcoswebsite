@@ -389,9 +389,11 @@ export default async function InsightsPage() {
             </div>
             <p>
               Looking for a comparison of{" "}
-              <Link href="/insights">prop firms for Indian traders</Link>?
-              Compare current written terms rather than relying on an unverified
-              “best” or “top” ranking.
+              <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+                prop firms for Indian traders
+              </Link>
+              ? Compare current written terms rather than relying on an
+              unverified “best” or “top” ranking.
             </p>
           </section>
 

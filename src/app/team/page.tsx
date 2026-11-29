@@ -7,19 +7,29 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { TeamSystem } from "@/components/team/TeamSystem";
-import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
+import {
+  AUTHOR_REGISTRATION_DISCLOSURE,
+  authorPath,
+  MARCOS_AUTHORS,
+} from "@/lib/authors";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import shared from "@/app/public-pages.module.css";
 import styles from "./team.module.css";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Team MARKOS: Rahul Raja, Linu Babu, Tilin Bijoy & Sahal | Trading Desk",
+    absolute: "Team MARKOS: Rahul Raja, Linu Babu, Tilin & Sahal",
   },
   description:
-    "Meet the real traders and builders behind MARKOS across strategy, prop-firm safety, technology, AI workflows, and Malayalam/English education for India, Kerala & GCC.",
+    "Meet the named mentors, operators & engineers behind MARKOS across strategy, prop-firm audits, AI workflows and Malayalam/English education.",
   alternates: { canonical: "/team" },
+  openGraph: {
+    title: "Team MARKOS: Rahul Raja, Linu Babu, Tilin & Sahal",
+    description:
+      "Meet the named mentors, operators & engineers behind MARKOS across strategy, prop-firm audits, AI workflows and Malayalam/English education.",
+    url: "/team",
+  },
 };
 
 const STANDARDS = [
@@ -44,6 +54,35 @@ export default function TeamPage() {
   const whatsapp = getWhatsAppUrl(
     "Hi Team MARKOS, I want to speak with your mentors about funded-account prep and daily live Google Meet sessions.",
   );
+
+  const teamJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${absoluteUrl("/team")}#webpage`,
+        url: absoluteUrl("/team"),
+        name: "Team MARKOS: Rahul Raja, Linu Babu, Tilin Bijoy & Sahal",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      ...MARCOS_AUTHORS.map((person) => ({
+        "@type": "Person",
+        "@id": `${absoluteUrl(authorPath(person.slug))}#person`,
+        name: person.name,
+        jobTitle: person.role,
+        description: person.bio,
+        url: absoluteUrl(authorPath(person.slug)),
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      })),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Team", item: absoluteUrl("/team") },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className={shared.page}>
@@ -167,7 +206,14 @@ export default function TeamPage() {
               <ArrowUpRight size={15} aria-hidden />
             </Link>
           </div>
+          <p style={{ marginTop: "1rem", fontSize: "0.78rem", opacity: 0.65 }}>
+            {AUTHOR_REGISTRATION_DISCLOSURE}
+          </p>
         </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(teamJsonLd) }}
+        />
       </main>
       <SiteFooter />
     </div>

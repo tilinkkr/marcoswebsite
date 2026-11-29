@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/lib/blogs";
 import { CLAUDE_AI_BLOG_POSTS } from "@/content/claude-ai-blogs";
+import { FOREX_CLIENT_GROWTH_POSTS } from "@/content/forex-client-growth-blogs";
 import { GSC_GROWTH_POSTS } from "@/content/gsc-growth-blogs";
 import { KERALA_MALAYALAM_POSTS } from "@/content/kerala-malayalam-blogs";
 import { PROP_FIRM_VIRAL_POSTS } from "@/content/prop-firm-viral-blogs";
@@ -67,6 +68,7 @@ function makePost(
 }
 
 export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
+  ...FOREX_CLIENT_GROWTH_POSTS,
   ...KERALA_MALAYALAM_POSTS,
   ...GSC_GROWTH_POSTS,
   ...PROP_FIRM_VIRAL_POSTS,
@@ -217,10 +219,8 @@ Use Riseworks (Rise) to a personal bank account whose legal name matches your PA
       "Funded Account Passed in 1 Month? 3 Ways I Used to Pass a Funded Account in India (With Mentor Support)",
     excerpt:
       "Tired of blowing challenges in week one? See the exact 3 risk & execution habits behind passing a funded account in 1 month in India, why 'passing services' get payouts banned, and how live mentor support works.",
-    seo_title:
-      "Funded Account Passed in 1 Month: 3 Ways to Pass in India + Mentor Support | MARKOS",
-    seo_description:
-      "Funded account passed in 1 month? Learn the 3 exact risk-management ways used to pass a funded account in India, why mentor support beats risky passing services, and honest disclaimers.",
+    seo_title: "Pass a Funded Account in 1 Month: 3 India Rules [2026]",
+    seo_description: "Pass a funded account in 1 month mathematically: 0.5% risk sizing, London-NY overlap discipline, why passing services fail, and live mentor reviews.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "PASSING STRATEGY",
@@ -230,12 +230,11 @@ Use Riseworks (Rise) to a personal bank account whose legal name matches your PA
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "funded account passed in 1 month",
-      "3 ways i used to pass funded account in india",
-      "how to pass funded account",
-      "funded account mentor support",
-      "daily live stream for trading in google meet",
-      "rules of risk management",
+      "Pass Funded Account",
+      "Funded Account India",
+      "Risk Management Rules",
+      "Live Trading Mentor",
+      "Google Meet Desk",
     ],
     source_urls: [
       "https://markos.in/method",
@@ -322,10 +321,8 @@ Look for a clean 2-step static drawdown account with no hidden trailing traps. Y
       "NASDAQ (MNQ) & Futures Funded Accounts for India, GCC, UK & USA Traders: Complete 2026 Risk Playbook",
     excerpt:
       "Trade NASDAQ (MNQ / NQ / US100) or futures from India, Dubai/UAE, Saudi, Qatar, Australia, UK, or the USA? Exact $0.50/tick MNQ sizing math, NY open IST/GST timings, drawdown survival, and mentor community.",
-    seo_title:
-      "NASDAQ (MNQ) & Futures Funded Accounts in India, GCC, UK & USA (2026) | MARKOS",
-    seo_description:
-      "Complete 2026 playbook for trading NASDAQ (MNQ/NQ/US100) and futures funded accounts from India, UAE/GCC, Australia, UK & USA. Exact tick math, session hours, drawdown rules & MARKOS mentor desk.",
+    seo_title: "NASDAQ (MNQ) Futures Funded Accounts: 2026 Risk Playbook",
+    seo_description: "Trade NASDAQ (MNQ/US100) funded accounts from India, GCC, UK & USA: $2/pt MNQ sizing math, NY open IST/GST timings, EOD drawdown & platform guide.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "NASDAQ & FUTURES",
@@ -335,12 +332,11 @@ Look for a clean 2-step static drawdown account with no hidden trailing traps. Y
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "nasdaq funded account",
-      "mnq futures prop firm india",
-      "futures trading in india and gcc",
-      "how to trade mnq nasdaq",
-      "best futures funded account",
-      "nasdaq trading community",
+      "NASDAQ Funded Account",
+      "MNQ Futures India",
+      "Futures Prop Firms",
+      "US100 Risk Math",
+      "NY Open Strategy",
     ],
     source_urls: [
       "https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.html",
@@ -425,10 +421,8 @@ Peak liquidity and cleanest structure occur around the 9:30 AM EST New York equi
       "Make $1,000 Days Using Claude AI for Trading in India? The Real 2026 Workflow & Risk Rules",
     excerpt:
       "Can Claude AI really help Indian traders target $1,000 days on funded accounts? Here is the exact prompt workflow, drawdown guardrail math, and honest disclaimer.",
-    seo_title:
-      "How to Use Claude for Trading in India: $1,000 Workflow & Risk Rules (2026) | MARKOS",
-    seo_description:
-      "Learn how to use Claude AI for trading in India in 2026: exact prompts for Pine Script, XAUUSD pre-market prep, prop-firm risk guardrails, and honest $1,000-day math with full disclaimer.",
+    seo_title: "Use Claude AI for Trading in India: Risk Workflow [2026]",
+    seo_description: "How Indian traders use Claude AI for Pine Script, XAUUSD prep, CSV trade audits & 0.5% funded-account math, plus honest $1,000-day reality checks.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -438,11 +432,11 @@ Peak liquidity and cleanest structure occur around the 9:30 AM EST New York equi
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "how to use claude for trading in india",
-      "make 1000 dollar using claude",
-      "claude ai trading prompts",
-      "funded account trading",
-      "rules of risk management",
+      "Claude Trading India",
+      "AI Trading Prompts",
+      "Pine Script Claude",
+      "Funded Account Risk",
+      "XAUUSD Prep",
     ],
     source_urls: [
       "https://www.anthropic.com/claude",
@@ -531,10 +525,8 @@ Trading involves substantial risk of loss and is not suitable for every investor
       "Make $100 a Day Using ChatGPT for Trading? Honest [2026] Blueprint & Risk Math",
     excerpt:
       "Everyone on YouTube claims ChatGPT prints $100 a day. Here is the realistic funded-account math, exact ChatGPT prompts, what fails, and our full disclaimer.",
-    seo_title:
-      "Make $100 a Day Using ChatGPT? [2026] Honest Trading Blueprint | MARKOS",
-    seo_description:
-      "Can you really make $100 a day trading with ChatGPT in 2026? See exact funded-account risk math (0.2% to 0.5%), copy-paste prompts, scam checks, and honest disclaimer.",
+    seo_title: "Make $100/Day Using ChatGPT Trading? [2026 Reality]",
+    seo_description: "Can you make $100/day trading with ChatGPT in 2026? Honest funded-account sizing math (0.2% to 0.5% risk), 3 checklist prompts & bot scam alerts.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -544,10 +536,11 @@ Trading involves substantial risk of loss and is not suitable for every investor
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "make 100 dollar using chatgpt",
-      "chatgpt trading strategy",
-      "funded account trading",
-      "rules of risk management",
+      "ChatGPT Trading",
+      "Trading Risk Math",
+      "Funded Account Sizing",
+      "AI Trade Journal",
+      "Bot Scam Warning",
     ],
     source_urls: [
       "https://openai.com/chatgpt/",
@@ -616,10 +609,8 @@ Trading forex, commodities (XAUUSD), and funded evaluations carries high financi
       "I Tested Google Gemini AI on XAUUSD Gold & Funded Accounts: What Actually Works [2026]",
     excerpt:
       "Can Google Gemini AI give you an edge on XAUUSD gold and funded accounts in India & GCC? Real test results, IST/GST news workflows, and honest disclaimer.",
-    seo_title:
-      "Google Gemini AI for XAUUSD Gold & Funded Accounts [2026 Test] | MARKOS",
-    seo_description:
-      "Real 2026 test of Google Gemini AI on XAUUSD (gold) trading in India & GCC: IST/GST news shield prompts, 0.5% lot-size checks, what fails, and full risk disclaimer.",
+    seo_title: "Google Gemini AI for XAUUSD Gold & Funded Accounts [2026]",
+    seo_description: "2026 test of Google Gemini AI on XAUUSD gold & funded accounts: IST/GST news shield prompts, 0.5% lot checks, Sheets journal audits & real limits.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -629,11 +620,11 @@ Trading forex, commodities (XAUUSD), and funded evaluations carries high financi
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "trading using gemini",
-      "how to trade xauusd in india",
-      "how to trade in xauusd in india",
-      "funded account trading",
-      "rules of risk management",
+      "Google Gemini Trading",
+      "XAUUSD India Guide",
+      "Gold News Filter",
+      "Funded Account Risk",
+      "AI Trading Workflow",
     ],
     source_urls: [
       "https://gemini.google.com/",
@@ -683,6 +674,14 @@ Indian residents should understand the difference between MCX gold futures (regu
 
 Most disciplined funded traders cap XAUUSD risk at **0.25% to 0.5% per trade** with a hard daily stop of 1%–1.5%, leaving generous buffer below typical 4%–5% prop-firm daily loss limits.
 
+### Can Google Gemini analyze my Google Sheets trading journal?
+
+Yes. Exporting MT5 or Tradovate trade history into Google Sheets lets Gemini summarize win rate by IST and GST session hour, highlight over-leveraged XAUUSD trades, and flag rule leaks without manual spreadsheet formulas.
+
+### Should I use Gemini, Claude, or ChatGPT for XAUUSD prop-firm prep?
+
+Gemini is strong for macro-calendar summaries and Google Sheets trade-log reviews, while Claude excels at Pine Script auditing and long prop-firm rulebooks. Keep final order execution 100% manual.
+
 ## Risk disclaimer
 
 XAUUSD and prop-firm trading involve high risk of loss. MARKOS is an educational community and does not provide SEBI-registered investment advice, buy/sell signals, or guaranteed returns.`,
@@ -699,10 +698,8 @@ XAUUSD and prop-firm trading involve high risk of loss. MARKOS is an educational
       "Funded Account Kya Hota Hai? Price (₹2,500+), Free Challenges & India Guide [2026]",
     excerpt:
       "Plain-language guide to funded account meaning (funded account kya hota hai), INR prices, free challenges & competitions, shared funding accounts, and Indian stock market vs forex.",
-    seo_title:
-      "Funded Account in India [2026]: Meaning, ₹2,500+ Price & Free Challenge | MARKOS",
-    seo_description:
-      "Funded account kya hota hai? See 2026 INR challenge prices, legitimate free competitions, forex vs Indian stock market funded accounts, and binary-options scam alerts.",
+    seo_title: "Funded Account Kya Hota Hai? Price & Free Guide [2026]",
+    seo_description: "Funded account kya hota hai? 2026 India guide covering Rs 2,500+ prices, free prop-firm competitions, NSE vs forex accounts & binary-options alerts.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "FUNDED ACCOUNTS",
@@ -712,19 +709,11 @@ XAUUSD and prop-firm trading involve high risk of loss. MARKOS is an educational
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "funded account",
-      "funded account meaning",
-      "funded account kya hota hai",
-      "funded account in india",
-      "funded account forex",
-      "funded account price",
-      "funded account free",
-      "funded account free challenge",
-      "funded account competition",
-      "funded account for indian stock market",
-      "what is a shared funding account",
-      "funded account affiliate program",
-      "best funded account for binary options",
+      "Funded Account Meaning",
+      "Funded Account India",
+      "Funded Account Price",
+      "Free Prop Challenge",
+      "NIFTY vs Forex",
     ],
     source_urls: [
       "https://rbi.org.in/Scripts/FAQDisplay.aspx?Id=146",
@@ -810,10 +799,8 @@ Yes: depending on your prop firm, you can connect via MT5 (Login ID + Password +
       "FundingPips Rules Explained [2024 to 2026]: Drawdown, Rewards & Printable PDF Checklist",
     excerpt:
       "Updated FundingPips rules PDF checklist for 2026: 1-Step, 2-Step & Zero rules, daily drawdown traps, news rules, rewards, and how Indian & GCC traders withdraw via Rise.",
-    seo_title:
-      "FundingPips Rules Explained [2026 PDF Checklist] & India Payouts | MARKOS",
-    seo_description:
-      "Updated FundingPips rules (2024 to 2026): 4%/5% daily loss traps, news & consistency checks, Rise payouts in India, and a printable pre-trade PDF checklist.",
+    seo_title: "FundingPips Rules Explained [2026 PDF & India Payouts]",
+    seo_description: "Updated FundingPips rules (2026): 4% to 5% daily loss traps, news & consistency checks, Riseworks India payouts, and a printable pre-trade checklist.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",
@@ -823,13 +810,11 @@ Yes: depending on your prop firm, you can connect via MT5 (Login ID + Password +
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "funding pips rules pdf",
-      "funding pips rules 2024",
-      "funding pips rules explained",
-      "funding pips rules and regulations",
-      "funding pips challenge rules pdf",
-      "funding pips rules rewards",
-      "how to get payout from funding pips",
+      "FundingPips Rules",
+      "FundingPips Payouts",
+      "Prop Firm Checklist",
+      "Drawdown Rules",
+      "Riseworks India",
     ],
     source_urls: [
       "https://www.fundingpips.com/",
@@ -906,10 +891,8 @@ Once KYC and compliance reviews are approved, payouts via Rise or crypto are typ
       "Which Prop Firm Is Safe Now? [2026] Best Funded Account Brokers, India Payouts & FTMO Legal Check",
     excerpt:
       "No-hype 2026 safety audit of the best funded account brokers and safest prop firms, step-by-step Rise/bank payouts in India, and the real RBI/FEMA answer on whether FTMO is legal in India.",
-    seo_title:
-      "Safest Prop Firms & Best Funded Account Brokers India + FTMO Legal [2026] | MARKOS",
-    seo_description:
-      "Which prop firm is safe now in 2026? 7-point safety audit for Indian & GCC traders, Rise/wire payout steps, and the honest RBI/FEMA answer on FTMO legality in India.",
+    seo_title: "Safest Prop Firms in India [2026]: Payouts & FTMO Check",
+    seo_description: "Which prop firm is safe in 2026? 7-point safety audit for India & GCC traders, Riseworks/wire payout steps, and honest RBI FEMA check on FTMO.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM SAFETY",
@@ -920,13 +903,11 @@ Once KYC and compliance reviews are approved, payouts via Rise or crypto are typ
     last_reviewed_at: NOW,
     requires_regulatory_review: true,
     tags: [
-      "safest prop firms",
-      "safe prop firm",
-      "which prop firm is safe now",
-      "prop firm payout in india",
-      "how to get payout from prop firm",
-      "is ftmo legal in india",
-      "rules of risk management",
+      "Safest Prop Firms",
+      "Prop Firm Payouts",
+      "FTMO India Legal",
+      "RBI FEMA Rules",
+      "Risk Management",
     ],
     source_urls: [
       "https://rbi.org.in/Scripts/FAQDisplay.aspx?Id=146",
@@ -1002,10 +983,8 @@ RBI's FEMA framework restricts Indian residents from remitting margin funds to u
       "How to Link a Funded Account to TradingView, MT5 & Tradovate [2026 Fix for Login Errors]",
     excerpt:
       "Exact 5-minute steps to link your funded account to TradingView, MetaTrader 5 (MT5) and Tradovate without 'Invalid Credentials' errors, plus Goat Funded $1 link safety checks.",
-    seo_title:
-      "Link Funded Account to TradingView, MT5 & Tradovate [2026 Setup] | MARKOS",
-    seo_description:
-      "Fix login errors fast: step-by-step guide to link a funded account to TradingView (Demo tab), MT5 and Tradovate, plus safe official funded-account links.",
+    seo_title: "Link Funded Account to TradingView, MT5 & Tradovate",
+    seo_description: "Exact steps to link a funded account to TradingView, MT5, and Tradovate: fix 'Authorization Failed' errors, sign CME agreements, and avoid login traps.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "PLATFORM SETUP",
@@ -1015,12 +994,11 @@ RBI's FEMA framework restricts Indian residents from remitting margin funds to u
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "funded account link",
-      "goat funded 1 dollar account link",
-      "how to link funded account to trading view",
-      "how to link funded account to tradovate",
-      "how to link funded account to m5",
-      "how to link funded account to mt5",
+      "TradingView Setup",
+      "MT5 Login Guide",
+      "Tradovate Connection",
+      "Funded Account Setup",
+      "Prop Firm Platforms",
     ],
     source_urls: [
       "https://www.tradingview.com/support/",
@@ -1100,10 +1078,8 @@ Always use the prop firm's official website directly or a transparently disclose
       "Daily Live Google Meet Trading Stream for Passing Funded Accounts [India, Kerala & GCC]",
     excerpt:
       "Inside MARKOS's daily private weekday Google Meet trading stream for India, Kerala & GCC Malayalis: live XAUUSD & NASDAQ levels, 0.5% risk sizing, and honest review.",
-    seo_title:
-      "Daily Live Google Meet Trading Stream [India, Kerala & GCC] | MARKOS",
-    seo_description:
-      "Join MARKOS's daily private Google Meet trading stream for funded-account passing in IST & GST. Built for India, Kerala & GCC Malayali traders. Ask on WhatsApp.",
+    seo_title: "Daily Google Meet Live Trading Stream [India & GCC]",
+    seo_description: "Join MARKOS's daily private Google Meet trading stream for funded accounts in IST & GST. Live XAUUSD levels, 0.5% risk rules for India & GCC.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "LIVE COMMUNITY",
@@ -1113,12 +1089,11 @@ Always use the prop firm's official website directly or a transparently disclose
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "the community with best gmeet for funded account passing daily",
-      "daily live stream for trading in google meet",
-      "daily private and paid trading stream",
-      "funded firms groups in bangalore",
-      "funded groups near me",
-      "how to trade xauusd in india",
+      "Google Meet Trading",
+      "Live Trading Desk",
+      "Funded Account Mentor",
+      "India GCC Traders",
+      "XAUUSD Live Prep",
     ],
     source_urls: ["https://markos.in/method", "https://markos.in/risk-disclosure"],
     content_markdown: `## Quick answer

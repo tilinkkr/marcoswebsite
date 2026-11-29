@@ -287,8 +287,7 @@ Remember that a $50K futures account with a $2,000 drawdown is really a $2,000 r
     excerpt:
       "Complete 2026 rulebook for Indian traders: are funded accounts legit or a scam, is FTMO/FundedNext/Goat/Blueberry legal in India, FundingPips weekly payout rules, Alpha Capital qualified account rules, consistency rule explained, and cheapest/free funded accounts.",
     seo_title: "Prop Firms India Rules [2026]: FTMO, FundingPips & Alpha",
-    seo_description:
-      "Are funded accounts legit in India? 2026 rules audit covering FTMO legality, FundingPips weekly payouts, Alpha Capital, Goat Funded, Blueberry & FundedNext.",
+    seo_description: "Are funded accounts legit in India? 2026 rules audit on FTMO legality, FundingPips weekly payouts, Alpha Capital, Goat Funded & FundedNext.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",

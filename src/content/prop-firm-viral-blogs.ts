@@ -73,10 +73,8 @@ export const PROP_FIRM_VIRAL_POSTS: readonly BlogPost[] = [
       "Pass a Funded Account in 3 Days or 3 Trades? How I Passed 8 Accounts & My Exact XAUUSD EMA Entry [2026]",
     excerpt:
       "The honest math behind 'pass funded account in 3 days' and 'pass any funded account in 3 trades', why consistency rules block rushed passes, why most gold traders lose, and the clean XAUUSD EMA entry workflow used across India & GCC.",
-    seo_title:
-      "Pass Funded Account in 3 Days or 3 Trades? XAUUSD EMA Strategy [2026] | MARKOS",
-    seo_description:
-      "Can you pass a funded account in 3 days or 3 trades? See the 30% consistency trap, how disciplined traders pass multiple funded accounts, exact XAUUSD EMA entry rules & 7 FAQs.",
+    seo_title: "Pass Funded Account in 3 Days? XAUUSD EMA Plan [2026]",
+    seo_description: "Can you pass a funded account in 3 days or 3 trades? See the 30% consistency trap, 0.5% multi-account risk math, and clean XAUUSD EMA entry rules.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "PASSING STRATEGY",
@@ -86,15 +84,11 @@ export const PROP_FIRM_VIRAL_POSTS: readonly BlogPost[] = [
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "pass funded account in 3 days",
-      "pass any funded account in 3 trades",
-      "i passed 8 funded accounts with this strategy",
-      "forex funded account pass",
-      "pass your first funded account",
-      "xauusd strategy to pass your funded account",
-      "how i enter xauusd every single time",
-      "why ema strategy is so easy on xauusd",
-      "why most gold traders dont make money",
+      "Funded Account Passing",
+      "XAUUSD EMA Strategy",
+      "Prop Firm Consistency",
+      "Gold Risk Management",
+      "India GCC Traders",
     ],
     source_urls: [
       "https://markos.in/funded-account-guide",
@@ -177,10 +171,8 @@ Message MARKOS directly on WhatsApp at **+91 91875 87488** (English or Malayalam
       "30 Important Things to Check Before Buying a Prop Firm Challenge (+ $1 $5K Funded Account Reality) [2026]",
     excerpt:
       "Complete 30-point checklist before paying any prop firm in 2026: forex funded account details & reality, the truth about '$5K funded account for $1' links, hidden traps prop firms hide, and highest-rated firms for Indians & GCC.",
-    seo_title:
-      "30 Things to Check Before Buying a Prop Firm Challenge + $1 $5K Truth [2026] | MARKOS",
-    seo_description:
-      "Read these 30 prop firm checks before paying: $5K funded account for $1 truth, hidden consistency & drawdown traps, highest-rated prop firms for Indians & GCC, and verified partner link.",
+    seo_title: "30 Prop Firm Checks Before Buying + $1 $5K Truth [2026]",
+    seo_description: "30 essential prop firm checks before paying: $5K for $1 challenge reality, hidden drawdown & consistency traps, and top-rated firms for India & GCC.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",
@@ -190,14 +182,11 @@ Message MARKOS directly on WhatsApp at **+91 91875 87488** (English or Malayalam
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "30 important things to check before buying a prop firm challenge",
-      "5k funded account for 1 dollar",
-      "forex funded account details",
-      "forex funded account free",
-      "forex funded account reality",
-      "funded account forex trading",
-      "prop firm is making you fool here is the things to know",
-      "highest rated prop firms available for indians",
+      "Prop Firm Checklist",
+      "Drawdown Rules",
+      "Funded Account Reality",
+      "India Prop Firms",
+      "Activation Fees",
     ],
     source_urls: [
       "https://www.brightfunded.com/",
@@ -301,10 +290,8 @@ Yes. Spending 2 minutes asking our team on WhatsApp (+91 91875 87488) to double-
       "12 Hacks to Get Your First Prop Firm Payout (India & GCC) + Why 90% Fail & Payouts Get Rejected [2026]",
     excerpt:
       "Exact 12 payout hacks for traders in India, Kerala, Bengaluru, Mumbai, Dubai/UAE, Saudi & Qatar: safest prop firm payout methods, why payouts get rejected, why 90% fail challenges, and 5 toxic habits that blow accounts.",
-    seo_title:
-      "12 Hacks for Your First Prop Firm Payout (India & GCC) + Rejected Fixes [2026] | MARKOS",
-    seo_description:
-      "Get your first prop firm payout cleanly in India, Kerala & GCC: 12 proven hacks, safest payout methods (Riseworks vs Wire), why payouts get rejected, and 5 toxic habits to stop.",
+    seo_title: "12 Hacks for First Prop Firm Payout (India & GCC) [2026]",
+    seo_description: "Get your first prop firm payout in India & GCC: 12 clean hacks, Riseworks vs wire safety, why payouts get rejected, and 5 habits that blow accounts.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PAYOUTS & RISK",
@@ -314,12 +301,11 @@ Yes. Spending 2 minutes asking our team on WhatsApp (+91 91875 87488) to double-
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "12 hacks to get first prop firm payout in india",
-      "why payout getting rejected in funded accounts",
-      "most safest prop firm payout method",
-      "forex funded account payout",
-      "why 90 percent fail the prop firm challenge",
-      "5 toxic trading habits which will blow your account",
+      "Prop Firm Payouts",
+      "Riseworks India",
+      "Payout Rejection Fixes",
+      "GCC Forex Traders",
+      "Trading Risk Rules",
     ],
     source_urls: [
       "https://www.riseworks.io/",
@@ -406,10 +392,8 @@ Enforce a hard 1% daily lock, cap risk at 0.5% per trade, trade only during the 
       "Forex Is Legal in India (Most Trade It Illegally): Basics, XAUUSD, Dubai Life, 5 Apps & Myths [2026]",
     excerpt:
       "Never start forex trading before reading this: what forex & XAUUSD actually are, the legal vs illegal line in India (RBI/FEMA), why traders move to Dubai (the Golden City), 5 best websites & apps, 5 myths, 'is day trading a scam?', and 5 stock market movies.",
-    seo_title:
-      "Forex Legal in India? Basics, XAUUSD, Dubai Traders, 5 Apps & Myths [2026] | MARKOS",
-    seo_description:
-      "Forex trading basics for beginners in India, Kerala & GCC: RBI/FEMA legal vs illegal rules, what is XAUUSD, why forex traders live in Dubai, best 5 websites & apps, 5 myths & 8 FAQs.",
+    seo_title: "Forex Legal in India? Basics, XAUUSD & Dubai Guide [2026]",
+    seo_description: "Forex basics for India, Kerala & GCC beginners: RBI FEMA legal line, what XAUUSD is, why traders move to Dubai, top 5 apps, and 5 myths debunked.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "FOREX BASICS",
@@ -419,22 +403,11 @@ Enforce a hard 1% daily lock, cap risk at 0.5% per trade, trade only during the 
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "forex is legal in india but most people trade it in the illegal way",
-      "basics of forex what is forex",
-      "forex trading what is it",
-      "forex trading",
-      "forex trading basics for beginners",
-      "what is xauusd",
-      "never start forex trading before you know these concepts",
-      "why forex traders live in the golden city dubai",
-      "best 5 websites for forex traders",
-      "forex trading apps",
-      "5 myths about prop firms",
-      "trading myths that hold you back in forex",
-      "day trading is a scam",
-      "5 movies to learn stock market",
-      "forex trading reels",
-      "forex funny",
+      "Forex Basics India",
+      "RBI FEMA Forex",
+      "XAUUSD Explained",
+      "Dubai Forex Traders",
+      "Forex Trading Apps",
     ],
     source_urls: [
       "https://rbi.org.in/Scripts/FAQDisplay.aspx?Id=146",
@@ -531,10 +504,8 @@ Spend 30 days learning pip math, session structure, and fixed 0.5% risk on demo 
       "I Connected Claude & Codex to TradingView to Build a Self-Improving Trading Bot: Real Results [2026]",
     excerpt:
       "How to build a safe closed-loop self-improving trading research system connecting Claude Code, OpenAI Codex and TradingView webhooks, what actually happened in live testing, and how to stay compliant with prop-firm rules.",
-    seo_title:
-      "Self-Improving Trading Bot: Claude + Codex + TradingView Results [2026] | MARKOS",
-    seo_description:
-      "How to build a self-improving trading research system connecting Claude & Codex to TradingView in 2026: closed-loop journal audits, real results, prop-firm safety & 6 FAQs.",
+    seo_title: "Self-Improving Trading Bot: Claude + Codex + TV [2026]",
+    seo_description: "Build a safe closed-loop trading research system with Claude, Codex & TradingView webhooks: weekly CSV audits, prop-firm EA compliance & real limits.",
     author_name: "Sahal",
     author_slug: "sahal",
     category: "AI TRADING",
@@ -544,10 +515,11 @@ Spend 30 days learning pip math, session structure, and fixed 0.5% risk on demo 
     updated_at: NOW,
     last_reviewed_at: NOW,
     tags: [
-      "the ultimate self improving trading bot and how to build it",
-      "i connected claude and codex to trading view this is what happened",
-      "self improving ai trading system",
-      "claude and codex tradingview webhook",
+      "Claude Trading System",
+      "Codex Backtesting",
+      "TradingView Webhooks",
+      "AI Trade Journal",
+      "Prop Firm EA Rules",
     ],
     source_urls: [
       "https://www.anthropic.com/claude-code",

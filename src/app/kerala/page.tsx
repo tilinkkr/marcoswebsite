@@ -12,9 +12,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title = "Forex Trading Kerala Group & WhatsApp Community (Malayalam)";
+const title = "Forex Trading Kerala & Malayalam WhatsApp Group";
 const description =
-  "Join MARKOS, Kerala's verified Malayalam & English forex trading WhatsApp group for Ernakulam, Malappuram, Kozhikode, Trivandrum & GCC traders. Daily Google Meet desk.";
+  "Join MARKOS, Kerala's verified Malayalam & English forex WhatsApp group for Ernakulam, Malappuram, Kozhikode, Trivandrum & GCC traders. Live desk.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -107,6 +107,23 @@ export default function KeralaPage() {
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Kerala Trading Community",
+            item: absoluteUrl("/kerala"),
+          },
+        ],
       },
     ],
   };

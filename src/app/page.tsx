@@ -16,15 +16,15 @@ import { VisionReveal } from "@/components/sections/VisionReveal";
 export const metadata: Metadata = {
   // Brand first: "markos" + "funded account" are our highest-traction queries.
   title: {
-    absolute: "MARKOS | Funded Account & Daily Google Meet Trading Community",
+    absolute: "MARKOS | Funded Account & Live Google Meet Trading Desk",
   },
   description:
-    "India, UAE & GCC's funded account trading community: daily private Google Meet live trading streams, FundingPips & FTMO rules guides, XAUUSD education, and risk discipline. Message us on WhatsApp.",
+    "India, Kerala & GCC funded-account trading community: daily Google Meet live streams, prop-firm rule audits, XAUUSD risk discipline & WhatsApp support.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MARKOS | Funded Account & Daily Google Meet Trading Community",
+    title: "MARKOS | Funded Account & Live Google Meet Trading Desk",
     description:
-      "Daily live Google Meet trading stream for passing funded accounts, prop-firm rule breakdowns, XAUUSD context, and honest trade review. Message us on WhatsApp.",
+      "Daily live Google Meet trading desk for funded accounts, prop-firm rule breakdowns, XAUUSD context & honest trade reviews across India & GCC.",
     url: "/",
   },
 };
