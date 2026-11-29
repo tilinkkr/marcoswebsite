@@ -123,6 +123,10 @@ export default function TradingCommunityPage() {
         </section>
 
         <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>INSIDE THE COMMUNITY</p>
+            <h2>HOW TRADERS LEARN TOGETHER AT MARKOS.</h2>
+          </div>
           <div className={styles.paths}>
             <article className={styles.path}>
               <p className={styles.label}>WHAT MEMBERS EXPLORE</p>
@@ -167,7 +171,11 @@ export default function TradingCommunityPage() {
             </article>
           </div>
 
-          <div style={{ display: "grid", gap: "0.75rem", marginTop: "2rem" }}>
+          <div className={styles.sectionHeader} style={{ marginTop: "2rem" }}>
+            <p className={styles.label}>COMMUNITY FAQS</p>
+            <h2>FREQUENTLY ASKED QUESTIONS.</h2>
+          </div>
+          <div style={{ display: "grid", gap: "0.75rem" }}>
             {communityFaqs.map((item) => (
               <details
                 key={item.q}

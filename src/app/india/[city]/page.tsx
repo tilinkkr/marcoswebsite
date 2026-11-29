@@ -21,7 +21,7 @@ export function generateStaticParams() {
 }
 
 function cityTitle(city: IndiaCity) {
-  return `Funded Trading Group in ${city.name}, ${city.state}`;
+  return `Funded Trading Group in ${city.name}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

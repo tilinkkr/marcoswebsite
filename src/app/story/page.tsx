@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "./story.module.css";
@@ -222,6 +223,30 @@ export default function StoryPage() {
             <Link href="/team">meet the team</Link>.
           </p>
         </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: safeJsonLd({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "AboutPage",
+                  "@id": `${absoluteUrl("/story")}#webpage`,
+                  url: absoluteUrl("/story"),
+                  name: "Our Story: Built for India, Kerala & GCC Traders | MARKOS",
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                    { "@type": "ListItem", position: 2, name: "Our Story", item: absoluteUrl("/story") },
+                  ],
+                },
+              ],
+            }),
+          }}
+        />
       </main>
       <SiteFooter />
     </div>

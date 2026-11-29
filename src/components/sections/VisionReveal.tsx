@@ -102,7 +102,18 @@ export function VisionReveal() {
               clipPath: "circle(18% at 76% 47%)",
               autoAlpha: 1,
             });
-            gsap.set(opening, { autoAlpha: 0 });
+            gsap.set(opening, {
+              position: "relative",
+              inset: "auto",
+              padding: "5.25rem 1.5rem 0",
+              autoAlpha: 1,
+            });
+            gsap.set(
+              opening.querySelectorAll(
+                `.${styles.openingEyebrow}, .${styles.openingHeadline}, .${styles.openingDock}`,
+              ),
+              { display: "none" },
+            );
             gsap.set([eyebrow, body, meta, cta], { autoAlpha: 1, y: 0 });
             gsap.set(headlineLines, { autoAlpha: 1, yPercent: 0, rotateX: 0 });
             return;

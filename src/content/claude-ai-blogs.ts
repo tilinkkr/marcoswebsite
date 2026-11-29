@@ -134,6 +134,8 @@ Software can sweep 10,000 ideas in ten minutes, but **only human discipline keep
 - [Ask our mentors on WhatsApp (+91 91875 87488) what strategy works best for your schedule](${waLink("Hi MARKOS, I want to ask about your trading strategy and daily Google Meet sessions for funded accounts.")})
 - [Start your funded account through MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed affiliate link, zero extra cost to you)*
 
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
+
 ## Frequently asked questions
 
 ### Can Claude Code directly run 10,000 backtests inside TradingView automatically?
@@ -208,6 +210,8 @@ There is no official one-click "Login to TradingView" button inside Claude. When
 3. **Step 3: Give Claude Read-Only Access to Your Past Trades.** Export your MT5, cTrader, Match-Trader or Tradovate journal weekly and run a disciplined post-mortem inside Claude so it scores your rule compliance out of 10.
 
 Need help setting up your TradingView/MT5 bridge or want to see how our live desk grades setups in real time? [Message MARKOS on WhatsApp (+91 91875 87488) to ask about our exact desk workflow](${waLink("Hi MARKOS, I read your guide on connecting Claude to TradingView and brokers. Can you explain your live setup and funded-account strategy?")}) or [start a verified evaluation via our BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link)*.
+
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
 ## Frequently asked questions
 
@@ -294,6 +298,8 @@ Prompts prepare your plan, but watching live XAUUSD execution during the London 
 - [Message MARKOS on WhatsApp (+91 91875 87488) to ask for our live XAUUSD strategy & Google Meet schedule](${waLink("Hi MARKOS, I read Rahul Raja's XAUUSD Claude guide. Can you share your live gold strategy and daily Google Meet timings?")})
 - [Start your funded account via MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed affiliate link, zero extra cost to you)*
 
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
+
 ## Frequently asked questions
 
 ### Can Claude Code predict XAUUSD gold price spikes?
@@ -374,6 +380,8 @@ If you want a **24/7 AI forex and day-trading assistant** that never blows your 
 You do not need a risky black-box bot to aim for steady monthly payouts. Our traders combine structured AI prep with **daily live Google Meet execution**:
 - [Ask MARKOS on WhatsApp (+91 91875 87488) for our live day-trading strategy and daily stream access](${waLink("Hi MARKOS, I read your 24/7 Claude trading bot reality check. Can you tell me what strategy your desk trades live on Google Meet?")})
 - [Open a clean evaluation via MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link, zero extra cost to you)*
+
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
 ## Frequently asked questions
 
@@ -475,6 +483,8 @@ Instead of burning $500 letting an unverified script click random orders, put st
 - [Message MARKOS on WhatsApp (+91 91875 87488) to ask about our live desk strategy & risk templates](${waLink("Hi MARKOS, I read Linu Babu's AI hedge fund & multi-agent guide. Can you share how your community combines structured risk rules with daily Google Meet sessions?")})
 - [Start your evaluation via MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed affiliate link, zero extra cost to you)*
 
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
+
 ## Frequently asked questions
 
 ### What really happens if you give Claude $500 to trade autonomously?
@@ -554,6 +564,8 @@ You cannot paste 500 NIFTY or S&P 500 stocks into a single chat box. Here is the
 Building a stock or index watchlist takes 15 minutes with AI; executing it calmly without chasing green candles takes a live desk and mentor accountability.
 - [Message MARKOS on WhatsApp (+91 91875 87488) to ask about our daily Google Meet desk & risk strategy](${waLink("Hi MARKOS, I read your stock analyst & Claude day-trading guide. Can you share how your daily live Google Meet desk works?")})
 - [Start a funded account for Forex, Gold & US100 NASDAQ via our BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link)*
+
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
 ## Frequently asked questions
 
@@ -638,6 +650,8 @@ If you want to build a genuine **AI-assisted trading research and backtesting st
 Open-source tools are incredible for research, but most traders in India, Kerala and the GCC pass funded accounts faster when they pair clean tools with **live daily execution review on Google Meet**:
 - [Message MARKOS on WhatsApp (+91 91875 87488) and ask about our live funded-account strategy & daily desk](${waLink("Hi MARKOS, I read Sahal's 7 free GitHub AI trading repos guide. Can you share your live trading strategy and Google Meet schedule?")})
 - [Start your funded account through MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link, zero extra cost to you)*
+
+Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
 ## Frequently asked questions
 

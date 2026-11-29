@@ -67,6 +67,13 @@ export default function GccHubPage() {
           acceptedAnswer: { "@type": "Answer", text: item.a },
         })),
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "GCC Community", item: absoluteUrl("/gcc") },
+        ],
+      },
     ],
   };
 

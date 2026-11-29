@@ -12,12 +12,12 @@ import { absoluteUrl, safeJsonLd } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./insights.module.css";
 export const metadata: Metadata = {
-  title: "Trading Guides for India: Prop-Firm Rules, Forex & Risk",
+  title: "Trading Guides: Prop-Firm Rules, Forex & Risk",
   description:
     "Clear guides for Indian traders: prop-firm rules to check before paying, forex and futures basics, drawdown, trade review and risk-aware decisions.",
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Trading Guides for India: Prop-Firm Rules, Forex & Risk | MARKOS",
+    title: "Trading Guides: Prop-Firm Rules, Forex & Risk | MARKOS",
     description:
       "Answer-first guides to prop-firm evaluation rules, Indian forex and futures questions, trade process and risk.",
     url: "/insights",

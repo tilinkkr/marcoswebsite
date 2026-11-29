@@ -615,18 +615,15 @@
   }
 
   .opening {
+    position: relative;
+    inset: auto;
+    padding: 5.25rem 1.25rem 0;
+  }
+
+  .openingEyebrow,
+  .openingHeadline,
+  .openingDock {
     display: none;
-  }
-
-  .openingEyebrow {
-    margin-bottom: 0.85rem;
-    font-size: 0.56rem;
-    letter-spacing: 0.2em;
-  }
-
-  .openingHeadline {
-    font-size: clamp(2.15rem, 10.5vw, 3.35rem);
-    line-height: 0.96;
   }
 
   .openingPrompt {
@@ -746,6 +743,14 @@
   }
 
   .opening {
+    position: relative;
+    inset: auto;
+    padding: 5.25rem 1.5rem 0;
+  }
+
+  .openingEyebrow,
+  .openingHeadline,
+  .openingDock {
     display: none;
   }
 
