@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blogs";
 import { CLAUDE_AI_BLOG_POSTS } from "@/content/claude-ai-blogs";
 import { GSC_GROWTH_POSTS } from "@/content/gsc-growth-blogs";
+import { KERALA_MALAYALAM_POSTS } from "@/content/kerala-malayalam-blogs";
 import { PROP_FIRM_VIRAL_POSTS } from "@/content/prop-firm-viral-blogs";
 
 const NOW = "2026-11-26T09:00:00.000Z";
@@ -66,24 +67,24 @@ function makePost(
 }
 
 export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
+  ...KERALA_MALAYALAM_POSTS,
   ...GSC_GROWTH_POSTS,
   ...PROP_FIRM_VIRAL_POSTS,
   ...CLAUDE_AI_BLOG_POSTS,
   // =========================================================================
-  // 0A. BEST FOREX FUNDED ACCOUNT (INDIA, UK, USA, KERALA, REDDIT, CHALLENGE)
+  // 0A. FUNDED ACCOUNT COMPANY LIST & BEST FOREX PROP FIRMS (2026)
   // =========================================================================
   makePost({
     id: "curated-best-forex-funded-account-global-2026",
     slug: "best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
     hero_image: "/images/insights/best-forex-funded-accounts-india-uk-usa-kerala.jpg",
     title:
-      "Best Funded Account Broker & Forex Prop Firms [2026]: India, Kerala, GCC, UK, USA & Reddit Check",
+      "Funded Account Company List [2026]: Best Prop Firms for India, GCC, UK & USA",
     excerpt:
-      "Comparing the best funded account broker and forex prop firms in 2026 for India, Kerala, GCC, UK and USA traders. Real Reddit payout checks, drawdown rules, and our verified partner link.",
-    seo_title:
-      "Best Funded Account Broker [2026]: India, Kerala, UK, USA & Reddit | MARKOS",
+      "2026 funded account company list comparing BrightFunded, FundingPips, FTMO, The5ers, Alpha Capital, FundedNext and Topstep on drawdown rules, payout rails, and country eligibility.",
+    seo_title: "Funded Account Company List [2026]: Best Firms for India",
     seo_description:
-      "Which is the best funded account broker in 2026? Verified comparison for India, Kerala, UAE/GCC, UK & USA: static drawdown, Rise payouts, Reddit truth check, and live WhatsApp mentor desk.",
+      "2026 funded account company list comparing BrightFunded, FundingPips, FTMO, The5ers, Alpha Capital & Topstep on static drawdown, payouts & country rules.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "BEST FUNDED ACCOUNTS",
@@ -94,16 +95,11 @@ export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
     last_reviewed_at: NOW,
     requires_regulatory_review: true,
     tags: [
-      "best funded account broker",
-      "best funded account broker in india",
-      "best forex funded account",
-      "best forex funded account in india",
-      "best forex funded account in uk",
-      "best forex funded account in usa",
-      "best forex funded account reddit",
-      "best forex funded account challenge",
-      "best forex funded account in kerala",
-      "whatsapp community for trading in kerala",
+      "Funded Account Company List",
+      "Best Prop Firms India",
+      "Forex Funded Account",
+      "Prop Firm Payouts",
+      "BrightFunded & FTMO",
     ],
     source_urls: [
       "https://rbi.org.in/Scripts/FAQDisplay.aspx?Id=146",
@@ -111,7 +107,23 @@ export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
       "https://www.cftc.gov/",
       "https://www.brightfunded.com/",
     ],
-    content_markdown: `## Quick answer: What is the best funded account broker in 2026?
+    content_markdown: `## 2026 Funded Account Company List (Top Verified Company Names)
+
+Looking for a clean **funded account company list** before spending ₹4,000 to ₹50,000 on an evaluation? Each **funded account company** below is a private proprietary trading evaluation firm (not a SEBI-registered Indian broker) compared by market type, drawdown model, and payout rail:
+
+| Funded Account Company Name | Market Type | Drawdown Model | Common Payout Rail | Best Fit |
+| --- | --- | --- | --- | --- |
+| **[BrightFunded](${PARTNER_LINK})** *(MARKOS Partner)* | Forex, Gold (XAUUSD), Indices, Crypto | 2-Step static drawdown | Riseworks / bank & crypto | India, Kerala, GCC & UK traders wanting clean 2-step terms |
+| **FundingPips** | Forex, Gold (XAUUSD), Indices | 1-Step, 2-Step Standard/Pro, Zero | Riseworks / crypto | India & GCC traders seeking weekly payout tiers |
+| **FTMO** | Forex, Gold, Indices, Commodities | Classic 2-Step static (5% daily / 10% max) | Bank wire / Skrill / Rise | Long track record & upfront published rulebook |
+| **The5ers** | Forex, Gold, Indices | High Stakes 2-Step & Hyper Growth | Riseworks / bank | Disciplined swing & scaling-focused traders |
+| **Alpha Capital Group** | Forex, Gold, Indices | 2-Step static + Qualified rules | Riseworks / wire | Low-spread execution (watch 40% best-day cap) |
+| **FundedNext** | Forex, Gold, Indices | Stellar 1-Step / 2-Step / Lite | Riseworks / wire / crypto | Wide India & South Asia adoption (check payout cap) |
+| **Topstep** | CME Futures (MNQ, ES, MGC) | End-of-Day (EOD) trailing | Rise / ACH / wire | USA & global futures traders on Tradovate / TopstepX |
+
+*Looking for a bilingual Malayalam explanation of challenges and passing rules? Read our [Funded Account Malayalam Guide [2026]](/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026).*
+
+## Quick answer: What is the best funded account broker in 2026?
 
 First, clear up the biggest beginner mix-up: a **funded account broker** is technically a **proprietary trading firm (prop firm)** backed by an execution broker or simulated liquidity feed, not a traditional retail deposit broker. The **best funded account broker** for you in 2026 depends on your country, drawdown formula, and payout rail:
 - **Best funded account broker in India, Kerala & GCC (Dubai, UAE, Saudi, Qatar, Kuwait, Oman, Bahrain):** Serious traders prioritize static 2-step drawdown rules, clean MT5/cTrader/Match-Trader execution on EURUSD, GBPUSD and XAUUSD, and working **Riseworks / bank-wire** payout rails. Top-compared names include **BrightFunded, FundingPips, FTMO, The5ers and Alpha Capital Group**. You can [start a BrightFunded evaluation via the verified MARKOS partner link](${PARTNER_LINK}) *(disclosed affiliate link)* and message our mentors on WhatsApp (+91 91875 87488) before taking trade #1.

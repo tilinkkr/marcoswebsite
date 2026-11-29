@@ -53,6 +53,16 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
+    tag: "KERALA & MALAYALAM · RAHUL RAJA",
+    title: "Funded Account Malayalam Guide [2026]: Forex Challenge, Safe Passing Rules & Kerala Desk",
+    href: "/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026",
+  },
+  {
+    tag: "COMPANY LIST · LINU BABU",
+    title: "Funded Account Company List [2026]: Best Prop Firms for India, Kerala, GCC, UK & USA",
+    href: "/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
+  },
+  {
     tag: "XAUUSD & INDIA LEGAL · LINU BABU",
     title: "How to Trade XAUUSD (Gold) Legally in India [2026]: SEBI Apps, FEMA & Prop Firms",
     href: "/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms",
@@ -68,19 +78,9 @@ const FEATURED_ARTICLES = [
     href: "/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts",
   },
   {
-    tag: "XAUUSD & PASSING · RAHUL RAJA",
-    title: "Pass a Funded Account in 3 Days or 3 Trades? How I Passed 8 Accounts & My XAUUSD EMA Entry",
-    href: "/insights/pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026",
-  },
-  {
     tag: "CLAUDE CODE · SAHAL",
     title: "I Backtested 10,000+ Trading Strategies with Claude Code & TradingView [2026]",
     href: "/insights/backtest-10000-trading-strategies-claude-code-tradingview-2026",
-  },
-  {
-    tag: "PAYOUT HACKS · LINU BABU",
-    title: "12 Hacks to Get Your First Prop Firm Payout (India & GCC) + Why 90% Fail",
-    href: "/insights/12-hacks-first-prop-firm-payout-india-gcc-why-payout-rejected-2026",
   },
 ] as const;
 

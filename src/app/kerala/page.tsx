@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
-import { LocationGeoBar } from "@/components/regions/LocationGeoBar";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -12,10 +12,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title =
-  "Best Forex Funded Account & WhatsApp Trading Community in Kerala (Malayalam)";
+const title = "Forex Trading Kerala Group & WhatsApp Community (Malayalam)";
 const description =
-  "Looking for the best forex funded account in Kerala or a genuine WhatsApp community for trading in Kerala? MARKOS teaches forex, XAUUSD, NASDAQ (MNQ) and funded-account risk plans in Malayalam & English for Kochi, Trivandrum, Kozhikode & GCC Malayalis.";
+  "Join MARKOS, Kerala's verified Malayalam & English forex trading WhatsApp group for Ernakulam, Malappuram, Kozhikode, Trivandrum & GCC traders. Daily Google Meet desk.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -24,52 +23,63 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | MARKOS`, description, url: "/kerala" },
 };
 
+const districts = [
+  {
+    name: "Ernakulam & Kochi",
+    href: "/india/kochi",
+    note: "IT professionals and desk traders across Kakkanad, Infopark, Edappally and Marine Drive joining evening London-NY Google Meet sessions.",
+  },
+  {
+    name: "Malappuram & Kozhikode",
+    href: "/join",
+    note: "Active Malabar & Gulf-corridor traders across Malappuram (Mallapuram), Perinthalmanna, Manjeri, Tirur and Calicut studying XAUUSD & prop-firm rules cleanly.",
+  },
+  {
+    name: "Thrissur, Kannur & Palakkad",
+    href: "/trading-education",
+    note: "Structured Malayalam & English evening classes focused on 0.5% risk discipline, drawdown rules and journaling without Telegram signal hype.",
+  },
+  {
+    name: "Thiruvananthapuram & Kollam",
+    href: "/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026",
+    note: "Technopark engineers and full-time learners preparing step-by-step for funded account challenges in their own name.",
+  },
+] as const;
+
 const faqs = [
   {
-    q: "Where can I learn forex trading in Malayalam?",
-    a: "MARKOS is a Kerala-based trading community that teaches forex and gold (XAUUSD) trading in Malayalam and English, with weekday live sessions, forex courses and funded-account preparation. Message the team on WhatsApp to start.",
+    q: "How do I join a genuine forex trading WhatsApp group in Kerala?",
+    a: "Instead of posting public invite links that attract spam bots and fake signal sellers, MARKOS verifies every member through one direct WhatsApp message (+91 91875 87488). Our team explains the weekday Google Meet desk, Malayalam and English support, and membership details before adding you.",
   },
   {
-    q: "Is forex trading legal in Kerala and India?",
-    a: "Indian residents may trade forex only in permitted instruments through authorised persons, authorised electronic trading platforms or recognised exchanges, as RBI's forex FAQ explains, for example INR currency pairs on Indian exchanges through a SEBI-registered broker. RBI's alert list warns against unauthorised forex platforms. Overseas forex apps and funded accounts raise separate questions; read our guide before paying.",
+    q: "Should I join a forex trading Mallu Telegram group or channel link?",
+    a: "Be very careful with open Mallu forex Telegram groups and channels. Kerala Cyber Cell regularly warns about fake Telegram signal rooms asking for UPI deposits, account-management logins, or guaranteed daily returns. If you want peer accountability, verify the mentors by name and attend live screen-share reviews rather than blind Telegram calls.",
   },
   {
-    q: "Is there a group that passes funded accounts in Kerala?",
-    a: "Services that trade your challenge for you usually break the prop firm's rules on account sharing and third-party trading, and firms can cancel the account or refuse the payout. A safer route is learning to pass it yourself with a risk plan, that is what the MARKOS community helps with.",
+    q: "Is there a forex trading group for Ernakulam, Malappuram and Kozhikode traders?",
+    a: "Yes. MARKOS is an active Indian and Kerala trading community with members across Ernakulam (Kochi), Malappuram, Kozhikode, Thrissur, Thiruvananthapuram, Kannur and Kollam, plus Malayalis working in Dubai, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain.",
   },
   {
-    q: "Which is the best forex trading institute, academy or course in Kerala?",
-    a: "Judge any Kerala forex institute, academy or course on what it actually teaches and how it behaves: a written syllabus, live trading you can watch, open discussion of losses and risk, no guaranteed-profit or account-management offers, and honesty about what is legal for Indian residents. MARKOS offers forex and gold courses and a live community in Malayalam: ask on WhatsApp for the current format.",
+    q: "Where can I learn a forex trading Malayalam course or live class?",
+    a: "Visit our dedicated Trading Education page (/trading-education) for our structured Malayalam and English class format, or message +91 91875 87488 on WhatsApp to ask about the current weekday Google Meet schedule.",
   },
   {
-    q: "Which is the best forex funded account in Kerala right now?",
-    a: "There is no single magic firm, so Kerala traders should compare static drawdown rules, India residency acceptance, and reliable Rise/bank payout rails across established firms such as BrightFunded, FundingPips, FTMO, The5ers, and Alpha Capital. Read our 2026 Kerala & India comparison guide or start through MARKOS's verified partner link with mentor support.",
+    q: "Is there a funded account group in Kerala that helps pass challenges?",
+    a: "Avoid any group offering paid account-passing services where someone logs into your account: prop firms detect IP/device sharing and cancel payouts. MARKOS is a live funded-account study group in Kerala where you learn 0.25% to 0.5% risk discipline and pass your evaluation honestly in your own name.",
   },
   {
-    q: "Is there a genuine WhatsApp community for trading in Kerala?",
-    a: "Yes. To join the MARKOS WhatsApp community for trading in Kerala, message +91 91875 87488: our team explains the daily Google Meet live trading desk, Malayalam & English mentorship, and risk rules before you join. Avoid spam public WhatsApp links selling guaranteed signals.",
+    q: "Is forex trading legal in Kerala and India in 2026?",
+    a: "Indian residents may trade regulated MCX Gold / GoldM futures and permitted INR currency pairs through SEBI-registered Indian brokers under RBI FEMA rules. Offshore retail margin apps sit outside SEBI oversight and many appear on the RBI Alert List. Simulated prop-firm evaluations are non-SEBI private evaluations; verify live country terms and consult a CA.",
   },
   {
-    q: "Who teaches at MARKOS?",
-    a: "Rahul Raja, who has been trading for more than 10 years, leads trading education; Linu Babu is CFO; Sahal is a trader and content creator. None of them is registered with SEBI as an investment adviser or research analyst. MARKOS provides education and community, not investment advice.",
-  },
-  {
-    q: "Is there a forex broker that explains things in Malayalam?",
-    a: "Some Indian brokers publish Malayalam explainers, but a broker's language doesn't make it suitable. Indian residents should use a SEBI-registered broker for permitted currency derivatives. MARKOS is not a broker, it is a Malayalam-speaking education community.",
-  },
-  {
-    q: "Which bank is best for forex trading in India?",
-    a: "Banks don't usually offer retail forex trading accounts; Indian residents trade permitted currency derivatives through SEBI-registered brokers on recognised exchanges. Your bank is used for funding that broker account. See our guide to trading platforms in India.",
-  },
-  {
-    q: "Can I join MARKOS from the Gulf?",
-    a: "Yes. Malayali members join from the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, and from Canada and Australia. Live sessions fit GCC evening hours.",
+    q: "Who teaches inside the MARKOS Kerala trading community?",
+    a: "Rahul Raja (10+ years of live trading experience) leads trading mentorship and daily Google Meet reviews, Linu Babu handles prop-firm rule audits and operations, and Sahal leads technical tools and AI workflows. None is registered with SEBI as an investment adviser; MARKOS is strictly education and community.",
   },
 ];
 
 export default function KeralaPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, I'm from Kerala and want to learn forex / funded accounts. How do I join?",
+    "Hi MARKOS, I'm from Kerala and want to join your Malayalam & English forex / funded-account WhatsApp community.",
   );
   const jsonLd = {
     "@context": "https://schema.org",
@@ -82,7 +92,10 @@ export default function KeralaPage() {
         inLanguage: ["en", "ml"],
         about: [
           { "@type": "State", name: "Kerala" },
-          { "@type": "Thing", name: "Forex trading" },
+          { "@type": "City", name: "Ernakulam" },
+          { "@type": "City", name: "Malappuram" },
+          { "@type": "City", name: "Kozhikode" },
+          { "@type": "Thing", name: "Forex trading community" },
           { "@type": "Thing", name: "Funded trading account" },
         ],
         publisher: { "@id": `${SITE_URL}/#organization` },
@@ -104,14 +117,18 @@ export default function KeralaPage() {
       <main>
         <section className={styles.hero}>
           <div>
-            <p className={styles.eyebrow}>MARKOS / KERALA</p>
-            <h1>Forex trading course &amp; community in Kerala</h1>
+            <p className={styles.eyebrow}>
+              MARKOS / KERALA &amp; MALAYALAM TRADING COMMUNITY
+            </p>
+            <h1>
+              Forex trading community &amp; WhatsApp group in Kerala (Malayalam)
+            </h1>
             <p className={styles.lede}>
-              MARKOS is a Kerala-based forex, gold (XAUUSD) and funded-account
-              trading community. Learn the basics, trade alongside weekday live
-              sessions and prepare for prop-firm challenges, with traders from
-              Kochi, Kozhikode, Thrissur, Thiruvananthapuram and Malayalis
-              across the Gulf.
+              MARKOS is a transparent Kerala-based forex, gold (XAUUSD) and
+              funded-account community serving Indian and Malayali traders across
+              Ernakulam (Kochi), Malappuram, Kozhikode, Thrissur,
+              Thiruvananthapuram, Kannur and the GCC. No fake Telegram signals:
+              just daily live Google Meet reviews and 0.5% risk discipline.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink
@@ -122,8 +139,12 @@ export default function KeralaPage() {
                 rel="noreferrer"
                 data-whatsapp-primary
               >
-                Join Kerala WhatsApp Community: Free to Ask
+                <WhatsAppIcon size={17} />
+                <span>Join Kerala WhatsApp Group (Free to Ask)</span>
               </WhatsAppLink>
+              <Link className={styles.action} href="/trading-education">
+                MALAYALAM COURSE &amp; CLASSES →
+              </Link>
               {FEATURED_PARTNER ? (
                 <a
                   className={styles.action}
@@ -134,147 +155,125 @@ export default function KeralaPage() {
                   START FUNDED ACCOUNT ({FEATURED_PARTNER.name.toUpperCase()}) ↗
                 </a>
               ) : null}
-              <Link
-                className={styles.action}
-                href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026"
-              >
-                BEST FOREX FUNDED ACCOUNT IN KERALA →
-              </Link>
             </div>
           </div>
         </section>
 
         <section className={styles.section}>
-          <LocationGeoBar />
           <div className={local.malayalam} lang="ml">
             <span className={styles.label}>മലയാളത്തിൽ</span>
             <p>
-              ഫോറെക്സ് ട്രേഡിംഗ് മലയാളത്തിൽ പഠിക്കണോ? കേരളം ആസ്ഥാനമായുള്ള MARKOS
-              കമ്മ്യൂണിറ്റിയിൽ ഫോറെക്സ്, ഗോൾഡ് (XAUUSD), ഫണ്ടഡ് അക്കൗണ്ട്
-              ചലഞ്ചുകൾ എന്നിവയെക്കുറിച്ച് പഠിക്കാം. ലാഭം ഉറപ്പ് നൽകുന്ന
-              ഗ്രൂപ്പുകളെ സൂക്ഷിക്കുക: റിസ്ക് മാനേജ്മെന്റ് ആണ് ആദ്യം. സംശയങ്ങൾ
-              WhatsApp-ൽ ചോദിക്കാം.
+              കേരളത്തിൽ വിശ്വസനീയമായ ഒരു ഫോറെക്സ് ട്രേഡിംഗ് WhatsApp ഗ്രൂപ്പും
+              ഫണ്ടഡ് അക്കൗണ്ട് കമ്മ്യൂണിറ്റിയും തേടുകയാണോ? എറണാകുളം, മലപ്പുറം,
+              കോഴിക്കോട്, തൃശൂർ, തിരുവനന്തപുരം തുടങ്ങി കേരളത്തിലെയും ഗൾഫിലെയും
+              മലയാളി ട്രേഡർമാർക്കായി MARKOS ദിവസേന ലൈവ് Google Meet
+              സെഷനുകളും 0.5% റിസ്ക് മാനേജ്മെന്റ് പരിശീലനവും നൽകുന്നു.
+              വ്യാജ ടെലിഗ്രാം സിഗ്നലുകൾ ഒഴിവാക്കി ശരിയായ രീതിയിൽ പഠിക്കാൻ
+              WhatsApp-ൽ മെസ്സേജ് ചെയ്യുക.
             </p>
           </div>
 
           <div className={styles.sectionHeader}>
-            <p className={styles.label}>WHAT YOU CAN LEARN</p>
-            <h2>From forex basics to your first funded account</h2>
+            <p className={styles.label}>ACROSS KERALA DISTRICTS</p>
+            <h2>
+              Forex traders across Ernakulam, Malappuram, Kozhikode &amp;
+              Trivandrum
+            </h2>
           </div>
-          <ul className={local.links}>
-            <li>
-              <Link href="/insights/what-is-forex-trading-basics">
-                What is forex? Basics explained for beginners
+          <div className={local.countryGrid}>
+            {districts.map((item) => (
+              <Link key={item.name} className={local.countryCard} href={item.href}>
+                <strong>{item.name}</strong>
+                <span>{item.note}</span>
               </Link>
-            </li>
-            <li>
-              <Link href="/insights/how-to-trade-xauusd-for-beginners">
-                How to trade XAUUSD (gold) for total beginners
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/how-to-start-trading-in-2026-beginners">
-                How to start trading in 2026: explained for beginners
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/trading-platforms-india-beginners">
-                Start trading with these platforms in India
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
-                Best forex funded account in Kerala, India, UK &amp; USA (2026)
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/funded-account-passed-in-1-month-3-ways-india-mentor-guide">
-                Funded account passed in 1 month? 3 ways I used in India + mentor
-                support
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
-                NASDAQ (MNQ) &amp; futures funded accounts for Kerala, India
-                &amp; GCC traders
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/forex-prop-firms-india-legal-checklist">
-                Is a funded account legal in India?
-              </Link>
-            </li>
-          </ul>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.label}>KERALA TRADING WHATSAPP GROUP</p>
-            <h2>Looking for a Kerala trading WhatsApp group link?</h2>
-          </div>
-          <p>
-            Traders from Thiruvananthapuram (Trivandrum), Kochi, Kozhikode,
-            Thrissur, Kannur and Kollam, and Malayalis in the{" "}
-            <Link href="/gcc">GCC</Link>,{" "}
-            <Link href="/abroad/canada">Canada</Link> and{" "}
-            <Link href="/abroad/australia">Australia</Link>: join MARKOS by
-            sending one WhatsApp message. The team explains the community, live
-            sessions and courses, then adds you. No signals for sale, no
-            guaranteed profits.
-          </p>
-          <div className={local.ctaBand}>
-            <WhatsAppLink
-              className={local.whatsapp}
-              href={whatsapp}
-              placement="kerala-group"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Get the MARKOS WhatsApp link
-            </WhatsAppLink>
-            <Link className={styles.action} href="/team">
-              MEET THE TEAM →
-            </Link>
+            ))}
           </div>
         </section>
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <p className={styles.label}>
-              SEARCHING FOR A &quot;PASSING GROUP&quot;?
+              MALLU TELEGRAM GROUPS VS VERIFIED WHATSAPP COMMUNITY
             </p>
-            <h2>Read this before you pay anyone to pass your challenge</h2>
+            <h2>
+              Why we verify members on WhatsApp instead of posting public
+              Telegram links
+            </h2>
+          </div>
+          <p>
+            Many Kerala traders first search for a{" "}
+            <strong>forex trading Mallu Telegram group</strong>, a{" "}
+            <strong>Telegram channel link</strong>, or an open{" "}
+            <strong>forex trading group WhatsApp link</strong>. Public invite
+            links get flooded by bots, fake account-recovery agents, and
+            unregulated signal sellers that Kerala Cyber Cell regularly warns
+            against. At MARKOS, every Indian and Malayali trader speaks directly
+            with our real team on WhatsApp (+91 91875 87488) first, checks our
+            weekday Google Meet schedule (6:30 PM to 9:30 PM IST), and joins a
+            clean, moderated peer room.
+          </p>
+          <ul className={local.links}>
+            <li>
+              <Link href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026">
+                Funded Account Malayalam Guide [2026]: Challenge &amp; Safe
+                Passing Rules
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+                Funded Account Company List [2026]: Best Prop Firms for India
+                &amp; Kerala
+              </Link>
+            </li>
+            <li>
+              <Link href="/trading-education">
+                Forex Trading Malayalam Course &amp; Live Classes (Syllabus &amp;
+                Timings)
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms">
+                How to Trade XAUUSD (Gold) Legally in India: SEBI Apps &amp;
+                FEMA Check
+              </Link>
+            </li>
+            <li>
+              <Link href="/india/kochi">
+                Ernakulam &amp; Kochi Funded Trading Group Page
+              </Link>
+            </li>
+            <li>
+              <Link href="/gcc">
+                Malayali Forex &amp; Funded-Account Traders in Dubai &amp; the
+                GCC
+              </Link>
+            </li>
+          </ul>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>FUNDED ACCOUNT GROUP IN KERALA</p>
+            <h2>Read this before paying any passing group in Kerala</h2>
           </div>
           <ul className={styles.benefits}>
             <li>
-              Most prop firms ban account sharing and third-party trading: a
-              &quot;passed&quot; account can be closed and the payout refused.
+              Prop firms ban third-party login sharing and IP switching: paid
+              &quot;passing groups&quot; get your funded payout rejected.
             </li>
             <li>
-              You also hand over your login, identity documents and money to a
-              stranger.
+              Never send evaluation credentials, PAN/Aadhaar, or personal UPI
+              &quot;release fees&quot; to anonymous Telegram admins.
             </li>
             <li>
-              The skill you need for the funded stage is the one the passing
-              service skipped: managing risk yourself.
+              The only skill that survives after passing is 0.25% to 0.5% risk
+              sizing, written invalidation, and daily loss discipline.
             </li>
             <li>
-              The legitimate shortcut is a plan, a small fixed risk per trade
-              and people who review your trades with you, that is the MARKOS
-              community.
+              On the MARKOS weekday Google Meet desk, you practice live market
+              structure in English and Malayalam and pass in your own name.
             </li>
           </ul>
-          <p>
-            See{" "}
-            <Link href="/insights/pass-funded-account-challenge-in-3-days">
-              can you pass a funded account in 3 days?
-            </Link>{" "}
-            and the{" "}
-            <Link href="/insights/easiest-way-to-pass-prop-firm-challenge">
-              9-step plan to pass a prop firm challenge
-            </Link>
-            .
-          </p>
 
           <div className={local.faq}>
             {faqs.map((item) => (
@@ -292,16 +291,17 @@ export default function KeralaPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Message MARKOS on WhatsApp
+              <WhatsAppIcon size={17} />
+              <span>Get the Verified MARKOS WhatsApp Group Access</span>
             </WhatsAppLink>
-            <Link className={styles.action} href="/gcc">
-              MALAYALIS IN THE GCC →
+            <Link className={styles.action} href="/join">
+              EXPLORE $100 FOUNDING PASS →
             </Link>
           </div>
           <p className={styles.legal}>
             Education and community only, not financial, legal or tax advice.
-            Trading carries a real risk of loss; no pass, payout or profit is
-            promised.
+            MARKOS is not SEBI-registered. Trading carries substantial risk of
+            loss; no challenge pass, payout or profit is promised.
           </p>
         </section>
 

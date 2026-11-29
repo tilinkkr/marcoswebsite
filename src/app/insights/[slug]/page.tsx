@@ -122,7 +122,11 @@ export default async function ArticlePage({ params }: Props) {
         dateModified: post.updated_at,
         ...(heroImage ? { image: absoluteUrl(heroImage) } : {}),
         keywords: post.tags
-          .filter((tag) => !/^campaign-day-\d{2}$/i.test(tag))
+          .filter(
+            (tag) =>
+              !/^campaign-day-\d{2}$/i.test(tag) && tag.trim().length <= 36,
+          )
+          .slice(0, 6)
           .join(", "),
         articleSection: post.category,
         inLanguage: "en-IN",
@@ -385,29 +389,25 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global city hubs"
         >
           <span>POPULAR GUIDES &amp; REGIONAL HUBS:</span>
+          <Link href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026">
+            Funded Account Malayalam Guide
+          </Link>
+          <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+            Funded Account Company List [2026]
+          </Link>
           <Link href="/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms">
-            Trade XAUUSD Legally in India &amp; SEBI Apps
+            Trade XAUUSD Legally in India
           </Link>
           <Link href="/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext">
-            Prop Firms India Rules (FTMO, FundingPips, Alpha)
+            Prop Firms India Rules Audit
           </Link>
           <Link href="/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts">
-            Futures Prop Firms: Chronos Funding &amp; Topstep
+            Futures Prop Firms (Chronos &amp; Topstep)
           </Link>
-          <Link href="/insights/pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026">
-            Pass in 3 Days / 8 Accounts &amp; XAUUSD EMA
-          </Link>
-          <Link href="/insights/30-things-to-check-before-buying-prop-firm-challenge-5k-1-dollar-2026">
-            30 Checks Before Buying (+ $1 $5K Reality)
-          </Link>
-          <Link href="/insights/12-hacks-first-prop-firm-payout-india-gcc-why-payout-rejected-2026">
-            12 Payout Hacks &amp; Why Payouts Get Rejected
-          </Link>
-          <Link href="/funded-account-guide">Funded Account Guide</Link>
-          <Link href="/kerala">Kerala Course &amp; Community</Link>
+          <Link href="/trading-education">Malayalam Course &amp; Classes</Link>
+          <Link href="/kerala">Kerala WhatsApp Community</Link>
           <Link href="/gcc">Dubai &amp; GCC</Link>
-          <Link href="/india/bangalore">Bengaluru</Link>
-          <Link href="/india/mumbai">Mumbai</Link>
+          <Link href="/india/kochi">Ernakulam / Kochi</Link>
         </nav>
         <section className={local.evidence} aria-labelledby="evidence-title">
           <div>

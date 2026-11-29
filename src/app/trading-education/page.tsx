@@ -2,33 +2,73 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Forex & Funded Account Trading Course in India & Kerala (Live Google Meet)",
+  title: "Forex Trading Malayalam Course & Live Classes",
   description:
-    "Looking for a genuine forex, XAUUSD & funded-account trading course in Kerala or India? Join MARKOS weekday live Google Meet sessions, 0.5% risk rules, and mentor review in English & Malayalam.",
+    "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders. Transparent risk-first syllabus.",
   alternates: { canonical: "/trading-education" },
 };
 
-const topics = [
-  "Market context and reading a trading session",
-  "Risk concepts, position discipline, and drawdown awareness",
-  "Planning, execution, journaling, and post-session review",
-  "How to read prop-evaluation rules without assuming a payout",
-  "Using indicators as context, not as guaranteed instructions",
-  "Trading psychology and learning from process, not only outcomes",
+const modules = [
+  "Module 01: Market structure, currency pairs, XAUUSD (Gold) & NASDAQ (MNQ) session behaviour in IST & GST",
+  "Module 02: Fixed 0.25% to 0.50% risk sizing, lot-size calculation, and hard 1% daily drawdown stops",
+  "Module 03: Prop-firm rulebook audits (static vs trailing drawdown, consistency caps, news windows & payouts)",
+  "Module 04: Weekday live Google Meet observation, pre-market levels, journaling and honest mistake review",
+  "Module 05: India & GCC compliance basics (SEBI/MCX vs offshore risks, Rise payouts & avoiding Telegram scams)",
+  "Module 06: Building a repeatable 30-day execution routine in Malayalam and English without signal dependency",
+];
+
+const courseFaqs = [
+  {
+    q: "How is the MARKOS forex trading Malayalam course taught?",
+    a: "Classes combine plain-language Malayalam and English explanations with weekday live Google Meet screen-share sessions (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST) so working professionals in Kerala, India and the GCC can learn live after office hours.",
+  },
+  {
+    q: "Is this a recorded YouTube playlist or live Malayalam trading classes?",
+    a: "Unlike pre-recorded playlists that never answer your trade-log mistakes, MARKOS centers on live weekday Google Meet classes, pre-session planning, and direct mentor critique from Rahul Raja and our desk team.",
+  },
+  {
+    q: "Can complete beginners join the forex trading Malayalam class?",
+    a: "Yes. Beginners start on demo accounts with written risk limits before ever paying a prop-firm evaluation fee. Message +91 91875 87488 on WhatsApp first to check whether the current batch fits your schedule.",
+  },
 ];
 
 export default function TradingEducationPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, could you share the current trading education topics, learning format, and fees?",
+    "Hi MARKOS, please share details about your forex trading Malayalam course, live Google Meet classes, and fees.",
   );
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Course",
+        "@id": `${absoluteUrl("/trading-education")}#course`,
+        name: "MARKOS Forex, XAUUSD & Funded-Account Trading Education (Malayalam & English)",
+        description:
+          "Risk-first weekday live Google Meet classes covering XAUUSD, forex structure, drawdown management and funded-account preparation for India, Kerala and GCC traders.",
+        inLanguage: ["en", "ml"],
+        provider: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: courseFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className={styles.page}>
@@ -36,71 +76,92 @@ export default function TradingEducationPage() {
       <main>
         <section className={styles.hero}>
           <div>
-            <p className={styles.eyebrow}>MARKOS / TRADING EDUCATION</p>
+            <p className={styles.eyebrow}>
+              MARKOS / MALAYALAM &amp; ENGLISH LIVE CLASSES
+            </p>
             <h1>
-              BUILD A PROCESS.
+              FOREX TRADING MALAYALAM COURSE
               <br />
-              <span>UNDERSTAND THE RISK.</span>
+              <span>&amp; LIVE GOOGLE MEET CLASSES.</span>
             </h1>
             <p className={styles.lede}>
-              MARKOS education focuses on how traders study a session, plan,
-              manage risk, review execution, and learn together. Ask us for the
-              current format and topics before joining; availability can vary.
+              Learn forex, XAUUSD (Gold) and funded-account risk management in
+              Malayalam and English through live weekday evening classes (6:30
+              PM IST / 5:00 PM Dubai GST). Built for traders across Kerala,
+              India and the GCC who want real desk process over recorded hype.
             </p>
-            {whatsapp ? (
-              <WhatsAppLink
-                className={styles.action}
-                href={whatsapp}
-                placement="trading-education-landing"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ASK ABOUT MARKOS EDUCATION{" "}
-                <ArrowUpRight size={17} aria-hidden />
-              </WhatsAppLink>
-            ) : null}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
+              {whatsapp ? (
+                <WhatsAppLink
+                  className={styles.action}
+                  href={whatsapp}
+                  placement="trading-education-landing"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-whatsapp-primary
+                >
+                  <WhatsAppIcon size={17} />
+                  <span>ASK ABOUT MARKOS EDUCATION ON WHATSAPP</span>
+                  <ArrowUpRight size={17} aria-hidden />
+                </WhatsAppLink>
+              ) : null}
+              <Link className={styles.action} href="/join">
+                VIEW $100 FOUNDING PASS <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </div>
           </div>
         </section>
+
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <p className={styles.label}>LEARNING AREAS</p>
-            <h2>UNDERSTAND THE DECISION BEFORE THE RESULT.</h2>
+            <p className={styles.label}>SYLLABUS &amp; LEARNING AREAS</p>
+            <h2>WHAT YOU STUDY INSIDE OUR LIVE CLASSES.</h2>
           </div>
           <ul className={styles.benefits}>
-            {topics.map((topic) => (
+            {modules.map((topic) => (
               <li key={topic}>{topic}</li>
             ))}
           </ul>
           <p className={styles.legal}>
-            These are educational areas, not a promise of a fixed curriculum,
-            personal recommendations, profits, evaluation success, or payout.
-            Confirm current membership details directly with MARKOS.
+            Educational classes and peer review only: MARKOS is not registered
+            with SEBI as an investment adviser or research analyst, and never
+            guarantees challenge passes, payouts, or profits.
           </p>
+
           <div className={styles.paths}>
             <article className={styles.path}>
-              <p className={styles.label}>READ AT YOUR OWN PACE</p>
-              <h3>START WITH THE GUIDES.</h3>
+              <p className={styles.label}>FUNDED ACCOUNT MALAYALAM GUIDE</p>
+              <h3>READ BEFORE BUYING ANY CHALLENGE.</h3>
               <p>
-                Read sourced explainers on evaluation rules, funded accounts,
-                market basics, and risk-aware decision-making.
+                Understand funded accounts in Malayalam and English, compare
+                verified prop-firm company names, and avoid passing-service
+                traps.
               </p>
-              <Link className={styles.action} href="/insights">
-                EXPLORE INSIGHTS <ArrowUpRight size={17} aria-hidden />
+              <Link
+                className={styles.action}
+                href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026"
+              >
+                FUNDED ACCOUNT MALAYALAM GUIDE{" "}
+                <ArrowUpRight size={17} aria-hidden />
               </Link>
             </article>
             <article className={styles.path}>
-              <p className={styles.label}>LEARN WITH OTHER TRADERS</p>
-              <h3>SEE THE COMMUNITY FORMAT.</h3>
+              <p className={styles.label}>KERALA WHATSAPP COMMUNITY</p>
+              <h3>CONNECT WITH KERALA &amp; GCC TRADERS.</h3>
               <p>
-                Review what membership includes and ask any questions before
-                deciding whether it fits your learning needs.
+                See how traders in Ernakulam, Malappuram, Kozhikode, Trivandrum
+                and Dubai learn together without spam Telegram signals.
               </p>
-              <Link className={styles.action} href="/trading-community">
-                ABOUT THE COMMUNITY <ArrowUpRight size={17} aria-hidden />
+              <Link className={styles.action} href="/kerala">
+                KERALA TRADING COMMUNITY <ArrowUpRight size={17} aria-hidden />
               </Link>
             </article>
           </div>
         </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        />
       </main>
       <SiteFooter />
     </div>
