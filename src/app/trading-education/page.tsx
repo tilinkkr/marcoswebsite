@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Forex Trading Malayalam Course & Live Classes | MARKOS",
     description:
       "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders with 0.5% risk rules.",
-    url: "/trading-education",
+    url: "/trading-education", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

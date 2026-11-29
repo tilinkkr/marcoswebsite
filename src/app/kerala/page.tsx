@@ -20,7 +20,12 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
   description,
   alternates: { canonical: "/kerala" },
-  openGraph: { title: `${title} | MARKOS`, description, url: "/kerala" },
+  openGraph: {
+    title: `${title} | MARKOS`,
+    description,
+    url: "/kerala",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Kerala Trading Community" }],
+  },
 };
 
 const districts = [

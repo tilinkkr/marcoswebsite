@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Join MARKOS ($100 Pass): Daily Live Google Meet Desk",
     description:
       "Daily private Google Meet trading stream, mentor review, and funded-account risk discipline for India, Kerala & GCC traders.",
-    url: "/join",
+    url: "/join", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

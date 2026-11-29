@@ -19,7 +19,12 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
   description,
   alternates: { canonical: "/get-funded" },
-  openGraph: { title: `${title} | MARKOS`, description, url: "/get-funded" },
+  openGraph: {
+    title: `${title} | MARKOS`,
+    description,
+    url: "/get-funded",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Get Funded Guide" }],
+  },
 };
 
 const steps = [

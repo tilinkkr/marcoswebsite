@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Trading Community for India, Kerala & GCC | MARKOS",
     description:
       "Join MARKOS's weekday live Google Meet trading community across India, Kerala & GCC for XAUUSD prep, 0.5% risk discipline & honest trade reviews.",
-    url: "/trading-community",
+    url: "/trading-community", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

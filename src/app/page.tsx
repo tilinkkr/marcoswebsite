@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "MARKOS | Funded Account & Live Google Meet Trading Desk",
     description:
       "Daily live Google Meet trading desk for funded accounts, prop-firm rule breakdowns, XAUUSD context & honest trade reviews across India & GCC.",
-    url: "/",
+    url: "/", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

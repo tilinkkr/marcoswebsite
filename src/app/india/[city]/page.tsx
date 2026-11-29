@@ -34,7 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | MARKOS`, description, url: path },
+    openGraph: {
+      title: `${title} | MARKOS`,
+      description,
+      url: path,
+      images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: `MARKOS ${city.name} Trading Community` }],
+    },
   };
 }
 

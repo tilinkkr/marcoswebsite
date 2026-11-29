@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Trading Guides: Prop-Firm Rules, Forex & Risk | MARKOS",
     description:
       "Answer-first guides to prop-firm evaluation rules, Indian forex and futures questions, trade process and risk.",
-    url: "/insights",
+    url: "/insights", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

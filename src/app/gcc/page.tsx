@@ -21,7 +21,12 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/gcc" },
-  openGraph: { title: `${title} | MARKOS`, description, url: "/gcc" },
+  openGraph: {
+    title: `${title} | MARKOS`,
+    description,
+    url: "/gcc",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS GCC Trading Community" }],
+  },
 };
 
 const faqs = [

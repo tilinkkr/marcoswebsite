@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Team MARKOS: Rahul Raja, Linu Babu, Tilin & Sahal",
     description:
       "Meet the named mentors, operators & engineers behind MARKOS across strategy, prop-firm audits, AI workflows and Malayalam/English education.",
-    url: "/team",
+    url: "/team", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

@@ -20,7 +20,12 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/abroad" },
-  openGraph: { title: `${title} | MARKOS`, description, url: "/abroad" },
+  openGraph: {
+    title: `${title} | MARKOS`,
+    description,
+    url: "/abroad",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Global Trading Community" }],
+  },
 };
 
 const abroadFaqs = [

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Our Story: Built for India, Kerala & GCC Traders | MARKOS",
     description:
       "Why we built MARKOS in Kerala to replace Telegram signal hype and illegal passing services with daily Google Meet streams and 0.5% risk rules.",
-    url: "/story",
+    url: "/story", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 

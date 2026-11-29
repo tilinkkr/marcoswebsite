@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Funded Accounts & Prop-Firm FAQs for India | MARKOS",
     description:
       "Answers on funded accounts, payout checks, prop-firm evaluations and Indian forex questions.",
-    url: "/faq",
+    url: "/faq", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 const groups = [

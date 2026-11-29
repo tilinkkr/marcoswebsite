@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     description:
       "Clear 2026 guide to funded-account evaluations, prop firms India rules, consistency limits, payout requests, and pre-purchase checks.",
     url: "/funded-account-guide",
-    type: "article",
+    type: "article", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
   },
 };
 
