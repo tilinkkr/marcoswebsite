@@ -3,7 +3,6 @@
 import { BookOpen, Compass, Home } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
@@ -14,29 +13,17 @@ const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
 
 export function MobileThumbNav() {
   const pathname = usePathname() ?? "/";
-  const [visible, setVisible] = useState(false);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
-
-  useEffect(() => {
-    if (excluded) return;
-    const onScroll = () => {
-      // Keep the top viewport pure on the homepage; appear cleanly on scroll or interior pages.
-      setVisible(pathname !== "/" || window.scrollY > 140);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname, excluded]);
 
   if (excluded) return null;
 
   return (
     <nav
       className={styles.dock}
-      data-visible={visible || undefined}
+      data-visible="true"
       aria-label="Mobile quick navigation"
     >
       <Link
@@ -76,8 +63,9 @@ export function MobileThumbNav() {
         onClick={openWhatsAppConcierge}
         aria-label="Ask MARKOS trading desk on WhatsApp"
       >
-        <WhatsAppIcon size={17} />
-        <span>Ask Free</span>
+        <span className={styles.waDot} aria-hidden />
+        <WhatsAppIcon size={16} />
+        <span>WhatsApp</span>
       </button>
     </nav>
   );

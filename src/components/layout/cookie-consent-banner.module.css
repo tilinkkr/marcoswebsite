@@ -1,0 +1,130 @@
+.banner {
+  position: fixed;
+  z-index: 92;
+  left: max(1.1rem, env(safe-area-inset-left));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  width: min(22rem, calc(100vw - 2.2rem));
+  border: 1px solid rgb(243 241 236 / 16%);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  color: #f3f1ec;
+  background: rgb(8 11 10 / 94%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1rem 2.8rem rgb(0 0 0 / 58%);
+  animation: slideUp 220ms ease-out both;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4ade80;
+  font: 700 0.58rem/1 var(--font-mono-family);
+  letter-spacing: 0.14em;
+}
+
+.close {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: rgb(243 241 236 / 54%);
+  background: rgb(255 255 255 / 6%);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 14%);
+}
+
+.copy {
+  margin: 0 0 0.75rem;
+  color: rgb(243 241 236 / 76%);
+  font: 400 0.78rem/1.48 var(--font-body-family);
+}
+
+.copy a {
+  color: #86efac;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.accept,
+.essential {
+  min-height: 2.35rem;
+  border-radius: 0.55rem;
+  padding: 0 0.75rem;
+  font: 700 0.74rem/1 var(--font-body-family);
+  cursor: pointer;
+  transition:
+    filter 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.accept {
+  border: 1px solid rgb(74 222 128 / 55%);
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.accept:hover,
+.accept:focus-visible {
+  filter: brightness(1.1);
+}
+
+.essential {
+  border: 1px solid rgb(243 241 236 / 18%);
+  color: rgb(243 241 236 / 80%);
+  background: rgb(255 255 255 / 5%);
+}
+
+.essential:hover,
+.essential:focus-visible {
+  border-color: rgb(243 241 236 / 36%);
+  color: #ffffff;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .banner {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: calc(env(safe-area-inset-bottom) + 4.35rem);
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

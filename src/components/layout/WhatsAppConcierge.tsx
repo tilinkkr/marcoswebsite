@@ -1,21 +1,31 @@
 "use client";
 
-import { ArrowUpRight, Send, X } from "lucide-react";
+import { ArrowUpRight, Send, Sparkles, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { initializePostHog } from "@/lib/analytics/posthog";
+import {
+  COOKIE_KEYS,
+  getCookie,
+  inferTopicFromPath,
+  recordVisitorSession,
+  setCookie,
+  topicToSyntheticPath,
+} from "@/lib/cookies";
 import { getConciergeContext } from "@/lib/whatsapp-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
+import { COOKIE_CONSENT_EVENT } from "./CookieConsentBanner";
 import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./whatsapp-concierge.module.css";
 
 export const OPEN_CONCIERGE_EVENT = "markos:open-whatsapp-concierge";
 
-const EXCLUDED_PREFIXES = ["/admin", "/api"];
-const WHISPER_SESSION_KEY = "markos-wa-whisper-dismissed";
+const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
+const POP_DELAY_MS = 9000;
+const POP_SCROLL_DEPTH = 0.28;
 
 function trackConcierge(event: string, props: Record<string, unknown> = {}) {
   if (
@@ -42,88 +52,133 @@ export function openWhatsAppConcierge() {
 
 export function WhatsAppConcierge() {
   const pathname = usePathname() ?? "/";
-  const [open, setOpen] = useState(false);
-  const [whisperVisible, setWhisperVisible] = useState(false);
-  const [whisperDismissed, setWhisperDismissed] = useState(false);
+  const [mode, setMode] = useState<"closed" | "pop" | "drawer">("closed");
   const [heading, setHeading] = useState("");
   const [customText, setCustomText] = useState("");
+  const [visits, setVisits] = useState(1);
+  const [savedTopic, setSavedTopic] = useState<string | null>(null);
+  const [consentSet, setConsentSet] = useState(true);
   const panelRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
 
-  // Read current page H1 gently after navigation so every question is contextual.
+  // Sync cookie state and record session/topic context cleanly.
   useEffect(() => {
     if (excluded) return;
+    const syncCookies = () => {
+      const hasConsent = Boolean(getCookie(COOKIE_KEYS.consent));
+      setConsentSet(hasConsent);
+      const session = recordVisitorSession(pathname);
+      setVisits(session.visits);
+      setSavedTopic(session.lastTopic);
+    };
+    syncCookies();
     const raf = window.requestAnimationFrame(() => {
-      const h1 = (document.querySelector<HTMLElement>("main h1")?.innerText ?? "")
+      const h1 = (
+        document.querySelector<HTMLElement>("main h1")?.innerText ?? ""
+      )
         .replace(/\s+/g, " ")
         .trim();
       setHeading(h1);
     });
-    return () => window.cancelAnimationFrame(raf);
+    window.addEventListener(COOKIE_CONSENT_EVENT, syncCookies);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener(COOKIE_CONSENT_EVENT, syncCookies);
+    };
   }, [pathname, excluded]);
 
   // Listen for open triggers from MobileThumbNav or inline article triggers.
   useEffect(() => {
     const handleOpen = () => {
-      setOpen(true);
-      setWhisperVisible(false);
+      setMode("drawer");
       trackConcierge("whatsapp_concierge_opened", { trigger: "external" });
     };
     window.addEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
     return () => window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
   }, []);
 
-  // Show a tiny, non-blocking 1-line whisper chip on desktop only after genuine reading scroll.
+  // Gentle, cookie-capped WhatsApp Pop Card after genuine engagement.
+  // Waits cleanly on mobile if cookie banner is visible so the two never overlap.
   useEffect(() => {
-    if (excluded || open || whisperDismissed) return;
-    try {
-      if (window.sessionStorage.getItem(WHISPER_SESSION_KEY)) {
-        return;
-      }
-    } catch {
-      // ignore storage failures
+    if (excluded || mode !== "closed") return;
+    if (typeof navigator !== "undefined" && navigator.webdriver) return;
+    if (
+      getCookie(COOKIE_KEYS.waDismissed) ||
+      getCookie(COOKIE_KEYS.waConverted)
+    ) {
+      return;
     }
 
+    const isMobile = window.innerWidth < 768;
+    if (isMobile && !consentSet) return;
+
+    let fired = false;
+    const triggerPop = (source: string) => {
+      if (fired) return;
+      if (
+        getCookie(COOKIE_KEYS.waDismissed) ||
+        getCookie(COOKIE_KEYS.waConverted)
+      ) {
+        return;
+      }
+      fired = true;
+      cleanup();
+      setMode("pop");
+      trackConcierge("whatsapp_pop_shown", { source, visits });
+    };
+
     const onScroll = () => {
-      if (window.innerWidth < 768) return;
       const max =
         document.documentElement.scrollHeight - window.innerHeight || 1;
-      const progress = window.scrollY / max;
-      if (window.scrollY > 560 && progress >= 0.35) {
-        setWhisperVisible(true);
+      if (window.scrollY > 420 && window.scrollY / max >= POP_SCROLL_DEPTH) {
+        triggerPop("scroll");
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [excluded, open, whisperDismissed, pathname]);
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState === "visible") {
+        triggerPop("engaged_time");
+      }
+    }, POP_DELAY_MS);
 
-  const dismissWhisper = useCallback(() => {
-    setWhisperVisible(false);
-    setWhisperDismissed(true);
-    try {
-      window.sessionStorage.setItem(WHISPER_SESSION_KEY, "1");
-    } catch {
-      // ignore
+    window.addEventListener("scroll", onScroll, { passive: true });
+    function cleanup() {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
     }
+    return cleanup;
+  }, [excluded, mode, pathname, consentSet, visits]);
+
+  const dismissPop = useCallback(() => {
+    setCookie(COOKIE_KEYS.waDismissed, "1", 3);
+    setMode("closed");
+    trackConcierge("whatsapp_pop_dismissed");
   }, []);
 
-  // Close drawer smoothly on Escape or outside click without trapping scroll.
+  const markConverted = useCallback(() => {
+    setCookie(COOKIE_KEYS.waConverted, "1", 30);
+    setMode("closed");
+  }, []);
+
+  // Close drawer smoothly on Escape or outside click without blocking scroll.
   useEffect(() => {
-    if (!open) return;
+    if (mode === "closed") return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        if (mode === "pop") dismissPop();
+        else setMode("closed");
+      }
     };
     const onPointerDown = (event: MouseEvent) => {
       if (
+        mode === "drawer" &&
         panelRef.current &&
         !panelRef.current.contains(event.target as Node)
       ) {
-        setOpen(false);
+        setMode("closed");
       }
     };
     document.addEventListener("keydown", onKey);
@@ -132,11 +187,18 @@ export function WhatsAppConcierge() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointerDown);
     };
-  }, [open]);
+  }, [mode, dismissPop]);
+
+  // If visitor is on homepage/join, honor their cookie-remembered trading topic!
+  const effectivePath = useMemo(() => {
+    if (inferTopicFromPath(pathname)) return pathname;
+    if (savedTopic) return topicToSyntheticPath(savedTopic);
+    return pathname;
+  }, [pathname, savedTopic]);
 
   const context = useMemo(
-    () => getConciergeContext(pathname, heading),
-    [pathname, heading],
+    () => getConciergeContext(effectivePath, heading),
+    [effectivePath, heading],
   );
 
   const handleCustomSubmit = (event: React.FormEvent) => {
@@ -151,16 +213,98 @@ export function WhatsAppConcierge() {
     trackConcierge("whatsapp_concierge_custom_send", {
       has_custom_text: Boolean(cleaned),
     });
+    markConverted();
     window.open(url, "_blank", "noopener,noreferrer");
     setCustomText("");
-    setOpen(false);
   };
 
   if (excluded) return null;
 
+  const isReturning = visits >= 2;
+  const popHeadline = isReturning
+    ? "Welcome back to MARKOS"
+    : context.whisper;
+
   return (
-    <div ref={panelRef} className={styles.root} data-open={open || undefined}>
-      {open ? (
+    <div
+      ref={panelRef}
+      className={styles.root}
+      data-open={mode !== "closed" || undefined}
+    >
+      {mode === "pop" ? (
+        <section
+          className={styles.popCard}
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="markos-wa-pop-title"
+          data-lenis-prevent
+        >
+          <div className={styles.popHeader}>
+            <span className={styles.eyebrow}>
+              <span className={styles.liveDotPulse} aria-hidden />
+              MARKOS DESK · ONLINE NOW
+            </span>
+            <button
+              type="button"
+              className={styles.closeBtn}
+              onClick={dismissPop}
+              aria-label="Close WhatsApp invitation"
+            >
+              <X size={15} strokeWidth={2.2} aria-hidden />
+            </button>
+          </div>
+
+          <h2 id="markos-wa-pop-title" className={styles.popTitle}>
+            {popHeadline}
+          </h2>
+          <p className={styles.popSub}>
+            Ask our Kerala &amp; GCC trading mentors free in English or
+            Malayalam before paying any challenge fee.
+          </p>
+
+          <div className={styles.popChips}>
+            {context.questions.slice(0, 2).map((item, idx) => (
+              <WhatsAppLink
+                key={item.label}
+                className={styles.questionChip}
+                href={getWhatsAppUrl(item.message)}
+                placement={`wa-pop-chip-${idx + 1}:${pathname}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={markConverted}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight size={14} className={styles.chipArrow} aria-hidden />
+              </WhatsAppLink>
+            ))}
+          </div>
+
+          <div className={styles.popActions}>
+            <WhatsAppLink
+              className={styles.popPrimaryBtn}
+              href={getWhatsAppUrl(context.defaultMessage)}
+              placement={`wa-pop-primary:${pathname}`}
+              target="_blank"
+              rel="noreferrer"
+              onClick={markConverted}
+            >
+              <WhatsAppIcon size={17} />
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight size={15} aria-hidden />
+            </WhatsAppLink>
+            <button
+              type="button"
+              className={styles.popMoreBtn}
+              onClick={() => setMode("drawer")}
+            >
+              <Sparkles size={13} aria-hidden />
+              <span>Type your own doubt</span>
+            </button>
+          </div>
+        </section>
+      ) : null}
+
+      {mode === "drawer" ? (
         <section
           className={styles.drawer}
           role="dialog"
@@ -171,7 +315,7 @@ export function WhatsAppConcierge() {
           <header className={styles.drawerHeader}>
             <div className={styles.drawerTitleGroup}>
               <span className={styles.eyebrow}>
-                <span className={styles.liveDot} aria-hidden />
+                <span className={styles.liveDotPulse} aria-hidden />
                 {context.eyebrow}
               </span>
               <h2 id="markos-concierge-title" className={styles.drawerTitle}>
@@ -185,7 +329,7 @@ export function WhatsAppConcierge() {
             <button
               type="button"
               className={styles.closeBtn}
-              onClick={() => setOpen(false)}
+              onClick={() => setMode("closed")}
               aria-label="Close WhatsApp quick questions"
             >
               <X size={16} strokeWidth={2.2} aria-hidden />
@@ -201,7 +345,7 @@ export function WhatsAppConcierge() {
                 placement={`concierge-chip-${idx + 1}:${pathname}`}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => setOpen(false)}
+                onClick={markConverted}
               >
                 <span>{item.label}</span>
                 <ArrowUpRight size={14} className={styles.chipArrow} aria-hidden />
@@ -214,7 +358,6 @@ export function WhatsAppConcierge() {
               Type your trading question for WhatsApp
             </label>
             <input
-              ref={inputRef}
               id="markos-wa-input"
               type="text"
               className={styles.input}
@@ -241,44 +384,19 @@ export function WhatsAppConcierge() {
       ) : null}
 
       <div className={styles.launcherRow}>
-        {!open && whisperVisible && !whisperDismissed ? (
-          <div className={styles.whisper} role="status">
-            <button
-              type="button"
-              className={styles.whisperText}
-              onClick={() => {
-                setWhisperVisible(false);
-                setOpen(true);
-                trackConcierge("whatsapp_whisper_clicked");
-              }}
-            >
-              {context.whisper}
-            </button>
-            <button
-              type="button"
-              className={styles.whisperClose}
-              onClick={dismissWhisper}
-              aria-label="Dismiss tip"
-            >
-              <X size={12} strokeWidth={2.2} aria-hidden />
-            </button>
-          </div>
-        ) : null}
-
         <button
           type="button"
           className={styles.pill}
-          aria-expanded={open}
+          aria-expanded={mode !== "closed"}
           aria-label={
-            open
+            mode !== "closed"
               ? "Close MARKOS WhatsApp assistant"
               : "Ask MARKOS trading desk on WhatsApp"
           }
           onClick={() => {
-            setOpen((prev) => {
-              const next = !prev;
-              if (next) {
-                setWhisperVisible(false);
+            setMode((prev) => {
+              const next = prev === "drawer" ? "closed" : "drawer";
+              if (next === "drawer") {
                 trackConcierge("whatsapp_concierge_opened", {
                   trigger: "pill",
                 });
@@ -290,7 +408,7 @@ export function WhatsAppConcierge() {
           <span className={styles.pillDot} aria-hidden />
           <WhatsAppIcon size={18} />
           <span className={styles.pillLabel}>
-            {open ? "Close" : "Ask a Trader"}
+            {mode === "drawer" ? "Close" : "Ask on WhatsApp"}
           </span>
         </button>
       </div>

@@ -164,7 +164,7 @@ export function SiteHeader() {
         >
           <span className={styles.liveDot} aria-hidden />
           <WhatsAppIcon size={15} />
-          <span>ASK ON WHATSAPP</span>
+          <span>WHATSAPP</span>
         </WhatsAppLink>
         <button
           className={styles.menuButton}

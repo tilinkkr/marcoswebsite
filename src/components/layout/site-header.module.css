@@ -1,6 +1,6 @@
 .header {
   position: fixed;
-  z-index: 80;
+  z-index: 120;
   top: 0;
   right: 0;
   left: 0;
@@ -9,20 +9,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgb(243 241 236 / 8%);
   padding: env(safe-area-inset-top) clamp(1rem, 4vw, 3.5rem) 0;
   color: #eee8dc;
-  background: transparent;
+  background: rgb(7 9 8 / 76%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  isolation: isolate;
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    backdrop-filter 200ms ease;
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .headerScrolled {
-  border-bottom-color: rgb(243 241 236 / 10%);
-  background: rgb(7 9 8 / 86%);
-  backdrop-filter: blur(18px);
+  border-bottom-color: rgb(74 222 128 / 18%);
+  background: rgb(7 9 8 / 94%);
+  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 52%);
 }
 
 .brand {
@@ -156,10 +159,11 @@
 }
 
 .liveDot {
-  width: 0.4rem;
-  height: 0.4rem;
+  width: 0.42rem;
+  height: 0.42rem;
   border-radius: 999px;
   background: #22c55e;
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 24%);
 }
 
 .whatsapp:hover,
@@ -308,19 +312,15 @@
 @media (max-width: 767px) {
   .header {
     min-height: 3.75rem;
-    padding-right: 0.9rem;
-    padding-left: 0.9rem;
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
   }
 
   .whatsapp {
     min-height: 2.2rem;
     padding: 0 0.72rem;
     font-size: 0.58rem;
-    letter-spacing: 0.08em;
-  }
-
-  .whatsapp span:last-child {
-    display: none;
+    letter-spacing: 0.06em;
   }
 }
 

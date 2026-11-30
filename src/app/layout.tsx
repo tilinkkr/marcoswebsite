@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { LenisProvider } from "@/components/animations/lenis-provider";
+import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
 import { MobileThumbNav } from "@/components/layout/MobileThumbNav";
 import { RouteBackButton } from "@/components/layout/RouteBackButton";
 import { WhatsAppConcierge } from "@/components/layout/WhatsAppConcierge";
@@ -220,6 +221,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LenisProvider>
           <RouteBackButton />
           {children}
+          <CookieConsentBanner />
           <WhatsAppConcierge />
           <MobileThumbNav />
         </LenisProvider>
