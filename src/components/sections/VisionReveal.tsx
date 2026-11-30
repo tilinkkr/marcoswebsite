@@ -124,11 +124,9 @@ export function VisionReveal() {
             gsap.set(atmosphere, { autoAlpha: 0.34, scale: 1 });
             gsap.set(art, { autoAlpha: 1, scale: 1.02, yPercent: 0 });
             gsap.set(seam, { autoAlpha: 0.14, scaleX: 1 });
-            // Keep openingPrompt (the page's literal H1) visible for mobile-first indexing.
+            // Keep openingPrompt (the page's literal H1) visible in normal mobile grid flow.
             gsap.set(opening, {
-              position: "relative",
-              inset: "auto",
-              padding: "5.25rem 1.25rem 0",
+              clearProps: "all",
               autoAlpha: 1,
               y: 0,
             });

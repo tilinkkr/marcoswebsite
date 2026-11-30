@@ -144,6 +144,19 @@
     overflow-x: clip;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
   html.lenis,
   html.lenis body {
     height: auto;

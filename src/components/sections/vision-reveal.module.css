@@ -536,7 +536,12 @@
 
 @media (max-width: 1024px) {
   .openingHeadline {
-    font-size: clamp(1.8rem, 4.4vw, 3.2rem);
+    font-size: clamp(1.65rem, 3.8vw, 2.85rem);
+    line-height: 1.02;
+  }
+
+  .openingHeadline span {
+    white-space: normal;
   }
 
   .openingDock {
@@ -550,18 +555,20 @@
   }
 
   .copy {
-    right: clamp(1.5rem, 4vw, 3rem);
-    left: clamp(1.5rem, 4vw, 3rem);
+    right: clamp(1.25rem, 4vw, 3rem);
+    left: clamp(1.25rem, 4vw, 3rem);
     width: auto;
     max-width: 47rem;
   }
 
   .headline {
-    font-size: clamp(3rem, 5.8vw, 5rem);
+    font-size: clamp(2.25rem, 5.2vw, 4.4rem);
+    line-height: 0.94;
+    text-wrap: balance;
   }
 
   .body {
-    width: min(36rem, 72vw);
+    width: min(36rem, 100%);
   }
 }
 
@@ -572,19 +579,26 @@
 
   .stage {
     position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-content: space-between;
+    gap: 1.5rem;
     height: auto;
-    min-height: max(100dvh, 44rem);
+    min-height: 100svh;
+    padding: calc(env(safe-area-inset-top) + 4.85rem) 1.05rem
+      calc(env(safe-area-inset-bottom) + 5.25rem);
   }
 
   .stage::after {
     background:
       linear-gradient(
         180deg,
-        transparent 22%,
-        rgb(3 3 3 / 16%) 47%,
-        rgb(3 3 3 / 84%) 100%
+        rgb(3 3 3 / 52%) 0%,
+        rgb(3 3 3 / 28%) 38%,
+        rgb(3 3 3 / 88%) 82%,
+        rgb(5 5 5 / 96%) 100%
       ),
-      linear-gradient(90deg, rgb(3 3 3 / 30%), transparent 65%);
+      linear-gradient(90deg, rgb(3 3 3 / 36%), transparent 68%);
   }
 
   .atmosphere {
@@ -609,15 +623,26 @@
   }
 
   .seam {
-    top: 48%;
+    top: 44%;
     left: 4%;
     width: 92%;
   }
 
   .opening {
     position: relative;
+    z-index: 8;
+    grid-row: 1;
     inset: auto;
-    padding: 5.25rem 1.25rem 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .openingTop {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
   }
 
   .openingEyebrow,
@@ -627,62 +652,85 @@
   }
 
   .openingPrompt {
-    max-width: 19rem;
-    margin: 1rem auto 0;
-    font-size: 0.82rem;
+    max-width: 34ch;
+    margin: 0;
+    color: rgb(238 231 220 / 82%);
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
 
   .copy {
+    position: relative;
+    z-index: 8;
+    grid-row: 3;
     top: auto;
-    right: 1.25rem;
-    bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 4rem));
-    left: 1.25rem;
-    width: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     transform: none;
   }
 
   .eyebrow {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.7rem;
     font-size: 0.58rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
+    flex-wrap: wrap;
   }
 
   .headline {
-    font-size: clamp(2.36rem, 11.1vw, 3.9rem);
-    letter-spacing: -0.052em;
-    line-height: 0.91;
-    text-wrap: nowrap;
+    font-size: clamp(1.85rem, 8.2vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    text-wrap: balance;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .lineMask {
+    overflow: visible;
+    padding: 0.02em 0 0.04em;
   }
 
   .body {
-    width: min(29rem, 92vw);
-    margin-top: 1rem;
-    font-size: clamp(0.94rem, 3.7vw, 1rem);
-    line-height: 1.55;
+    width: 100%;
+    max-width: 36ch;
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.56;
   }
 
   .body p + p {
-    margin-top: 0.52rem;
+    margin-top: 0.55rem;
   }
 
   .meta {
-    margin-top: 0.9rem;
-    font-size: 0.52rem;
-    letter-spacing: 0.12em;
+    margin-top: 0.85rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    line-height: 1.55;
   }
 
-  .cta {
-    min-height: 2.875rem;
-    margin-top: 1rem;
-    padding: 0.72rem 0.9rem 0.68rem;
-    font-size: 0.66rem;
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-top: 1.05rem;
+    width: 100%;
   }
 
+  .cta,
   .whatsappCta {
-    min-height: 2.875rem;
-    margin-top: 1rem;
-    padding: 0.72rem 0.9rem 0.68rem;
-    font-size: 0.62rem;
+    width: 100%;
+    min-height: 2.95rem;
+    justify-content: center;
+    margin-top: 0;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.66rem;
+    text-align: center;
+    white-space: normal;
   }
 
   .scrollCue {
@@ -691,32 +739,27 @@
 }
 
 @media (max-width: 430px) {
-  .copy {
-    right: 1rem;
-    bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 4rem));
-    left: 1rem;
-  }
-
   .headline {
-    font-size: clamp(2.35rem, 10.9vw, 3.05rem);
-  }
-
-  .body {
-    max-width: 23rem;
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 360px) {
+  .stage {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+
   .headline {
-    font-size: 2.18rem;
+    font-size: 1.65rem;
   }
 
   .body {
-    font-size: 0.94rem;
+    font-size: 0.88rem;
   }
 
   .meta {
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
   }
 }
 

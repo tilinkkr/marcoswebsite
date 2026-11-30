@@ -239,37 +239,44 @@
 }
 @media (max-width: 767px) {
   .hero {
-    min-height: 70svh;
-    padding: 7rem 1rem 3.5rem;
+    min-height: auto;
+    padding: 6rem 1rem 3rem;
   }
   .hero h1 {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: clamp(1.85rem, 8.2vw, 2.85rem);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
   }
   .section {
-    padding: 4.5rem 1rem;
+    padding: 3.5rem 1rem;
   }
   .sectionHeader {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+  .sectionHeader h2 {
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    line-height: 1.04;
   }
   .paths,
   .productGrid {
     grid-template-columns: 1fr;
   }
   .path {
-    min-height: 22rem;
+    min-height: auto;
   }
   .benefits,
   .rails {
     grid-template-columns: 1fr;
   }
   .productVisual {
-    min-height: 72svh;
+    min-height: 46svh;
   }
   .productInfo {
-    padding: 1.5rem;
+    padding: 1.4rem 1.1rem;
   }
   .productInfo h2 {
-    font-size: 3.7rem;
+    font-size: clamp(1.75rem, 8vw, 2.6rem);
+    line-height: 0.98;
   }
 }

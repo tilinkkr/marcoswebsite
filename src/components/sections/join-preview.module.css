@@ -191,15 +191,15 @@
     margin-bottom: 0.75rem;
   }
   .content h2 {
-    font-size: clamp(2rem, 9vw, 3.1rem);
-    line-height: 0.92;
+    font-size: clamp(1.75rem, 8vw, 2.55rem);
+    line-height: 0.96;
   }
   .copy {
     display: block;
-    max-width: 22rem;
+    max-width: 34ch;
     margin-top: 0.7rem;
-    font-size: 0.76rem;
-    line-height: 1.45;
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
   .paths {
     position: relative;
@@ -207,8 +207,8 @@
     bottom: auto;
     left: auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
     margin-top: 1.1rem;
     margin-inline: 1rem;
   }
@@ -216,12 +216,9 @@
   .paths span {
     justify-content: center;
     border: 1px solid rgba(201, 121, 65, 0.42);
-    padding: 0.7rem;
-    font-size: 0.58rem;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.64rem;
     text-align: center;
-  }
-  .paths a:first-child {
-    padding-left: 3rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

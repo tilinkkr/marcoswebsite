@@ -257,14 +257,16 @@
     letter-spacing: 0.14em;
   }
   .headline {
-    font-size: clamp(2.65rem, 12.5vw, 3.65rem);
-    line-height: 0.88;
+    font-size: clamp(1.85rem, 8.4vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 0.96;
   }
   .body {
-    width: min(29rem, 100%);
-    margin-top: 1rem;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    width: 100%;
+    max-width: 36ch;
+    margin-top: 0.95rem;
+    font-size: 0.94rem;
+    line-height: 1.54;
   }
   .body p:first-child {
     display: none;
@@ -283,7 +285,7 @@
 
 @media (max-width: 380px) {
   .headline {
-    font-size: 2.55rem;
+    font-size: 1.72rem;
   }
   .body {
     font-size: 0.9rem;
