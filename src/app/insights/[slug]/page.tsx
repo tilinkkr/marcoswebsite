@@ -6,7 +6,10 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
-import { MarkdownArticle } from "@/components/insights/MarkdownArticle";
+import {
+  extractArticleSections,
+  MarkdownArticle,
+} from "@/components/insights/MarkdownArticle";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
 import {
   AUTHOR_REGISTRATION_DISCLOSURE,
@@ -18,6 +21,7 @@ import { blogHeroImage, getBlog, getBlogs } from "@/lib/blogs";
 import { blogCanonicalUrl } from "@/lib/blog-sitemap";
 import { extractFaqs } from "@/lib/faq";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
+import { getConciergeContext } from "@/lib/whatsapp-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./article.module.css";
 
@@ -76,6 +80,14 @@ export default async function ArticlePage({ params }: Props) {
   // FAQ answers come from the visible article body, so the structured data
   // always matches what readers see.
   const faqs = extractFaqs(post.content_markdown);
+  const sections = extractArticleSections(post.content_markdown);
+  const faqSection = sections.find((section) =>
+    /faq|frequently asked/i.test(section.label),
+  );
+  const railContext = getConciergeContext(
+    `/insights/${post.slug}`,
+    post.title,
+  );
   const faqPage = faqs.length
     ? [
         {
@@ -223,34 +235,41 @@ export default async function ArticlePage({ params }: Props) {
         </header>
         <div
           className={local.quickLeadBar}
-          aria-label="Direct broker, funded account and course actions"
+          aria-label="Quick article navigation and free WhatsApp desk"
         >
           <WhatsAppLink
             className={local.quickLeadWa}
             href={getWhatsAppUrl(
-              `Hi MARKOS, I'm reading "${post.title}". Please help me with the safest broker/prop-firm check and today's live Google Meet course timing.`,
+              `Hi MARKOS, I'm reading "${post.title}". Can I ask a quick doubt about this?`,
             )}
             placement={`article-top-bar:${post.slug}`}
             target="_blank"
             rel="noreferrer"
           >
             <WhatsAppIcon size={16} />
-            <span>Free Broker &amp; Prop-Firm Check on WhatsApp</span>
+            <span>Have a Doubt? Ask Free on WhatsApp</span>
           </WhatsAppLink>
-          {FEATURED_PARTNER ? (
-            <a
-              className={local.quickLeadPartner}
-              href={FEATURED_PARTNER.url}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-            >
-              Start Funded Account ({FEATURED_PARTNER.name}) ↗
+          {faqSection ? (
+            <a className={local.quickLeadCourse} href={`#${faqSection.id}`}>
+              Jump to FAQs ↓
             </a>
           ) : null}
           <Link className={local.quickLeadCourse} href="/join" prefetch={false}>
-            Daily Google Meet Course ($100) →
+            Daily Google Meet Desk ($100) →
           </Link>
         </div>
+        {sections.length >= 2 ? (
+          <details className={local.mobileToc}>
+            <summary>On this page ({sections.length} sections)</summary>
+            <nav aria-label="Article table of contents">
+              {sections.map((section) => (
+                <a key={section.id} href={`#${section.id}`}>
+                  {section.label}
+                </a>
+              ))}
+            </nav>
+          </details>
+        ) : null}
         <div className={local.articleShell}>
           <article className={local.article}>
             {heroImage && (
@@ -270,30 +289,59 @@ export default async function ArticlePage({ params }: Props) {
           </article>
           <aside
             className={local.stickyRail}
-            aria-label="Strategy desk and funded account partner"
+            aria-label="Article sections and live WhatsApp desk"
           >
+            {sections.length >= 2 ? (
+              <nav
+                className={local.tocCard}
+                aria-label="On this page navigation"
+              >
+                <span className={local.tocTitle}>ON THIS PAGE</span>
+                <ol>
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`}>{section.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+
             <div className={local.railCardWa}>
               <span className={local.railBadge}>
                 <span className={local.railDot} aria-hidden />
-                LIVE DESK · KERALA · INDIA · GCC
+                {railContext.eyebrow}
               </span>
-              <h2>Want the exact strategy &amp; live Google Meet desk?</h2>
+              <h2>Ask a mentor without leaving your rhythm</h2>
               <p>
-                Ask our mentors free on WhatsApp in English or Malayalam. Get
-                today&apos;s XAUUSD / FX risk checklist before paying any fee.
+                Tap any question below to open WhatsApp directly with our desk
+                in English or Malayalam.
               </p>
+              <div className={local.railQuestionList}>
+                {railContext.questions.slice(0, 3).map((item, idx) => (
+                  <WhatsAppLink
+                    key={item.label}
+                    className={local.railQuestionChip}
+                    href={getWhatsAppUrl(item.message)}
+                    placement={`article-rail-q${idx + 1}:${post.slug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden>↗</span>
+                  </WhatsAppLink>
+                ))}
+              </div>
               <WhatsAppLink
                 className={local.railGlassWa}
-                href={getWhatsAppUrl(
-                  `Hi MARKOS, I'm reading "${post.title}". Please share your exact strategy checklist and daily Google Meet details.`,
-                )}
+                href={getWhatsAppUrl(railContext.defaultMessage)}
                 placement={`article-rail:${post.slug}`}
                 data-whatsapp-primary
                 target="_blank"
                 rel="noreferrer"
               >
-                <WhatsAppIcon size={18} />
-                <span>Get Strategy on WhatsApp</span>
+                <WhatsAppIcon size={17} />
+                <span>Chat Free on WhatsApp</span>
               </WhatsAppLink>
             </div>
 

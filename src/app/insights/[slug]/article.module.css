@@ -278,6 +278,123 @@
 .article a:hover {
   color: #86efac;
 }
+.article blockquote {
+  margin: 1.4rem 0 1.55rem;
+  border: 1px solid rgb(34 197 94 / 30%);
+  border-left: 3px solid #22c55e;
+  border-radius: 0.7rem;
+  padding: 1rem 1.15rem;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgb(22 163 74 / 12%), transparent 60%),
+    #0a100d;
+}
+.article blockquote p {
+  margin: 0;
+  color: #e9f6ee;
+  font-size: 0.93rem;
+  line-height: 1.62;
+}
+.article pre {
+  margin: 1.25rem 0 1.45rem;
+  overflow-x: auto;
+  border: 1px solid rgb(243 241 236 / 14%);
+  border-radius: 0.65rem;
+  padding: 1rem 1.15rem;
+  background: #0b0f0d;
+  color: #d7f5e3;
+  font: 400 0.82rem/1.6 var(--font-mono-family);
+}
+.article code {
+  border-radius: 0.3rem;
+  padding: 0.12rem 0.36rem;
+  background: rgb(255 255 255 / 7%);
+  color: #86efac;
+  font-family: var(--font-mono-family);
+  font-size: 0.85em;
+}
+.article pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.mobileToc {
+  display: none;
+}
+
+.tocCard {
+  border: 1px solid rgb(243 241 236 / 12%);
+  border-radius: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: #0b0e0d;
+}
+.tocTitle {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: #4ade80;
+  font: 700 0.58rem/1 var(--font-mono-family);
+  letter-spacing: 0.14em;
+}
+.tocCard ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tocCard a {
+  display: block;
+  border-left: 2px solid rgb(243 241 236 / 12%);
+  padding: 0.15rem 0 0.15rem 0.65rem;
+  color: rgb(243 241 236 / 68%);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.tocCard a:hover,
+.tocCard a:focus-visible {
+  border-left-color: #22c55e;
+  color: #f8f6f2;
+}
+
+.railQuestionList {
+  display: grid;
+  gap: 0.42rem;
+  margin-bottom: 0.85rem;
+}
+
+.railQuestionChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid rgb(243 241 236 / 12%);
+  border-radius: 0.55rem;
+  padding: 0.52rem 0.7rem;
+  color: #e9f5ed;
+  background: rgb(255 255 255 / 4%);
+  font: 500 0.77rem/1.35 var(--font-body-family);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.railQuestionChip:hover,
+.railQuestionChip:focus-visible {
+  border-color: rgb(74 222 128 / 55%);
+  background: rgb(22 163 74 / 16%);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.railQuestionChip span:last-child {
+  color: #4ade80;
+  flex-shrink: 0;
+}
 
 .stickyRail {
   position: sticky;
@@ -672,6 +789,41 @@
 }
 
 @media (max-width: 1024px) {
+  .mobileToc {
+    display: block;
+    max-width: 78rem;
+    margin: 0 clamp(1rem, 4vw, 3rem) 1.25rem;
+    border: 1px solid rgb(243 241 236 / 14%);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #0b0e0d;
+  }
+  .mobileToc summary {
+    color: #4ade80;
+    font: 700 0.68rem/1.2 var(--font-mono-family);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .mobileToc nav {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgb(243 241 236 / 10%);
+  }
+  .mobileToc a {
+    color: rgb(243 241 236 / 78%);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .mobileToc a:hover {
+    color: #86efac;
+  }
+  .tocCard {
+    display: none;
+  }
   .articleShell {
     grid-template-columns: 1fr;
   }

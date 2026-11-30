@@ -5,17 +5,19 @@ import { usePathname, useRouter } from "next/navigation";
 
 import styles from "./route-back-button.module.css";
 
+// Only display on focused utility pages without SiteHeader (e.g. checkout)
+// so it never overlaps sticky navigation, breadcrumbs, or article text.
 export function RouteBackButton() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const router = useRouter();
-  if (pathname === "/") return null;
+  if (!pathname.startsWith("/join/checkout")) return null;
   return (
     <button
       className={styles.back}
       type="button"
-      data-checkout={pathname.startsWith("/join/checkout") || undefined}
+      data-checkout="true"
       onClick={() =>
-        window.history.length > 1 ? router.back() : router.push("/")
+        window.history.length > 1 ? router.back() : router.push("/join")
       }
       aria-label="Go back"
     >

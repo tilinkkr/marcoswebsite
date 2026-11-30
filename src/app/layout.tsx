@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
 import { LenisProvider } from "@/components/animations/lenis-provider";
+import { MobileThumbNav } from "@/components/layout/MobileThumbNav";
 import { RouteBackButton } from "@/components/layout/RouteBackButton";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { WhatsAppCommunityPrompt } from "@/components/layout/WhatsAppCommunityPrompt";
-import { FundedOfferPrompt } from "@/components/layout/FundedOfferPrompt";
+import { WhatsAppConcierge } from "@/components/layout/WhatsAppConcierge";
 import { ibmPlexMono, ibmPlexSans, manrope, spaceGrotesk } from "@/lib/fonts";
 import { safeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -221,9 +220,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LenisProvider>
           <RouteBackButton />
           {children}
-          <WhatsAppButton />
-          <WhatsAppCommunityPrompt />
-          <FundedOfferPrompt />
+          <WhatsAppConcierge />
+          <MobileThumbNav />
         </LenisProvider>
       </body>
     </html>

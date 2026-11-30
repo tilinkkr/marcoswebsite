@@ -216,6 +216,7 @@
   .bottom {
     align-items: flex-start;
     flex-direction: column;
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {
