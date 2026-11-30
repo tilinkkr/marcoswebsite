@@ -64,7 +64,7 @@ describe("blog sitemap URLs", () => {
   });
 
   it("enforces SEO, AEO FAQ & anti-stuffing standards across every curated blog", () => {
-    expect(CURATED_BLOG_POSTS.length).toBeGreaterThanOrEqual(29);
+    expect(CURATED_BLOG_POSTS.length).toBeGreaterThanOrEqual(35);
     for (const post of CURATED_BLOG_POSTS) {
       expect(post.seo_title.length, `${post.slug} seo_title`).toBeLessThanOrEqual(60);
       expect(post.seo_description.length, `${post.slug} seo_description`).toBeLessThanOrEqual(155);

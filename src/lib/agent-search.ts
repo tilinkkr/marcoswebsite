@@ -54,6 +54,18 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   consistency: ["payout", "rule", "rejected"],
   broker: ["sebi", "apps", "mcx", "brightfunded", "partner"],
   course: ["education", "kerala", "google", "meet", "join"],
+  shark: ["strike", "funded", "drawdown", "instant"],
+  strike: ["shark", "funded", "drawdown"],
+  upi: ["buy", "kaise", "kare", "checkout", "india"],
+  binance: ["usdt", "p2p", "freeze", "crypto", "buy"],
+  usdt: ["inr", "freeze", "p2p", "riseworks", "bank"],
+  freeze: ["bank", "p2p", "usdt", "riseworks", "cyber"],
+  smc: ["ict", "fvg", "liquidity", "xauusd", "strategy"],
+  tamil: ["chennai", "south", "india", "smc", "funded"],
+  telugu: ["hyderabad", "south", "india", "smc", "funded"],
+  kannada: ["bangalore", "bengaluru", "south", "india", "smc"],
+  fundedfirm: ["funded", "firm", "instant", "rules", "review"],
+  ea: ["bot", "claude", "ai", "mql5", "pass"],
 };
 
 const STOP_WORDS = new Set([

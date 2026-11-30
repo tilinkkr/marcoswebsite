@@ -4,6 +4,7 @@ import { FOREX_CLIENT_GROWTH_POSTS } from "@/content/forex-client-growth-blogs";
 import { GSC_GROWTH_POSTS } from "@/content/gsc-growth-blogs";
 import { KERALA_MALAYALAM_POSTS } from "@/content/kerala-malayalam-blogs";
 import { PROP_FIRM_VIRAL_POSTS } from "@/content/prop-firm-viral-blogs";
+import { VIRAL_COMPETITOR_BEAT_POSTS } from "@/content/viral-competitor-beat-blogs";
 
 const NOW = "2026-11-26T09:00:00.000Z";
 const PARTNER_LINK =
@@ -68,6 +69,7 @@ function makePost(
 }
 
 export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
+  ...VIRAL_COMPETITOR_BEAT_POSTS,
   ...FOREX_CLIENT_GROWTH_POSTS,
   ...KERALA_MALAYALAM_POSTS,
   ...GSC_GROWTH_POSTS,

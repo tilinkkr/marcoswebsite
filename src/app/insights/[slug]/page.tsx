@@ -392,25 +392,32 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global city hubs"
         >
           <span>POPULAR GUIDES &amp; REGIONAL HUBS:</span>
+          <Link href="/insights/pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026">
+            Pass Funded Account with AI (Claude)
+          </Link>
+          <Link href="/insights/funded-account-kaise-buy-kare-upi-binance-usdt-inr-no-bank-freeze-2026">
+            Buy Funded Account (UPI/No Bank Freeze)
+          </Link>
+          <Link href="/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026">
+            Funded Firm 3.0, Shark Strike &amp; 60s Payouts
+          </Link>
+          <Link href="/insights/smc-strategy-to-get-funded-xauusd-3-step-south-india-guide-2026">
+            3-Step SMC XAUUSD Strategy
+          </Link>
+          <Link href="/insights/why-you-keep-failing-funded-accounts-got-funded-single-account-payouts-2026">
+            Why You Keep Failing &amp; Consistent Payouts
+          </Link>
+          <Link href="/insights/forex-trading-beginners-full-course-malayalam-india-funded-vs-broker-2026">
+            Forex Beginners Full Course
+          </Link>
           <Link href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026">
             Funded Account Malayalam Guide
           </Link>
           <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
-            Funded Account Company List [2026]
+            Funded Account Company List
           </Link>
-          <Link href="/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms">
-            Trade XAUUSD Legally in India
-          </Link>
-          <Link href="/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext">
-            Prop Firms India Rules Audit
-          </Link>
-          <Link href="/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts">
-            Futures Prop Firms (Chronos &amp; Topstep)
-          </Link>
-          <Link href="/trading-education">Malayalam Course &amp; Classes</Link>
           <Link href="/kerala">Kerala WhatsApp Community</Link>
-          <Link href="/gcc">Dubai &amp; GCC</Link>
-          <Link href="/india/kochi">Ernakulam / Kochi</Link>
+          <Link href="/trading-education">Malayalam Course &amp; Classes</Link>
         </nav>
         <section className={local.evidence} aria-labelledby="evidence-title">
           <div>

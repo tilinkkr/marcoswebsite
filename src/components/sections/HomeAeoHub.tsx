@@ -53,34 +53,34 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
+    tag: "AI & CLAUDE FOREX · SAHAL",
+    title: "Pass Funded Account with AI [2026]: Claude Forex Trading Strategy, EA Rules & Bot Reality",
+    href: "/insights/pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026",
+  },
+  {
+    tag: "BUYING & BANK SAFETY · LINU BABU",
+    title: "Funded Account Kaise Buy Kare (UPI / Binance) + Save Your Bank Account (No P2P Freeze)",
+    href: "/insights/funded-account-kaise-buy-kare-upi-binance-usdt-inr-no-bank-freeze-2026",
+  },
+  {
+    tag: "SMC & GOLD PASS · RAHUL RAJA",
+    title: "Steal My SMC Strategy to Get Funded in 3 Steps [2026]: XAUUSD Plan (Malayalam, Tamil & South India)",
+    href: "/insights/smc-strategy-to-get-funded-xauusd-3-step-south-india-guide-2026",
+  },
+  {
+    tag: "PROP FIRM AUDITS · LINU BABU",
+    title: "Funded Firm 3.0 Rules, Shark Funded Strike Account & 60-Second Daily Payout Truth [2026]",
+    href: "/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026",
+  },
+  {
+    tag: "PAYOUT PSYCHOLOGY · RAHUL RAJA",
+    title: "Why You Keep Failing Funded Accounts (2026 Fix) & Consistent Payouts From a Single Account",
+    href: "/insights/why-you-keep-failing-funded-accounts-got-funded-single-account-payouts-2026",
+  },
+  {
     tag: "KERALA & MALAYALAM · RAHUL RAJA",
     title: "Funded Account Malayalam Guide [2026]: Forex Challenge, Safe Passing Rules & Kerala Desk",
     href: "/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026",
-  },
-  {
-    tag: "COMPANY LIST · LINU BABU",
-    title: "Funded Account Company List [2026]: Best Prop Firms for India, Kerala, GCC, UK & USA",
-    href: "/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
-  },
-  {
-    tag: "XAUUSD & INDIA LEGAL · LINU BABU",
-    title: "How to Trade XAUUSD (Gold) Legally in India [2026]: SEBI Apps, FEMA & Prop Firms",
-    href: "/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms",
-  },
-  {
-    tag: "PROP FIRMS INDIA RULES · LINU BABU",
-    title: "Prop Firms India Rules [2026]: FTMO, FundingPips Weekly Payouts, Alpha, Goat & FundedNext",
-    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
-  },
-  {
-    tag: "FUTURES PROP FIRMS · LINU BABU",
-    title: "Best Futures Prop Firms [2026]: Chronos Funding, Topstep, Profit Split & Activation Fees",
-    href: "/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts",
-  },
-  {
-    tag: "CLAUDE CODE · SAHAL",
-    title: "I Backtested 10,000+ Trading Strategies with Claude Code & TradingView [2026]",
-    href: "/insights/backtest-10000-trading-strategies-claude-code-tradingview-2026",
   },
 ] as const;
 
