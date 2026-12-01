@@ -52,6 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : route === "/kerala" ||
               route === "/gcc" ||
               route === "/get-funded" ||
+              route === "/trading-education" ||
+              route === "/trading-community" ||
               route.startsWith("/india")
             ? 0.85
             : 0.75,

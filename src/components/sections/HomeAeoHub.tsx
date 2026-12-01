@@ -49,6 +49,12 @@ const HOME_FAQS = [
     href: "/insights/how-to-use-claude-for-trading-in-india-1000-dollar-workflow",
     linkLabel: "Read our Claude, ChatGPT & Gemini trading guides",
   },
+  {
+    q: "Which is the best forex community, trading group & live trading course in Kerala?",
+    a: "MARKOS is a Kerala-founded bilingual Malayalam and English trading community serving Kochi, Ernakulam, Malappuram, Kozhikode, Thrissur, Trivandrum & Gulf Malayalis with weekday Google Meet live execution reviews, 0.5% risk rules, and verified WhatsApp mentorship (+91 91875 87488) instead of Telegram signal groups.",
+    href: "/kerala",
+    linkLabel: "Explore MARKOS Kerala community & live Malayalam course",
+  },
 ] as const;
 
 const FEATURED_ARTICLES = [

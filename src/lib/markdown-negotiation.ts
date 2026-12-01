@@ -11,8 +11,9 @@ export function prefersMarkdown(acceptHeader: string | null): boolean {
 
   const parseQ = (mime: string): number => {
     const parts = lower.split(",").map((p) => p.trim());
+    const matcher = new RegExp(`^${mime.replace("/", "\\/")}(?:\\s*;|$)`);
     for (const part of parts) {
-      if (part.startsWith(mime)) {
+      if (matcher.test(part)) {
         const match = part.match(/;\s*q=([0-9.]+)/);
         return match ? Number.parseFloat(match[1]) || 0 : 1;
       }

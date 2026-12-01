@@ -12,9 +12,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title = "Forex Trading Kerala & Malayalam WhatsApp Group";
+const title = "Best Forex Community & Trading Group in Kerala (Malayalam)";
 const description =
-  "Join MARKOS, Kerala's verified Malayalam & English forex WhatsApp group for Ernakulam, Malappuram, Kozhikode, Trivandrum & GCC traders. Live desk.";
+  "Join MARKOS, Kerala's verified Malayalam & English forex community & trading group for Kochi, Malappuram, Kozhikode, Trivandrum & GCC traders.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -24,7 +24,13 @@ export const metadata: Metadata = {
     title: `${title} | MARKOS`,
     description,
     url: "/kerala",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Kerala Trading Community" }],
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Best Forex Community & Trading Group in Kerala" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | MARKOS`,
+    description,
+    images: ["/images/brand/markos-og.jpg"],
   },
 };
 
@@ -77,6 +83,14 @@ const faqs = [
     a: "Indian residents may trade regulated MCX Gold / GoldM futures and permitted INR currency pairs through SEBI-registered Indian brokers under RBI FEMA rules. Offshore retail margin apps sit outside SEBI oversight and many appear on the RBI Alert List. Simulated prop-firm evaluations are non-SEBI private evaluations; verify live country terms and consult a CA.",
   },
   {
+    q: "What makes MARKOS one of the best forex communities and trading groups in Kerala?",
+    a: "Most local academies focus only on Indian equity/options theory or anonymous Telegram calls. MARKOS is built specifically for forex, XAUUSD (Gold), and prop-firm funded-account execution with live weekday Google Meet sessions (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST), transparent 0.5% fixed-risk rules, and bilingual Malayalam and English mentor reviews.",
+  },
+  {
+    q: "How do I verify a trading group in Kerala is not a disguised broker or signal scam?",
+    a: "Check four red flags before paying anyone: (1) do they promise fixed daily profits or challenge-passing logins, (2) do they force you to deposit via an unregulated offshore IB referral link, (3) do they hide mentor names, and (4) do they only post winning screenshots? MARKOS publishes named mentors, zero signal calls, and verifiable live screen-share reviews.",
+  },
+  {
     q: "Who teaches inside the MARKOS Kerala trading community?",
     a: "Rahul Raja (10+ years of live trading experience) leads trading mentorship and daily Google Meet reviews, Linu Babu handles prop-firm rule audits and operations, and Sahal leads technical tools and AI workflows. None is registered with SEBI as an investment adviser; MARKOS is strictly education and community.",
   },
@@ -94,19 +108,58 @@ export default function KeralaPage() {
         "@id": `${absoluteUrl("/kerala")}#webpage`,
         url: absoluteUrl("/kerala"),
         name: title,
-        inLanguage: ["en", "ml"],
+        inLanguage: ["en-IN", "ml-IN"],
         about: [
           { "@type": "State", name: "Kerala" },
           { "@type": "City", name: "Ernakulam" },
+          { "@type": "City", name: "Kochi" },
           { "@type": "City", name: "Malappuram" },
           { "@type": "City", name: "Kozhikode" },
-          { "@type": "Thing", name: "Forex trading community" },
+          { "@type": "City", name: "Thrissur" },
+          { "@type": "City", name: "Thiruvananthapuram" },
+          { "@type": "City", name: "Kannur" },
+          { "@type": "City", name: "Kollam" },
+          { "@type": "Thing", name: "Best forex community in Kerala" },
+          { "@type": "Thing", name: "Best trading group in Kerala" },
           { "@type": "Thing", name: "Funded trading account" },
         ],
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main section:first-of-type p"],
+        },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
+        "@type": "EducationalOrganization",
+        "@id": `${absoluteUrl("/kerala")}#kerala-org`,
+        name: "MARKOS Kerala Forex & Funded Account Trading Community",
+        url: absoluteUrl("/kerala"),
+        parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        telephone: "+91-91875-87488",
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Kerala",
+          addressCountry: "IN",
+        },
+        areaServed: [
+          "Kerala",
+          "Kochi",
+          "Ernakulam",
+          "Kozhikode",
+          "Malappuram",
+          "Thrissur",
+          "Thiruvananthapuram",
+          "Kannur",
+          "Kollam",
+          "United Arab Emirates",
+        ],
+        availableLanguage: ["English", "Malayalam"],
+        makesOffer: { "@id": `${absoluteUrl("/trading-education")}#course` },
+      },
+      {
         "@type": "FAQPage",
+        "@id": `${absoluteUrl("/kerala")}#faq`,
+        inLanguage: ["en-IN", "ml-IN"],
         mainEntity: faqs.map((item) => ({
           "@type": "Question",
           name: item.q,
@@ -143,7 +196,7 @@ export default function KeralaPage() {
               MARKOS / KERALA &amp; MALAYALAM TRADING COMMUNITY
             </p>
             <h1>
-              Forex trading community &amp; WhatsApp group in Kerala (Malayalam)
+              Best forex community &amp; trading group in Kerala (Malayalam &amp; English)
             </h1>
             <p className={styles.lede}>
               MARKOS is a transparent Kerala-based forex, gold (XAUUSD) and

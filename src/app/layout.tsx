@@ -107,7 +107,27 @@ const siteJsonLd = {
       ],
       description:
         "MARKOS is a Kerala-founded forex, gold (XAUUSD), NASDAQ (MNQ) and funded-account trading education community serving traders across India, the GCC, UK, USA, Canada and Australia with weekday Google Meet live streams and disciplined risk management.",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Kerala",
+        addressCountry: "IN",
+      },
+      member: [
+        { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
+        { "@id": `${SITE_URL}/team/authors/linu-babu#person` },
+        { "@id": `${SITE_URL}/team/authors/tilin-bijoy#person` },
+        { "@id": `${SITE_URL}/team/authors/sahal#person` },
+      ],
       areaServed: [
+        { "@type": "City", name: "Kochi" },
+        { "@type": "City", name: "Ernakulam" },
+        { "@type": "City", name: "Kozhikode" },
+        { "@type": "City", name: "Malappuram" },
+        { "@type": "City", name: "Thrissur" },
+        { "@type": "City", name: "Thiruvananthapuram" },
+        { "@type": "City", name: "Kannur" },
+        { "@type": "City", name: "Kollam" },
+        { "@type": "State", name: "Kerala" },
         { "@type": "City", name: "Bengaluru" },
         { "@type": "City", name: "Mumbai" },
         { "@type": "City", name: "Delhi" },
@@ -116,8 +136,6 @@ const siteJsonLd = {
         { "@type": "City", name: "Chennai" },
         { "@type": "City", name: "Ahmedabad" },
         { "@type": "City", name: "Kolkata" },
-        { "@type": "City", name: "Kochi" },
-        { "@type": "State", name: "Kerala" },
         { "@type": "Country", name: "India" },
         { "@type": "Country", name: "United Arab Emirates" },
         { "@type": "Country", name: "Saudi Arabia" },
@@ -129,9 +147,18 @@ const siteJsonLd = {
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "Australia" },
         { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "Pakistan" },
+        { "@type": "Country", name: "Malaysia" },
+        { "@type": "Country", name: "Indonesia" },
+        { "@type": "Country", name: "Singapore" },
+        { "@type": "Country", name: "South Africa" },
+        { "@type": "Country", name: "Kenya" },
       ],
       knowsLanguage: ["en", "ml", "hi"],
       knowsAbout: [
+        "Best forex community in Kerala",
+        "Best trading group in Kerala",
+        "Best course for trading in Kerala (Malayalam and English)",
         "Best funded account brokers and prop firms",
         "Funded trading accounts",
         "Prop firm challenges and drawdown rules",
@@ -174,6 +201,14 @@ const siteJsonLd = {
       copyrightYear: 2026,
       copyrightHolder: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/.well-known/search?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };
@@ -181,7 +216,7 @@ const siteJsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} antialiased`}
     >
       <head>

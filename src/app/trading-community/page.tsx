@@ -12,15 +12,23 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Trading Community for India, Kerala & GCC",
+  title: "Best Trading Group & Forex Community in Kerala & India",
   description:
-    "Join MARKOS's weekday live Google Meet trading community across India, Kerala & GCC for XAUUSD prep, 0.5% risk discipline & honest trade reviews.",
+    "Join MARKOS, Kerala & India's verified forex and funded-account trading group with weekday Google Meet streams, 0.5% risk rules & Malayalam/English mentors.",
   alternates: { canonical: "/trading-community" },
   openGraph: {
-    title: "Trading Community for India, Kerala & GCC | MARKOS",
+    title: "Best Trading Group & Forex Community in Kerala & India | MARKOS",
     description:
-      "Join MARKOS's weekday live Google Meet trading community across India, Kerala & GCC for XAUUSD prep, 0.5% risk discipline & honest trade reviews.",
-    url: "/trading-community", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+      "Join MARKOS, Kerala & India's verified forex and funded-account trading group with weekday Google Meet streams, 0.5% risk rules & Malayalam/English mentors.",
+    url: "/trading-community",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Best Trading Group & Forex Community in Kerala" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Trading Group & Forex Community in Kerala & India | MARKOS",
+    description:
+      "Kerala & India's verified forex and funded-account trading group with daily Google Meet streams and 0.5% risk discipline.",
+    images: ["/images/brand/markos-og.jpg"],
   },
 };
 
@@ -28,6 +36,10 @@ const communityFaqs = [
   {
     q: "What happens inside the MARKOS trading community every weekday?",
     a: "Members join our private Google Meet live desk during the London-to-New-York overlap (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST) to review pre-market XAUUSD, forex and NASDAQ (MNQ) levels, enforce 0.5% fixed risk, and critique real trade logs.",
+  },
+  {
+    q: "Why do traders choose MARKOS as one of the best trading groups in Kerala and India?",
+    a: "Instead of anonymous Telegram signal rooms or fake profit screenshots, MARKOS pairs live weekday screen-share walkthroughs with written drawdown math, named mentors in English and Malayalam, and direct WhatsApp accountability (+91 91875 87488).",
   },
   {
     q: "Is MARKOS a signal group or SEBI-registered advisory?",
@@ -54,11 +66,33 @@ export default function TradingCommunityPage() {
         "@type": "WebPage",
         "@id": `${absoluteUrl("/trading-community")}#webpage`,
         url: absoluteUrl("/trading-community"),
-        name: "Trading Community for India, Kerala & GCC | MARKOS",
+        name: "Best Trading Group & Forex Community in Kerala & India | MARKOS",
+        inLanguage: ["en-IN", "ml-IN"],
+        mainEntity: { "@id": `${SITE_URL}/#organization` },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main section:first-of-type p"],
+        },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
+        "@type": "Service",
+        "@id": `${absoluteUrl("/trading-community")}#community-service`,
+        name: "MARKOS Daily Live Google Meet Trading Group & Forex Community",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["Kerala", "India", "United Arab Emirates", "GCC"],
+        offers: {
+          "@type": "Offer",
+          price: "100",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl("/join"),
+        },
+      },
+      {
         "@type": "FAQPage",
+        "@id": `${absoluteUrl("/trading-community")}#faq`,
+        inLanguage: ["en-IN", "ml-IN"],
         mainEntity: communityFaqs.map((item) => ({
           "@type": "Question",
           name: item.q,
@@ -87,12 +121,12 @@ export default function TradingCommunityPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / INDIA, KERALA &amp; GCC TRADING COMMUNITY
+              MARKOS / BEST TRADING GROUP &amp; FOREX COMMUNITY · KERALA, INDIA &amp; GCC
             </p>
             <h1>
-              TRADING COMMUNITY FOR
+              BEST TRADING GROUP &amp; FOREX COMMUNITY
               <br />
-              <span>INDIA, KERALA &amp; THE GCC.</span>
+              <span>FOR KERALA, INDIA &amp; THE GCC.</span>
             </h1>
             <p className={styles.lede}>
               MARKOS is a transparent trading community running weekday live

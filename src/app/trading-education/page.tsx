@@ -12,15 +12,23 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Forex Trading Malayalam Course & Live Classes",
+  title: "Best Course for Trading in Kerala | Malayalam Live Classes",
   description:
-    "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders with 0.5% risk rules.",
+    "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala ($100 Founding Pass) with weekday Google Meet desk & 0.5% risk rules.",
   alternates: { canonical: "/trading-education" },
   openGraph: {
-    title: "Forex Trading Malayalam Course & Live Classes | MARKOS",
+    title: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
     description:
-      "Structured forex, XAUUSD & funded-account Malayalam course and live weekday Google Meet classes for Kerala, India & GCC traders with 0.5% risk rules.",
-    url: "/trading-education", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+      "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala ($100 Founding Pass) with weekday Google Meet desk & 0.5% risk rules.",
+    url: "/trading-education",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Best Course for Trading in Kerala" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
+    description:
+      "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala with weekday Google Meet classes and 0.5% risk rules.",
+    images: ["/images/brand/markos-og.jpg"],
   },
 };
 
@@ -43,6 +51,14 @@ const courseFaqs = [
     a: "Unlike pre-recorded playlists that never answer your trade-log mistakes, MARKOS centers on live weekday Google Meet classes, pre-session planning, and direct mentor critique from Rahul Raja and our desk team.",
   },
   {
+    q: "What should I look for when choosing the best course for trading in Kerala?",
+    a: "Verify four things before paying any academy fee: (1) live market walkthroughs during London/New York volatility instead of only textbook slides, (2) explicit 0.25% to 0.50% risk-sizing and drawdown rules, (3) transparent named mentors who do not promise guaranteed returns, and (4) bilingual Malayalam and English Q&A support for Kerala and Gulf NRI schedules.",
+  },
+  {
+    q: "Is an offline trading classroom in Kochi or Kozhikode better than a live execution desk?",
+    a: "Offline classrooms often teach general Indian stock theory during daytime hours, whereas forex and XAUUSD gold liquidity peaks during the London-to-New-York overlap (6:30 PM to 9:30 PM IST). A live weekday Google Meet desk lets Kerala and GCC traders practice in real time during active market hours from any city.",
+  },
+  {
     q: "Can complete beginners join the forex trading Malayalam class?",
     a: "Yes. Beginners start on demo accounts with written risk limits before ever paying a prop-firm evaluation fee. Message +91 91875 87488 on WhatsApp first to check whether the current batch fits your schedule.",
   },
@@ -57,20 +73,46 @@ export default function TradingEducationPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${absoluteUrl("/trading-education")}#webpage`,
+        url: absoluteUrl("/trading-education"),
+        name: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
+        inLanguage: ["en-IN", "ml-IN"],
+        mainEntity: { "@id": `${absoluteUrl("/trading-education")}#course` },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main section:first-of-type p"],
+        },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
         "@type": "Course",
         "@id": `${absoluteUrl("/trading-education")}#course`,
-        name: "MARKOS Forex, XAUUSD & Funded-Account Trading Education (Malayalam & English)",
+        url: absoluteUrl("/trading-education"),
+        name: "MARKOS Best Course for Trading in Kerala: Forex, XAUUSD & Funded Accounts (Malayalam & English)",
         description:
           "Risk-first weekday live Google Meet classes covering XAUUSD, forex structure, drawdown management and funded-account preparation for India, Kerala and GCC traders.",
-        inLanguage: ["en", "ml"],
+        educationalLevel: "Beginner to Intermediate",
+        teaches: modules,
+        inLanguage: ["en-IN", "ml-IN"],
         provider: { "@id": `${SITE_URL}/#organization` },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "trader",
+        },
         hasCourseInstance: {
           "@type": "CourseInstance",
           courseMode: "online",
           courseWorkload: "PT15H",
+          instructor: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
+          location: {
+            "@type": "VirtualLocation",
+            url: absoluteUrl("/join"),
+          },
         },
         offers: {
           "@type": "Offer",
+          category: "Paid",
           price: "100",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
@@ -96,6 +138,8 @@ export default function TradingEducationPage() {
       },
       {
         "@type": "FAQPage",
+        "@id": `${absoluteUrl("/trading-education")}#faq`,
+        inLanguage: ["en-IN", "ml-IN"],
         mainEntity: courseFaqs.map((item) => ({
           "@type": "Question",
           name: item.q,
@@ -112,12 +156,12 @@ export default function TradingEducationPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / MALAYALAM &amp; ENGLISH LIVE CLASSES
+              MARKOS / BEST COURSE FOR TRADING IN KERALA · MALAYALAM &amp; ENGLISH
             </p>
             <h1>
-              FOREX TRADING MALAYALAM COURSE
+              BEST COURSE FOR TRADING IN KERALA
               <br />
-              <span>&amp; LIVE GOOGLE MEET CLASSES.</span>
+              <span>MALAYALAM &amp; LIVE GOOGLE MEET CLASSES.</span>
             </h1>
             <p className={styles.lede}>
               Learn forex, XAUUSD (Gold) and funded-account risk management in

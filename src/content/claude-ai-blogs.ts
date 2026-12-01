@@ -300,6 +300,19 @@ Prompts prepare your plan, but watching live XAUUSD execution during the London 
 
 Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
+## The XAUUSD Lot-Size Hallucination Trap & Global Session Schedule (2026)
+
+**Direct answer:** The #1 mistake beginners make when asking Claude AI for XAUUSD position sizing is letting the model confuse **1 oz vs 100 oz standard CFD gold contracts** (on standard MT5/cTrader prop accounts, **1.00 lot = 100 oz = $100 per $1 gold move**, while **0.10 lot = $10 per $1 move**). Always state your broker's exact contract specification inside your prompt, and run Claude's pre-session checklist 20 minutes before your regional London or New York overlap window:
+
+| Region / Timezone | London Open Prep | Prime NY Overlap (Peak XAUUSD Volume) |
+| --- | --- | --- |
+| **India & Kerala (IST)** | 1:10 PM IST | 6:30 PM – 9:30 PM IST |
+| **Dubai / UAE (GST)** | 11:40 AM GST | 5:00 PM – 8:00 PM GST |
+| **Pakistan (PKT)** | 12:40 PM PKT | 6:00 PM – 9:00 PM PKT |
+| **Malaysia & Singapore (MYT/SGT)** | 3:40 PM MYT/SGT | 9:00 PM – 12:00 AM MYT/SGT |
+| **Indonesia (WIB)** | 2:40 PM WIB | 8:00 PM – 11:00 PM WIB |
+| **UK (GMT) / South Africa (SAST) / Kenya (EAT)** | 7:40 AM GMT / 9:40 AM SAST / 10:40 AM EAT | 1:00 PM GMT / 3:00 PM SAST / 4:00 PM EAT |
+
 ## Frequently asked questions
 
 ### Can Claude Code predict XAUUSD gold price spikes?
@@ -316,7 +329,15 @@ On standard gold CFDs, 0.10 mini lot equals $10 per $1 gold price move. With a $
 
 ### Can Claude convert a YouTube XAUUSD strategy into TradingView Pine Script?
 
-Yes. Claude can extract entry, session, and stop-loss logic from a video transcript into non-repainting Pine Script v5, quickly revealing missing rules or curve-fitted assumptions before you risk capital.`,
+Yes. Claude can extract entry, session, and stop-loss logic from a video transcript into non-repainting Pine Script v5, quickly revealing missing rules or curve-fitted assumptions before you risk capital.
+
+### Can Claude AI read live XAUUSD charts or place trades directly on MT5?
+
+Claude does not natively stream live broker ticks or click buy/sell inside MT5. Traders use Claude as an offline/pre-session co-pilot for Pine Script v5, MQL5 risk-guard code, and CSV journal audits while executing manually (which also stays 100% compliant with prop-firm EA restrictions).
+
+### Will using Claude-generated MQL5 EAs violate FundingPips or FTMO rules?
+
+Shared third-party passing bots and HFT/arbitrage EAs are banned across virtually every prop firm. Self-authored, single-entry risk-management scripts are allowed only on firms that explicitly permit custom EAs, so verify your firm's rulebook before attaching any script.`,
   }),
 
   // =========================================================================
@@ -567,6 +588,16 @@ Building a stock or index watchlist takes 15 minutes with AI; executing it calml
 
 Before running any AI-assisted strategy on a live evaluation, compare our [2026 Funded Account Company List](/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026), verify [Prop Firms India Rules](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext), or join the [MARKOS weekday Google Meet desk](/join).
 
+## Automatic Stock Trading with Claude: Permitted Human-in-the-Loop Pipelines vs Broker/SEBI Algo Rules
+
+**Direct answer:** In 2026, **"automatic stock trading with Claude"** works safest as a **human-in-the-loop research and alert pipeline**, not an unmonitored auto-clicker. In India (NSE/BSE), SEBI requires retail algorithmic order execution via broker APIs to follow exchange-approved algo rules, static IPs, and broker compliance checks. Using Claude to parse earnings, build Python screeners, and calculate exact risk sizes while you place orders manually inside Zerodha, Upstox, Dhan, or Interactive Brokers gives you 90% of the speed with zero compliance risk.
+
+| Workflow Layer | Automated with Claude? | Compliance & Safety Status (India / US / UK / SG) |
+| --- | --- | --- |
+| **Earnings, Filing & Macro Briefings** | **Yes (100% Automated)** | Fully safe educational research |
+| **Python / Pine Script Screener & Alerts** | **Yes (100% Automated)** | Clean, repeatable, zero unauthorized order routing |
+| **Unattended Live Order Execution Bot** | **Avoid for retail** | Triggers SEBI/broker algo approval rules and prop-firm HFT/bot bans |
+
 ## Frequently asked questions
 
 ### Can I fully automate stock trading in India using Claude?
@@ -583,7 +614,15 @@ Claude does not stream live exchange ticks directly. Pair a lightweight Python s
 
 ### Are AI stock briefings considered SEBI-registered investment advice?
 
-No. AI-generated market research summaries are strictly educational and must be verified against official exchange filings and your own risk management rules.`,
+No. AI-generated market research summaries are strictly educational and must be verified against official exchange filings and your own risk management rules.
+
+### Can Claude connect directly to Zerodha, Upstox, or Interactive Brokers for live execution?
+
+Claude itself cannot execute live broker orders directly. Developers bridge broker APIs using Python middleware, which in India requires complying with SEBI's retail algorithmic trading guidelines and your broker's API terms.
+
+### What is the safest way to combine Claude analysis with a funded account?
+
+Use Claude before your session to audit prop-firm rules, convert red-folder USD news into your local timezone, and verify 0.5% lot sizing, then execute manually during peak London or New York liquidity.`,
   }),
 
   // =========================================================================

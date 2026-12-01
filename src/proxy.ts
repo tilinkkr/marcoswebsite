@@ -20,7 +20,7 @@ export async function proxy(request: NextRequest) {
   // If an AI agent requests any public page with Accept: text/markdown,
   // transparently serve clean Markdown with x-markdown-tokens & Content-Signal.
   if (
-    request.method === "GET" &&
+    (request.method === "GET" || request.method === "HEAD") &&
     !MARKDOWN_BYPASS_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
     prefersMarkdown(request.headers.get("accept"))
   ) {

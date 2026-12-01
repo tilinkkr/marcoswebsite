@@ -66,6 +66,29 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   kannada: ["bangalore", "bengaluru", "south", "india", "smc"],
   fundedfirm: ["funded", "firm", "instant", "rules", "review"],
   ea: ["bot", "claude", "ai", "mql5", "pass"],
+  group: ["community", "kerala", "whatsapp", "trading", "live"],
+  community: ["group", "kerala", "whatsapp", "trading", "mentorship"],
+  best: ["top", "safest", "kerala", "community", "course"],
+  trivandrum: ["thiruvananthapuram", "kerala", "malayalam"],
+  thiruvananthapuram: ["trivandrum", "kerala", "malayalam"],
+  kozhikode: ["calicut", "kerala", "malappuram", "malayalam"],
+  calicut: ["kozhikode", "kerala", "malayalam"],
+  thrissur: ["kerala", "malayalam", "kochi"],
+  kannur: ["kerala", "malayalam", "kozhikode"],
+  kollam: ["kerala", "malayalam", "trivandrum"],
+  whatsapp: ["group", "community", "kerala", "mentor", "join"],
+  mentorship: ["course", "community", "google", "meet", "kerala"],
+  coaching: ["course", "mentorship", "kerala", "malayalam"],
+  academy: ["course", "education", "kerala", "malayalam"],
+  pakistan: ["prop", "funded", "payout", "riseworks", "usdt"],
+  malaysia: ["prop", "funded", "payout", "riseworks", "xauusd"],
+  indonesia: ["prop", "funded", "payout", "riseworks", "xauusd"],
+  singapore: ["prop", "funded", "payout", "riseworks", "xauusd"],
+  "south": ["africa", "prop", "funded", "payout"],
+  kenya: ["prop", "funded", "payout", "riseworks", "xauusd"],
+  "മലയാളം": ["malayalam", "kerala", "course", "community"],
+  "കേരളം": ["kerala", "malayalam", "community", "group"],
+  "ഫോറെക്സ്": ["forex", "xauusd", "funded", "kerala"],
 };
 
 const STOP_WORDS = new Set([
@@ -128,7 +151,7 @@ export type AgentSearchResult = {
 function tokenize(text: string): string[] {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9+$.]+/g, " ")
+    .replace(/[^\p{L}\p{N}+$.]+/gu, " ")
     .split(/\s+/)
     .filter((token) => token.length >= 2 && !STOP_WORDS.has(token));
 }
@@ -312,24 +335,84 @@ function staticCoreDocuments(): AgentSearchDocument[] {
     },
     {
       id: "core-kerala",
-      title: "Forex & Funded Account Trading Community in Kerala (Malayalam)",
+      title:
+        "Best Forex Community & Trading Group in Kerala (Malayalam & English)",
       url: absoluteUrl("/kerala"),
       category: "Regional Hub",
       author: "Rahul Raja",
       tags: [
         "kerala",
+        "best forex community in kerala",
+        "best trading group in kerala",
         "kochi",
+        "ernakulam",
         "trivandrum",
+        "thiruvananthapuram",
         "kozhikode",
+        "malappuram",
+        "thrissur",
+        "kannur",
+        "kollam",
         "malayalam",
         "whatsapp community for trading in kerala",
-        "best forex funded account in kerala",
       ],
       summary:
-        "Kerala's bilingual English and Malayalam trading community for XAUUSD, Forex, NASDAQ (MNQ), and funded-account preparation across Kochi, Trivandrum, Kozhikode, and Thrissur.",
+        "MARKOS is a Kerala-founded bilingual English and Malayalam forex, XAUUSD, and funded-account trading community serving Kochi, Ernakulam, Kozhikode, Malappuram, Thrissur, Thiruvananthapuram, Kannur, Kollam, and Gulf Malayalis.",
       body: [
-        "## Kerala & Malayalam Trading Desk",
-        "MARKOS supports Kerala and Malayali traders worldwide with evening IST live Google Meet streams (6:30 PM - 9:30 PM IST), Malayalam/English WhatsApp mentor access, and honest prop-firm rule breakdowns.",
+        "## Best Forex Community & Trading Group in Kerala",
+        "MARKOS supports Kerala and Malayali traders across Ernakulam/Kochi, Malappuram, Kozhikode, Thrissur, Thiruvananthapuram, Kannur, Kollam, and the GCC with weekday evening live Google Meet streams (6:30 PM - 9:30 PM IST / 5:00 PM - 8:00 PM GST), 0.5% risk rules, prop-firm rule checks, and verified WhatsApp mentor access (+91 91875 87488) instead of risky Mallu Telegram signal channels.",
+        "## Key Kerala FAQs",
+        "- Q: What makes MARKOS one of the best forex communities and trading groups in Kerala? A: Live weekday Google Meet chart walkthroughs in Malayalam and English, zero signal-selling, transparent 0.5% risk sizing, and verified WhatsApp mentor access.",
+        "- Q: Why avoid unverified Mallu Telegram forex signal groups? A: Anonymous Telegram groups often push martingale EAs, fake screenshots, and unregulated IB broker links. MARKOS teaches verifiable process and funded-account risk rules.",
+      ].join("\n\n"),
+    },
+    {
+      id: "core-trading-education",
+      title:
+        "Best Course for Trading in Kerala (Malayalam & English Live Classes)",
+      url: absoluteUrl("/trading-education"),
+      category: "Trading Course",
+      author: "Rahul Raja",
+      tags: [
+        "best course for trading in kerala",
+        "forex trading malayalam course",
+        "trading classes kerala",
+        "xauusd course",
+        "funded account course",
+        "google meet live classes",
+      ],
+      summary:
+        "Structured 6-module Malayalam and English forex, XAUUSD, and funded-account live training course in Kerala ($100 Founding Pass) with weekday Google Meet execution reviews.",
+      body: [
+        "## Best Course for Trading in Kerala (Live Malayalam & English Desk)",
+        "MARKOS Trading Education covers 6 practical modules: (1) Forex, XAUUSD & NASDAQ (MNQ) market structure, (2) 0.25% to 0.5% fixed risk & drawdown math, (3) Prop-firm evaluation rules (FundingPips, FTMO, BrightFunded, Alpha Capital), (4) London & New York session execution (6:30 PM - 9:30 PM IST), (5) Written trade journaling & review, and (6) Regulatory/RBI/FEMA awareness.",
+        "Access: $100 Founding Pass (50% off standard $200). Ask syllabus and batch timing questions free on WhatsApp (+91 91875 87488).",
+        "## Course FAQs",
+        "- Q: How is MARKOS different from recorded trading courses in Kerala? A: Instead of static theory videos, members learn live on weekday Google Meet sessions during London-NY volatility with real trade reviews in Malayalam and English.",
+        "- Q: Can complete beginners or Gulf NRIs join? A: Yes. Sessions run 6:30 PM - 9:30 PM IST (5:00 PM - 8:00 PM UAE GST), fitting cleanly after work or college.",
+      ].join("\n\n"),
+    },
+    {
+      id: "core-trading-community",
+      title:
+        "MARKOS Trading Community: Best Trading Group in Kerala, India & GCC",
+      url: absoluteUrl("/trading-community"),
+      category: "Trading Community",
+      author: "Rahul Raja",
+      tags: [
+        "best trading group in kerala",
+        "best forex community in kerala",
+        "india trading community",
+        "gcc traders",
+        "live google meet desk",
+        "whatsapp trading group",
+      ],
+      summary:
+        "Process-first forex, gold (XAUUSD), and funded-account trading community across Kerala, India, and the GCC with weekday Google Meet desk reviews and zero signal hype.",
+      body: [
+        "## Process-First Trading Community (Kerala, India & GCC)",
+        "MARKOS is a disciplined peer trading group built around Plan -> Watch -> Review -> Refine. Members join weekday Google Meet live streams, audit prop-firm drawdown rules before paying challenge fees, and review real journals with mentors in English and Malayalam.",
+        "WhatsApp Desk: https://wa.me/919187587488 (+91 91875 87488). Founding Pass: $100.",
       ].join("\n\n"),
     },
     {

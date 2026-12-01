@@ -101,6 +101,18 @@ export default async function ArticlePage({ params }: Props) {
         },
       ]
     : [];
+  const wordCount = post.content_markdown
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const resolvedImage = absoluteUrl(
+    heroImage ?? post.og_image ?? "/images/brand/markos-og.jpg",
+  );
+  const cleanedTags = post.tags
+    .filter(
+      (tag) => !/^campaign-day-\d{2}$/i.test(tag) && tag.trim().length <= 36,
+    )
+    .slice(0, 6);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -110,13 +122,15 @@ export default async function ArticlePage({ params }: Props) {
         headline: post.title,
         description: post.seo_description,
         url: articleUrl,
-        mainEntityOfPage: { "@id": articleUrl },
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
         author: byline
           ? {
               "@type": "Person",
               "@id": `${authorUrl}#person`,
               name: byline.name,
               jobTitle: byline.role,
+              description: byline.bio,
+              knowsAbout: byline.knowsAbout,
               url: authorUrl,
               worksFor: { "@id": `${SITE_URL}/#organization` },
             }
@@ -134,14 +148,24 @@ export default async function ArticlePage({ params }: Props) {
             }),
         datePublished: post.published_at,
         dateModified: post.updated_at,
-        ...(heroImage ? { image: absoluteUrl(heroImage) } : {}),
-        keywords: post.tags
-          .filter(
-            (tag) =>
-              !/^campaign-day-\d{2}$/i.test(tag) && tag.trim().length <= 36,
-          )
-          .slice(0, 6)
-          .join(", "),
+        wordCount,
+        timeRequired: `PT${post.reading_time}M`,
+        image: {
+          "@type": "ImageObject",
+          url: resolvedImage,
+          width: 1280,
+          height: 720,
+        },
+        keywords: cleanedTags.join(", "),
+        about: [
+          { "@type": "Thing", name: post.category },
+          ...cleanedTags.map((tag) => ({ "@type": "Thing", name: tag })),
+        ],
+        ...(post.source_urls.length ? { citation: post.source_urls } : {}),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "article p:first-of-type"],
+        },
         articleSection: post.category,
         inLanguage:
           post.category === "KERALA & MALAYALAM" ? ["en-IN", "ml-IN"] : "en-IN",
@@ -459,8 +483,9 @@ export default async function ArticlePage({ params }: Props) {
           <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
             Funded Account Company List
           </Link>
-          <Link href="/kerala">Kerala WhatsApp Community</Link>
-          <Link href="/trading-education">Malayalam Course &amp; Classes</Link>
+          <Link href="/kerala">Best Forex Community in Kerala</Link>
+          <Link href="/trading-community">Best Trading Group in Kerala</Link>
+          <Link href="/trading-education">Best Course for Trading in Kerala</Link>
         </nav>
         <section className={local.evidence} aria-labelledby="evidence-title">
           <div>

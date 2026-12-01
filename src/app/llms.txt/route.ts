@@ -49,8 +49,8 @@ export async function GET() {
     `- [Join MARKOS ($100 Founding Pass)](${absoluteUrl("/join")}): Membership details, 30-day roadmap, regional session clock, and WhatsApp Q&A.`,
     `- [Our Story](${absoluteUrl("/story")}): Why MARKOS was built in Kerala for India and GCC traders to replace Telegram signal noise.`,
     `- [The MARKOS Method](${absoluteUrl("/method")}): Four-stage session routine (Plan, Watch, Review, Refine) anchored in 0.5% risk caps.`,
-    `- [Trading Community](${absoluteUrl("/trading-community")}): How live peer accountability and weekday Google Meet reviews work.`,
-    `- [Trading Education](${absoluteUrl("/trading-education")}): Structured XAUUSD, Forex, and NASDAQ (MNQ) education without hype.`,
+    `- [Trading Community (Best Trading Group in Kerala, India & GCC)](${absoluteUrl("/trading-community")}): Process-first forex, XAUUSD, and funded-account trading group with weekday Google Meet reviews and WhatsApp mentor desk.`,
+    `- [Trading Education (Best Course for Trading in Kerala - Malayalam & English)](${absoluteUrl("/trading-education")}): Structured 6-module XAUUSD, Forex, and prop-firm live course ($100 Founding Pass) with weekday Google Meet classes.`,
     `- [Indicators & Tools](${absoluteUrl("/indicators")}): Companion charting tools built for session discipline.`,
     `- [Team MARKOS](${absoluteUrl("/team")}): Named mentors, operators, and engineers accountable for every session and guide.`,
     `- [Frequently Asked Questions](${absoluteUrl("/faq")}): Direct answers on funded accounts, India FEMA/tax awareness, payouts, and membership.`,
@@ -69,7 +69,7 @@ export async function GET() {
       (city) =>
         `- [Funded Trading Community in ${city.name} (${city.state})](${absoluteUrl(`/india/${city.slug}`)}): ${city.traderProfile}`,
     ),
-    `- [Kerala & Malayalam Forex Trading Community](${absoluteUrl("/kerala")}): Kochi, Thiruvananthapuram, Kozhikode, Thrissur, and global Malayali traders.`,
+    `- [Best Forex Community & Trading Group in Kerala (Malayalam)](${absoluteUrl("/kerala")}): Ernakulam/Kochi, Malappuram, Kozhikode, Thrissur, Thiruvananthapuram, Kannur, Kollam, and global Malayali traders.`,
     `- [Malayali & Indian Traders in the GCC](${absoluteUrl("/gcc")}): UAE/Dubai, Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain.`,
     ...GCC_COUNTRIES.map(
       (c) =>

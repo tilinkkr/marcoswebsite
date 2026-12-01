@@ -28,6 +28,7 @@ const hubLinks = [
 ] as const;
 
 const moreLinks = [
+  ["TRADING COMMUNITY", "/trading-community"],
   ["INDICATORS", "/indicators"],
   ["OUR METHOD", "/method"],
   ["TEAM", "/team"],
