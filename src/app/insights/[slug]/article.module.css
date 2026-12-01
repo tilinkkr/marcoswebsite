@@ -331,32 +331,33 @@
 }
 
 .tocCard {
-  border: 1px solid rgb(243 241 236 / 12%);
-  border-radius: 0.85rem;
-  padding: 1rem 1.1rem;
-  background: #0b0e0d;
+  border: 1px solid rgb(243 241 236 / 10%);
+  border-radius: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  background: #0a0d0c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
 }
 .tocTitle {
   display: block;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
   color: #4ade80;
-  font: 700 0.58rem/1 var(--font-mono-family);
+  font: 600 0.56rem/1 var(--font-mono-family);
   letter-spacing: 0.14em;
 }
 .tocCard ol {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.32rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .tocCard a {
   display: block;
-  border-left: 2px solid rgb(243 241 236 / 12%);
-  padding: 0.15rem 0 0.15rem 0.65rem;
-  color: rgb(243 241 236 / 68%);
-  font-size: 0.78rem;
-  line-height: 1.4;
+  border-left: 2px solid rgb(243 241 236 / 10%);
+  padding: 0.12rem 0 0.12rem 0.6rem;
+  color: rgb(243 241 236 / 66%);
+  font-size: 0.74rem;
+  line-height: 1.38;
   text-decoration: none;
   transition: color 140ms ease, border-color 140ms ease;
 }
@@ -368,21 +369,21 @@
 
 .railQuestionList {
   display: grid;
-  gap: 0.42rem;
-  margin-bottom: 0.85rem;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
 }
 
 .railQuestionChip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  border: 1px solid rgb(243 241 236 / 12%);
-  border-radius: 0.55rem;
-  padding: 0.52rem 0.7rem;
-  color: #e9f5ed;
-  background: rgb(255 255 255 / 4%);
-  font: 500 0.77rem/1.35 var(--font-body-family);
+  gap: 0.45rem;
+  border: 1px solid rgb(243 241 236 / 10%);
+  border-radius: 0.5rem;
+  padding: 0.44rem 0.62rem;
+  color: rgb(238 246 241 / 88%);
+  background: rgb(255 255 255 / 3.5%);
+  font: 500 0.74rem/1.32 var(--font-body-family);
   text-decoration: none;
   transition:
     border-color 140ms ease,
@@ -392,51 +393,55 @@
 
 .railQuestionChip:hover,
 .railQuestionChip:focus-visible {
-  border-color: rgb(74 222 128 / 55%);
-  background: rgb(22 163 74 / 16%);
+  border-color: rgb(74 222 128 / 48%);
+  background: rgb(22 163 74 / 15%);
   color: #ffffff;
   transform: translateX(2px);
 }
 
 .railQuestionChip span:last-child {
   color: #4ade80;
+  font-size: 0.72rem;
   flex-shrink: 0;
 }
 
 .stickyRail {
   position: sticky;
-  top: 5.5rem;
+  top: 5.25rem;
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .railCardWa,
 .railCardPartner {
-  border-radius: 0.85rem;
-  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
 .railCardWa {
-  border: 1px solid rgb(34 197 94 / 36%);
+  border: 1px solid rgb(34 197 94 / 24%);
   background:
-    radial-gradient(110% 100% at 100% 0%, rgb(22 163 74 / 16%), transparent 60%),
-    #0b100d;
+    radial-gradient(120% 90% at 100% 0%, rgb(22 163 74 / 14%), transparent 60%),
+    #0a0f0c;
 }
 
 .railCardPartner {
-  border: 1px solid rgb(239 68 68 / 32%);
+  border: 1px solid rgb(239 68 68 / 22%);
   background:
-    radial-gradient(110% 100% at 100% 0%, rgb(200 35 51 / 16%), transparent 60%),
-    #100b0c;
+    radial-gradient(120% 90% at 100% 0%, rgb(200 35 51 / 14%), transparent 60%),
+    #0f0a0b;
 }
 
 .railBadge,
 .railBadgeRed {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  font: 700 0.56rem/1 var(--font-mono-family);
-  letter-spacing: 0.13em;
+  gap: 0.38rem;
+  font: 600 0.56rem/1 var(--font-mono-family);
+  letter-spacing: 0.12em;
 }
 .railBadge {
   color: #4ade80;
@@ -445,159 +450,164 @@
   color: #f87171;
 }
 .railDot {
-  width: 0.42rem;
-  height: 0.42rem;
+  width: 0.38rem;
+  height: 0.38rem;
   border-radius: 999px;
   background: #22c55e;
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 20%);
 }
 
 .railCardWa h2,
 .railCardPartner h3 {
-  margin: 0.65rem 0 0.45rem;
+  margin: 0.48rem 0 0.3rem;
   color: #f8f6f2;
   font-family: var(--font-display-family);
-  font-size: 1.18rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
+  line-height: 1.26;
+  letter-spacing: -0.014em;
 }
 
 .railCardWa p,
 .railCardPartner p {
-  margin: 0 0 0.95rem;
-  color: rgb(243 241 236 / 74%);
-  font-size: 0.84rem;
-  line-height: 1.52;
+  margin: 0 0 0.75rem;
+  color: rgb(243 241 236 / 68%);
+  font-size: 0.8rem;
+  line-height: 1.48;
 }
 
 .railGlassWa {
   display: inline-flex;
   width: 100%;
-  min-height: 2.8rem;
+  min-height: 2.45rem;
+  margin-top: auto;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  border: 1px solid rgb(74 222 128 / 50%);
-  border-radius: 0.6rem;
-  padding: 0 0.9rem;
+  gap: 0.45rem;
+  border: 1px solid rgb(74 222 128 / 48%);
+  border-radius: 0.55rem;
+  padding: 0 0.85rem;
   color: #f0fff5;
-  background: linear-gradient(135deg, rgb(34 197 94 / 26%), rgb(15 76 39 / 75%));
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
-  font: 700 0.8rem/1 var(--font-body-family);
+  background: linear-gradient(135deg, rgb(22 163 74 / 36%), rgb(12 58 30 / 85%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%);
+  font: 600 0.78rem/1 var(--font-body-family);
   text-decoration: none;
   transition:
-    background 170ms ease,
-    border-color 170ms ease,
-    box-shadow 170ms ease,
-    transform 170ms ease;
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 .railGlassWa:hover,
 .railGlassWa:focus-visible {
   border-color: #4ade80;
   color: #ffffff;
   background: linear-gradient(135deg, #16a34a, #15803d);
-  box-shadow: 0 0.7rem 1.8rem rgb(22 163 74 / 42%);
-  transform: translateY(-2px);
+  box-shadow: 0 0.55rem 1.4rem rgb(22 163 74 / 38%);
+  transform: translateY(-1px);
 }
 
 .railRedBtn {
   display: inline-flex;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.45rem;
+  margin-top: auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(243 241 236 / 28%);
-  border-radius: 0.6rem;
-  padding: 0 0.9rem;
+  border: 1px solid rgb(243 241 236 / 20%);
+  border-radius: 0.55rem;
+  padding: 0 0.85rem;
   color: #f8f6f2;
-  background: rgb(255 255 255 / 6%);
-  font: 700 0.68rem/1 var(--font-mono-family);
-  letter-spacing: 0.08em;
+  background: rgb(255 255 255 / 5%);
+  font: 600 0.66rem/1 var(--font-mono-family);
+  letter-spacing: 0.09em;
   text-decoration: none;
   transition:
-    background 170ms ease,
-    border-color 170ms ease,
-    box-shadow 170ms ease,
-    transform 170ms ease;
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 .railRedBtn:hover,
 .railRedBtn:focus-visible {
   border-color: #ef4444;
   color: #ffffff;
   background: linear-gradient(135deg, #c82333, #8f1622);
-  box-shadow: 0 0.7rem 1.8rem rgb(200 35 51 / 38%);
-  transform: translateY(-2px);
+  box-shadow: 0 0.55rem 1.4rem rgb(200 35 51 / 34%);
+  transform: translateY(-1px);
 }
 
 .railCardPartner small {
   display: block;
-  margin-top: 0.6rem;
-  color: rgb(243 241 236 / 46%);
-  font: 500 0.58rem/1.45 var(--font-mono-family);
+  margin-top: 0.45rem;
+  color: rgb(243 241 236 / 44%);
+  font: 500 0.58rem/1.4 var(--font-mono-family);
 }
 
 .trustPanel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 78rem;
-  margin: 0 auto 2rem;
-  border: 1px solid rgb(243 241 236 / 12%);
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgb(243 241 236 / 10%);
   border-radius: 0.75rem;
   overflow: hidden;
-  background: #0b0e0d;
+  background: #0a0d0c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
 }
 .trustPanel > div {
-  padding: 1.15rem 1.25rem;
+  padding: 0.9rem 1rem;
 }
 .trustPanel > div + div {
-  border-left: 1px solid rgb(243 241 236 / 12%);
+  border-left: 1px solid rgb(243 241 236 / 10%);
 }
 .trustPanel span {
   color: #ef4444;
-  font: 700 0.58rem var(--font-mono-family);
-  letter-spacing: 0.14em;
+  font: 600 0.56rem var(--font-mono-family);
+  letter-spacing: 0.13em;
 }
 .trustPanel p {
-  margin: 0.5rem 0 0;
-  color: rgb(243 241 236 / 68%);
-  font-size: 0.8rem;
-  line-height: 1.55;
+  margin: 0.4rem 0 0;
+  color: rgb(243 241 236 / 66%);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .whatsappBanner {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) auto;
-  gap: 1.25rem 2rem;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 1rem 1.75rem;
   align-items: center;
   max-width: 78rem;
-  margin: 0 auto 1.75rem;
-  border: 1px solid rgb(34 197 94 / 36%);
-  border-radius: 0.85rem;
-  padding: clamp(1.3rem, 2.5vw, 2rem);
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgb(34 197 94 / 24%);
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
   background:
-    radial-gradient(100% 120% at 100% 0%, rgb(22 163 74 / 15%), transparent 56%),
-    radial-gradient(90% 100% at 0% 100%, rgb(200 35 51 / 12%), transparent 56%),
-    #0b0f0d;
+    radial-gradient(100% 120% at 100% 0%, rgb(22 163 74 / 13%), transparent 56%),
+    radial-gradient(90% 100% at 0% 100%, rgb(200 35 51 / 10%), transparent 56%),
+    #0a0e0c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 .whatsappEyebrow {
   margin: 0;
   color: #4ade80;
-  font: 700 0.62rem/1.2 var(--font-mono-family);
-  letter-spacing: 0.14em;
+  font: 600 0.58rem/1.2 var(--font-mono-family);
+  letter-spacing: 0.13em;
 }
 .whatsappBanner h2 {
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
   font-family: var(--font-display-family);
-  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  line-height: 1.22;
 }
 .whatsappBanner p:last-child {
-  margin: 0.55rem 0 0;
-  color: rgb(243 241 236 / 74%);
-  font-size: 0.9rem;
-  line-height: 1.56;
+  margin: 0.4rem 0 0;
+  color: rgb(243 241 236 / 68%);
+  font-size: 0.84rem;
+  line-height: 1.52;
 }
 .whatsappActions {
   display: grid;

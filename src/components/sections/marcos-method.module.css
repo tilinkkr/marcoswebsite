@@ -96,9 +96,9 @@
 .principle {
   position: relative;
   display: flex;
-  min-height: 23rem;
+  min-height: 16.5rem;
   flex-direction: column;
-  padding: clamp(1.35rem, 2vw, 2rem);
+  padding: clamp(1.05rem, 1.6vw, 1.4rem);
   overflow: hidden;
   background: linear-gradient(155deg, rgb(49 12 18 / 96%), rgb(19 8 10 / 98%));
   transition:

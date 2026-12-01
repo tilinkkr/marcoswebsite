@@ -310,15 +310,12 @@ export default async function ArticlePage({ params }: Props) {
             <div className={local.railCardWa}>
               <span className={local.railBadge}>
                 <span className={local.railDot} aria-hidden />
-                {railContext.eyebrow}
+                LIVE DESK · EN / ML
               </span>
-              <h2>Ask a mentor without leaving your rhythm</h2>
-              <p>
-                Tap any question below to open WhatsApp directly with our desk
-                in English or Malayalam.
-              </p>
+              <h2>Ask a mentor free</h2>
+              <p>Quick rule check or daily Google Meet access on WhatsApp.</p>
               <div className={local.railQuestionList}>
-                {railContext.questions.slice(0, 3).map((item, idx) => (
+                {railContext.questions.slice(0, 2).map((item, idx) => (
                   <WhatsAppLink
                     key={item.label}
                     className={local.railQuestionChip}
@@ -340,21 +337,20 @@ export default async function ArticlePage({ params }: Props) {
                 target="_blank"
                 rel="noreferrer"
               >
-                <WhatsAppIcon size={17} />
-                <span>Chat Free on WhatsApp</span>
+                <WhatsAppIcon size={16} />
+                <span>Chat on WhatsApp</span>
               </WhatsAppLink>
             </div>
 
             {FEATURED_PARTNER ? (
               <div className={local.railCardPartner}>
                 <span className={local.railBadgeRed}>
-                  VERIFIED PARTNER LINK
+                  VERIFIED PARTNER
                 </span>
-                <h3>Start your funded account cleanly</h3>
+                <h3>Start via {FEATURED_PARTNER.name}</h3>
                 <p>
-                  Open your {FEATURED_PARTNER.name} challenge via our verified
-                  partner link, then send your drawdown rules to our desk before
-                  trade #1.
+                  Open your challenge cleanly, then verify drawdown rules with
+                  our desk.
                 </p>
                 <a
                   className={local.railRedBtn}
@@ -362,11 +358,10 @@ export default async function ArticlePage({ params }: Props) {
                   target="_blank"
                   rel="sponsored noopener noreferrer"
                 >
-                  START VIA {FEATURED_PARTNER.name.toUpperCase()} ↗
+                  OPEN {FEATURED_PARTNER.name.toUpperCase()} ↗
                 </a>
                 <small>
-                  Disclosed affiliate link: MARKOS may earn a commission at zero
-                  extra cost to you.
+                  Disclosed affiliate link · zero extra cost to you.
                 </small>
               </div>
             ) : null}

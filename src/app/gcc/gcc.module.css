@@ -64,29 +64,37 @@
 .countryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
 }
 .countryCard {
   display: grid;
-  gap: 0.4rem;
-  border: 1px solid rgb(221 182 148 / 16%);
-  padding: 1.25rem;
+  gap: 0.3rem;
+  border: 1px solid rgb(241 238 231 / 12%);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #0a0d0c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
   color: inherit;
   text-decoration: none;
-  transition: border-color 160ms ease;
+  transition: border-color 150ms ease, transform 150ms ease;
 }
 .countryCard:hover,
 .countryCard:focus-visible {
-  border-color: rgb(37 211 102 / 60%);
+  border-color: rgb(37 211 102 / 50%);
+  transform: translateY(-2px);
 }
 .countryCard strong {
   font-family: var(--font-display-family);
-  font-size: 1.3rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.25;
 }
 .countryCard span {
-  color: rgb(240 231 221 / 60%);
-  font-size: 0.9rem;
+  color: rgb(240 231 221 / 64%);
+  font-size: 0.8rem;
+  line-height: 1.45;
 }
 
 .ctaBand {
