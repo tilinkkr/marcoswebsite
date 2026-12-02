@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Send, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, MessageSquare, Send, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -239,6 +239,7 @@ export function WhatsAppConcierge() {
           aria-labelledby="markos-wa-pop-title"
           data-lenis-prevent
         >
+          <span className={styles.sheetHandle} aria-hidden />
           <div className={styles.popHeader}>
             <span className={styles.eyebrow}>
               <span className={styles.liveDotPulse} aria-hidden />
@@ -258,8 +259,7 @@ export function WhatsAppConcierge() {
             {popHeadline}
           </h2>
           <p className={styles.popSub}>
-            Ask our Kerala &amp; GCC trading mentors free in English or
-            Malayalam before paying any challenge fee.
+            Free rule check or live desk timing in English or Malayalam.
           </p>
 
           <div className={styles.popChips}>
@@ -297,8 +297,8 @@ export function WhatsAppConcierge() {
               className={styles.popMoreBtn}
               onClick={() => setMode("drawer")}
             >
-              <Sparkles size={13} aria-hidden />
-              <span>Type your own doubt</span>
+              <MessageSquare size={13} aria-hidden />
+              <span>Type your own question</span>
             </button>
           </div>
         </section>
@@ -312,6 +312,7 @@ export function WhatsAppConcierge() {
           aria-labelledby="markos-concierge-title"
           data-lenis-prevent
         >
+          <span className={styles.sheetHandle} aria-hidden />
           <header className={styles.drawerHeader}>
             <div className={styles.drawerTitleGroup}>
               <span className={styles.eyebrow}>

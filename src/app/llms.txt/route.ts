@@ -70,7 +70,7 @@ export async function GET() {
         `- [Funded Trading Community in ${city.name} (${city.state})](${absoluteUrl(`/india/${city.slug}`)}): ${city.traderProfile}`,
     ),
     `- [Best Forex Community & Trading Group in Kerala (Malayalam)](${absoluteUrl("/kerala")}): Ernakulam/Kochi, Malappuram, Kozhikode, Thrissur, Thiruvananthapuram, Kannur, Kollam, and global Malayali traders.`,
-    `- [Malayali & Indian Traders in the GCC](${absoluteUrl("/gcc")}): UAE/Dubai, Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain.`,
+    `- [Funded Trading Mentorship in Dubai, UAE, Saudi, Qatar, Kuwait, Oman & Bahrain (Malayali & Expat GCC Hub)](${absoluteUrl("/gcc")}): After-work futures (MNQ/MES/MGC), XAUUSD, Order Flow, Volume Profile & Malayalam/Arabic glosses.`,
     ...GCC_COUNTRIES.map(
       (c) =>
         `- [Forex & Funded Accounts in ${c.name}](${absoluteUrl(`/gcc/${c.slug}`)}): Prime XAUUSD hours (${c.goldPrime}), cities (${c.cities.slice(0, 3).join(", ")}).`,

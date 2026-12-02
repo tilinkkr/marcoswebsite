@@ -13,9 +13,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "./gcc.module.css";
 
-const title = "Malayali Forex & Funded Account Community in GCC";
+const title = "Funded Trading Mentorship Dubai & GCC (Malayali & Expats)";
 const description =
-  "Kerala-rooted forex, XAUUSD & funded-account trading community for Malayalis in Dubai/UAE, Saudi, Qatar, Kuwait, Oman & Bahrain. Live evening desk.";
+  "After-work funded trading mentorship, futures (MNQ/Gold) & order flow classes for Malayalis & Indian expats in Dubai/UAE, Saudi, Qatar, Kuwait, Oman & Bahrain.";
 
 export const metadata: Metadata = {
   title,
@@ -25,22 +25,36 @@ export const metadata: Metadata = {
     title: `${title} | MARKOS`,
     description,
     url: "/gcc",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS GCC Trading Community" }],
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS GCC Funded Trading Mentorship & Malayali Community" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | MARKOS`,
+    description,
+    images: ["/images/brand/markos-og.jpg"],
   },
 };
 
 const faqs = [
   {
-    q: "Is there a Malayali forex trading community in the Gulf?",
-    a: "Yes. MARKOS is a Kerala-based forex, gold and funded-account trading community with Malayali members across the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain. Questions can be asked in Malayalam or English on WhatsApp.",
+    q: "Is there a Malayali forex and futures trading community in the Gulf?",
+    a: "Yes. MARKOS is a Kerala-rooted forex, gold (XAUUSD), and US micro futures (MNQ/MES/MGC) trading community with Malayali and Indian expat members across Dubai, Abu Dhabi, Riyadh, Doha, Kuwait, Muscat, and Bahrain. Questions can be asked in Malayalam or English on WhatsApp (+91 91875 87488).",
   },
   {
-    q: "Can I get a funded account while working in the GCC?",
-    a: "Many prop firms accept GCC residents, but eligibility, payout methods and rules differ by firm and country. Check the firm's country list and rules before paying, or ask MARKOS on WhatsApp which options fit your country.",
+    q: "Can I join after-work funded trading classes in Dubai, Riyadh, Doha, Kuwait, Oman, or Bahrain?",
+    a: "Yes. MARKOS evening live sessions align with the London-to-New-York overlap (17:00 to 20:00 GST in UAE/Oman and 16:00 to 19:00 AST in Saudi Arabia, Qatar, Kuwait, and Bahrain), letting working professionals study Order Flow, Volume Profile, and 0.5% risk sizing cleanly after office hours.",
   },
   {
-    q: "When can I trade gold after work in the GCC?",
-    a: "The London–New York overlap: usually the most active window for XAUUSD: falls around 16:00–19:00 in Saudi Arabia, Qatar, Kuwait and Bahrain, and 17:00–20:00 in the UAE and Oman in winter.",
+    q: "Can I get a funded futures or forex account while working in the GCC?",
+    a: "Many forex and CME futures prop firms accept GCC residents, though eligibility, trailing vs static drawdown rules, and payout rails differ by country. Always check the firm's live country list before paying, or message MARKOS on WhatsApp for a free rule comparison.",
+  },
+  {
+    q: "Does MARKOS teach Order Flow, Volume Profile, and Footprint charts for UAE and GCC traders?",
+    a: "Yes. Beyond basic price action, MARKOS covers institutional Order Flow basics, Volume Profile value areas (POC, VAH, VAL), absorption, 15-minute Opening Range Breakouts (ORB), and micro futures (MNQ/MES/MGC) risk math tailored to prop-firm drawdown limits.",
+  },
+  {
+    q: "When can I trade gold and US futures after work in the GCC?",
+    a: "Peak XAUUSD gold and NASDAQ (MNQ) liquidity falls around 16:00 to 19:00 AST in Saudi Arabia, Qatar, Kuwait, and Bahrain, and 17:00 to 20:00 GST in Dubai, Abu Dhabi, and Muscat during winter (one hour earlier in northern summer).",
   },
 ];
 
@@ -153,12 +167,24 @@ export default function GccHubPage() {
           </div>
 
           <div className={local.malayalam} lang="ml">
-            <span className={styles.label}>മലയാളത്തിൽ</span>
+            <span className={styles.label}>മലയാളത്തിൽ (പ്രവാസി & ഗൾഫ്)</span>
             <p>
-              ഗൾഫിൽ ജോലി ചെയ്യുന്ന മലയാളികൾക്കായി കേരളം ആസ്ഥാനമായുള്ള ഫോറെക്സ്,
-              ഗോൾഡ്, ഫണ്ടഡ് അക്കൗണ്ട് ട്രേഡിംഗ് കമ്മ്യൂണിറ്റിയാണ് MARKOS. ജോലി
-              കഴിഞ്ഞ് വൈകുന്നേരം ലൈവ് സെഷനുകളിൽ പങ്കെടുക്കാം. ഒരു WhatsApp
-              മെസേജ് അയച്ചാൽ മതി.
+              ഗൾഫിൽ നിന്ന് ട്രേഡിംഗ് എങ്ങനെ തുടങ്ങാം എന്ന് അന്വേഷിക്കുന്ന
+              മലയാളികൾക്കായി MARKOS ഒരുക്കുന്ന ഫ്യൂച്ചേഴ്സ് ട്രേഡിംഗ് മലയാളം,
+              ഫോറെക്സ്, ഗോൾഡ്, ഫണ്ടഡ് അക്കൗണ്ട് കമ്മ്യൂണിറ്റി. ദുബായ്, അബുദാബി,
+              റിയാദ്, ദോഹ, കുവൈറ്റ്, മസ്കറ്റ്, ബഹ്റൈൻ എന്നിവിടങ്ങളിലെ പ്രവാസികൾക്ക്
+              ജോലി കഴിഞ്ഞ് വൈകുന്നേരം ഓർഡർ ഫ്ലോ, വോളിയം പ്രൊഫൈൽ ലൈവ് സെഷനുകളിൽ
+              പങ്കെടുക്കാം.
+            </p>
+          </div>
+
+          <div className={local.malayalam} lang="ar" dir="rtl">
+            <span className={styles.label}>بالعربية (الإمارات والخليج)</span>
+            <p>
+              إرشاد حساب تداول ممول في الإمارات والسعودية وقطر والكويت وعُمان
+              والبحرين. تعلم تداول العقود الآجلة (MNQ وMES والذهب) مع دورة تدفق
+              الأوامر ودورة الفوليوم بروفايل خلال جلسة نيويورك المسائية بتوقيت دبي
+              والرياض.
             </p>
           </div>
         </section>
