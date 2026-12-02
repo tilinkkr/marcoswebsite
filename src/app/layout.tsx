@@ -155,6 +155,10 @@ const siteJsonLd = {
         { "@type": "Country", name: "Kenya" },
       ],
       knowsLanguage: ["en", "ml", "hi"],
+      sameAs: [
+        "https://youtube.com/@topctraderr",
+        "https://www.instagram.com/topctrader",
+      ],
       knowsAbout: [
         "Best forex community in Kerala",
         "Best trading group in Kerala",

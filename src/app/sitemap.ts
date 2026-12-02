@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/team",
     "/story",
     "/method",
+    "/social",
     "/insights",
     "/editorial-standards",
     "/trading-community",
@@ -51,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? 0.9
           : route === "/kerala" ||
               route === "/gcc" ||
+              route === "/social" ||
               route === "/get-funded" ||
               route === "/trading-education" ||
               route === "/trading-community" ||

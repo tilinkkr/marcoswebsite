@@ -24,6 +24,7 @@ const groups = [
     links: [
       ["OUR STORY", "/story"],
       ["OUR METHOD", "/method"],
+      ["SOCIAL & VIDEOS", "/social"],
       ["INSIGHTS", "/insights"],
       ["TRADING EDUCATION", "/trading-education"],
       ["TRADING COMMUNITY", "/trading-community"],

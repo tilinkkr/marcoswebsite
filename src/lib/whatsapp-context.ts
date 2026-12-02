@@ -21,6 +21,33 @@ export function getConciergeContext(
       ? ` (Page: "${pageHeading.slice(0, 72)}")`
       : "";
 
+  if (path.startsWith("/social")) {
+    return {
+      eyebrow: "LIVE VIDEOS & SETUP DESK",
+      whisper: "Questions on Tradovate, TradingView or our live stream?",
+      placeholder: "Ask about MNQ live sessions or platform setup...",
+      defaultMessage: `Hi MARKOS, I watched your videos on the Social page and want to ask about your live desk and setup tutorials.${readingNote}`,
+      questions: [
+        {
+          label: "Send today's live NY session timing",
+          message: `Hi MARKOS, what time is today's live New York session MNQ / Gold trading stream?`,
+        },
+        {
+          label: "Help connecting Tradovate to TradingView",
+          message: `Hi MARKOS, I watched your Malayalam Tradovate & TradingView videos and have a quick setup question.`,
+        },
+        {
+          label: "How to join the private Google Meet desk",
+          message: `Hi MARKOS, how can I join your private weekday Google Meet trading desk?`,
+        },
+        {
+          label: "Ask in Malayalam / English",
+          message: `Hi MARKOS, I'd like to talk to a mentor in Malayalam or English about starting funded futures/forex trading.`,
+        },
+      ],
+    };
+  }
+
   if (
     path.includes("claude") ||
     path.includes("ai-") ||
