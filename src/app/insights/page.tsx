@@ -7,11 +7,13 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
-import { blogHeroImage, getBlogs } from "@/lib/blogs";
+import { blogHeroImage, getBlogSummaries } from "@/lib/blogs";
 import { isConsolidatedBlogSlug } from "@/lib/blog-sitemap";
 import { absoluteUrl, safeJsonLd } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./insights.module.css";
+
+export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Trading Guides: Prop-Firm Rules, Forex & Risk",
   description:
@@ -123,19 +125,19 @@ const TOP_RANKED_SLUGS = new Set([
 ]);
 
 export default async function InsightsPage() {
-  const allPosts = await getBlogs();
-  // Exclude canonically consolidated secondary drafts from the primary index grid & ItemList
-  // so internal PageRank focuses cleanly on one canonical winner per topic.
-  const posts = allPosts
-    .filter((post) => !isConsolidatedBlogSlug(post.slug))
-    .sort((a, b) => {
-      const aTop = TOP_RANKED_SLUGS.has(a.slug) ? 1 : 0;
-      const bTop = TOP_RANKED_SLUGS.has(b.slug) ? 1 : 0;
-      if (aTop !== bTop) return bTop - aTop;
-      const timeA = Date.parse(a.published_at ?? a.updated_at) || 0;
-      const timeB = Date.parse(b.published_at ?? b.updated_at) || 0;
-      return timeB - timeA;
-    });
+  const allPosts = await getBlogSummaries();
+  // Single O(N) partition: pinned GSC winners first, then remaining chronological posts.
+  const topPosts: typeof allPosts = [];
+  const otherPosts: typeof allPosts = [];
+  for (const post of allPosts) {
+    if (isConsolidatedBlogSlug(post.slug)) continue;
+    if (TOP_RANKED_SLUGS.has(post.slug)) {
+      topPosts.push(post);
+    } else {
+      otherPosts.push(post);
+    }
+  }
+  const posts = [...topPosts, ...otherPosts];
   const featured =
     posts.find((x) => x.slug === "how-to-use-claude-ai-for-xauusd-trading") ??
     posts.find((x) => x.featured) ??
@@ -304,6 +306,8 @@ export default async function InsightsPage() {
                           alt={post.title}
                           width={960}
                           height={540}
+                          loading="lazy"
+                          decoding="async"
                           sizes="(max-width: 767px) 100vw, 33vw"
                         />
                       </div>

@@ -28,7 +28,6 @@ export function MobileThumbNav() {
     >
       <Link
         href="/"
-        prefetch={false}
         className={styles.item}
         data-active={pathname === "/" || undefined}
       >
@@ -37,7 +36,6 @@ export function MobileThumbNav() {
       </Link>
       <Link
         href="/insights"
-        prefetch={false}
         className={styles.item}
         data-active={pathname.startsWith("/insights") || undefined}
       >
@@ -46,7 +44,6 @@ export function MobileThumbNav() {
       </Link>
       <Link
         href="/funded-account-guide"
-        prefetch={false}
         className={styles.item}
         data-active={
           pathname.startsWith("/funded-account-guide") ||

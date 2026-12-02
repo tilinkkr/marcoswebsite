@@ -17,7 +17,7 @@ import {
   bylineSlugForPost,
   getAuthor,
 } from "@/lib/authors";
-import { blogHeroImage, getBlog, getBlogs } from "@/lib/blogs";
+import { blogHeroImage, getBlog, getBlogSummaries } from "@/lib/blogs";
 import {
   BLOG_CANONICAL_CONSOLIDATIONS,
   blogCanonicalUrl,
@@ -29,10 +29,10 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./article.module.css";
 
 // Cache rendered article HTML at the edge (ISR) instead of uncached SSR.
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const posts = await getBlogs();
+  const posts = await getBlogSummaries();
   return posts.map((post) => ({ slug: post.slug }));
 }
 

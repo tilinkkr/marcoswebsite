@@ -2,12 +2,12 @@ import type { MetadataRoute } from "next";
 import { ABROAD_COUNTRIES, GCC_COUNTRIES } from "@/config/gcc";
 import { INDIA_CITIES } from "@/config/india-cities";
 import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
-import { getBlogs } from "@/lib/blogs";
+import { getBlogSummaries } from "@/lib/blogs";
 import { blogSitemapEntries } from "@/lib/blog-sitemap";
 import { absoluteUrl } from "@/lib/site";
 
 // Rebuild periodically so newly published articles enter the sitemap without a redeploy.
-export const revalidate = 60;
+export const revalidate = 300;
 
 const LAST_CORE_UPDATE = new Date("2026-12-01T01:00:00.000Z");
 
@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             : 0.75,
   }));
 
-  const posts = blogSitemapEntries(await getBlogs());
+  const posts = blogSitemapEntries(await getBlogSummaries());
   const authors = MARCOS_AUTHORS.map((author) => ({
     url: absoluteUrl(authorPath(author.slug)),
     lastModified: LAST_CORE_UPDATE,

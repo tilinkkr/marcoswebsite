@@ -107,7 +107,6 @@ export function SiteHeader() {
             <Link
               key={label}
               href={href}
-              prefetch={false}
               data-active={active || undefined}
               onClick={() => setOpen(false)}
             >

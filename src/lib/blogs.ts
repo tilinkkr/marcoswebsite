@@ -47,6 +47,61 @@ export type BlogPost = {
   editorial_verified: boolean;
 };
 
+export type BlogSummary = Pick<
+  BlogPost,
+  | "id"
+  | "slug"
+  | "title"
+  | "excerpt"
+  | "hero_image"
+  | "author_name"
+  | "author_slug"
+  | "publication_mode"
+  | "status"
+  | "published_at"
+  | "updated_at"
+  | "canonical_url"
+  | "featured"
+  | "category"
+  | "reading_time"
+>;
+
+const BLOG_SUMMARY_COLUMNS = [
+  "id",
+  "slug",
+  "title",
+  "excerpt",
+  "hero_image",
+  "author_name",
+  "author_slug",
+  "publication_mode",
+  "status",
+  "published_at",
+  "updated_at",
+  "canonical_url",
+  "featured",
+  "category",
+  "reading_time",
+].join(",");
+
+// Pre-indexed O(1) lookup structures built once at module load.
+const REDIRECTED_SLUGS = new Set(Object.keys(BLOG_POST_REDIRECTS));
+const CURATED_BY_SLUG = new Map<string, BlogPost>(
+  CURATED_BLOG_POSTS.map((post) => [post.slug, post]),
+);
+
+function sortByPublishedDesc<
+  T extends Pick<BlogPost, "published_at" | "updated_at">,
+>(items: T[]): T[] {
+  // Single O(N) pass to precompute numeric timestamps before sorting.
+  const stamped = items.map((item) => ({
+    item,
+    ts: Date.parse(item.published_at ?? item.updated_at) || 0,
+  }));
+  stamped.sort((a, b) => b.ts - a.ts);
+  return stamped.map((entry) => entry.item);
+}
+
 // Articles show an image only when they have their own. There is no shared
 // fallback: a reused stock image across unrelated articles reads as a
 // placeholder to readers and adds nothing for search.
@@ -55,6 +110,25 @@ export function blogHeroImage(
 ): string | null {
   return post.hero_image?.trim() || null;
 }
+
+const getPublishedBlogSummaries = unstable_cache(
+  async (): Promise<BlogSummary[]> => {
+    const client = createSupabasePublicClient();
+    if (!client) return [];
+    const { data, error } = await client
+      .from("blog_posts")
+      .select(BLOG_SUMMARY_COLUMNS)
+      .eq("status", "published")
+      .or(
+        "editorial_verified.eq.true,and(publication_mode.eq.automated,automated_reviewed_at.not.is.null)",
+      )
+      .order("published_at", { ascending: false });
+    if (error || !data?.length) return [];
+    return data as unknown as BlogSummary[];
+  },
+  ["published-blog-summaries"],
+  { revalidate: 300, tags: ["blogs"] },
+);
 
 const getPublishedBlogs = unstable_cache(
   async (): Promise<BlogPost[]> => {
@@ -72,28 +146,43 @@ const getPublishedBlogs = unstable_cache(
     return data as BlogPost[];
   },
   ["published-blogs"],
-  { revalidate: 60, tags: ["blogs"] },
+  { revalidate: 300, tags: ["blogs"] },
 );
 
-export async function getBlogs(): Promise<BlogPost[]> {
-  const redirectedSlugs = new Set(Object.keys(BLOG_POST_REDIRECTS));
-  const dbPosts = await getPublishedBlogs();
-  const bySlug = new Map<string, BlogPost>();
+/**
+ * Lightweight O(N) summary loader for /insights, /sitemap.xml, and
+ * generateStaticParams: avoids fetching megabytes of content_markdown.
+ */
+export async function getBlogSummaries(): Promise<BlogSummary[]> {
+  const dbPosts = await getPublishedBlogSummaries();
+  const bySlug = new Map<string, BlogSummary>();
 
   for (const post of dbPosts) {
-    if (!redirectedSlugs.has(post.slug)) bySlug.set(post.slug, post);
+    if (!REDIRECTED_SLUGS.has(post.slug)) bySlug.set(post.slug, post);
   }
   for (const post of CURATED_BLOG_POSTS) {
-    if (!redirectedSlugs.has(post.slug) && !bySlug.has(post.slug)) {
+    if (!REDIRECTED_SLUGS.has(post.slug) && !bySlug.has(post.slug)) {
       bySlug.set(post.slug, post);
     }
   }
 
-  return [...bySlug.values()].sort((a, b) => {
-    const timeA = Date.parse(a.published_at ?? a.updated_at) || 0;
-    const timeB = Date.parse(b.published_at ?? b.updated_at) || 0;
-    return timeB - timeA;
-  });
+  return sortByPublishedDesc([...bySlug.values()]);
+}
+
+export async function getBlogs(): Promise<BlogPost[]> {
+  const dbPosts = await getPublishedBlogs();
+  const bySlug = new Map<string, BlogPost>();
+
+  for (const post of dbPosts) {
+    if (!REDIRECTED_SLUGS.has(post.slug)) bySlug.set(post.slug, post);
+  }
+  for (const post of CURATED_BLOG_POSTS) {
+    if (!REDIRECTED_SLUGS.has(post.slug) && !bySlug.has(post.slug)) {
+      bySlug.set(post.slug, post);
+    }
+  }
+
+  return sortByPublishedDesc([...bySlug.values()]);
 }
 
 export async function getBlog(requested: string): Promise<BlogPost | null> {
@@ -114,9 +203,9 @@ export async function getBlog(requested: string): Promise<BlogPost | null> {
       return data as BlogPost;
     },
     ["published-blog", requested],
-    { revalidate: 60, tags: ["blogs", `blog:${requested}`] },
+    { revalidate: 300, tags: ["blogs", `blog:${requested}`] },
   )();
 
   if (dbPost) return dbPost;
-  return CURATED_BLOG_POSTS.find((post) => post.slug === requested) ?? null;
+  return CURATED_BY_SLUG.get(requested) ?? null;
 }

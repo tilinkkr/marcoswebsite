@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 import { useAnimationPreferences } from "@/hooks/use-animation-preferences";
@@ -18,7 +19,13 @@ export function LenisProvider({
   disableOnMobile = true,
   disableOnLowPower = true,
 }: LenisProviderProps) {
+  const pathname = usePathname() ?? "/";
   const { isLowPower, isMobile, reducedMotion } = useAnimationPreferences();
+
+  // Only run Lenis + GSAP ticker on the animated homepage ("/").
+  // Interior pages use native GPU browser scrolling so navigation never stalls
+  // on stale ScrollTrigger pins or unnecessary 60fps ticker work.
+  const isAnimatedHome = pathname === "/";
 
   useEffect(() => {
     const mobileViewport = window.matchMedia("(max-width: 767px)").matches;
@@ -43,6 +50,7 @@ export function LenisProvider({
 
     if (
       !enabled ||
+      !isAnimatedHome ||
       reducedMotion ||
       prefersReducedMotion ||
       (disableOnMobile && (isMobile || mobileViewport)) ||
@@ -129,6 +137,7 @@ export function LenisProvider({
     disableOnLowPower,
     disableOnMobile,
     enabled,
+    isAnimatedHome,
     isLowPower,
     isMobile,
     reducedMotion,
