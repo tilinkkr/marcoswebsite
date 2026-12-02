@@ -3,7 +3,11 @@ import { describe, expect, it } from "vitest";
 import { CURATED_BLOG_POSTS } from "@/content/curated-blogs";
 import { extractFaqs } from "@/lib/faq";
 
-import { blogCanonicalUrl, blogSitemapEntries } from "./blog-sitemap";
+import {
+  BLOG_CANONICAL_CONSOLIDATIONS,
+  blogCanonicalUrl,
+  blogSitemapEntries,
+} from "./blog-sitemap";
 
 describe("blog sitemap URLs", () => {
   it("includes every eligible published article once", () => {
@@ -61,6 +65,31 @@ describe("blog sitemap URLs", () => {
         canonical_url: "https://example.com/insights/article",
       }),
     ).toBe("https://markos.in/insights/article");
+  });
+
+  it("consolidates overlapping curated slugs onto their canonical GSC winner URLs", () => {
+    const sampleSlug = "fundingpips-rules-explained-challenge-rewards-pdf-checklist";
+    const expectedTarget = BLOG_CANONICAL_CONSOLIDATIONS[sampleSlug];
+    expect(expectedTarget).toBe("fundingpips-payout-rules-reward-process-2026");
+
+    const entries = blogSitemapEntries([
+      {
+        slug: expectedTarget,
+        status: "published",
+        updated_at: "2026-11-26T00:00:00.000Z",
+        canonical_url: null,
+      },
+      {
+        slug: sampleSlug,
+        status: "published",
+        updated_at: "2026-12-01T00:00:00.000Z",
+        canonical_url: null,
+      },
+    ]);
+
+    expect(entries.map((entry) => entry.url)).toEqual([
+      `https://markos.in/insights/${expectedTarget}`,
+    ]);
   });
 
   it("enforces SEO, AEO FAQ & anti-stuffing standards across every curated blog", () => {

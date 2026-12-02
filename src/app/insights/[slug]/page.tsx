@@ -18,7 +18,10 @@ import {
   getAuthor,
 } from "@/lib/authors";
 import { blogHeroImage, getBlog, getBlogs } from "@/lib/blogs";
-import { blogCanonicalUrl } from "@/lib/blog-sitemap";
+import {
+  BLOG_CANONICAL_CONSOLIDATIONS,
+  blogCanonicalUrl,
+} from "@/lib/blog-sitemap";
 import { extractFaqs } from "@/lib/faq";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getConciergeContext } from "@/lib/whatsapp-context";
@@ -296,6 +299,16 @@ export default async function ArticlePage({ params }: Props) {
         ) : null}
         <div className={local.articleShell}>
           <article className={local.article}>
+            {BLOG_CANONICAL_CONSOLIDATIONS[post.slug] ? (
+              <p className={local.canonicalNote}>
+                Primary updated guide for this topic:{" "}
+                <Link
+                  href={`/insights/${BLOG_CANONICAL_CONSOLIDATIONS[post.slug]}`}
+                >
+                  Read our main canonical handbook →
+                </Link>
+              </p>
+            ) : null}
             {heroImage && (
               <div className={local.heroFrame}>
                 <Image

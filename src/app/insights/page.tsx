@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
 import { blogHeroImage, getBlogs } from "@/lib/blogs";
+import { isConsolidatedBlogSlug } from "@/lib/blog-sitemap";
 import { absoluteUrl, safeJsonLd } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./insights.module.css";
@@ -105,9 +106,40 @@ const indiaSearchGuides = [
   },
 ] as const;
 
+// Proven top-ranking canonical guides pinned to protect above-the-fold internal link equity.
+const TOP_RANKED_SLUGS = new Set([
+  "how-to-use-claude-ai-for-xauusd-trading",
+  "how-to-trade-xauusd-for-beginners",
+  "fundingpips-payout-rules-reward-process-2026",
+  "is-funded-account-a-scam",
+  "ftmo-terms-guide-indian-traders-2026",
+  "safest-prop-firm-payout-india",
+  "free-funded-accounts-india",
+  "funded-account-payout-rejection-reasons",
+  "funded-account-malayalam-guide-challenge-passing-kerala-2026",
+  "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
+  "daily-google-meet-live-trading-stream-funded-account-community",
+  "best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts",
+]);
+
 export default async function InsightsPage() {
-  const posts = await getBlogs();
-  const featured = posts.find((x) => x.featured) ?? posts[0];
+  const allPosts = await getBlogs();
+  // Exclude canonically consolidated secondary drafts from the primary index grid & ItemList
+  // so internal PageRank focuses cleanly on one canonical winner per topic.
+  const posts = allPosts
+    .filter((post) => !isConsolidatedBlogSlug(post.slug))
+    .sort((a, b) => {
+      const aTop = TOP_RANKED_SLUGS.has(a.slug) ? 1 : 0;
+      const bTop = TOP_RANKED_SLUGS.has(b.slug) ? 1 : 0;
+      if (aTop !== bTop) return bTop - aTop;
+      const timeA = Date.parse(a.published_at ?? a.updated_at) || 0;
+      const timeB = Date.parse(b.published_at ?? b.updated_at) || 0;
+      return timeB - timeA;
+    });
+  const featured =
+    posts.find((x) => x.slug === "how-to-use-claude-ai-for-xauusd-trading") ??
+    posts.find((x) => x.featured) ??
+    posts[0];
   const remaining = posts.filter((post) => post.id !== featured?.id);
   const jsonLd = {
     "@context": "https://schema.org",
