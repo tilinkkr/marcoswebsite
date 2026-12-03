@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import { LocationGeoBar } from "@/components/regions/LocationGeoBar";
 import { ABROAD_COUNTRIES } from "@/config/gcc";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -12,9 +13,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title = "Forex & Funded Accounts: UK, USA, CA & AU";
+const title = "Forex Funded Accounts: UK, DE, CA, AU, SG & IE";
 const description =
-  "Indian & Malayali traders in UK, USA, Canada & Australia: compare FCA, CFTC, CIRO & ASIC rules, XAUUSD & MNQ session hours & MARKOS live desk.";
+  "Indian, South Indian & Malayali traders in UK, Germany, Ireland, Canada, Australia, Singapore, NZ & USA: FCA, BaFin, CIRO, ASIC & MAS rules + payouts.";
 
 export const metadata: Metadata = {
   title,
@@ -24,22 +25,26 @@ export const metadata: Metadata = {
     title: `${title} | MARKOS`,
     description,
     url: "/abroad",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Global Trading Community" }],
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Global Indian & Malayali Funded Trading Community" }],
   },
 };
 
 const abroadFaqs = [
   {
-    q: "Which funded account model works best for USA traders?",
-    a: "Because CFTC and NFA regulations restrict most offshore CFD forex prop firms from onboarding US residents, traders in the USA primarily choose US-compliant CME futures prop firms (trading MNQ, ES, and MGC on Tradovate or TradingView).",
+    q: "Which funded account model works best for USA and Canada traders?",
+    a: "In the USA (CFTC/NFA), traders primarily use US-compliant CME futures prop firms (MNQ, MES, MGC on Tradovate or TradingView). In Canada (CIRO/OSC/AMF), always verify provincial eligibility (especially Ontario and Quebec) and use Riseworks CAD EFT or Wise CAD for payouts.",
   },
   {
-    q: "Can UK, Canada, and Australia residents join MARKOS live sessions?",
-    a: "Yes. Weekday Google Meet sessions align with the London-to-New-York overlap (1:00 PM to 4:00 PM GMT in the UK, 8:00 AM to 11:00 AM EST in Toronto/New York, and late evening in Australia) with English and Malayalam mentor support.",
+    q: "How do Germany, Ireland, UK, Australia, and Singapore tax prop firm payouts?",
+    a: "Each country has a crucial tax distinction: HMRC (UK) does NOT treat prop splits as tax-free spread betting; Finanzamt (Germany) generally classifies systematic payouts as commercial income (§ 15 EStG) rather than 25% Abgeltungsteuer; ATO (Australia) taxes splits as ordinary income without the 50% CGT discount; Revenue Ireland (Form 11) and IRAS (Singapore) apply Badges of Trade tests.",
   },
   {
-    q: "How do local regulators differ across UK, USA, Canada, and Australia?",
-    a: "Verify domestic brokers directly on the FCA register (UK), CFTC/NFA BASIC (USA), CIRO (Canada), or ASIC (Australia). Prop-firm evaluations are private contractual programmes rather than domestic retail brokerages.",
+    q: "Can Indian NRIs abroad trade global forex prop firms without violating RBI FEMA rules?",
+    a: "RBI FEMA/LRS restrictions apply to persons resident in India. Verified NRIs living in the UK, Germany, Ireland, Canada, Australia, Singapore, New Zealand, or the GCC follow their resident country's rules and should keep all challenge fees, KYC, and Riseworks/Wise/SEPA payouts in foreign resident bank accounts rather than Indian NRO accounts.",
+  },
+  {
+    q: "How do local session hours work for Australia, Canada, UK, Germany, Ireland & Singapore?",
+    a: "Weekday MARKOS Google Meet sessions align with peak London-to-New-York liquidity: 13:00–16:00 GMT in the UK & Ireland, 14:00–17:00 CET in Germany, 08:00–11:00 ET in Toronto/New York, 21:00–00:00 SGT in Singapore/Perth, and Asian/London opens for Sydney, Melbourne, and Auckland.",
   },
 ];
 
@@ -98,14 +103,18 @@ export default function AbroadHubPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / UK, USA, CANADA &amp; AUSTRALIA
+              MARKOS / UK · GERMANY · IRELAND · CANADA · AUSTRALIA · SINGAPORE · NZ · USA
             </p>
-            <h1>Forex &amp; funded account community for traders abroad</h1>
+            <h1>
+              Forex &amp; funded accounts for Indian &amp; South Indian traders
+              abroad
+            </h1>
             <p className={styles.lede}>
-              Living in London, New York, Texas, Toronto, Calgary, Melbourne,
-              Sydney or Perth? Learn XAUUSD, Forex, NASDAQ (MNQ) and funded
-              account risk rules in English and Malayalam with MARKOS, an active
-              global community anchored in Kerala, India and the GCC.
+              Living in London, Birmingham, Berlin, Munich, Frankfurt, Dublin,
+              Toronto, Brampton, Vancouver, Melbourne, Sydney, Perth, Singapore,
+              Auckland, or New York? Learn XAUUSD, Forex, NASDAQ (MNQ) and
+              funded-account risk rules with local regulator, payout-rail, and
+              tax clarity in English and Malayalam.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink
@@ -130,6 +139,7 @@ export default function AbroadHubPage() {
         </section>
 
         <section className={styles.section}>
+          <LocationGeoBar />
           <div className={styles.sectionHeader}>
             <p className={styles.label}>REGIONAL HUBS &amp; GOLD WINDOWS</p>
             <h2>Pick your country for regulator checks &amp; session times</h2>
@@ -164,9 +174,10 @@ export default function AbroadHubPage() {
 
           <p className={styles.legal}>
             Education and community only, not financial, legal or tax advice.
-            Verify FCA, CFTC/NFA, CIRO or ASIC registrations directly before
-            depositing funds. Trading carries substantial risk of loss; no pass,
-            payout or profit is promised.
+            Verify FCA, BaFin, Central Bank of Ireland, CFTC/NFA, CIRO, ASIC,
+            MAS, or FMA registrations directly before depositing funds. Trading
+            carries substantial risk of loss; no pass, payout or profit is
+            promised.
           </p>
         </section>
         <script

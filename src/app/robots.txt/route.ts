@@ -24,8 +24,13 @@ export function GET() {
     "Meta-ExternalAgent",
     "Amazonbot",
     "Applebot",
+    "Applebot-Extended",
+    "cohere-ai",
+    "YouBot",
     "Bingbot",
   ];
+
+  const hostName = new URL(SITE_URL).host;
 
   const lines = [
     "# MARKOS robots.txt & Content Signals Policy",
@@ -36,6 +41,8 @@ export function GET() {
     "User-agent: *",
     `Content-Signal: ${AGENT_CONTENT_SIGNAL}`,
     "Allow: /",
+    "Allow: /llms.txt",
+    "Allow: /llms-full.txt",
     "Disallow: /admin/",
     "Disallow: /api/",
     "",
@@ -43,11 +50,13 @@ export function GET() {
       `User-agent: ${agent}`,
       `Content-Signal: ${AGENT_CONTENT_SIGNAL}`,
       "Allow: /",
+      "Allow: /llms.txt",
+      "Allow: /llms-full.txt",
       "Disallow: /admin/",
       "Disallow: /api/",
       "",
     ]),
-    `Host: ${SITE_URL}`,
+    `Host: ${hostName}`,
     `Sitemap: ${absoluteUrl("/sitemap.xml")}`,
     "",
   ];

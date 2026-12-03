@@ -65,43 +65,123 @@ function detectGeoProfile(tz: string): GeoProfile {
         "Hi MARKOS, I'm a Malayali trader in the GCC (Saudi/Qatar/Kuwait/Bahrain) and want to join your 4:00 PM AST trading community.",
     };
   }
-  if (lower.includes("london") || lower.includes("dublin")) {
+  if (lower.includes("dublin")) {
+    return {
+      id: "ireland",
+      badge: "IRELAND INDIAN & MALAYALI DESK · GMT / IST",
+      headline: "Trading from Dublin, Cork, Galway or Limerick?",
+      subline:
+        "Join our 1:00 PM GMT overlap desk for EUR SEPA Instant prop payouts, XAUUSD & strict 0.5% risk rules.",
+      hubHref: "/abroad/ireland",
+      hubLabel: "IRELAND FUNDED GUIDE",
+      whatsappMsg:
+        "Hi MARKOS, I'm trading from Ireland and want to ask about EUR SEPA prop firms and your live Google Meet desk.",
+    };
+  }
+  if (lower.includes("london")) {
     return {
       id: "uk",
       badge: "UNITED KINGDOM DESK · GMT / BST",
-      headline: "Trading from London, Manchester or the UK?",
+      headline: "Trading from London, Birmingham, Manchester or Leicester?",
       subline:
-        "Join our 1:00 PM GMT overlap desk for static-drawdown prop firms, GBPUSD, Gold and NASDAQ execution.",
+        "Join our 1:00 PM GMT overlap desk for static-drawdown prop firms, GBP Faster Payments, Gold and NASDAQ.",
       hubHref: "/abroad/uk",
       hubLabel: "UK FUNDED ACCOUNT GUIDE",
       whatsappMsg:
         "Hi MARKOS, I'm trading from the UK and want to know about your best forex funded account guide and live Google Meet desk.",
     };
   }
+  if (
+    lower.includes("berlin") ||
+    lower.includes("munich") ||
+    lower.includes("frankfurt") ||
+    lower.includes("zurich") ||
+    lower.includes("vienna") ||
+    lower.includes("amsterdam") ||
+    lower.includes("paris")
+  ) {
+    return {
+      id: "germany",
+      badge: "GERMANY & EU DIASPORA DESK · CET / CEST",
+      headline: "Indian or Malayali trader in Berlin, Munich, Frankfurt or Stuttgart?",
+      subline:
+        "Trade the 14:00–17:00 CET overlap with BaFin/ESMA clarity, SEPA Instant EUR payouts, and live mentor Q&A.",
+      hubHref: "/abroad/germany",
+      hubLabel: "GERMANY FUNDED GUIDE",
+      whatsappMsg:
+        "Hi MARKOS, I'm trading from Germany / Europe and want to ask about EUR SEPA funded accounts and your 14:00 CET desk.",
+    };
+  }
+  if (
+    lower.includes("toronto") ||
+    lower.includes("vancouver") ||
+    lower.includes("edmonton") ||
+    lower.includes("winnipeg") ||
+    lower.includes("montreal") ||
+    lower.includes("halifax")
+  ) {
+    return {
+      id: "canada",
+      badge: "CANADA INDIAN & MALAYALI DESK · ET / PT",
+      headline: "Trading from Toronto, Brampton, Mississauga, Vancouver or Calgary?",
+      subline:
+        "Sync with our 8:00 AM ET morning overlap desk with CIRO/OSC checks, Riseworks CAD EFT payouts & 0.5% risk rules.",
+      hubHref: "/abroad/canada",
+      hubLabel: "CANADA FUNDED GUIDE",
+      whatsappMsg:
+        "Hi MARKOS, I'm trading from Canada and want to ask about Canadian-eligible prop firms and your morning live desk.",
+    };
+  }
   if (lower.startsWith("america/")) {
     return {
       id: "usa",
-      badge: "USA & CANADA DESK · EASTERN TIME (ET)",
-      headline: "Trading NASDAQ (MNQ) futures or forex from the USA / Canada?",
+      badge: "USA DESK · EASTERN TIME (ET)",
+      headline: "Trading NASDAQ (MNQ) futures or funded accounts from the USA?",
       subline:
         "Sync with our 8:00 AM ET pre-open & 9:30 AM ET NY cash open risk room for CME futures and funded prep.",
       hubHref: "/abroad/usa",
       hubLabel: "USA FUTURES & PROP GUIDE",
       whatsappMsg:
-        "Hi MARKOS, I'm trading from the USA / Canada and want to ask about NASDAQ (MNQ) futures and your morning live desk.",
+        "Hi MARKOS, I'm trading from the USA and want to ask about NASDAQ (MNQ) futures and your morning live desk.",
+    };
+  }
+  if (lower.includes("singapore")) {
+    return {
+      id: "singapore",
+      badge: "SINGAPORE SOUTH INDIAN DESK · SGT (UTC+8)",
+      headline: "Trading forex or gold after work in Singapore?",
+      subline:
+        "Catch London open at 16:00 SGT and the 21:00–00:00 SGT Gold overlap with MAS awareness & Wise SGD payout checks.",
+      hubHref: "/abroad/singapore",
+      hubLabel: "SINGAPORE FUNDED GUIDE",
+      whatsappMsg:
+        "Hi MARKOS, I'm trading from Singapore and want to ask about evening XAUUSD / funded account sessions.",
+    };
+  }
+  if (lower.includes("auckland")) {
+    return {
+      id: "new-zealand",
+      badge: "NEW ZEALAND DESK · NZST / NZDT",
+      headline: "Indian or Malayali trader in Auckland, Wellington or Christchurch?",
+      subline:
+        "Compare FMA/IRD realities, Wise NZD payouts, and evening London-open sessions tailored to New Zealand hours.",
+      hubHref: "/abroad/new-zealand",
+      hubLabel: "NEW ZEALAND HUB",
+      whatsappMsg:
+        "Hi MARKOS, I'm trading from New Zealand and want to ask about funded accounts and your evening sessions.",
     };
   }
   if (lower.startsWith("australia/")) {
     return {
       id: "australia",
-      badge: "AUSTRALIA MALAYALI DESK · AEDT / AWST",
-      headline: "Malayali trader in Melbourne, Sydney, Brisbane or Perth?",
+      badge: "AUSTRALIA INDIAN & MALAYALI DESK · AEST / AEDT / AWST",
+      headline: "Trading from Melbourne, Sydney, Brisbane or Perth?",
       subline:
-        "Compare ASIC-safe habits, static drawdown prop firms, and evening London/NY windows for Australian time zones.",
+        "Compare ASIC 1:30 rules, ATO tax notes, Wise/Riseworks AUD payouts & evening sessions for Australian time zones.",
       hubHref: "/abroad/australia",
       hubLabel: "AUSTRALIA TRADER HUB",
       whatsappMsg:
-        "Hi MARKOS, I'm trading from Australia and want to ask about your funded-account guides and Malayali trading community.",
+        "Hi MARKOS, I'm trading from Australia and want to ask about your funded-account guides and trading community.",
     };
   }
   return DEFAULT_PROFILE;

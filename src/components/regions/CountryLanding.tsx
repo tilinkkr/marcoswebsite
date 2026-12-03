@@ -15,8 +15,8 @@ export type RegionHub = { path: string; label: string };
 
 export function countryMetadata(country: GccCountry, hub: RegionHub): Metadata {
   const path = `${hub.path}/${country.slug}`;
-  const title = `Forex & Funded Accounts in ${country.shortName} (Malayalis)`;
-  const description = `Forex, XAUUSD & funded accounts for Malayali traders in ${country.cities.slice(0, 2).join(" & ")}: ${country.shortName} regulators, ${country.goldPrime} gold hours & WhatsApp desk.`;
+  const title = `Best Forex Funded Accounts in ${country.shortName} (2026)`;
+  const description = `Forex, XAUUSD & funded accounts in ${country.cities.slice(0, 3).join(", ")} (${country.shortName}): local regulators, payout rails, tax rules, ${country.goldPrime} gold hours & live desk.`;
   return {
     title,
     description,
@@ -25,7 +25,7 @@ export function countryMetadata(country: GccCountry, hub: RegionHub): Metadata {
       title: `${title} | MARKOS`,
       description,
       url: path,
-      images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: `MARKOS ${country.shortName} Trading Community` }],
+      images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: `MARKOS ${country.shortName} Forex & Funded Account Community` }],
     },
   };
 }
@@ -45,8 +45,8 @@ function faqs(country: GccCountry) {
       a: `Gold is usually most active during the London–New York overlap, roughly ${country.goldPrime} ${country.timeZone.match(/\(([^)]+)\)/)?.[1] ?? "local time"} in local time. London opens around ${country.londonOpen} local time.`,
     },
     {
-      q: `Is there a Malayalam forex trading community in ${country.shortName}?`,
-      a: `Yes. MARKOS is a Kerala-based trading community with Malayali and Indian members across Kerala, India, the GCC, UK, USA, Canada and Australia. Ask questions in Malayalam or English on WhatsApp and join weekday live sessions.`,
+      q: `Is there an Indian, South Indian & Malayalam forex trading community in ${country.shortName}?`,
+      a: `Yes. MARKOS is a Kerala-founded funded-account trading community with Indian, South Indian, and Malayali members across the GCC, UK, Germany, Ireland, Canada, Australia, Singapore, New Zealand, USA, and India. Ask questions in English or Malayalam on WhatsApp and join weekday live sessions.`,
     },
     ...(country.extraFaqs ?? []),
   ];
@@ -73,10 +73,11 @@ export function CountryLanding({
         "@type": "WebPage",
         "@id": `${absoluteUrl(path)}#webpage`,
         url: absoluteUrl(path),
-        name: `Forex & Funded Account Trading in ${country.name} for Malayali Traders`,
+        name: `Best Forex & Funded Accounts in ${country.name} for Indian, South Indian & Malayali Traders`,
         inLanguage: ["en", "ml"],
         about: [
           { "@type": "Country", name: country.name },
+          ...country.cities.map((city) => ({ "@type": "City", name: city })),
           { "@type": "Thing", name: "Forex trading" },
           { "@type": "Thing", name: "Funded trading account" },
         ],
@@ -127,15 +128,16 @@ export function CountryLanding({
               {country.shortName.toUpperCase()}
             </p>
             <h1>
-              Forex &amp; funded account trading in {country.name} for Malayali
-              traders
+              Forex &amp; funded accounts in {country.name} for Indian &amp;
+              Malayali traders
             </h1>
             <p className={styles.lede}>
-              Trading forex or gold (XAUUSD) from{" "}
-              {country.cities.slice(0, 3).join(", ")}? MARKOS is a Kerala-based
-              trading community for Malayalis in {country.shortName}: live
-              weekday sessions, forex courses and funded-account preparation, in
-              Malayalam and English.
+              Trading forex, gold (XAUUSD), or NASDAQ futures from{" "}
+              {country.cities.slice(0, 4).join(", ")}? MARKOS is a Kerala-founded
+              funded-account community for Indian, South Indian, and Malayali
+              traders in {country.shortName}: live weekday sessions, local
+              regulator &amp; payout checks, and 0.5% risk training in English
+              and Malayalam.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink
@@ -229,11 +231,42 @@ export function CountryLanding({
               <li key={check}>{check}</li>
             ))}
           </ul>
+          {country.payoutRails || country.taxNote || country.swapFreeNote ? (
+            <>
+              <div className={styles.sectionHeader}>
+                <p className={styles.label}>PAYOUTS, TAX &amp; ACCOUNT TERMS</p>
+                <h2>
+                  Payout rails &amp; tax reality in {country.shortName}
+                </h2>
+              </div>
+              <ul className={styles.benefits}>
+                {country.payoutRails ? (
+                  <li>
+                    <strong>Payout &amp; banking rails:</strong>{" "}
+                    {country.payoutRails}
+                  </li>
+                ) : null}
+                {country.taxNote ? (
+                  <li>
+                    <strong>Tax reporting check:</strong> {country.taxNote}
+                  </li>
+                ) : null}
+                {country.swapFreeNote ? (
+                  <li>
+                    <strong>Islamic / swap-free accounts:</strong>{" "}
+                    {country.swapFreeNote}
+                  </li>
+                ) : null}
+              </ul>
+            </>
+          ) : null}
           <p>
-            <strong>NRI from Kerala?</strong> India&apos;s rules for forex and
-            overseas remittances (FEMA and LRS) apply to persons resident in
-            India. Your residential status decides which rules apply to you, so
-            check it, and keep records of money you send to or from India.
+            <strong>Indian NRI living in {country.shortName}?</strong>{" "}
+            India&apos;s resident forex rules (RBI FEMA and LRS) apply to
+            persons resident in India. Verified NRIs (&lt;182 days in India)
+            follow {country.shortName} local laws and should keep all challenge
+            fees, KYC, and prop payouts inside a {country.shortName} local bank
+            or Wise/Riseworks account rather than mixing Indian NRO accounts.
           </p>
 
           <div className={local.malayalam} lang="ml">
@@ -255,28 +288,28 @@ export function CountryLanding({
           </div>
           <ul className={local.links}>
             <li>
+              <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+                Best forex funded accounts &amp; company list for GCC, UK, AU, CA, DE &amp; India (2026)
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-                Best funded accounts: top 10 prop firms compared
+                Top 10 funded prop firms compared side by side
               </Link>
             </li>
             <li>
-              <Link href="/insights/how-to-trade-xauusd-for-beginners">
-                How to trade XAUUSD (gold) for total beginners
+              <Link href="/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026">
+                Global regulator, NRI compliance &amp; safest payout audit
               </Link>
             </li>
             <li>
-              <Link href="/insights/xauusd-30-day-practice-plan">
-                Free 30-day XAUUSD practice plan
+              <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
+                NASDAQ (MNQ) &amp; Order Flow futures funded account playbook
               </Link>
             </li>
             <li>
-              <Link href="/insights/what-is-forex-trading-basics">
-                What is forex? The basics explained
-              </Link>
-            </li>
-            <li>
-              <Link href="/insights/risk-management-rules-every-trader-should-follow">
-                5 risk management rules every trader should follow
+              <Link href="/insights/daily-google-meet-live-trading-stream-funded-account-community">
+                Daily Google Meet live trading desk (global session clock)
               </Link>
             </li>
           </ul>

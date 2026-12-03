@@ -431,9 +431,20 @@ Yes, but ONLY through **two legitimate routes**:
 | **Top One Trader** | Plan-dependent (verify live FAQ) | Riseworks, Crypto | Confirm India/global country eligibility at checkout |
 | **FTMO** | No fixed consistency % on standard 2-step | Bank Wire, Skrill, Crypto | Verify live country acceptance (India/Pakistan/Africa rules update periodically) |
 
+### Global Diaspora Eligibility, Swap-Free & Payout Corridor Matrix (GCC, AU, CA, UK, DE, IE, SG)
+
+Before purchasing FTMO, FundingPips, FundedNext, Alpha Capital, Blueberry Funded, The5ers, or BrightFunded from abroad, cross-check three local realities:
+- **GCC (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain):** Confirm live UAE/Saudi/Qatar/Kuwait acceptance (some Dubai-based firms restrict UAE residents on select tiers), pick **Islamic swap-free** accounts if holding overnight, and prioritize **Riseworks SWIFT/IBAN** payouts to local banks (Emirates NBD, ADCB, Al Rajhi, QNB, NBK, Bank Muscat) rather than unauthorized crypto P2P.
+- **Australia (Melbourne, Sydney, Brisbane, Perth) & New Zealand (Auckland):** Verify AUD/NZD withdrawal costs via Riseworks or Wise, and remember ATO/IRD classify systematic prop splits as ordinary assessable income (no 50% CGT discount in Australia).
+- **Canada (Toronto, Brampton, Mississauga, Vancouver, Surrey, Calgary):** Confirm Ontario (OSC) and Quebec (AMF) acceptance before paying; withdraw via Riseworks CAD EFT or Wise CAD, and log receipts for CRA business-income filing.
+- **UK (London, Birmingham, Manchester, Leicester), Germany (Berlin, Munich, Frankfurt) & Ireland (Dublin, Cork):** Use GBP Faster Payments (UK) or SEPA Instant EUR (Germany/Ireland); note that HMRC does NOT treat prop payouts as tax-free spread betting, and German Finanzamt typically taxes recurring splits under commercial income (*Gewerbebetrieb* § 15 EStG) rather than 25% *Abgeltungsteuer*.
+
 ---
 
 ## Frequently Asked Questions (Prop Firms India Rules 2026)
+
+### Which prop firms accept traders in UAE, Saudi Arabia, Australia, Canada, UK, and Germany?
+Established firms including BrightFunded, FTMO, The5ers, FundingPips, FundedNext, Blueberry Funded, and Alpha Capital Group serve most of the GCC, Australia, UK, Germany, Ireland, and Singapore, though individual restricted-country lists (especially for UAE, Canada/Ontario/Quebec, and USA) change periodically. Always verify your exact country dropdown on the firm's official Terms page before checkout.
 
 ### Are funded accounts legit or a scam?
 Established prop firms that publish full rules before checkout and pay via verifiable rails like Riseworks are legitimate skill-evaluation businesses, not scams. However, high failure rates (~85% to 90%) happen when traders over-leverage, ignore consistency caps, or fall for fake Telegram passing scams.

@@ -135,9 +135,19 @@ For our full side-by-side breakdown with payout proofs and rules, read our [2026
 3. **Order Flow & Volume Profile Basics Malayalam:** Instead of crowding your chart with 6 lagging indicators, learn **Volume Profile** (POC, VAH, VAL: where institutional volume actually traded) and **Order Flow basics** (bid/ask absorption at key highs and lows) in plain Malayalam during our live evening desk.
 4. **Prop Firm Evaluation Malayalam Tutorial (Zero Passing Scams):** Follow our **funded futures coaching for Malayalis** and **forex funded account beginners guide** by capping risk at 0.25% to 0.50% per trade and reviewing every screenshot live with our mentors on [our GCC Malayali Hub](/gcc).
 
+## 6. Malayalis & South Indians Beyond the Gulf: UK, Ireland, Germany, Canada, Australia, Singapore & NZ
+
+ഗൾഫ് രാജ്യങ്ങൾക്ക് പുറമെ **UK (London, Birmingham, Manchester, Leicester)**, **Ireland (Dublin, Cork)**, **Germany (Berlin, Munich, Frankfurt, Stuttgart)**, **Canada (Toronto, Brampton, Mississauga, Vancouver, Calgary)**, **Australia (Melbourne, Sydney, Brisbane, Perth)**, **Singapore**, **New Zealand (Auckland)** എന്നിവിടങ്ങളിൽ ജോലി ചെയ്യുന്ന മലയാളി നഴ്സുമാർ, ഐടി പ്രൊഫഷണലുകൾ, വിദ്യാർത്ഥികൾ എന്നിവർക്കും MARKOS-ൽ ചേരാം:
+
+- **NRI & Foreign Bank Clarity:** വിദേശത്ത് താമസിക്കുന്ന NRI-കൾ (വർഷത്തിൽ 182 ദിവസത്തിൽ കുറവ് ഇന്ത്യയിൽ) അതത് രാജ്യത്തെ നിയമങ്ങളും ടാക്സ് വ്യവസ്ഥകളുമാണ് പാലിക്കേണ്ടത് (UK HMRC, Germany Finanzamt, Canada CRA, Australia ATO, Ireland Revenue, Singapore IRAS). പ്രോപ് ഫേം ഫീസുകളും Wise / Riseworks / SEPA / AUD / CAD പേഔട്ടുകളും ഒരിക്കലും ഇന്ത്യൻ NRO അക്കൗണ്ടുമായി കലർത്തരുത്; വിദേശത്തെ ലോക്കൽ ബാങ്ക് അക്കൗണ്ട് മാത്രം ഉപയോഗിക്കുക.
+- **Local Hubs & Session Times:** Check exact local regulators, payout rails, and Malayalam/English session schedules on our dedicated country hubs: [UK](/abroad/uk), [Ireland](/abroad/ireland), [Germany](/abroad/germany), [Canada](/abroad/canada), [Australia](/abroad/australia), [Singapore](/abroad/singapore), and [New Zealand](/abroad/new-zealand).
+
 ---
 
 ## Frequently Asked Questions (Funded Account Malayalam 2026)
+
+### Can Malayalis in UK, Ireland, Germany, Canada, Australia, or Singapore join MARKOS?
+Yes. Malayali and South Indian expats across London, Dublin, Berlin, Munich, Toronto, Brampton, Melbourne, Sydney, Perth, Singapore, and Auckland join our live weekday sessions in English and Malayalam. Use local resident bank rails (Faster Payments GBP, SEPA Instant EUR, Riseworks CAD/AUD, or Wise) and verify local tax reporting with a qualified local accountant.
 
 ### How can Pravasi Malayalis in Dubai, Abu Dhabi, Saudi, Qatar, Kuwait, Oman or Bahrain start US futures trading?
 Start by learning **MNQ (Micro Nasdaq)** and **MGC (Micro Gold)** structure on a free paper trading simulator during the evening New York session (4:00 PM to 8:00 PM GCC time). Once you can follow a 0.25% to 0.50% risk plan for 20+ demo trades, compare End-of-Day drawdown rules on a small $25K or $50K evaluation and verify local GCC regulatory and payout rails before paying any fee.
