@@ -371,6 +371,31 @@ export default function FundedAccountGuidePage() {
                 </Link>
               </li>
               <li>
+                <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+                  Funded account company list (2026): best forex &amp; gold prop firms for India &amp; GCC
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext">
+                  Prop firms India rules audit: FTMO, FundingPips, Alpha Capital, Goat &amp; Blueberry
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026">
+                  Prop firm payout tax in India (2026): ITR filing, Riseworks.io, FIRC &amp; bank safety
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
+                  NASDAQ (MNQ) &amp; Order Flow futures funded accounts: Volume Profile &amp; 50K risk math
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026">
+                  Can you pass a funded account in 3 days? Honest XAUUSD risk &amp; consistency math
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/daily-google-meet-live-trading-stream-funded-account-community">
                   Join MARKOS: funded trading community &amp; daily Google Meet live desk
                 </Link>

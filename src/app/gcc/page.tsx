@@ -223,7 +223,15 @@ export default function GccHubPage() {
             ))}
           </div>
           <p>
-            Live in Kerala or elsewhere in India? See{" "}
+            Read our{" "}
+            <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
+              NASDAQ (MNQ) &amp; Order Flow futures playbook for Dubai &amp; GCC
+            </Link>{" "}
+            and{" "}
+            <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
+              2026 funded account company list
+            </Link>
+            . Live in Kerala or elsewhere in India? See{" "}
             <Link href="/kerala">forex trading in Kerala</Link>.
           </p>
           <p className={styles.legal}>

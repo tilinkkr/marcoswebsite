@@ -334,10 +334,13 @@ export default function SocialPage() {
               <h2>Want to watch our next New York session live with Q&amp;A?</h2>
               <p>
                 Message our Kerala &amp; GCC mentors on WhatsApp (+91 91875
-                87488) to ask for today&apos;s weekday live stream timing,
-                Tradovate/TradingView checklist, or our{" "}
+                87488) to ask for today&apos;s weekday live stream timing, our{" "}
+                <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
+                  MNQ futures &amp; Order Flow playbook
+                </Link>
+                , or our{" "}
                 <Link href="/insights/how-to-link-funded-account-tradingview-mt5-tradovate">
-                  written platform setup guide
+                  written Tradovate &amp; TradingView setup guide
                 </Link>
                 .
               </p>
