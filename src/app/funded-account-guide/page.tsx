@@ -68,6 +68,21 @@ const questions = [
     answer:
       "A consistency rule caps how much of your total profit can come from a single trading day (commonly 20% to 40%). If one big XAUUSD candle makes 60% of your total profit, payouts remain locked until you earn additional steady days so your best day drops below the cap.",
   },
+  {
+    question: "Which is the best funded account for forex traders in India in 2026?",
+    answer:
+      "Forex traders in India typically compare established 2-step static-drawdown CFD prop firms with transparent Riseworks.io payout rails, such as BrightFunded, FTMO (verify live India availability), FundingPips, The5ers, Alpha Capital Group, and FundedNext. Always verify current daily loss formulas, spreads on XAUUSD/EURUSD, and country eligibility before paying.",
+  },
+  {
+    question: "Are $1, $10, or free funded account challenges legit in India?",
+    answer:
+      "Legitimate free routes are official monthly prop-firm trading competitions and free 14-day practice trials. Occasional $1 to $10 promotional mini-challenges exist, but check the fine print for tight trailing drawdowns or post-pass activation fees. Never pay personal UPI release fees to strangers claiming to unlock a free funded account.",
+  },
+  {
+    question: "How do Riseworks.io prop-firm payouts work for Indian forex traders?",
+    answer:
+      "Rise (Riseworks.io) is the primary contractor payroll and payout rail used by major forex and futures prop firms. Once your prop firm approves a reward and you pass Rise KYC with matching legal ID, you can withdraw directly to your Indian bank account via international wire and keep invoices/FIRC records for your Chartered Accountant.",
+  },
 ] as const;
 
 const comparison = [
@@ -311,33 +326,53 @@ export default function FundedAccountGuidePage() {
             </p>
             <ul>
               <li>
+                <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
+                  Top 10 funded prop firms &amp; best forex funded accounts in India compared (2026)
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
-                  FundingPips rules explained (2024–2026) &amp; printable PDF checklist
+                  FundingPips rules explained (Master Account PDF checklist &amp; weekly payouts)
                 </Link>
               </li>
               <li>
                 <Link href="/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026">
-                  Which prop firm is safe now? Payouts in India &amp; FTMO legal check
+                  Best legal funded account in India: FTMO, Blueberry Funded &amp; Riseworks.io check
                 </Link>
               </li>
               <li>
                 <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
-                  Funded account kya hota hai? Meaning, price, free challenges &amp; India stocks
+                  Funded account meaning, ₹2,500+ price, $1/$10 &amp; free funded challenges (2026)
                 </Link>
               </li>
               <li>
-                <Link href="/insights/how-to-link-funded-account-tradingview-mt5-tradovate">
-                  How to link a funded account to TradingView, MT5 &amp; Tradovate
+                <Link href="/insights/free-funded-accounts-india">
+                  Free funded accounts in India: real competitions vs fake UPI scams
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026">
+                  Funded Firm 3.0 &amp; Shark Funded Strike Account audit (India legal &amp; payout check)
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/how-to-trade-xauusd-for-beginners">
+                  How to trade XAUUSD (Gold) in India legally: risk &amp; beginner blueprint
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/ftmo-terms-guide-indian-traders-2026">
+                  FTMO terms guide for Indian forex traders (2026 rules &amp; legality)
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/is-funded-account-a-scam">
+                  Are funded accounts legit or a scam? Honest payout &amp; rule audit
                 </Link>
               </li>
               <li>
                 <Link href="/insights/daily-google-meet-live-trading-stream-funded-account-community">
-                  Daily private Google Meet live trading stream for passing funded accounts
-                </Link>
-              </li>
-              <li>
-                <Link href="/india">
-                  Funded trading groups near me across India (Bangalore, Mumbai, Delhi &amp; more)
+                  Join MARKOS: funded trading community &amp; daily Google Meet live desk
                 </Link>
               </li>
             </ul>

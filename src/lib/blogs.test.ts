@@ -68,9 +68,10 @@ describe("blog sitemap URLs", () => {
   });
 
   it("consolidates overlapping curated slugs onto their canonical GSC winner URLs", () => {
-    const sampleSlug = "fundingpips-rules-explained-challenge-rewards-pdf-checklist";
+    const sampleSlug =
+      "pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026";
     const expectedTarget = BLOG_CANONICAL_CONSOLIDATIONS[sampleSlug];
-    expect(expectedTarget).toBe("fundingpips-payout-rules-reward-process-2026");
+    expect(expectedTarget).toBe("how-to-use-claude-ai-for-xauusd-trading");
 
     const entries = blogSitemapEntries([
       {

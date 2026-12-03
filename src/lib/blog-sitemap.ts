@@ -8,24 +8,22 @@ export const BLOG_POST_REDIRECTS: Readonly<Record<string, string>> = {
 
 /**
  * Canonical consolidation map to prevent internal keyword cannibalization.
- * Maps newer overlapping curated slugs onto the established Google-ranked
- * canonical winner URL so crawl budget, sitemap signals, and link equity
- * consolidate onto one authoritative page per search intent.
+ * Maps strictly overlapping zero-impression secondary slugs onto the
+ * established Google-ranked canonical winner URL while keeping every
+ * distinct-intent ranking page (including Dec 1 GSC gainers) self-canonical.
  */
 export const BLOG_CANONICAL_CONSOLIDATIONS: Readonly<Record<string, string>> = {
-  // Claude AI + XAUUSD winner (217 imp, 14 clicks, pos 5.02)
+  // Overlapping Claude bot/EA drafts -> Claude + XAUUSD winner (248 imp, 17 clicks, pos 5.03)
   "pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026":
     "how-to-use-claude-ai-for-xauusd-trading",
   "turn-claude-code-into-master-xauusd-gold-trader-5-prompts-2026":
-    "how-to-use-claude-ai-for-xauusd-trading",
-  "how-to-use-claude-for-trading-in-india-1000-dollar-workflow":
     "how-to-use-claude-ai-for-xauusd-trading",
   "claude-day-trading-bot-24-7-forex-ai-system-3000-month-reality":
     "how-to-use-claude-ai-for-xauusd-trading",
   "claude-multi-agent-ai-hedge-fund-50-to-4378-experiment-2026":
     "how-to-use-claude-ai-for-xauusd-trading",
 
-  // Automatic trading with Claude winner (75 imp, 3 clicks, pos 6.40)
+  // Overlapping automated Claude drafts -> Automatic trading with Claude winner (87 imp, pos 6.63)
   "claude-killed-day-trading-prompts-and-stock-market-analyst-2026":
     "automatic-stock-trading-with-claude",
   "ultimate-self-improving-trading-bot-claude-codex-tradingview-2026":
@@ -37,27 +35,11 @@ export const BLOG_CANONICAL_CONSOLIDATIONS: Readonly<Record<string, string>> = {
   "7-free-github-repos-build-your-own-ai-trading-system-claude-2026":
     "automatic-stock-trading-with-claude",
 
-  // XAUUSD India winner (252 imp, 3 clicks, pos 6.33)
+  // Overlapping XAUUSD India legal draft -> XAUUSD beginners winner (298 imp, pos 6.56)
   "how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms":
     "how-to-trade-xauusd-for-beginners",
 
-  // FundingPips payout rules winner (196 imp, 1 click, pos 7.40)
-  "fundingpips-rules-explained-challenge-rewards-pdf-checklist":
-    "fundingpips-payout-rules-reward-process-2026",
-
-  // Safest prop firm India winner (93 imp, 2 clicks, pos 5.42)
-  "safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026":
-    "safest-prop-firm-payout-india",
-
-  // Prop firms India rules winner (82 combined imp, pos 8.50)
-  "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext":
-    "prop-firms-india-10-names-before-paying",
-
-  // Free funded accounts India winner (63 imp, 4 clicks)
-  "funded-account-in-india-meaning-price-free-challenge-2026":
-    "free-funded-accounts-india",
-
-  // Funded account payout rejection winner (57 imp, pos 5.89)
+  // Overlapping payout rejection draft -> Payout rejection winner (60 imp, pos 5.80)
   "12-hacks-first-prop-firm-payout-india-gcc-why-payout-rejected-2026":
     "funded-account-payout-rejection-reasons",
 };

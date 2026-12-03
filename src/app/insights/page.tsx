@@ -110,9 +110,15 @@ const indiaSearchGuides = [
 
 // Proven top-ranking canonical guides pinned to protect above-the-fold internal link equity.
 const TOP_RANKED_SLUGS = new Set([
+  "top-10-prop-firms-funded-accounts-compared",
   "how-to-use-claude-ai-for-xauusd-trading",
   "how-to-trade-xauusd-for-beginners",
   "fundingpips-payout-rules-reward-process-2026",
+  "fundingpips-rules-explained-challenge-rewards-pdf-checklist",
+  "funded-account-in-india-meaning-price-free-challenge-2026",
+  "safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026",
+  "funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026",
+  "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   "is-funded-account-a-scam",
   "ftmo-terms-guide-indian-traders-2026",
   "safest-prop-firm-payout-india",

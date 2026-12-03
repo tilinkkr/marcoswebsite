@@ -187,6 +187,20 @@ export default function TradingCommunityPage() {
               </Link>
             </article>
             <article className={styles.path}>
+              <p className={styles.label}>COMPARE BEFORE YOU BUY</p>
+              <h3>TOP 10 FOREX PROP FIRMS (2026).</h3>
+              <p>
+                Compare FundingPips, FTMO, BrightFunded, Funded Firm 3.0, Shark
+                Funded, and $1/$10 or free challenges before risking your fee.
+              </p>
+              <Link
+                className={styles.action}
+                href="/insights/top-10-prop-firms-funded-accounts-compared"
+              >
+                COMPARE TOP 10 PROP FIRMS <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </article>
+            <article className={styles.path}>
               <p className={styles.label}>TRADING FROM DUBAI, UAE OR GCC?</p>
               <h3>AFTER-WORK GULF HOURS.</h3>
               <p>

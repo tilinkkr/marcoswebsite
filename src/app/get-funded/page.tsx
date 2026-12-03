@@ -159,22 +159,37 @@ export default function GetFundedPage() {
           <ul className={local.links}>
             <li>
               <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-                Best funded accounts: top 10 prop firms compared
+                Best funded accounts: top 10 forex prop firms compared (2026)
               </Link>
             </li>
             <li>
-              <Link href="/insights/most-affordable-prop-firm-for-beginners">
-                Most affordable prop firm for beginners
+              <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
+                FundingPips Master Account rules PDF &amp; weekly payout checklist
               </Link>
             </li>
             <li>
-              <Link href="/insights/easiest-way-to-pass-prop-firm-challenge">
-                The easiest way to pass a prop firm challenge
+              <Link href="/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026">
+                Funded Firm 3.0 &amp; Shark Funded legal / payout audit for India
               </Link>
             </li>
             <li>
-              <Link href="/insights/forex-prop-firms-india-legal-checklist">
-                Is a funded account legal in India?
+              <Link href="/insights/free-funded-accounts-india">
+                Free funded accounts &amp; $1/$10 challenge truth check in India
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
+                Funded account price (INR), rules &amp; beginner checklist
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026">
+                Is FTMO legal in India? Safest prop firms &amp; Riseworks payouts
+              </Link>
+            </li>
+            <li>
+              <Link href="/trading-community">
+                Join the MARKOS funded forex trading community (India &amp; GCC)
               </Link>
             </li>
             <li>
