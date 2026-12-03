@@ -265,10 +265,11 @@ export default function SocialPage() {
                 </span>
                 <span className={local.handleBadge}>@topctrader</span>
               </div>
-              <h2>Daily Desk Clips, Risk Discipline &amp; Reels</h2>
+              <h2>Daily Desk Clips, Funded Account Reels &amp; Risk Proof</h2>
               <p>
-                Short Malayalam and English breakdowns on funded-account rules,
-                drawdown survival, and daily session preparation.
+                Short Malayalam and English funded account reels, real forex
+                execution breakdowns, drawdown discipline, and honest
+                behind-the-scenes desk clips (zero fake payout certificates).
               </p>
               <span className={local.channelCta}>
                 FOLLOW ON INSTAGRAM <ArrowUpRight size={13} aria-hidden />

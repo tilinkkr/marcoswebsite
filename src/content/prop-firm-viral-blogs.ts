@@ -251,7 +251,27 @@ Before buying ANY prop firm challenge in 2026, inspect **five make-or-break clau
 | **Alpha Capital Group** | Zero-commission raw models, established payout rail | Static 2-step options | [Read Alpha Capital Guide](/insights/alpha-capital-rules-eligibility-payout-guide-2026) |
 | **FTMO** | Long operating track record (verify live India country availability) | Classic 5% / 10% static | [Check FTMO India Legal Guide](/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026) |
 
+## "$1,000 Dollar Funded Account for $1" & How to Earn ₹1,000 Per Day From Trading (Honest Math)
+
+Two of the highest-volume beginner searches in India right now are **"1000 dollar funded account for 1 dollar"**, **"how to get funded account in free / get a funded account free now"**, and **"how to earn 1000 rupees per day from trading"**. Here is the exact math nobody on Instagram Reels explains:
+
+| Goal / Promo | Exact Reality in INR & USD | Hidden Risk / Catch | Smarter Path for Beginners |
+| --- | --- | --- | --- |
+| **$1,000 Funded Account for $1 (~₹85)** | Occasional promotional micro-challenges sold for $1 to $5 | Often includes a **$30–$99 activation fee** after passing, 3%–5% trailing drawdown, or tiny max payout cap | Read the full Terms page before paying $1; treat it as cheap platform practice only |
+| **How to Get a Funded Account Free** | Official monthly demo **prop-firm trading competitions** & 14-day free trials | Only top leaderboard ranks win free $10K–$100K challenges (zero upfront fee) | Enter official firm competitions directly from the prop firm website, never pay UPI "unlock" fees |
+| **Earn ₹1,000/Day (~$12/Day) From Trading** | On ₹10,000 personal capital = **+10% EVERY day (guaranteed blowup)**. On a **$10,000 funded account** = just **+0.12% per day**! | Forcing a daily rupee quota leads to revenge trading on choppy days | Think in monthly averages (e.g., +2% to +4% per month on a $10K–$25K account at 0.5% fixed risk; zero profits guaranteed) |
+
+Want to learn **how to get a funded account in trading** without burning fees on promo traps? Read our [Funded Account Field Guide](/funded-account-guide) or message our mentors on WhatsApp (**+91 91875 87488**).
+
 ## Frequently asked questions
+
+### Is a "$1,000 dollar funded account for $1" real or a marketing hook?
+
+A $1 promo challenge can be real as a limited marketing offer from select prop firms, but you must check three items before buying: whether there is a post-pass activation fee, whether drawdown is intraday trailing, and what the minimum withdrawal threshold is. Never assume $1 means zero further cost.
+
+### How can a beginner realistically aim to earn ₹1,000 per day from trading in India?
+
+Earning ₹1,000 (~$12) per trading day is impossible safely on a tiny ₹5,000–₹10,000 personal account because it requires 10%–20% daily returns. Mathematically, $12/day is just 0.12% on a $10,000 funded account (or ~2.4% per month across 20 sessions). Start on demo, prove consistent 0.5% risk discipline first, and remember that trading carries real risk of loss with no guaranteed daily income.
 
 ### Is a "$5K funded account for $1" link legitimate or a trap?
 

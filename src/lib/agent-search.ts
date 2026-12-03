@@ -115,6 +115,9 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   "بروفايل": ["volume", "profile", "uae", "dubai"],
   "العقود": ["futures", "mnq", "gcc", "uae"],
   "الآجلة": ["futures", "mnq", "gcc", "uae"],
+  certificate: ["payout", "proof", "riseworks", "firc", "compliance"],
+  reels: ["social", "instagram", "youtube", "proof", "live"],
+  rupees: ["1000", "daily", "risk", "funded", "inr"],
 };
 
 const STOP_WORDS = new Set([
