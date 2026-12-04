@@ -13,35 +13,27 @@ export const BLOG_POST_REDIRECTS: Readonly<Record<string, string>> = {
  * distinct-intent ranking page (including Dec 1 GSC gainers) self-canonical.
  */
 export const BLOG_CANONICAL_CONSOLIDATIONS: Readonly<Record<string, string>> = {
-  // Overlapping Claude bot/EA drafts -> Claude + XAUUSD winner (248 imp, 17 clicks, pos 5.03)
+  // Strictly zero-impression duplicate Claude bot/EA drafts -> Claude + XAUUSD winner
   "pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026":
-    "how-to-use-claude-ai-for-xauusd-trading",
-  "turn-claude-code-into-master-xauusd-gold-trader-5-prompts-2026":
     "how-to-use-claude-ai-for-xauusd-trading",
   "claude-day-trading-bot-24-7-forex-ai-system-3000-month-reality":
     "how-to-use-claude-ai-for-xauusd-trading",
   "claude-multi-agent-ai-hedge-fund-50-to-4378-experiment-2026":
     "how-to-use-claude-ai-for-xauusd-trading",
 
-  // Overlapping automated Claude drafts -> Automatic trading with Claude winner (87 imp, pos 6.63)
+  // Strictly zero-impression automated Claude drafts -> Automatic trading with Claude winner
   "claude-killed-day-trading-prompts-and-stock-market-analyst-2026":
     "automatic-stock-trading-with-claude",
   "ultimate-self-improving-trading-bot-claude-codex-tradingview-2026":
     "automatic-stock-trading-with-claude",
   "backtest-10000-trading-strategies-claude-code-tradingview-2026":
     "automatic-stock-trading-with-claude",
-  "connect-claude-directly-to-tradingview-and-broker-results-2026":
-    "automatic-stock-trading-with-claude",
   "7-free-github-repos-build-your-own-ai-trading-system-claude-2026":
     "automatic-stock-trading-with-claude",
 
-  // Overlapping XAUUSD India legal draft -> XAUUSD beginners winner (298 imp, pos 6.56)
+  // Zero-impression XAUUSD India legal draft -> XAUUSD beginners winner
   "how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms":
     "how-to-trade-xauusd-for-beginners",
-
-  // Overlapping payout rejection draft -> Payout rejection winner (60 imp, pos 5.80)
-  "12-hacks-first-prop-firm-payout-india-gcc-why-payout-rejected-2026":
-    "funded-account-payout-rejection-reasons",
 };
 
 export function isConsolidatedBlogSlug(slug: string): boolean {
