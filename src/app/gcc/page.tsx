@@ -224,6 +224,11 @@ export default function GccHubPage() {
           </div>
           <p>
             Read our{" "}
+            <Link href="/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide">
+              Nasdaq 23/5 (23-hour) trading hours guide for UAE, Saudi, Qatar,
+              Oman, Kuwait &amp; Bahrain
+            </Link>
+            ,{" "}
             <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
               NASDAQ (MNQ) &amp; Order Flow futures playbook for Dubai &amp; GCC
             </Link>{" "}

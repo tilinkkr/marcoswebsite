@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 // Rebuild periodically so newly published articles enter the sitemap without a redeploy.
 export const revalidate = 300;
 
-const LAST_CORE_UPDATE = new Date("2026-12-04T00:00:00.000Z");
+const LAST_CORE_UPDATE = new Date("2026-12-06T13:15:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Keep sitemap focused strictly on high-value, index-worthy canonical pages.

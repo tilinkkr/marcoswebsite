@@ -485,7 +485,191 @@ One NQ contract moves $20 per point, meaning a routine 50-point NASDAQ pullback 
 
 ### What is the best time to trade NASDAQ (MNQ / US100) from India and Dubai?
 
-Peak liquidity and cleanest structure occur around the 9:30 AM EST New York equity open, which is 8:00 PM IST (winter) / 7:00 PM IST (summer) in India, and 6:30 PM GST (winter) / 5:30 PM GST (summer) in Dubai and Oman.`,
+Peak liquidity and cleanest structure occur around the 9:30 AM EST New York equity open, which is 8:00 PM IST (winter) / 7:00 PM IST (summer) in India, and 6:30 PM GST (winter) / 5:30 PM GST (summer) in Dubai and Oman. For the December 2026 US stock exchange schedule change, read our [Nasdaq 23/5 Trading Hours Guide (IST, UAE/GCC & MNQ Impact)](/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide).`,
+  }),
+
+  // =========================================================================
+  // 0D. NASDAQ 23/5 (23-HOUR) TRADING HOURS DEC 6, 2026 (IST, 6 GCC, MNQ & MALAYALAM)
+  // =========================================================================
+  makePost({
+    id: "curated-nasdaq-23-5-trading-hours-dec-2026",
+    slug: "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
+    hero_image: "/images/insights/nasdaq-23-5-trading-hours-dec-2026.jpg",
+    title:
+      "Nasdaq 23/5 Trading Hours (Dec 6, 2026): India IST, UAE & GCC Timings, 1-Hour Break & MNQ Futures Guide",
+    excerpt:
+      "Nasdaq 23-hour (23/5) trading officially launches Sunday, December 6, 2026 at 9:00 PM EST. Complete India (IST), UAE/Dubai, Saudi Arabia, Qatar, Oman, Kuwait & Bahrain timetables, 1-hour pause rules, CME NQ/MNQ futures impact, and Malayalam explainer.",
+    seo_title: "Nasdaq 23/5 Trading Hours (Dec 6): IST, UAE & MNQ Guide",
+    seo_description:
+      "Nasdaq 23-hour (23/5) trading launches Dec 6, 2026: exact India IST & 6 GCC timetables, 1-hour break, MNQ futures impact & Malayalam guide.",
+    author_name: "Sahal",
+    author_slug: "sahal",
+    category: "NASDAQ & FUTURES",
+    featured: false,
+    reading_time: 10,
+    published_at: "2026-12-06T13:15:00.000Z",
+    updated_at: "2026-12-06T13:15:00.000Z",
+    last_reviewed_at: "2026-12-06T13:15:00.000Z",
+    tags: [
+      "Nasdaq 23/5 Trading",
+      "Nasdaq Hours IST",
+      "Nasdaq Hours UAE GCC",
+      "US Stock Market 2026",
+      "MNQ Futures Impact",
+      "Malayalam Trading Guide",
+    ],
+    source_urls: [
+      "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105199.pdf",
+      "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-77",
+      "https://www.nasdaq.com/articles/nasdaq-moves-nearly-round-clock-trading-new-23-5-schedule-starting-dec-6",
+      "https://www.dtcc.com/press-releases/2026/nscc-now-live-with-clearing-hours-extended",
+      "https://www.cmegroup.com/markets/equities/nasdaq/nasdaq-futures.html",
+    ],
+    methodology:
+      "Verified directly against SEC Approval Order Release No. 34-105199 (SR-Nasdaq-2025-109), Nasdaq Equity Trader Alert #2026-77 (Dec 4, 2026), DTCC NSCC 24x5 clearing release, and CME Group Globex NQ/MNQ specifications; all IST, GST, and AST clocks mathematically verified across US Winter (EST) and US Summer (EDT).",
+    limitations:
+      "Exchange infrastructure goes live December 6, 2026, but individual retail brokers in India, the GCC, and the US control symbol lists, order types, and phased client rollout dates. Educational guide only, not SEBI, SEC, DFSA, or CMA financial advice.",
+    content_markdown: `## Quick Answer: Nasdaq New Trading Hours December 2026 (Live Dec 6 Launch)
+
+**What is Nasdaq 23/5 trading?** Confirmed via **Nasdaq Equity Trader Alert #2026-77** following **SEC approval (Release No. 34-105199, File No. SR-Nasdaq-2025-109)** and **DTCC/NSCC 24x5 clearing**, **Nasdaq 23-hour trading** officially starts **Sunday, December 6, 2026 at 9:00 PM EST** (**Monday, December 7 at 7:30 AM IST in India, 6:00 AM GST in Dubai/UAE & Oman, and 5:00 AM AST in Saudi Arabia, Qatar, Kuwait & Bahrain**). US stocks and ETFs on Nasdaq now run **23 hours a day, 5 days a week** (Sunday 9:00 PM ET to Friday 8:00 PM ET) with a mandatory **one-hour daily trading break from 8:00 PM to 9:00 PM ET**.
+
+- **Has Nasdaq's regular opening time changed?** **No.** Regular core hours stay strictly **9:30 AM to 4:00 PM ET** (**8:00 PM to 2:30 AM IST** in winter; **6:30 PM to 1:00 AM Dubai GST**).
+- **Does Nasdaq 23-hour trading change CME NQ / MNQ futures hours?** **No.** CME Globex **MNQ/NQ futures** already ran 23/5 on their own schedule (Sunday 6:00 PM ET to Friday 5:00 PM ET, daily break 5:00 PM to 6:00 PM ET).
+
+**Trading & Risk Disclaimer:** Overnight equity liquidity is dramatically thinner than regular market hours, with wider bid-ask spreads and limit-order-only execution. Educational market analysis only, not SEBI, SEC, DFSA, or CMA investment advice.
+
+## US Stock Market 23-Hour Trading Explained: Revised Schedule & Daily 1-Hour Break
+
+Under the **Nasdaq revised trading timings** (synchronized with NYSE Arca, Cboe EDGX, and extended SIP consolidated data feeds), each trading day splits into two primary blocks: a brand-new **Night Session (9:00 PM to 4:00 AM ET)** and the unchanged **Day Session (4:00 AM to 8:00 PM ET)**. Here is the exact operational timeline most retail articles overlook:
+
+1. **Night Session (Overnight Trading Hours):** Runs **9:00 PM to 4:00 AM ET** (Sunday night through Thursday night). Active matching ends at **3:55 AM ET**, followed by a **5-minute operational transition pause (3:55 AM to 4:00 AM ET)** where resting overnight orders cancel automatically before Pre-Market opens.
+2. **Pre-Market Session:** **4:00 AM to 9:30 AM ET** (Monday to Friday, unchanged).
+3. **Regular Market Session (Core Hours):** **9:30 AM to 4:00 PM ET** (Monday to Friday, unchanged; official 9:30 AM Opening Cross and 4:00 PM Closing Cross remain the sole benchmark prints).
+4. **Post-Market (After-Hours):** **4:00 PM to 8:00 PM ET** (Monday to Friday, unchanged; open Day Session orders cancel at 8:00 PM ET).
+5. **Nasdaq One-Hour Trading Break:** **8:00 PM to 9:00 PM ET** (Monday through Thursday evenings).
+
+### Why Does Nasdaq Close for One Hour Every Day?
+
+Nasdaq is **not** trading 24 hours continuously because the **8:00 PM to 9:00 PM ET** pause performs three essential market-infrastructure jobs: (1) **legal trade-date cutoff** (every execution at or after 9:00 PM ET rolls to the *next* calendar day's trade date for T+1 DTCC/NSCC settlement), (2) **matching-engine maintenance, SIP feed resets, and order-book flushing**, and (3) **corporate-action processing** for stock splits, mergers, ticker changes, and dividends before the new session opens.
+
+### Key Overnight Guardrails Traders Must Know
+
+- **Limit Orders Only:** Market orders are restricted during the **Nasdaq overnight trading hours**; use strict limit orders because thin order books cause severe slippage.
+- **Price Bands & Halts:** Overnight static price bands apply, and stocks or ETPs undergoing major corporate actions (>=25% of prior close) pause during the 8:00 to 9:00 PM ET window until morning halt crosses.
+- **Broker Rollout Is Phased:** Exchange infrastructure supports NMS stocks and ETFs on **December 6, 2026**, while individual retail brokers in India, the UAE/GCC, and the US decide which tickers and client accounts get overnight access first (and equity options remain excluded).
+
+## Nasdaq New Trading Hours IST: Complete India 23/5 Schedule (Winter & Summer)
+
+For Indian investors and active traders, the **Nasdaq December 6 timing change in India** removes the need to stay awake past midnight just to react to US earnings or tech news. Because the **Nasdaq overnight trading time in IST** falls right inside Indian daytime hours (**7:30 AM to 2:30 PM IST** in winter), you can watch live regulated Nasdaq prints during office hours before **Nasdaq regular market opening time in IST (8:00 PM IST winter / 7:00 PM IST summer)**.
+
+| Nasdaq Session | US Winter EST (Nov–Mar, Active Dec 2026) | India IST (Winter, UTC+5:30) | India IST (Summer EDT, Mar–Nov) |
+| --- | --- | --- | --- |
+| **Weekly Launch / Open** | Sun 9:00 PM ET | **Mon 7:30 AM IST** | Mon 6:30 AM IST |
+| **Night Session (Overnight)** | 9:00 PM – 4:00 AM ET *(orders end 3:55 AM)* | **7:30 AM – 2:30 PM IST** *(ends 2:25 PM)* | 6:30 AM – 1:30 PM IST *(ends 1:25 PM)* |
+| **Pre-Market Session** | 4:00 AM – 9:30 AM ET | **2:30 PM – 8:00 PM IST** | 1:30 PM – 7:00 PM IST |
+| **Regular Market (Unchanged)** | 9:30 AM – 4:00 PM ET | **8:00 PM – 2:30 AM IST** *(next day)* | 7:00 PM – 1:30 AM IST *(next day)* |
+| **After-Hours Session** | 4:00 PM – 8:00 PM ET | **2:30 AM – 6:30 AM IST** *(next day)* | 1:30 AM – 5:30 AM IST *(next day)* |
+| **Nasdaq Daily Break Time IST** | 8:00 PM – 9:00 PM ET *(Mon–Thu)* | **6:30 AM – 7:30 AM IST** *(Tue–Fri)* | 5:30 AM – 6:30 AM IST *(Tue–Fri)* |
+| **Weekly Close** | Fri 8:00 PM ET | **Sat 6:30 AM IST** | Sat 5:30 AM IST |
+
+### Nasdaq Overnight vs Regular Trading Hours IST: When Should Indian Traders Execute?
+
+Comparing **Nasdaq overnight vs regular trading hours in IST** comes down to liquidity and spread cost. Daytime **7:30 AM to 2:30 PM IST** overnight trading lets Indian investors react to Asian macro news or after-hours US earnings without waiting until 8:00 PM IST, but spreads are significantly wider. For active intraday scalping and funded-account trading, the **8:00 PM to 9:30 PM IST** regular New York cash open (7:00 PM to 8:30 PM IST in summer) still delivers the deepest order book and tightest spreads.
+
+## Nasdaq New Trading Hours UAE, Dubai, Saudi Arabia, Qatar, Oman, Kuwait & Bahrain
+
+Traders across the Middle East now get uninterrupted morning-to-midnight access under the **Nasdaq 23/5 trading hours** schedule. All six GCC countries fall into two clean, DST-free time zones: **Gulf Standard Time (GST, UTC+4)** covering **UAE (Dubai, Abu Dhabi, Sharjah) and Oman (Muscat)**, and **Arabia Standard Time (AST, UTC+3)** covering **Saudi Arabia (Riyadh, Jeddah, Dammam), Qatar (Doha), Kuwait (Kuwait City), and Bahrain (Manama)**.
+
+### Winter Schedule (Active December 6, 2026: US EST = UTC-5)
+
+| Nasdaq Session | UAE / Dubai & Oman (GST, UTC+4) | Saudi Arabia, Qatar, Kuwait & Bahrain (AST, UTC+3) | Practical GCC Expat Fit |
+| --- | --- | --- | --- |
+| **Weekly Open (Dec 6 Launch)** | **Mon 6:00 AM GST** | **Mon 5:00 AM AST** | Live before GCC morning commute |
+| **Overnight / Night Session** | **6:00 AM – 1:00 PM GST** *(ends 12:55 PM)* | **5:00 AM – 12:00 PM AST** *(ends 11:55 AM)* | Full GCC workday morning coverage |
+| **Pre-Market Session** | **1:00 PM – 6:30 PM GST** | **12:00 PM – 5:30 PM AST** | Afternoon earnings & macro prep |
+| **Regular Market (Core)** | **6:30 PM – 1:00 AM GST** *(next day)* | **5:30 PM – 12:00 AM AST** *(midnight)* | Prime after-office Dubai & Riyadh session |
+| **After-Hours Session** | **1:00 AM – 5:00 AM GST** *(next day)* | **12:00 AM – 4:00 AM AST** *(next day)* | Post-close US earnings reactions |
+| **Daily 1-Hour Trading Break** | **5:00 AM – 6:00 AM GST** *(Tue–Fri)* | **4:00 AM – 5:00 AM AST** *(Tue–Fri)* | Early-morning clearing pause |
+| **Weekly Close** | **Sat 5:00 AM GST** | **Sat 4:00 AM AST** | Weekend pause until Mon morning |
+
+### Summer Schedule (US EDT = UTC-4, Mid-March to Early November)
+
+| Nasdaq Session | UAE / Dubai & Oman (GST, UTC+4) | Saudi Arabia, Qatar, Kuwait & Bahrain (AST, UTC+3) |
+| --- | --- | --- |
+| **Overnight / Night Session** | **5:00 AM – 12:00 PM GST** *(ends 11:55 AM)* | **4:00 AM – 11:00 AM AST** *(ends 10:55 AM)* |
+| **Pre-Market Session** | **12:00 PM – 5:30 PM GST** | **11:00 AM – 4:30 PM AST** |
+| **Regular Market (Core)** | **5:30 PM – 12:00 AM GST** | **4:30 PM – 11:00 PM AST** |
+| **Daily 1-Hour Trading Break** | **4:00 AM – 5:00 AM GST** *(Tue–Fri)* | **3:00 AM – 4:00 AM AST** *(Tue–Fri)* |
+
+Trading from Dubai, Abu Dhabi, Riyadh, Doha, Muscat, Kuwait, or Manama? Explore our [GCC Funded Trading & Mentorship Hub](/gcc) to align these exact timings with our evening 5:00 PM GST / 4:00 PM AST live desk.
+
+## Nasdaq Stocks vs NQ Futures Trading Hours: Does Nasdaq 23-Hour Trading Affect MNQ Futures?
+
+**Short answer:** **CME Globex NQ and MNQ (Micro E-mini Nasdaq-100) futures hours have NOT changed.** However, comparing **Nasdaq stocks vs NQ futures trading hours** reveals a crucial **3-hour maintenance-break offset** and real liquidity shifts that every funded futures and CFD prop trader must respect:
+
+| Feature | Nasdaq 23/5 Cash Equities (AAPL, NVDA, QQQ) | CME Globex NQ / MNQ Futures | Prop-Firm CFD Indices (US100 / NAS100) |
+| --- | --- | --- | --- |
+| **Weekly Open (ET)** | **Sunday 9:00 PM ET** | **Sunday 6:00 PM ET** *(3 hours earlier)* | Typically Sunday 6:00 PM ET (broker-dependent) |
+| **Daily 1-Hr Pause (Mon–Thu)** | **8:00 PM – 9:00 PM ET** *(+ 3:55–4:00 AM transition)* | **5:00 PM – 6:00 PM ET** *(3:30–4:30 AM IST / 2:00–3:00 AM GST)* | 5:00 PM – 6:00 PM ET rollover (wide spreads!) |
+| **Weekly Close (ET)** | **Friday 8:00 PM ET** | **Friday 5:00 PM ET** | Friday 5:00 PM ET |
+| **Overnight Order Types** | Limit orders only; tighter price bands | Full CME order book (market, limit, stop) | Broker OTC feed; floating spread spikes |
+| **Prop-Firm Drawdown Risk** | N/A (cash equities) | Live 9:00 PM ET equity flow can trigger thin-book stop sweeps on trailing drawdown | Rollover spread widening triggers daily equity loss breaches |
+
+### 3 Ways Nasdaq 23-Hour Trading Affects MNQ Futures & Prop Traders
+
+1. **Tighter Overnight Cash-Futures Arbitrage:** Previously, CME NQ/MNQ was the main regulated overnight barometer for Nasdaq-100 stocks. Live regulated NBBO quotes on mega-cap Nasdaq constituents from 9:00 PM ET give market makers real-time arbitrage anchors during Asian and GCC morning hours.
+2. **Sharp 9:00 PM ET (7:30 AM IST / 6:00 AM Dubai) Impulses:** When Nasdaq's Night Session unlocks at 9:00 PM ET (while CME MNQ is already 3 hours into its session), burst retail and institutional orders in NVDA, AAPL, MSFT, and QQQ can create brief liquidity sweeps on thin overnight MNQ books.
+3. **Funded Account Flatten & Sizing Rules Stay Tethered to CME:** Futures prop firms (Topstep, Apex, MyFundedFutures, Tradeify) still enforce mandatory flattening before **4:59 PM / 5:00 PM ET** (CME's break, not Nasdaq's 8:00 PM ET break). Keep size strictly capped at **1 to 3 MNQ contracts ($2/point)** and read our [NASDAQ MNQ Futures, Order Flow & 50K Funded Risk Playbook](/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026) plus our [2026 Futures Prop Firm Comparison](/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts).
+
+## Nasdaq 23-Hour & Overnight Trading Explained in Malayalam (Kerala & GCC Quick Guide)
+
+For Kerala and Pravasi Gulf traders searching for **Nasdaq new trading hours Malayalam**, **Nasdaq 23 hour trading Malayalam**, **Nasdaq overnight trading explained Malayalam**, and **US stock market new timings Malayalam**, here is the plain-language summary of what actually changed on December 6, 2026:
+
+**മലയാളത്തിൽ ചുരുക്കവിവരണം (Nasdaq 23/5 Timing Change Malayalam):** 2026 ഡിസംബർ 6 ഞായറാഴ്ച രാത്രി 9:00 PM EST മുതൽ (**ഇന്ത്യൻ സമയം ഡിസംബർ 7 തിങ്കളാഴ്ച രാവിലെ 7:30 AM IST / ദുബായ് & ഒമാൻ 6:00 AM GST / സൗദി, ഖത്തർ, കുവൈറ്റ്, ബഹ്റൈൻ 5:00 AM AST**) നാസ്ഡാക്ക് ഓഹരി വിപണി ആഴ്ചയിൽ 5 ദിവസവും ദിവസേന **23 മണിക്കൂർ** പ്രവർത്തിക്കും. ദിവസവും **1 മണിക്കൂർ ക്ലിയറിംഗ് ഇടവേള** (**ഇന്ത്യയിൽ രാവിലെ 6:30–7:30 AM IST; ദുബായിൽ 5:00–6:00 AM GST; സൗദി/ഖത്തർ/കുവൈറ്റ്/ബഹ്റൈനിൽ 4:00–5:00 AM AST**) മാത്രമാണ് മാർക്കറ്റ് അടച്ചിരിക്കുക. എന്നാൽ റെഗുലർ മാർക്കറ്റ് സമയം (**8:00 PM IST / 6:30 PM GST**) മാറിയിട്ടില്ല, CME NQ/MNQ ഫ്യൂച്ചേഴ്സ് സമയത്തിലും മാറ്റമില്ല. ഓവർനൈറ്റ് സെഷനിൽ ലിക്വിഡിറ്റി കുറവായതിനാൽ **ലിമിറ്റ് ഓർഡറുകൾ** മാത്രം ഉപയോഗിക്കുകയും റിസ്ക് 0.25%–0.5% ആയി പരിമിതപ്പെടുത്തുകയും ചെയ്യുക.
+
+Want live Malayalam and English walkthroughs of New York open NASDAQ (MNQ) and Gold (XAUUSD) sessions? Visit our [Kerala Forex & Futures Hub](/kerala), check our [Daily Google Meet Live Trading Desk](/insights/daily-google-meet-live-trading-stream-funded-account-community), or message **+91 91875 87488** on WhatsApp before your next session.
+
+## Frequently asked questions
+
+### What is Nasdaq 23/5 trading and what is the Nasdaq 23-hour trading start date?
+
+Nasdaq 23/5 trading is the SEC-approved extension of Nasdaq US stock and ETF market hours to 23 hours a day, five days a week (Sunday 9:00 PM ET to Friday 8:00 PM ET). Per Nasdaq Equity Trader Alert #2026-77, the official start date is Sunday, December 6, 2026 at 9:00 PM EST (Monday, December 7 at 7:30 AM IST / 6:00 AM Dubai GST / 5:00 AM Saudi AST), subject to phased retail broker rollout.
+
+### Is Nasdaq trading 24 hours now?
+
+No. Nasdaq operates 23 hours a day from Sunday evening to Friday evening, not 24/7. There is a mandatory one-hour daily maintenance and clearing break from 8:00 PM to 9:00 PM ET (Monday through Thursday), a 5-minute transition pause from 3:55 AM to 4:00 AM ET, and full weekend closure from Friday 8:00 PM ET to Sunday 9:00 PM ET.
+
+### Has Nasdaq regular opening time changed in December 2026?
+
+No. Nasdaq's Regular Market Hours remain strictly 9:30 AM to 4:00 PM ET, Monday to Friday. In India, the regular opening time remains 8:00 PM IST in winter (7:00 PM IST in US summer); in UAE and Oman it remains 6:30 PM GST (5:30 PM summer); in Saudi Arabia, Qatar, Kuwait, and Bahrain it remains 5:30 PM AST (4:30 PM summer).
+
+### Why does Nasdaq close for one hour every day?
+
+The daily one-hour break from 8:00 PM to 9:00 PM ET creates a clean legal trade-date cutoff for DTCC/NSCC T+1 clearing and settlement, cancels resting Day Session orders, resets exchange matching engines and SIP market data feeds, and processes stock splits, dividends, and corporate actions before the next trading day begins at 9:00 PM ET.
+
+### What are the Nasdaq new trading hours in India (IST) and daily break time IST?
+
+In US winter (December 2026, EST), Nasdaq's new Night Session runs 7:30 AM to 2:30 PM IST (orders end 2:25 PM IST), Pre-Market runs 2:30 PM to 8:00 PM IST, Regular Market runs 8:00 PM to 2:30 AM IST, After-Hours runs 2:30 AM to 6:30 AM IST, and the daily 1-hour break runs 6:30 AM to 7:30 AM IST (Tuesday through Friday). All timings shift one hour earlier during US Summer (EDT, March to November).
+
+### What are the Nasdaq 23-hour trading hours in Dubai (UAE), Oman, Saudi Arabia, Qatar, Kuwait, and Bahrain?
+
+In US winter (December 2026), UAE (Dubai, Abu Dhabi) and Oman (GST) get the Night Session from 6:00 AM to 1:00 PM GST, Regular Market from 6:30 PM to 1:00 AM GST, and the daily 1-hour break from 5:00 AM to 6:00 AM GST. Saudi Arabia, Qatar, Kuwait, and Bahrain (AST) get the Night Session from 5:00 AM to 12:00 PM AST, Regular Market from 5:30 PM to 12:00 AM AST, and the daily break from 4:00 AM to 5:00 AM AST. All times shift one hour earlier during US summer (EDT).
+
+### Does Nasdaq 23-hour trading affect MNQ and NQ futures?
+
+CME Globex NQ and MNQ futures trading hours do NOT change (they stay Sunday 6:00 PM ET to Friday 5:00 PM ET with a 5:00 PM to 6:00 PM ET daily break). However, live regulated Nasdaq cash stock trading from 9:00 PM ET tightens overnight cash-futures arbitrage and can create sharper 9:00 PM ET volatility impulses on thin MNQ order books, so funded futures traders should respect trailing drawdown limits and keep overnight size small.
+
+### Can beginners trade Nasdaq 23/5 overnight hours from India or GCC in Malayalam mentorship?
+
+Broker access to Nasdaq 23/5 cash stocks depends on your specific US/international broker's phased rollout, while CME MNQ/US100 funded evaluations depend on your prop firm's rules. MARKOS provides Malayalam and English risk-management education for Kerala, India, and GCC traders via daily Google Meet sessions and WhatsApp (+91 91875 87488).
+
+### What order types are allowed during Nasdaq overnight trading hours?
+
+During the 9:00 PM to 3:55 AM ET Night Session, Nasdaq restricts standard market orders and requires limit orders with overnight price bands to protect traders against thin-book slippage. Any unfilled Night Session limit orders cancel automatically at 3:55 AM ET ahead of the 4:00 AM ET Pre-Market open.
+
+### How does the trade date work for Nasdaq overnight trades after 9:00 PM ET?
+
+Under SEC-approved Nasdaq 23/5 rules and DTCC 24x5 clearing, any trade executed at or after 9:00 PM ET carries the next calendar day's trade date for T+1 settlement. For example, a trade placed Sunday at 9:30 PM ET (Monday 8:00 AM IST / 6:30 AM Dubai GST) carries Monday's trade date and settles on Tuesday.`,
   }),
 
   // =========================================================================

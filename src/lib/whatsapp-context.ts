@@ -182,6 +182,33 @@ export function getConciergeContext(
     };
   }
 
+  if (path.includes("nasdaq") || path.includes("mnq")) {
+    return {
+      eyebrow: "NASDAQ & MNQ FUTURES DESK · IST / GCC",
+      whisper: "Questions on Nasdaq 23/5 hours or MNQ sizing?",
+      placeholder: "Ask about Nasdaq 23/5 IST/UAE hours or MNQ funded rules...",
+      defaultMessage: `Hi MARKOS, I read your Nasdaq 23/5 & MNQ guide and want to ask about NY open timings and funded risk sizing.${readingNote}`,
+      questions: [
+        {
+          label: "Best time to trade Nasdaq / MNQ from India or Dubai",
+          message: `Hi MARKOS, what is the cleanest session window to trade Nasdaq / MNQ from India or Dubai after the 23/5 change?${readingNote}`,
+        },
+        {
+          label: "MNQ micro sizing & 50K funded risk math",
+          message: `Hi MARKOS, can you share your MNQ micro contract sizing & Order Flow checklist for a $50K funded account?${readingNote}`,
+        },
+        {
+          label: "Join today's live NY open Google Meet / Kick desk",
+          message: `Hi MARKOS, how can I watch your live New York open NASDAQ (MNQ) and Gold trading session today?${readingNote}`,
+        },
+        {
+          label: "Ask in Malayalam / English",
+          message: `Hi MARKOS, I want to ask about Nasdaq 23/5 timings and futures trading in Malayalam or English.${readingNote}`,
+        },
+      ],
+    };
+  }
+
   if (
     path.includes("prop-firm") ||
     path.includes("funded") ||

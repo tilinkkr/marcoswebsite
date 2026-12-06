@@ -146,6 +146,10 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   islamic: ["halal", "swap", "free", "sharia", "gcc", "uae", "saudi"],
   swapfree: ["islamic", "halal", "sharia", "gcc", "uae", "saudi"],
   nri: ["fema", "nro", "gcc", "abroad", "indian", "malayali", "diaspora"],
+  "23/5": ["nasdaq", "hours", "overnight", "extended", "ist", "gst", "ast", "mnq"],
+  overnight: ["23/5", "nasdaq", "hours", "extended", "equities", "break"],
+  extended: ["23/5", "overnight", "nasdaq", "hours", "december"],
+  qqq: ["nasdaq", "23/5", "equities", "mnq", "hours"],
 };
 
 const STOP_WORDS = new Set([
