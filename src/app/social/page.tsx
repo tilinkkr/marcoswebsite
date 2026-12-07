@@ -336,6 +336,15 @@ export default function SocialPage() {
               <p>
                 Message our Kerala &amp; GCC mentors on WhatsApp (+91 91875
                 87488) to ask for today&apos;s weekday live stream timing, our{" "}
+                <Link href="/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026">
+                  Nasdaq futures live today (NQ/MNQ real-time chart &amp; stream
+                  guide)
+                </Link>
+                , our{" "}
+                <Link href="/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026">
+                  23/5 Nasdaq prop-firm rules &amp; 5 tips
+                </Link>
+                , our{" "}
                 <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
                   MNQ futures &amp; Order Flow playbook
                 </Link>

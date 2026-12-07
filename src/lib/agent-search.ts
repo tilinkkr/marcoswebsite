@@ -3,7 +3,10 @@ import { FEATURED_PARTNER } from "@/config/funded-partners";
 import { INDIA_CITIES } from "@/config/india-cities";
 import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
 import { getBlog, getBlogs } from "@/lib/blogs";
-import { blogCanonicalUrl } from "@/lib/blog-sitemap";
+import {
+  blogCanonicalUrl,
+  isConsolidatedBlogSlug,
+} from "@/lib/blog-sitemap";
 import {
   AGENT_CONTENT_SIGNAL,
   estimateMarkdownTokens,
@@ -34,8 +37,8 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   telegram: ["whatsapp", "mallu", "group", "channel", "kerala"],
   company: ["prop", "firm", "list", "funded", "brightfunded", "ftmo"],
   class: ["course", "education", "malayalam", "google", "meet"],
-  nasdaq: ["mnq", "nq", "us100"],
-  mnq: ["nasdaq", "futures"],
+  nasdaq: ["mnq", "nq", "us100", "nas100", "23/5", "qqq", "arca"],
+  mnq: ["nasdaq", "nq", "futures", "cme", "funded", "prop", "order", "flow"],
   prop: ["funded", "propfirm", "evaluation"],
   funded: ["prop", "evaluation", "challenge"],
   payout: ["withdrawal", "reward", "rise", "weekly"],
@@ -146,10 +149,35 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   islamic: ["halal", "swap", "free", "sharia", "gcc", "uae", "saudi"],
   swapfree: ["islamic", "halal", "sharia", "gcc", "uae", "saudi"],
   nri: ["fema", "nro", "gcc", "abroad", "indian", "malayali", "diaspora"],
-  "23/5": ["nasdaq", "hours", "overnight", "extended", "ist", "gst", "ast", "mnq"],
-  overnight: ["23/5", "nasdaq", "hours", "extended", "equities", "break"],
+  "23/5": ["nasdaq", "hours", "overnight", "extended", "ist", "gst", "ast", "mnq", "arca", "nyse"],
+  "23": ["23/5", "nasdaq", "hours", "overnight", "december"],
+  "24/5": ["23/5", "nasdaq", "overnight", "hours", "arca"],
+  "24x5": ["23/5", "dtcc", "clearing", "nasdaq", "overnight"],
+  "23hour": ["23/5", "nasdaq", "hours", "overnight"],
+  "23hr": ["23/5", "nasdaq", "hours", "overnight"],
+  overnight: ["23/5", "nasdaq", "hours", "extended", "equities", "break", "limit"],
   extended: ["23/5", "overnight", "nasdaq", "hours", "december"],
-  qqq: ["nasdaq", "23/5", "equities", "mnq", "hours"],
+  qqq: ["nasdaq", "23/5", "etf", "qqqm", "tqqq", "sqqq", "equities", "mnq"],
+  etf: ["qqq", "qqqm", "tqqq", "sqqq", "nasdaq", "23/5"],
+  nvda: ["nasdaq", "23/5", "tsla", "aapl", "amzn", "msft", "qqq", "overnight"],
+  tsla: ["nasdaq", "23/5", "nvda", "aapl", "amzn", "msft", "qqq", "overnight"],
+  aapl: ["nasdaq", "23/5", "nvda", "tsla", "amzn", "msft", "qqq"],
+  amzn: ["nasdaq", "23/5", "nvda", "tsla", "aapl", "msft", "qqq"],
+  msft: ["nasdaq", "23/5", "nvda", "tsla", "aapl", "amzn", "qqq"],
+  arca: ["nyse", "nasdaq", "23/5", "overnight", "december"],
+  nyse: ["arca", "nasdaq", "23/5", "wall", "street"],
+  nasdaq100: ["nasdaq", "100", "ndx", "qqq", "mnq", "nq", "us100", "nas100"],
+  nas100: ["us100", "nasdaq", "forex", "cfd", "mnq", "prop"],
+  us100: ["nas100", "nasdaq", "forex", "cfd", "mnq", "prop"],
+  nq: ["mnq", "nasdaq", "futures", "cme", "live", "chart", "marketwatch"],
+  marketwatch: ["nasdaq", "futures", "live", "delayed", "nq", "mnq", "chart"],
+  youtube: ["live", "stream", "topctraderr", "social", "video", "mnq", "nasdaq"],
+  topctraderr: ["youtube", "live", "stream", "social", "mnq", "tradovate"],
+  topctrader: ["instagram", "youtube", "social", "live", "stream"],
+  dtcc: ["nscc", "t+1", "clearing", "23/5", "nasdaq"],
+  flatten: ["topstep", "apex", "mffu", "tradeify", "overnight", "mnq", "cme"],
+  "നാസ്ഡാക്ക്": ["nasdaq", "23/5", "mnq", "malayalam", "hours"],
+  "ناسداك": ["nasdaq", "23/5", "uae", "saudi", "gcc", "hours"],
 };
 
 const STOP_WORDS = new Set([
@@ -212,8 +240,9 @@ export type AgentSearchResult = {
 function tokenize(text: string): string[] {
   return text
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}+$.]+/gu, " ")
+    .replace(/[^\p{L}\p{N}+$/.-]+/gu, " ")
     .split(/\s+/)
+    .map((token) => token.replace(/^[./-]+|[./-]+$/g, ""))
     .filter((token) => token.length >= 2 && !STOP_WORDS.has(token));
 }
 
@@ -542,11 +571,31 @@ function staticCoreDocuments(): AgentSearchDocument[] {
         `- How do I ask questions before joining? Message +91 91875 87488 on WhatsApp (${WHATSAPP_URL}) in English or Malayalam.`,
       ].join("\n\n"),
     },
+    {
+      id: "core-social",
+      title: "MARKOS Social Media & Verified Live Trading Videos (@topctraderr)",
+      url: absoluteUrl("/social"),
+      category: "Live Proof & Video Hub",
+      author: "Team MARKOS",
+      tags: ["social", "youtube", "instagram", "topctraderr", "live stream", "mnq", "tradovate", "tradingview"],
+      summary:
+        "Official MARKOS YouTube (@topctraderr) live MNQ New York session trading stream, Malayalam Tradovate and TradingView 3-minute setup tutorials, and Instagram (@topctrader).",
+      body: [
+        "## Verified MARKOS Live Streams & Video Tutorials",
+        "- Live MNQ New York Session Stream (YouTube): https://www.youtube.com/live/aZNTPMO4vkY",
+        "- Tradovate Setup Tutorial for Beginners (Malayalam): https://youtu.be/aClIV1hsVSg",
+        "- Connect Trading Account to TradingView in 3 Minutes (Malayalam): https://youtu.be/dPEALCNsuoU",
+        "- Official YouTube Channel: https://youtube.com/@topctraderr | Instagram: https://www.instagram.com/topctrader",
+        `- Live WhatsApp Desk: ${WHATSAPP_URL}`,
+      ].join("\n\n"),
+    },
   ];
 }
 
 async function buildCorpus(): Promise<AgentSearchDocument[]> {
-  const posts = (await getBlogs()).filter((p) => p.status === "published");
+  const posts = (await getBlogs()).filter(
+    (p) => p.status === "published" && !isConsolidatedBlogSlug(p.slug),
+  );
 
   const blogDocs: AgentSearchDocument[] = posts.map((post) => ({
     id: `blog-${post.slug}`,
@@ -819,12 +868,16 @@ export async function renderPageAsMarkdown(
       category: post.category,
       updated: post.updated_at,
       description: post.seo_description,
+      tags: post.tags.join(", "),
+      sources: post.source_urls.join(", "),
     });
   }
 
   // 2. Insights hub (/insights)
   if (pathname === "/insights") {
-    const posts = (await getBlogs()).filter((p) => p.status === "published");
+    const posts = (await getBlogs()).filter(
+      (p) => p.status === "published" && !isConsolidatedBlogSlug(p.slug),
+    );
     const list = posts
       .map(
         (p) =>

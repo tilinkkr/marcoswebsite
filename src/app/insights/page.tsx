@@ -130,6 +130,9 @@ const TOP_RANKED_SLUGS = new Set([
   "funded-account-malayalam-guide-challenge-passing-kerala-2026",
   "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
   "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
+  "wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
+  "us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026",
+  "nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026",
   "daily-google-meet-live-trading-stream-funded-account-community",
   "best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts",
 ]);

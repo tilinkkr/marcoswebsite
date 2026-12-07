@@ -49,5 +49,17 @@ describe("agent-search & Markdown for Agents", () => {
     );
     expect(article.status).toBe(200);
     expect(article.markdown).toContain("Rahul Raja");
+
+    const social = await renderPageAsMarkdown("/social");
+    expect(social.status).toBe(200);
+    expect(social.markdown).toContain("topctraderr");
+
+    const nasdaqRes = await searchMarcosForAgents("Nasdaq 23/5 NVDA QQQ NYSE Arca", 5);
+    expect(nasdaqRes.results.length).toBeGreaterThan(0);
+    expect(nasdaqRes.markdown).toContain("23/5");
+
+    const futuresRes = await searchMarcosForAgents("Nasdaq futures live MarketWatch MNQ chart", 5);
+    expect(futuresRes.results.length).toBeGreaterThan(0);
+    expect(futuresRes.markdown).toContain("MarketWatch");
   });
 });

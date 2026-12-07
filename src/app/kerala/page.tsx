@@ -307,9 +307,26 @@ export default function KeralaPage() {
               </Link>
             </li>
             <li>
-              <Link href="/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms">
+              <Link href="/insights/how-to-trade-xauusd-for-beginners">
                 How to Trade XAUUSD (Gold) Legally in India: SEBI Apps &amp;
                 FEMA Check
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
+                Wall Street 23/5 (Dec 6): Nasdaq &amp; NYSE Arca FAQ, NVDA &amp;
+                QQQ ETF Hub
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide">
+                Nasdaq 23/5 Trading Hours IST, Dubai GST &amp; Malayalam Guide
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026">
+                Nasdaq Futures Live Today (NQ/MNQ): Real-Time Chart &amp;
+                YouTube Live Stream
               </Link>
             </li>
             <li>

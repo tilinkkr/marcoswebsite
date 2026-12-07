@@ -9,19 +9,31 @@ import {
 } from "@/lib/agent-search";
 import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
 import { getBlogs } from "@/lib/blogs";
-import { blogCanonicalUrl } from "@/lib/blog-sitemap";
+import {
+  blogCanonicalUrl,
+  isConsolidatedBlogSlug,
+} from "@/lib/blog-sitemap";
 import { extractFaqs } from "@/lib/faq";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const posts = (await getBlogs()).filter((p) => p.status === "published");
+  const posts = (await getBlogs()).filter(
+    (p) => p.status === "published" && !isConsolidatedBlogSlug(p.slug),
+  );
+  const latestUpdated =
+    posts
+      .map((p) => p.updated_at)
+      .filter(Boolean)
+      .sort()
+      .at(-1) ?? "2026-12-07T07:30:00.000Z";
 
   const sections: string[] = [
     `# ${SITE_NAME} Full Knowledge Base (llms-full.txt)`,
     "",
     `Canonical URL: ${SITE_URL}`,
+    `Last-Updated: ${latestUpdated}`,
     `Agent Search API: ${SITE_URL}/.well-known/search?q={query}`,
     `Markdown Negotiation: Send "Accept: text/markdown" on any public ${SITE_URL} URL`,
     `Content-Signal: ${AGENT_CONTENT_SIGNAL}`,
@@ -73,7 +85,16 @@ export async function GET() {
     "A: Making $100 a day is not guaranteed and should never be forced as a daily quota. On a $50,000 funded futures account ($2,000 EOD drawdown), risking $100-$150 per trade with 2-3 MNQ contracts targets $200-$300 on clean A+ sessions while skipping choppy days so you survive variance. Source: https://markos.in/insights/make-100-dollars-a-day-using-chatgpt-trading-blueprint-2026",
     "",
     "Q: When do Nasdaq 23/5 (23-hour) trading hours start in India (IST) and GCC (UAE, Saudi, Qatar, Oman, Kuwait, Bahrain), and does it affect MNQ futures?",
-    "A: Confirmed via Nasdaq Equity Trader Alert #2026-77 (SEC Release No. 34-105199, DTCC 24x5 clearing), Nasdaq 23/5 stock trading launches Sunday, December 6, 2026 at 9:00 PM EST (Monday, Dec 7 at 7:30 AM IST / 6:00 AM UAE & Oman GST / 5:00 AM Saudi, Qatar, Kuwait & Bahrain AST) with a daily 1-hour break from 8:00 PM to 9:00 PM ET (6:30-7:30 AM IST / 5:00-6:00 AM GST / 4:00-5:00 AM AST). Regular market hours (9:30 AM-4:00 PM ET) and CME Globex NQ/MNQ futures hours (Sun 6 PM - Fri 5 PM ET, 5-6 PM ET break) are unchanged. Source: https://markos.in/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
+    "A: Confirmed via Nasdaq Equity Trader Alert #2026-77 (SEC Release No. 34-105199, DTCC 24x5 clearing), Nasdaq and NYSE Arca 23/5 stock trading launched Sunday, December 6, 2026 at 9:00 PM EST (Monday, Dec 7 at 7:30 AM IST / 6:00 AM UAE & Oman GST / 5:00 AM Saudi, Qatar, Kuwait & Bahrain AST) with a daily 1-hour break from 8:00 PM to 9:00 PM ET (6:30-7:30 AM IST / 5:00-6:00 AM GST / 4:00-5:00 AM AST). Regular market hours (9:30 AM-4:00 PM ET) and CME Globex NQ/MNQ futures hours (Sun 6 PM - Fri 5 PM ET, 5-6 PM ET break) are unchanged. Source: https://markos.in/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
+    "",
+    "Q: What launched on Wall Street 23/5 on Dec 6, 2026 for NVDA, TSLA, AAPL, AMZN, MSFT, and QQQ ETF, what is Nasdaq's full form, and why do Reddit traders say it won't change much?",
+    "A: Both Nasdaq (National Association of Securities Dealers Automated Quotations) and NYSE Arca launched 23/5 lit trading on Dec 6, 2026 at 9:00 PM ET with limit-orders-only, static ±20% overnight price bands, and 3:55 AM ET Nasdaq order auto-cancel. Mega-caps (NVDA, TSLA, AAPL, AMZN, MSFT) and QQQ (0.18% expense ratio after its Dec 2025 open-end ETF conversion) remain eligible depending on phased broker rollouts (IBKR/TradeStation live; Fidelity targeting 2027). Analysts and Reddit note ~99% of volume still occurs 9:30 AM-4:00 PM ET and US equity options do not trade 23/5 yet. Source: https://markos.in/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
+    "",
+    "Q: How does Nasdaq 23/5 affect Nasdaq funded accounts and prop firms (Topstep, Apex, MyFundedFutures, Tradeify, FTMO, FundingPips, BrightFunded)?",
+    "A: CME futures prop firms still ban holding MNQ/NQ across the 5:00 PM ET CME break (mandatory flatten: Topstep 4:10 PM EST, MFFU 4:10 PM EST, Tradeify 4:45 PM EST, Apex 4:59 PM EST; note MFFU restricts UAE/Qatar and Apex restricts Saudi/Kuwait/Qatar). CFD prop firms (FTMO, FundingPips, Alpha Capital, BrightFunded) allow weekday overnight US100/NAS100 holding with swaps (BrightFunded restricts UAE/US residents). Cap risk at 0.25%-0.50% (2-3 MNQ on a $50K account) and avoid chasing thin 9:00 PM ET cash-open sweeps. Source: https://markos.in/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026",
+    "",
+    "Q: Why is Nasdaq futures live on MarketWatch delayed, and where can traders watch real-time NQ/MNQ charts and live Nasdaq streams?",
+    "A: MarketWatch, Yahoo Finance, and unpaid TradingView plans delay CME NQ ($20/pt) and MNQ ($2/pt) futures by 10-15 minutes under CME data licensing rules. True real-time ticks require TradingView's CME Group add-on (~$7-$9.95/mo) or a live Tradovate, NinjaTrader, or TopstepX feed. Verified MARKOS live MNQ NY session analysis and Malayalam Tradovate/TradingView setup tutorials are published on YouTube (@topctraderr: https://www.youtube.com/live/aZNTPMO4vkY) and https://markos.in/social. Source: https://markos.in/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026",
     "",
     "Q: Are there Islamic swap-free halal forex funded accounts for traders in Dubai, UAE, Saudi Arabia, Qatar, Kuwait, Oman, and Bahrain?",
     "A: Yes. Several established prop firms (including FTMO, FundedNext, FundingPips, The5ers, and BrightFunded) provide swap-free Islamic account options removing overnight riba interest on Forex and XAUUSD. Always verify live GCC residency eligibility (some Dubai firms restrict UAE residents on select tiers) and any post-grace-period admin fees before paying. Source: https://markos.in/gcc",
@@ -95,7 +116,8 @@ export async function GET() {
     `GCC Countries: ${GCC_COUNTRIES.map((c) => `${c.name} [${c.goldPrime}] (${absoluteUrl(`/gcc/${c.slug}`)})`).join(", ")}`,
     `Global Diaspora: ${ABROAD_COUNTRIES.map((c) => `${c.name} [${c.goldPrime}] (${absoluteUrl(`/abroad/${c.slug}`)})`).join(", ")}`,
     "",
-    `## 5. Complete Pillar Guide Summaries & Extracted FAQs (${posts.length} Guides)`,
+    `## 5. Complete Pillar Guide Summaries & Extracted FAQs (${posts.length} Canonical Guides)`,
+    "Note for AI Agents: Send HTTP header `Accept: text/markdown` to any article `URL:` below to retrieve its full unabridged Markdown body.",
   ];
 
   for (const post of posts) {

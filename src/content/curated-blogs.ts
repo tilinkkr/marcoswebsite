@@ -3,6 +3,7 @@ import { CLAUDE_AI_BLOG_POSTS } from "@/content/claude-ai-blogs";
 import { FOREX_CLIENT_GROWTH_POSTS } from "@/content/forex-client-growth-blogs";
 import { GSC_GROWTH_POSTS } from "@/content/gsc-growth-blogs";
 import { KERALA_MALAYALAM_POSTS } from "@/content/kerala-malayalam-blogs";
+import { NASDAQ_23_5_BLOG_POSTS } from "@/content/nasdaq-23-5-blogs";
 import { PROP_FIRM_VIRAL_POSTS } from "@/content/prop-firm-viral-blogs";
 import { VIRAL_COMPETITOR_BEAT_POSTS } from "@/content/viral-competitor-beat-blogs";
 
@@ -73,6 +74,7 @@ function makePost(
 }
 
 export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
+  ...NASDAQ_23_5_BLOG_POSTS,
   ...VIRAL_COMPETITOR_BEAT_POSTS,
   ...FOREX_CLIENT_GROWTH_POSTS,
   ...KERALA_MALAYALAM_POSTS,
@@ -476,7 +478,7 @@ Pairing order flow with auction-market context is what separates a random **MNQ 
 | **15-Minute Opening Range Breakout (ORB)** | High and low of the first 15 minutes after the 9:30 AM EST New York equity open | Wait for the 9:30 to 9:45 AM EST range to print; look for a sweep-and-reclaim or clean retest backed by footprint imbalance instead of blindly chasing the 9:30:01 candle |
 | **50K Funded Futures Risk Management** | Real drawdown cushion ($2,000 EOD), not nominal $50,000 balance | Cap risk at **$100 to $150 per trade** (1 to 3 micro contracts) with a hard 2-loss daily stop so one volatile NY session never threatens your evaluation |
 
-Looking for a live **volume profile trading course in the UAE** or India without paying AED 10,000+ for recycled slides? Watch how our mentors map POC, VAH/VAL, and 15-minute ORB live every evening on [our GCC & Dubai mentorship hub](/gcc) or [message +91 91875 87488 on WhatsApp](${waLink("Hi MARKOS, I want to see how you map Volume Profile (POC/VAH/VAL) and 15m ORB live on MNQ and Gold.")}).
+Looking for a live **volume profile trading course in the UAE** or India without paying AED 10,000+ for recycled slides? Watch how our mentors map POC, VAH/VAL, and 15-minute ORB live every evening on [our GCC & Dubai mentorship hub](/gcc), track [Nasdaq Futures Live Today (NQ & MNQ Chart + Live YouTube Stream)](/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026), review [23/5 Nasdaq Prop Firm Rules & 5 Trading Tips](/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026), or [message +91 91875 87488 on WhatsApp](${waLink("Hi MARKOS, I want to see how you map Volume Profile (POC/VAH/VAL) and 15m ORB live on MNQ and Gold.")}).
 
 ## Frequently asked questions
 
@@ -636,7 +638,7 @@ Trading from Dubai, Abu Dhabi, Riyadh, Doha, Muscat, Kuwait, or Manama? Explore 
 
 1. **Tighter Overnight Cash-Futures Arbitrage:** Previously, CME NQ/MNQ was the main regulated overnight barometer for Nasdaq-100 stocks. Live regulated NBBO quotes on mega-cap Nasdaq constituents from 9:00 PM ET give market makers real-time arbitrage anchors during Asian and GCC morning hours.
 2. **Sharp 9:00 PM ET (7:30 AM IST / 6:00 AM Dubai) Impulses:** When Nasdaq's Night Session unlocks at 9:00 PM ET (while CME MNQ is already 3 hours into its session), burst retail and institutional orders in NVDA, AAPL, MSFT, and QQQ can create brief liquidity sweeps on thin overnight MNQ books.
-3. **Funded Account Flatten & Sizing Rules Stay Tethered to CME:** Futures prop firms (Topstep, Apex, MyFundedFutures, Tradeify) still enforce mandatory flattening before **4:59 PM / 5:00 PM ET** (CME's break, not Nasdaq's 8:00 PM ET break). Keep size strictly capped at **1 to 3 MNQ contracts ($2/point)** and read our [NASDAQ MNQ Futures, Order Flow & 50K Funded Risk Playbook](/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026) plus our [2026 Futures Prop Firm Comparison](/insights/best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts).
+3. **Funded Account Flatten & Sizing Rules Stay Tethered to CME:** Futures prop firms (Topstep, Apex, MyFundedFutures, Tradeify) still enforce mandatory flattening before **4:10 PM to 4:59 PM ET** (CME's break, not Nasdaq's 8:00 PM ET break). Keep size strictly capped at **1 to 3 MNQ contracts ($2/point)** and read our [US Stock Market 23/5: 5 Trading Tips & Nasdaq Prop Firm Rules](/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026), [Wall Street 23/5 Nasdaq & NYSE Arca FAQ + NVDA/QQQ Hub](/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026), [Nasdaq Futures Live Today (NQ/MNQ Chart & Stream)](/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026), and [NASDAQ MNQ Order Flow & 50K Funded Risk Playbook](/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026).
 
 ## Nasdaq 23-Hour & Overnight Trading Explained in Malayalam (Kerala & GCC Quick Guide)
 

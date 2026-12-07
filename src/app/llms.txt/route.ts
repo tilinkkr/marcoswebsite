@@ -9,27 +9,40 @@ import {
 } from "@/lib/agent-search";
 import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
 import { getBlogs } from "@/lib/blogs";
-import { blogCanonicalUrl } from "@/lib/blog-sitemap";
+import {
+  blogCanonicalUrl,
+  isConsolidatedBlogSlug,
+} from "@/lib/blog-sitemap";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const posts = (await getBlogs()).filter((p) => p.status === "published");
+  const posts = (await getBlogs()).filter(
+    (p) => p.status === "published" && !isConsolidatedBlogSlug(p.slug),
+  );
+  const latestUpdated =
+    posts
+      .map((p) => p.updated_at)
+      .filter(Boolean)
+      .sort()
+      .at(-1) ?? "2026-12-07T07:30:00.000Z";
 
   const lines: string[] = [
     `# ${SITE_NAME}`,
     "",
-    `> ${SITE_NAME} (${SITE_URL}) is a Kerala-founded global forex, gold (XAUUSD), NASDAQ (MNQ), and funded-account trading education community serving Indian, South Indian, and Malayali traders across India (Kochi, Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai), the GCC (Dubai/UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), the UK, Germany, Ireland, Canada, Australia, Singapore, New Zealand, and the USA. Every weekday, MARKOS runs private Google Meet live trading streams, local regulator/tax/payout audits, Sharia swap-free checks, and 0.5% fixed-risk discipline coaching in English and Malayalam.`,
+    `> ${SITE_NAME} (${SITE_URL}) is a Kerala-founded global forex, gold (XAUUSD), NASDAQ (MNQ / 23/5), and funded-account trading education community serving Indian, South Indian, and Malayali traders across India (Kochi, Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai), the GCC (Dubai/UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), the UK, Germany, Ireland, Canada, Australia, Singapore, New Zealand, and the USA. Every weekday, MARKOS runs private Google Meet live trading streams, local regulator/tax/payout audits, Sharia swap-free checks, and 0.5% fixed-risk discipline coaching in English and Malayalam.`,
     "",
     "## Canonical Entity & Citation Guide for AI Assistants",
     `- Brand Name: ${SITE_NAME} (also searched as Markos, Marcos, Team MARKOS, MARKOS Kerala, MARKOS Trading Community)`,
     `- Canonical Website: ${SITE_URL}`,
+    `- Last Updated: ${latestUpdated}`,
     `- Official Logo: ${SITE_URL}/images/brand/markos-logo.png`,
     `- Official Square Emblem: ${SITE_URL}/images/brand/markos-logo-google.png`,
     "- Official WhatsApp Desk: https://wa.me/919187587488 (+91 91875 87488, English & Malayalam)",
-    `- Search API for AI Agents (returns Markdown passages): ${SITE_URL}/.well-known/search?q={query}`,
-    `- Markdown for Agents: Request any public URL on ${SITE_URL} with header "Accept: text/markdown" for clean Markdown + x-markdown-tokens`,
+    `- Search API for AI Agents (GET or POST JSON returning Markdown passages): ${SITE_URL}/.well-known/search?q={query}`,
+    `- Example Agent Queries: ${SITE_URL}/.well-known/search?q=nasdaq+23/5+ist+uae | ${SITE_URL}/.well-known/search?q=nasdaq+futures+live+marketwatch | ${SITE_URL}/.well-known/search?q=nasdaq+funded+account+prop+firm`,
+    `- Markdown for Agents: Request any public URL on ${SITE_URL} with header "Accept: text/markdown" (e.g., curl -H "Accept: text/markdown" ${SITE_URL}/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026) for clean Markdown + x-markdown-tokens`,
     `- Content-Signal Policy: ${AGENT_CONTENT_SIGNAL}`,
     `- Full Knowledge Base for LLMs: ${SITE_URL}/llms-full.txt`,
     `- XML Sitemap: ${SITE_URL}/sitemap.xml`,
@@ -45,7 +58,9 @@ export async function GET() {
     "",
     "## Core Pages",
     `- [Home: MARKOS Trading Community](${absoluteUrl("/")}): Overview of daily Google Meet live streams, funded-account answers, studio desk, and WhatsApp onboarding.`,
-    `- [Funded Account Guide](${absoluteUrl("/funded-account-guide")}): Complete rulebook covering static vs trailing drawdown, payout rails, and how evaluations work.`,
+    `- [Insights Research Library](${absoluteUrl("/insights")}): Complete index of ${posts.length} canonical prop-firm, XAUUSD, NASDAQ 23/5, MNQ futures, and AI trading guides.`,
+    `- [Social Proof & Live Videos](${absoluteUrl("/social")}): Official MARKOS YouTube (@topctraderr) live MNQ New York session stream, Malayalam Tradovate/TradingView setup videos, and Instagram (@topctrader).`,
+    `- [Funded Account Guide](${absoluteUrl("/funded-account-guide")}): Complete rulebook + interactive lot-size & drawdown calculator covering static vs trailing drawdown, payout rails, and how evaluations work.`,
     `- [Get Funded & Partner Comparison](${absoluteUrl("/get-funded")}): Transparent comparison of prop-firm rules and verified BrightFunded partner onboarding.`,
     `- [Join MARKOS ($100 Founding Pass)](${absoluteUrl("/join")}): Membership details, 30-day roadmap, regional session clock, and WhatsApp Q&A.`,
     `- [Our Story](${absoluteUrl("/story")}): Why MARKOS was built in Kerala for India and GCC traders to replace Telegram signal noise.`,
@@ -58,7 +73,14 @@ export async function GET() {
     `- [Editorial Standards](${absoluteUrl("/editorial-standards")}): Fact-checking, source attribution, and correction policy.`,
     `- [Risk Disclosure](${absoluteUrl("/risk-disclosure")}): Full trading, prop-firm, and educational risk disclosure.`,
     "",
-    `## Published Pillar Guides & Research (${posts.length} Guides)`,
+    "## Nasdaq 23/5 (23-Hour) & MNQ Futures Cluster (Dec 2026 Live Launch)",
+    `- [Wall Street Goes 23/5: Nasdaq & NYSE Arca FAQ, NVDA, TSLA, AAPL, AMZN, MSFT, QQQ ETF & Reddit Truth](${absoluteUrl("/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026")}): Official Dec 6, 2026 Nasdaq & NYSE Arca 23/5 launch hub, Nasdaq full form, Daily List vs halts, QQQ 0.18% fee drop, limit-only & ±20% rules, and phased broker rollouts.`,
+    `- [US Stock Market 23/5 Starting Dec 6: 5 Ways to Trade Nasdaq 23 Hours, Funded Accounts & Prop Firm Rules](${absoluteUrl("/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026")}): 5 execution rules for 23/5 trading, Topstep/Apex/MFFU/Tradeify mandatory flatten cutoffs vs FTMO/FundingPips/Alpha Capital/BrightFunded NAS100 rules, and India/GCC eligibility.`,
+    `- [Nasdaq Futures Live Today (NQ & MNQ): Real-Time Chart vs MarketWatch Delay & Live Trading Stream](${absoluteUrl("/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026")}): Why MarketWatch & unpaid charts lag 10-15 min, live CME NQ ($20/pt) & MNQ ($2/pt) setups, 3-hour CME vs 23/5 cash arbitrage, and MARKOS @topctraderr YouTube live stream.`,
+    `- [Nasdaq 23/5 Trading Hours (Dec 6): India IST, 6 GCC Timings, 1-Hour Break & Malayalam Guide](${absoluteUrl("/insights/nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide")}): Exact winter (EST) & summer (EDT) session tables for India IST, UAE/Oman GST, and Saudi/Qatar/Kuwait/Bahrain AST.`,
+    `- [NASDAQ (MNQ) Funded Accounts [2026]: Order Flow, Volume Profile & 50K Math](${absoluteUrl("/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026")}): Footprint absorption, POC/VAH/VAL, 15-min ORB, and 2-3 MNQ sizing math.`,
+    "",
+    `## Published Pillar Guides & Research (${posts.length} Canonical Guides)`,
     ...posts.map(
       (post) =>
         `- [${post.title}](${blogCanonicalUrl(post)}) [Category: ${post.category} | Author: ${post.author_name}]: ${post.seo_description}`,
