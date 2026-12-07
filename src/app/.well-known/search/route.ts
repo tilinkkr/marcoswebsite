@@ -14,6 +14,7 @@ function buildMarkdownResponse(markdown: string, status = 200) {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Content-Signal": AGENT_CONTENT_SIGNAL,
+      "X-Robots-Tag": "noindex, nofollow",
       "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
       "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
       "Access-Control-Allow-Origin": "*",

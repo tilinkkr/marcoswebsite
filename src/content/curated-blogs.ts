@@ -1097,7 +1097,7 @@ Yes: depending on your prop firm, you can connect via MT5 (Login ID + Password +
     excerpt:
       "Updated FundingPips rules PDF checklist for 2026: 1-Step, 2-Step & Zero rules, daily drawdown traps, news rules, rewards, and how Indian & GCC traders withdraw via Rise.",
     seo_title: "FundingPips Rules Explained [2026 PDF & India Payouts]",
-    seo_description: "Updated FundingPips rules (2026): 4% to 5% daily loss traps, news & consistency checks, Riseworks India payouts, and a printable pre-trade checklist.",
+    seo_description: "Don't breach FundingPips in 2026: exact 4%-5% equity daily loss, 15%/35% consistency cap, Master Account rules PDF & Riseworks India payout steps.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",

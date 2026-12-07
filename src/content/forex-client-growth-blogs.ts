@@ -65,7 +65,7 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
       "Practical 2026 checklist for Indian funded traders receiving payouts: Riseworks bank wire vs 30% VDA crypto tax traps, ITR-3 / Section 44ADA questions for your CA, FIRC records, and clean payout documentation.",
     seo_title: "Prop Firm Payout Tax India [2026]: ITR, Riseworks & FIRC",
     seo_description:
-      "How Indian funded traders handle prop firm payouts in 2026: Riseworks wire vs 30% crypto VDA tax, FIRC records, ITR questions for your CA & bank safety.",
+      "Avoid 30% crypto tax & P2P bank freezes on prop firm payouts in India (2026): Riseworks wire, e-FIRA/FIRC checklist & ITR-3/44ADA CA guide.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PAYOUTS & TAX AWARENESS",

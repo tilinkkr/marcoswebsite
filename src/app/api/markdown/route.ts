@@ -21,6 +21,7 @@ export async function GET(request: NextRequest) {
       "Content-Type": "text/markdown; charset=utf-8",
       Vary: "Accept",
       "Content-Signal": AGENT_CONTENT_SIGNAL,
+      "X-Robots-Tag": "noindex, nofollow",
       "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
       "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
     },
