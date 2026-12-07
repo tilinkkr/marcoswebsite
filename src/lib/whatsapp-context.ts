@@ -1,3 +1,5 @@
+import { resolveBlogLeadBrief } from "@/lib/blog-lead-brief";
+
 export type ConciergeQuestion = {
   label: string;
   message: string;
@@ -6,6 +8,7 @@ export type ConciergeQuestion = {
 export type ConciergeContext = {
   eyebrow: string;
   whisper: string;
+  subcopy?: string;
   placeholder: string;
   defaultMessage: string;
   questions: ConciergeQuestion[];
@@ -16,8 +19,27 @@ export function getConciergeContext(
   pageHeading = "",
 ): ConciergeContext {
   const path = pathname.toLowerCase();
-  void pageHeading;
   const readingNote = "";
+
+  // Single source of truth for all /insights/[slug] article pages & GCC/Abroad hubs
+  if (
+    (path.startsWith("/insights/") && path.length > "/insights/".length) ||
+    path.startsWith("/gcc") ||
+    path.startsWith("/abroad")
+  ) {
+    const brief = resolveBlogLeadBrief(pathname, "", pageHeading);
+    return {
+      eyebrow: brief.kicker,
+      whisper: brief.headline,
+      subcopy: brief.proof,
+      placeholder: brief.placeholder,
+      defaultMessage: brief.defaultMessage,
+      questions: brief.chips.map((c) => ({
+        label: c.label,
+        message: c.message,
+      })),
+    };
+  }
 
   if (path.startsWith("/social")) {
     return {

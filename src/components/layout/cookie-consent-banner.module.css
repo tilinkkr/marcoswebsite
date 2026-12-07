@@ -81,14 +81,14 @@
 }
 
 .accept {
-  border: 1px solid rgb(74 222 128 / 55%);
-  color: #ffffff;
-  background: linear-gradient(135deg, #16a34a, #15803d);
+  border: 1px solid #f3f1ec;
+  color: #070908;
+  background: #f3f1ec;
 }
 
 .accept:hover,
 .accept:focus-visible {
-  filter: brightness(1.1);
+  background: #ffffff;
 }
 
 .essential {
@@ -118,7 +118,7 @@
   .banner {
     right: 0.75rem;
     left: 0.75rem;
-    bottom: calc(env(safe-area-inset-bottom) + 4.35rem);
+    bottom: calc(max(0.65rem, env(safe-area-inset-bottom)) + 4.45rem);
     width: auto;
   }
 }

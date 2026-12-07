@@ -1,0 +1,671 @@
+export type LeadQualificationChip = {
+  label: string;
+  intentTag: string;
+  draftPreview: string;
+  message: string;
+};
+
+export type BlogLeadBrief = {
+  id: string;
+  kicker: string;
+  headline: string;
+  proof: string;
+  chips: readonly LeadQualificationChip[];
+  primaryCtaLabel: string;
+  defaultMessage: string;
+  placeholder: string;
+  showBrightFundedPartner: boolean;
+  calculatorPreset: {
+    account: 5000 | 10000 | 25000 | 50000 | 100000;
+    instrument: "xauusd" | "eurusd" | "mnq";
+  };
+};
+
+const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026": {
+    id: "nasdaq-23-5-hub",
+    kicker: "NASDAQ 23/5 DESK · INDIA & GCC",
+    headline: "Trade Nasdaq 23/5 Without Overnight Spread Traps",
+    proof:
+      "Verified SEC 34-105199 & DTCC 24x5 rules; live NY open desk Mon-Fri (EN/ML).",
+    chips: [
+      {
+        label: "23/5 Overnight vs NY-Open Risk Sheet",
+        intentTag: "nasdaq-23-5-risk-sheet",
+        draftPreview: "Requesting Nasdaq 23/5 overnight vs NY-open risk sheet",
+        message:
+          "Hi MARKOS, I am trading around the Nasdaq 23/5 launch (NVDA/QQQ/MNQ). Please send your overnight vs 9:30 AM ET NY-open risk sheet.",
+      },
+      {
+        label: "India LRS / GCC Broker vs MNQ Prop",
+        intentTag: "nasdaq-23-5-access",
+        draftPreview: "Clarifying legal US stock access vs MNQ/US100 funded accounts",
+        message:
+          "Hi MARKOS, I am based in India/GCC and want to clarify legal broker access for US stocks vs Nasdaq MNQ/US100 funded accounts.",
+      },
+      {
+        label: "Join Tonight's Live NY-Open Desk",
+        intentTag: "nasdaq-live-meet",
+        draftPreview: "Requesting tonight's 8 PM IST / 6:30 PM Dubai desk access",
+        message:
+          "Hi MARKOS, I want to watch tonight's live New York open Nasdaq desk session (8 PM IST / 6:30 PM Dubai). Please share timings and $100 access details.",
+      },
+    ],
+    primaryCtaLabel: "Send Desk Brief on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your Wall Street 23/5 Nasdaq & NYSE Arca hub and want your overnight vs NY-open risk checklist and live desk timings.",
+    placeholder: "Ask about Nasdaq 23/5 hours, MNQ sizing or live desk...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026": {
+    id: "nasdaq-23-5-prop-rules",
+    kicker: "NASDAQ PROP AUDIT · MNQ VS US100",
+    headline: "Pick a Clean Nasdaq Funded Account First",
+    proof:
+      "Live rule checks across Topstep, Tradeify, FTMO & FundingPips before you pay.",
+    chips: [
+      {
+        label: "Compare Topstep/Tradeify MNQ vs US100",
+        intentTag: "nasdaq-futures-vs-cfd",
+        draftPreview: "Comparing CME MNQ futures vs US100 CFD prop firms",
+        message:
+          "Hi MARKOS, I am ready to start a Nasdaq funded account. Help me compare CME MNQ futures (Topstep/Tradeify) vs US100 CFD for my country and budget.",
+      },
+      {
+        label: "Verify 4:10 PM Flatten & GCC Eligibility",
+        intentTag: "nasdaq-flatten-gcc",
+        draftPreview: "Checking India/GCC country eligibility & daily flatten cutoff",
+        message:
+          "Hi MARKOS, before I pay for a Nasdaq prop challenge, can you verify country eligibility (India/UAE/Saudi/Qatar) and daily flatten cutoff rules?",
+      },
+      {
+        label: "50K MNQ 0.5% Sheet + Live Desk Invite",
+        intentTag: "nasdaq-50k-sheet",
+        draftPreview: "Requesting $50K MNQ micro-sizing sheet & NY-open desk",
+        message:
+          "Hi MARKOS, please send your 50K MNQ / US100 micro-sizing sheet and weekday Google Meet NY-open desk details.",
+      },
+    ],
+    primaryCtaLabel: "Send Prop Audit on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I am comparing Nasdaq funded accounts (MNQ futures vs US100 CFD) after Dec 6 and want a quick 60-second rule audit before paying.",
+    placeholder: "Ask about Topstep, Tradeify, FTMO, flatten cutoffs...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026": {
+    id: "nasdaq-futures-live-stream",
+    kicker: "LIVE MNQ STREAM · ZERO-DELAY SETUP",
+    headline: "Trade Real-Time MNQ Live at NY Open",
+    proof:
+      "Real CME Level-1/2 MNQ sessions on @topctraderr & weekday Google Meet (8 PM IST).",
+    chips: [
+      {
+        label: "Fix Delayed NQ/MNQ on TradingView",
+        intentTag: "mnq-feed-fix",
+        draftPreview: "Fixing 10-15 min CME delay on TradingView / Tradovate",
+        message:
+          "Hi MARKOS, I need help connecting real-time CME MNQ data on TradingView / Tradovate without the 10-15 min delay.",
+      },
+      {
+        label: "Get Tonight's Live NY-Open MNQ Stream",
+        intentTag: "mnq-live-stream",
+        draftPreview: "Requesting live NY-open MNQ stream & Google Meet timing",
+        message:
+          "Hi MARKOS, please send today's live New York open MNQ session timing and how to join your Google Meet / Kick order-flow desk.",
+      },
+      {
+        label: "25-Pt MNQ Stop Sizing for $50K Account",
+        intentTag: "mnq-stop-sizing",
+        draftPreview: "Requesting 1-3 MNQ contract sizing checklist ($25K-$50K)",
+        message:
+          "Hi MARKOS, I am trading MNQ on a $25K/$50K funded account. Please share your exact 1-3 MNQ contract sizing checklist.",
+      },
+    ],
+    primaryCtaLabel: "Get Live Stream Access on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I want to set up real-time MNQ charts on TradingView/Tradovate and join today's live New York open session.",
+    placeholder: "Ask about live CME feed, Tradovate, or NY-open stream...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026": {
+    id: "nasdaq-mnq-orderflow",
+    kicker: "MNQ ORDER FLOW · 50K MATH DESK",
+    headline: "Pass a $50K MNQ Account With Micro Math",
+    proof:
+      "Footprint absorption, Volume Profile (POC/VAH/VAL) & 15m ORB mapped live daily.",
+    chips: [
+      {
+        label: "$50K EOD MNQ Sizing Sheet (1-3 Cts)",
+        intentTag: "mnq-eod-math",
+        draftPreview: "Requesting $50K EOD MNQ sizing sheet ($100-$150 risk)",
+        message:
+          "Hi MARKOS, I want your $50K MNQ EOD drawdown sizing sheet ($100-$150 risk/trade) so I stop blowing trailing limits.",
+      },
+      {
+        label: "Learn Footprint, POC & 15m ORB Live",
+        intentTag: "mnq-orderflow-desk",
+        draftPreview: "Asking about live MNQ Order Flow & Volume Profile desk",
+        message:
+          "Hi MARKOS, I want to see how your mentors trade Footprint absorption, POC/VAH/VAL, and 15m ORB live on MNQ in Google Meet.",
+      },
+      {
+        label: "Pick Best MNQ Prop for India / GCC / US",
+        intentTag: "mnq-prop-match",
+        draftPreview: "Checking cleanest EOD futures prop firm for my country",
+        message:
+          "Hi MARKOS, which EOD futures prop firm is cleanest for my residency (India / UAE / GCC / UK / US) right now?",
+      },
+    ],
+    primaryCtaLabel: "Request MNQ Sheet on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I trade NASDAQ (MNQ) and want your $50K EOD sizing sheet and live Order Flow desk timings.",
+    placeholder: "Ask about MNQ sizing, Footprint, Volume Profile...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide": {
+    id: "nasdaq-23-5-ist-gcc-clock",
+    kicker: "IST & 6-GCC NASDAQ 23/5 CLOCK",
+    headline: "Lock Your Best IST & GCC Nasdaq Window",
+    proof:
+      "After-office NY open desk: 8 PM IST · 6:30 PM Dubai · 5:30 PM Riyadh/Doha.",
+    chips: [
+      {
+        label: "Printable IST & GCC 23/5 Session Card",
+        intentTag: "nasdaq-clock-card",
+        draftPreview: "Requesting IST & 6-GCC Nasdaq 23/5 session cheat sheet",
+        message:
+          "Hi MARKOS, please send your printable IST & 6-GCC Nasdaq 23/5 session and 1-hour break cheat sheet.",
+      },
+      {
+        label: "2-Hour After-Work NY Open Routine",
+        intentTag: "nasdaq-parttime-plan",
+        draftPreview: "Building a 2-hour evening NY-open MNQ/US100 routine",
+        message:
+          "Hi MARKOS, I work full-time in India/GCC and want a disciplined 2-hour evening NY-open routine for Nasdaq MNQ/US100.",
+      },
+      {
+        label: "Ask in Malayalam / English About Desk",
+        intentTag: "nasdaq-ml-en-desk",
+        draftPreview: "Speaking in Malayalam/English about evening Nasdaq desk",
+        message:
+          "Hi MARKOS, can we chat in Malayalam or English about joining your weekday evening Nasdaq & Gold Google Meet desk?",
+      },
+    ],
+    primaryCtaLabel: "Get 23/5 Schedule on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your Nasdaq 23/5 IST & GCC timing guide and want your printable session card and evening desk timings.",
+    placeholder: "Ask about IST/Dubai session windows or MNQ timings...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+};
+
+const CLUSTER_BRIEFS: Readonly<Record<string, BlogLeadBrief>> = {
+  keralaMalayalam: {
+    id: "kerala-malayalam-desk",
+    kicker: "KERALA & MALAYALAM DESK · KOCHI TO GCC",
+    headline: "Start Funded Trading Safely in Malayalam or English",
+    proof:
+      "Kerala-founded trading community with live bilingual Google Meet mentoring; zero signals.",
+    chips: [
+      {
+        label: "Ask a Mentor in Malayalam (Start Clean)",
+        intentTag: "ml-beginner-start",
+        draftPreview: "Malayalam mentor roadmap for safe forex & funded start",
+        message:
+          "Hi MARKOS, ഞാൻ മലയാളത്തിൽ സംസാരിക്കാൻ ആഗ്രഹിക്കുന്നു: forex & funded account safe ആയി തുടങ്ങാനുള്ള step-by-step roadmap തരാമോ?",
+      },
+      {
+        label: "Malayalam Google Meet & $100 Access",
+        intentTag: "ml-meet-100",
+        draftPreview: "Checking Malayalam/English live timings & $100 access",
+        message:
+          "Hi MARKOS, please share your Malayalam/English weekday Google Meet class timings and full details of the $100 Founding Pass.",
+      },
+      {
+        label: "Funded Challenge vs Broker (₹2,500+ Start)",
+        intentTag: "ml-funded-vs-broker",
+        draftPreview: "Comparing $5K starter funded challenge vs retail broker",
+        message:
+          "Hi MARKOS, as a trader from Kerala/India, should I start with a $5K static funded challenge or a broker? Please guide me.",
+      },
+    ],
+    primaryCtaLabel: "Chat With Kerala Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I'd like to speak in Malayalam or English about starting funded-account trading safely and joining your weekday Google Meet desk.",
+    placeholder: "Ask in Malayalam or English about starting...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 5000, instrument: "xauusd" },
+  },
+
+  aiWorkflow: {
+    id: "ai-risk-guard-desk",
+    kicker: "AI RISK GUARD DESK · PROP-SAFE PROMPTS",
+    headline: "Use AI Risk Prompts Without EA Bans",
+    proof:
+      "Tested Claude/ChatGPT/Gemini pre-trade risk workflows compliant with 2026 prop rules.",
+    chips: [
+      {
+        label: "Get Prop-Safe Claude / AI Risk Prompt",
+        intentTag: "ai-risk-prompt",
+        draftPreview: "Requesting prop-safe AI pre-trade risk & lot-size prompt",
+        message:
+          "Hi MARKOS, please send your prop-safe Claude/AI pre-trade risk guard and lot-size journal prompt workflow.",
+      },
+      {
+        label: "Check Which Firms Allow Custom EAs",
+        intentTag: "ai-ea-rules",
+        draftPreview: "Verifying prop firms permitting custom EAs / webhooks",
+        message:
+          "Hi MARKOS, which prop firms safely permit custom EAs, TradingView webhooks, or AI-assisted journaling without third-party copy bans?",
+      },
+      {
+        label: "Pair AI Prep With Live Google Meet Desk",
+        intentTag: "ai-live-desk",
+        draftPreview: "Combining AI journaling with weekday live execution desk",
+        message:
+          "Hi MARKOS, I use AI for prep/journaling and want to see how your live weekday Google Meet desk handles real execution.",
+      },
+    ],
+    primaryCtaLabel: "Get AI Risk Sheet on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, please share your prop-safe AI/Claude risk prompt workflow and which firms allow AI-assisted execution cleanly.",
+    placeholder: "Ask about Claude prompts, EA rules, or live desk...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  nasdaqFallback: {
+    id: "nasdaq-general-desk",
+    kicker: "NASDAQ & MNQ FUTURES DESK · IST / GCC",
+    headline: "Size Nasdaq MNQ & US100 With 0.5% Math",
+    proof:
+      "Live New York open NASDAQ (MNQ/US100) sessions Mon-Fri at 8 PM IST / 6:30 PM Dubai.",
+    chips: [
+      {
+        label: "$50K MNQ Sizing & Flatten Cutoff Sheet",
+        intentTag: "nasdaq-gen-sizing",
+        draftPreview: "Requesting $50K MNQ sizing & prop flatten sheet",
+        message:
+          "Hi MARKOS, please share your $50K MNQ / US100 micro-sizing sheet and 23/5 prop-firm flatten checklist.",
+      },
+      {
+        label: "Compare Topstep/Tradeify vs US100 CFD",
+        intentTag: "nasdaq-gen-compare",
+        draftPreview: "Comparing Nasdaq futures prop vs CFD prop for my country",
+        message:
+          "Hi MARKOS, help me compare Nasdaq futures prop firms (Topstep/Tradeify) vs US100 CFD prop firms for my budget and residency.",
+      },
+      {
+        label: "Watch Tonight's Live NY-Open Desk",
+        intentTag: "nasdaq-gen-live",
+        draftPreview: "Requesting tonight's live NY-open Google Meet / Kick desk",
+        message:
+          "Hi MARKOS, how can I watch tonight's live New York open NASDAQ (MNQ) session and see your $100 access details?",
+      },
+    ],
+    primaryCtaLabel: "Ask Nasdaq Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I want your Nasdaq MNQ / US100 risk sizing sheet and live New York open session timings.",
+    placeholder: "Ask about Nasdaq 23/5, MNQ sizing, or live stream...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  instantAndPlatform: {
+    id: "pre-checkout-platform-desk",
+    kicker: "PRE-CHECKOUT & PLATFORM DESK · MT5 / TV",
+    headline: "Pick the Right Tier & Platform Once",
+    proof:
+      "Avoid trailing-DD instant traps & fix MT5, cTrader, TradingView or Tradovate logins.",
+    chips: [
+      {
+        label: "Instant vs 1-Step vs 2-Step for My Size",
+        intentTag: "tier-comparison",
+        draftPreview: "Choosing cleanest model (2-Step vs 1-Step vs Instant)",
+        message:
+          "Hi MARKOS, before I check out, should I pick 2-Step Static, 1-Step, or Instant Funding for my account size and schedule?",
+      },
+      {
+        label: "MT5 vs cTrader vs TradingView Checkout",
+        intentTag: "platform-choice",
+        draftPreview: "Picking MT5, cTrader DOM, or TradingView before paying",
+        message:
+          "Hi MARKOS, which platform (MT5, cTrader, Match-Trader, or TradingView/Tradovate) is best before I lock my challenge checkout?",
+      },
+      {
+        label: "Fix Funded Account Login / TV Bridge",
+        intentTag: "platform-login-fix",
+        draftPreview: "Fixing TradingView / MT5 / Tradovate login error",
+        message:
+          "Hi MARKOS, I need quick help linking my funded account to TradingView / MT5 / Tradovate cleanly.",
+      },
+    ],
+    primaryCtaLabel: "Check Before Checkout on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I am at prop-firm checkout comparing Instant vs 2-Step and MT5 vs cTrader/TradingView. Can you help me pick cleanly?",
+    placeholder: "Ask about Instant vs 2-Step, cTrader, MT5 or TV...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  payoutsTaxUpi: {
+    id: "india-payout-safety-desk",
+    kicker: "INDIA PAYOUT & BANK SAFETY DESK",
+    headline: "Buy Safely & Withdraw Without Bank Freezes",
+    proof:
+      "Practical Riseworks wire, e-FIRA/FIRC & card-checkout checklists for Indian traders.",
+    chips: [
+      {
+        label: "Safest INR Payment Rail to Buy Cleanly",
+        intentTag: "payout-buy-safe",
+        draftPreview: "Checking safest India checkout method (zero bank freeze)",
+        message:
+          "Hi MARKOS, I am buying a funded account from India. Which payment method works cleanly without UPI/P2P bank freeze risks?",
+      },
+      {
+        label: "Riseworks Wire & e-FIRA/FIRC Checklist",
+        intentTag: "payout-rise-firc",
+        draftPreview: "Requesting Riseworks inward-wire & FIRC payout checklist",
+        message:
+          "Hi MARKOS, please send your Riseworks inward-wire and e-FIRA/FIRC documentation checklist for my first prop payout.",
+      },
+      {
+        label: "Pre-Payout Audit Against Rejection Traps",
+        intentTag: "payout-precheck",
+        draftPreview: "Checking consistency score & trade log before withdrawal",
+        message:
+          "Hi MARKOS, I am close to requesting a prop-firm payout. Can you check my consistency score and rule compliance first?",
+      },
+    ],
+    primaryCtaLabel: "Get Payout Checklist on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I want your clean India buying & Riseworks payout checklist to avoid bank freeze or rejection mistakes.",
+    placeholder: "Ask about Riseworks, FIRC, buying safely from India...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  passingPsychology: {
+    id: "live-mentor-passing-desk",
+    kicker: "LIVE MENTOR DESK · PASS & KEEP FUNDED",
+    headline: "Stop Failing Phase 1 With Live Discipline",
+    proof:
+      "Two-way weekday Google Meet execution reviews by Rahul Raja & MARKOS mentors ($100).",
+    chips: [
+      {
+        label: "Diagnose Why I Keep Failing Challenges",
+        intentTag: "pass-breach-audit",
+        draftPreview: "Reviewing risk sizing & drawdown habits with a mentor",
+        message:
+          "Hi MARKOS, I have failed funded challenges before and want an honest review of my risk sizing and drawdown habits.",
+      },
+      {
+        label: "Weekday Google Meet Timings & $100 Pass",
+        intentTag: "pass-meet-details",
+        draftPreview: "Requesting weekday Google Meet schedule & $100 access",
+        message:
+          "Hi MARKOS, please share your weekday Google Meet live desk schedule and what is included in the $100 Founding Pass.",
+      },
+      {
+        label: "0.5% Single-Account Payout Blueprint",
+        intentTag: "pass-payout-plan",
+        draftPreview: "Requesting 0.5% risk & consistent single-account plan",
+        message:
+          "Hi MARKOS, please send your 0.5% risk and consistency roadmap to pass and reach consistent single-account payouts.",
+      },
+    ],
+    primaryCtaLabel: "Review My Plan on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I want to fix my drawdown discipline and learn about joining your daily weekday Google Meet trading desk.",
+    placeholder: "Ask about 0.5% risk math, passing Phase 1, or live desk...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  xauusdGold: {
+    id: "xauusd-gold-smc-desk",
+    kicker: "XAUUSD GOLD & SMC · 0.5% RISK DESK",
+    headline: "Size XAUUSD Safely Around London & NY",
+    proof:
+      "Daily London-NY overlap live Gold markup with 0.5% drawdown protection (EN/ML).",
+    chips: [
+      {
+        label: "XAUUSD 0.5% Lot Sheet ($5K to $100K)",
+        intentTag: "xauusd-lot-sheet",
+        draftPreview: "Requesting 0.5% Gold lot sheet for $3-$5 stop-losses",
+        message:
+          "Hi MARKOS, I trade XAUUSD on funded accounts. Please share your exact 0.5% Gold lot-size sheet for $3-$5 stop-losses.",
+      },
+      {
+        label: "Watch Live London-NY Gold Google Meet",
+        intentTag: "xauusd-live-meet",
+        draftPreview: "Requesting live XAUUSD SMC Google Meet session details",
+        message:
+          "Hi MARKOS, how can I join your weekday Google Meet live XAUUSD SMC session and review the $100 Founding Pass?",
+      },
+      {
+        label: "Verify Legal India XAUUSD Prop Options",
+        intentTag: "xauusd-india-check",
+        draftPreview: "Clarifying legal XAUUSD prop-firm vs broker options",
+        message:
+          "Hi MARKOS, please clarify legal XAUUSD prop-firm options vs offshore broker risks for India/GCC traders.",
+      },
+    ],
+    primaryCtaLabel: "Get Gold Lot Sheet on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I trade XAUUSD (Gold) and want your 0.5% prop-safe lot sheet and weekday live Google Meet timings.",
+    placeholder: "Ask about XAUUSD lot sizing, SMC, or Gold sessions...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  gccAbroad: {
+    id: "gcc-abroad-desk",
+    kicker: "DUBAI, GCC & NRI DESK · GST / AST / GMT",
+    headline: "Trade Peak NY Liquidity After Office Hours",
+    proof:
+      "Verified UAE, Saudi, Qatar, Kuwait & UK/AU prop eligibility + swap-free rule checks.",
+    chips: [
+      {
+        label: "Check UAE / Saudi / Qatar Eligible Firms",
+        intentTag: "gcc-firm-check",
+        draftPreview: "Verifying GCC/Abroad eligible prop firms & swap-free",
+        message:
+          "Hi MARKOS, I am based in the GCC/Abroad. Which forex or Nasdaq futures prop firms accept my country cleanly right now (including swap-free options)?",
+      },
+      {
+        label: "Evening GST/AST Live Google Meet Desk",
+        intentTag: "gcc-evening-desk",
+        draftPreview: "Requesting 5 PM Dubai / 4 PM Riyadh live desk details",
+        message:
+          "Hi MARKOS, please share your evening Dubai GST / Riyadh AST Google Meet live desk schedule and $100 access details.",
+      },
+      {
+        label: "Speak in Malayalam / English With Mentors",
+        intentTag: "gcc-ml-en-chat",
+        draftPreview: "NRI / GCC trader requesting mentor chat before buying",
+        message:
+          "Hi MARKOS, I am an NRI / GCC trader and want to speak with a MARKOS mentor in Malayalam or English before buying my account.",
+      },
+    ],
+    primaryCtaLabel: "Ask GCC Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I am trading from the GCC / Abroad and want to check eligible prop firms (including swap-free) and your evening live desk timings.",
+    placeholder: "Ask about UAE/Saudi/UK/AU rules or evening sessions...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 25000, instrument: "xauusd" },
+  },
+
+  futuresPropAudit: {
+    id: "futures-prop-audit-desk",
+    kicker: "FUTURES PROP AUDIT · EOD VS INTRADAY",
+    headline: "Audit Futures Prop Rules Before Paying",
+    proof:
+      "Unbiased Chronos, Topstep, Tradeify & Apex EOD drawdown, activation & GCC check.",
+    chips: [
+      {
+        label: "Compare Topstep, Chronos & Tradeify Rules",
+        intentTag: "futures-firm-compare",
+        draftPreview: "Comparing EOD drawdown & activation fees across futures props",
+        message:
+          "Hi MARKOS, I am comparing futures prop firms (Topstep, Chronos Funding, Tradeify, Apex). Help me verify EOD drawdown and total cost before paying.",
+      },
+      {
+        label: "Check India / UAE / Saudi Eligibility",
+        intentTag: "futures-gcc-check",
+        draftPreview: "Checking India & GCC residency acceptance on futures props",
+        message:
+          "Hi MARKOS, before I pay a futures evaluation fee, can you confirm live residency eligibility for India / UAE / Saudi / Qatar?",
+      },
+      {
+        label: "$50K MNQ Sizing Sheet + Evening Desk",
+        intentTag: "futures-50k-sheet",
+        draftPreview: "Requesting $50K MNQ sizing sheet & live evening desk",
+        message:
+          "Hi MARKOS, please send your $50K MNQ/MGC micro-contract risk sheet and weekday Google Meet live desk schedule.",
+      },
+    ],
+    primaryCtaLabel: "Run Free Futures Audit on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I want a free 60-second rule check on futures prop firms (EOD drawdown, activation fees & country eligibility) before paying.",
+    placeholder: "Ask about Topstep, Chronos, MNQ, or activation fees...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  propFirmAudit: {
+    id: "prop-firm-60s-audit",
+    kicker: "FREE 60-SECOND PROP AUDIT · ZERO HYPE",
+    headline: "Verify Hidden Prop Rules Before You Pay",
+    proof:
+      "Unbiased drawdown, consistency-cap & India/GCC payout audit before your challenge fee.",
+    chips: [
+      {
+        label: "Audit My Target Prop Firm Free (60s)",
+        intentTag: "prop-60s-audit",
+        draftPreview: "Requesting 60-second drawdown & consistency rule audit",
+        message:
+          "Hi MARKOS, I am about to buy a funded challenge. Can you audit my target firm's daily equity drawdown, news window, and consistency rules first?",
+      },
+      {
+        label: "Cleanest 2026 Prop Firm for My Budget",
+        intentTag: "prop-budget-match",
+        draftPreview: "Matching static-drawdown prop firm to my budget",
+        message:
+          "Hi MARKOS, I am ready to start a funded account. Which static-drawdown prop firm has the cleanest India/GCC payout record for a $5K-$25K budget?",
+      },
+      {
+        label: "Get 2026 Prop Hidden-Rules Checklist PDF",
+        intentTag: "prop-checklist-pdf",
+        draftPreview: "Requesting printable 2026 hidden-rules & Riseworks PDF",
+        message:
+          "Hi MARKOS, please send your printable 2026 prop-firm hidden-rules checklist (midnight equity resets, consistency math & Riseworks).",
+      },
+    ],
+    primaryCtaLabel: "Check My Prop Firm on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, before I pay a prop-firm challenge fee, can you run a quick 60-second check on drawdown traps and payout safety?",
+    placeholder: "Ask about FTMO, FundingPips, BrightFunded, rules...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+};
+
+function extractSlug(slugOrPath: string): string {
+  const clean = slugOrPath.trim().toLowerCase().split("?")[0].split("#")[0];
+  if (clean.startsWith("/insights/")) {
+    return clean.slice("/insights/".length).replace(/\/+$/, "");
+  }
+  return clean.replace(/^\/+|\/+$/g, "");
+}
+
+/**
+ * Resolves a single tailored BlogLeadBrief for any MARKOS blog slug or path
+ * with strict precedence ordering (zero dead-code shadowing).
+ */
+export function resolveBlogLeadBrief(
+  slugOrPath: string,
+  category = "",
+  title = "",
+): BlogLeadBrief {
+  const slug = extractSlug(slugOrPath);
+
+  // 1. Exact slug match for all 5 dedicated Nasdaq 23/5 & MNQ posts
+  const exact = EXACT_BRIEF_BY_SLUG[slug];
+  if (exact) return exact;
+
+  const haystack = `${slug} ${category} ${title}`.toLowerCase();
+
+  // 2. Kerala / Malayalam & Beginner Full Course (before "pass" to avoid hijack)
+  if (/malayalam|kerala|beginners-full-course/.test(slug)) {
+    return CLUSTER_BRIEFS.keralaMalayalam;
+  }
+
+  // 3. AI / Claude / ChatGPT / Gemini / Trading Bots (before "xauusd" & "pass")
+  if (/claude|chatgpt|gemini|ai-|bot|codex|open-source|hedge-fund/.test(slug)) {
+    return CLUSTER_BRIEFS.aiWorkflow;
+  }
+
+  // 4. Nasdaq / MNQ / 23-5 fallback for any future Nasdaq article
+  if (/nasdaq|mnq|23-5|23-hour|nyse-arca/.test(haystack)) {
+    return CLUSTER_BRIEFS.nasdaqFallback;
+  }
+
+  // 5. Instant Funding vs 2-Step & Platform Setup (MT5/cTrader/TradingView/Tradovate)
+  if (
+    /instant-funding|1-step|2-step|mt5|ctrader|link-funded-account|tradovate/.test(
+      slug,
+    )
+  ) {
+    return CLUSTER_BRIEFS.instantAndPlatform;
+  }
+
+  // 6. Payouts, Tax, UPI & Bank Freeze Safety (narrow tokens so firm reviews aren't stolen)
+  if (
+    /payout-tax|itr-filing|firc|riseworks|kaise-buy-kare|upi|bank-freeze|first-prop-firm-payout|payout-rejection|safest-prop-firm-payout/.test(
+      slug,
+    )
+  ) {
+    return CLUSTER_BRIEFS.payoutsTaxUpi;
+  }
+
+  // 7. Passing / Failing Psychology & Daily Google Meet Live Desk
+  if (
+    /keep-failing|passed-in-1-month|pass-funded-account-in-3-days|google-meet-live-trading/.test(
+      slug,
+    )
+  ) {
+    return CLUSTER_BRIEFS.passingPsychology;
+  }
+
+  // 8. XAUUSD / Gold & SMC Strategy
+  if (/xauusd|gold|smc-strategy/.test(slug)) {
+    return CLUSTER_BRIEFS.xauusdGold;
+  }
+
+  // 9. Futures Prop Firms Audit (Chronos / Topstep)
+  if (/futures-prop|chronos|topstep/.test(slug)) {
+    return CLUSTER_BRIEFS.futuresPropAudit;
+  }
+
+  // 10. GCC / Dubai / Abroad routes & articles
+  if (
+    slugOrPath.toLowerCase().startsWith("/gcc") ||
+    slugOrPath.toLowerCase().startsWith("/abroad") ||
+    /dubai|uae|gcc|abroad|saudi|qatar|kuwait/.test(slug)
+  ) {
+    return CLUSTER_BRIEFS.gccAbroad;
+  }
+
+  // 11. Prop Firm Rules, Safety & Comparison Audits (default high-intent desk)
+  return CLUSTER_BRIEFS.propFirmAudit;
+}

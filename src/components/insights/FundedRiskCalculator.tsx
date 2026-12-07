@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { notifyDeskCalculatorInteraction } from "@/components/insights/EditorialDeskCard";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -78,11 +79,16 @@ function formatK(amount: number): string {
 export function FundedRiskCalculator({
   slug,
   category = "",
+  preset,
 }: {
   slug: string;
   category?: string;
+  preset?: {
+    account: (typeof ACCOUNT_SIZES)[number];
+    instrument: InstrumentKey;
+  };
 }) {
-  const initial = getInitialPreset(slug, category);
+  const initial = preset ?? getInitialPreset(slug, category);
   const [account, setAccount] = useState<(typeof ACCOUNT_SIZES)[number]>(
     initial.account,
   );
@@ -120,9 +126,9 @@ export function FundedRiskCalculator({
         Calculate your safe {spec.shortLabel} size before Trade #1
       </h3>
       <p className={styles.desc}>
-        90% of traders blow Phase 1 by risking 2% on a 5% daily loss limit. Tap
-        your account size to see exact safe sizing, then grab your custom sheet
-        free on WhatsApp.
+        {instrument === "mnq"
+          ? "Most Nasdaq traders blow $50K EOD trailing limits by sizing full NQ ($20/pt) instead of 1-3 MNQ ($2/pt). Tap your size below, then grab your custom sheet free on WhatsApp."
+          : "90% of traders blow Phase 1 by risking 2% on a 5% daily loss limit. Tap your account size to see exact safe sizing, then grab your custom sheet free on WhatsApp."}
       </p>
 
       <div className={styles.controls}>
@@ -136,7 +142,10 @@ export function FundedRiskCalculator({
                 className={`${styles.pill} ${
                   account === val ? styles.pillActive : ""
                 }`}
-                onClick={() => setAccount(val)}
+                onClick={() => {
+                  setAccount(val);
+                  notifyDeskCalculatorInteraction(`acct-${val}`);
+                }}
               >
                 {formatK(val)}
               </button>
@@ -154,7 +163,10 @@ export function FundedRiskCalculator({
                 className={`${styles.pill} ${
                   instrument === key ? styles.pillActive : ""
                 }`}
-                onClick={() => setInstrument(key)}
+                onClick={() => {
+                  setInstrument(key);
+                  notifyDeskCalculatorInteraction(`inst-${key}`);
+                }}
               >
                 {INSTRUMENTS[key].label}
               </button>
@@ -176,7 +188,10 @@ export function FundedRiskCalculator({
                       : styles.pillActive
                     : ""
                 }`}
-                onClick={() => setRiskPct(pct)}
+                onClick={() => {
+                  setRiskPct(pct);
+                  notifyDeskCalculatorInteraction(`risk-${pct}`);
+                }}
               >
                 {pct}%{pct === 0.5 ? " (Safe)" : pct >= 1.5 ? " (Danger)" : ""}
               </button>

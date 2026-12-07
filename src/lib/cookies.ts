@@ -43,21 +43,45 @@ export function deleteCookie(name: string): void {
 export function inferTopicFromPath(pathname: string): string | null {
   const path = pathname.toLowerCase();
   if (
+    path.includes("malayalam") ||
+    path.includes("kerala") ||
+    path.includes("beginners-full-course") ||
+    path.includes("education") ||
+    path.includes("course")
+  ) {
+    return "kerala-malayalam";
+  }
+  if (
     path.includes("claude") ||
     path.includes("ai-") ||
     path.includes("chatgpt") ||
     path.includes("gemini") ||
-    path.includes("bot")
+    path.includes("bot") ||
+    path.includes("codex")
   ) {
     return "ai-claude";
   }
   if (
-    path.includes("buy") ||
-    path.includes("upi") ||
-    path.includes("payout") ||
-    path.includes("tax") ||
+    path.includes("nasdaq") ||
+    path.includes("mnq") ||
+    path.includes("23-5") ||
+    path.includes("23-hour") ||
+    path.includes("nyse") ||
+    path.includes("nvda") ||
+    path.includes("qqq")
+  ) {
+    return "nasdaq-mnq";
+  }
+  if (
+    path.includes("payout-tax") ||
+    path.includes("itr-filing") ||
     path.includes("firc") ||
-    path.includes("rise")
+    path.includes("riseworks") ||
+    path.includes("kaise-buy-kare") ||
+    path.includes("upi") ||
+    path.includes("bank-freeze") ||
+    path.includes("first-prop-firm-payout") ||
+    path.includes("payout-rejection")
   ) {
     return "buying-payouts";
   }
@@ -65,24 +89,24 @@ export function inferTopicFromPath(pathname: string): string | null {
     path.includes("xauusd") ||
     path.includes("gold") ||
     path.includes("smc") ||
-    path.includes("strategy") ||
-    path.includes("failing") ||
-    path.includes("pass")
+    path.includes("keep-failing") ||
+    path.includes("passed-in-1-month") ||
+    path.includes("pass-funded-account-in-3-days")
   ) {
     return "xauusd-smc";
   }
   if (
-    path.includes("kerala") ||
-    path.includes("malayalam") ||
-    path.includes("education") ||
-    path.includes("beginner") ||
-    path.includes("course")
+    path.startsWith("/gcc") ||
+    path.startsWith("/abroad") ||
+    path.includes("dubai") ||
+    path.includes("uae")
   ) {
-    return "kerala-malayalam";
+    return "gcc-abroad";
   }
   if (
     path.includes("prop-firm") ||
     path.includes("funded") ||
+    path.includes("funding") ||
     path.includes("ftmo") ||
     path.includes("shark") ||
     path.includes("fundingpips") ||
@@ -96,12 +120,16 @@ export function inferTopicFromPath(pathname: string): string | null {
 
 export function topicToSyntheticPath(topic: string | null): string {
   switch (topic) {
+    case "nasdaq-mnq":
+      return "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026";
+    case "gcc-abroad":
+      return "/gcc";
     case "ai-claude":
       return "/insights/claude";
     case "buying-payouts":
-      return "/insights/buy-payout";
+      return "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026";
     case "xauusd-smc":
-      return "/insights/xauusd-smc-strategy";
+      return "/insights/smc-strategy-to-get-funded-xauusd-3-step-south-india-guide-2026";
     case "kerala-malayalam":
       return "/kerala";
     case "prop-firms":

@@ -2,22 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import {
+  EditorialDeskCard,
+  EditorialEndBriefCard,
+} from "@/components/insights/EditorialDeskCard";
 import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import {
   extractArticleSections,
   MarkdownArticle,
 } from "@/components/insights/MarkdownArticle";
-import { FEATURED_PARTNER } from "@/config/funded-partners";
 import {
   AUTHOR_REGISTRATION_DISCLOSURE,
   authorPath,
   bylineSlugForPost,
   getAuthor,
 } from "@/lib/authors";
+import { resolveBlogLeadBrief } from "@/lib/blog-lead-brief";
 import { blogHeroImage, getBlog, getBlogSummaries } from "@/lib/blogs";
 import {
   BLOG_CANONICAL_CONSOLIDATIONS,
@@ -25,8 +27,6 @@ import {
 } from "@/lib/blog-sitemap";
 import { extractFaqs } from "@/lib/faq";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
-import { getConciergeContext } from "@/lib/whatsapp-context";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./article.module.css";
 
 // Cache rendered article HTML at the edge (ISR) instead of uncached SSR.
@@ -110,10 +110,7 @@ export default async function ArticlePage({ params }: Props) {
   const faqSection = sections.find((section) =>
     /faq|frequently asked/i.test(section.label),
   );
-  const railContext = getConciergeContext(
-    `/insights/${post.slug}`,
-    post.title,
-  );
+  const brief = resolveBlogLeadBrief(post.slug, post.category, post.title);
   const faqPage = faqs.length
     ? [
         {
@@ -283,28 +280,19 @@ export default async function ArticlePage({ params }: Props) {
         </header>
         <div
           className={local.quickLeadBar}
-          aria-label="Quick article navigation and free WhatsApp desk"
+          aria-label="Quick article navigation"
         >
-          <WhatsAppLink
-            className={local.quickLeadWa}
-            href={getWhatsAppUrl(
-              `Hi MARKOS, I am reading "${post.seo_title}". Can you send the free 0.5% prop-safe lot sheet and check my target prop firm rules?`,
-            )}
-            placement={`article-top-bar:${post.slug}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon size={16} />
-            <span>Free 0.5% Lot Sheet &amp; Rule Check (WhatsApp)</span>
-          </WhatsAppLink>
           <a className={local.quickLeadCalc} href="#risk-calculator">
-            Free Lot-Size Calculator ↓
+            Free Calculator ↓
           </a>
           {faqSection ? (
             <a className={local.quickLeadCourse} href={`#${faqSection.id}`}>
-              Jump to FAQs ↓
+              FAQs ↓
             </a>
           ) : null}
+          <a className={local.quickLeadCourse} href="#desk-end-brief">
+            Desk Audit ↓
+          </a>
         </div>
         {sections.length >= 2 ? (
           <details className={local.mobileToc}>
@@ -349,46 +337,14 @@ export default async function ArticlePage({ params }: Props) {
                 <FundedRiskCalculator
                   slug={post.slug}
                   category={post.category}
+                  preset={brief.calculatorPreset}
                 />
-              }
-              preFaqSlot={
-                <aside
-                  className={local.preFaqStrip}
-                  aria-label="Free 60-second prop firm rule check on WhatsApp"
-                >
-                  <div>
-                    <span className={local.preFaqEyebrow}>
-                      FREE 60-SECOND RULE CHECK · ZERO PAID SIGNALS
-                    </span>
-                    <h3>
-                      Don&apos;t lose ₹2,500 to ₹9,000 on a hidden prop-firm
-                      trap
-                    </h3>
-                    <p>
-                      Send your target prop firm and account size on WhatsApp.
-                      Our desk checks daily equity reset, consistency caps, and
-                      payout rails free in English or Malayalam.
-                    </p>
-                  </div>
-                  <WhatsAppLink
-                    className={local.preFaqCta}
-                    href={getWhatsAppUrl(
-                      `Hi MARKOS, before I pay for a funded challenge, can you do a free 60-second rule check on my target prop firm (daily drawdown, consistency & payout rail)?`,
-                    )}
-                    placement={`article-prefaq:${post.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <WhatsAppIcon size={17} />
-                    <span>Check My Prop Firm Free</span>
-                  </WhatsAppLink>
-                </aside>
               }
             />
           </article>
           <aside
             className={local.stickyRail}
-            aria-label="Article sections and live WhatsApp desk"
+            aria-label="Article table of contents"
           >
             {sections.length >= 2 ? (
               <nav
@@ -406,110 +362,18 @@ export default async function ArticlePage({ params }: Props) {
               </nav>
             ) : null}
 
-            <div className={local.railCardWa}>
-              <span className={local.railBadge}>
-                <span className={local.railDot} aria-hidden />
-                LIVE DESK · EN / ML
-              </span>
-              <h2>Ask a mentor free</h2>
-              <p>Quick rule check or daily Google Meet access on WhatsApp.</p>
-              <div className={local.railQuestionList}>
-                {railContext.questions.slice(0, 2).map((item, idx) => (
-                  <WhatsAppLink
-                    key={item.label}
-                    className={local.railQuestionChip}
-                    href={getWhatsAppUrl(item.message)}
-                    placement={`article-rail-q${idx + 1}:${post.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>{item.label}</span>
-                    <span aria-hidden>↗</span>
-                  </WhatsAppLink>
-                ))}
-              </div>
-              <WhatsAppLink
-                className={local.railGlassWa}
-                href={getWhatsAppUrl(railContext.defaultMessage)}
-                placement={`article-rail:${post.slug}`}
-                data-whatsapp-primary
-                target="_blank"
-                rel="noreferrer"
-              >
-                <WhatsAppIcon size={16} />
-                <span>Chat on WhatsApp</span>
-              </WhatsAppLink>
+            <div className={local.railNoteCard}>
+              <span className={local.tocTitle}>{brief.kicker}</span>
+              <p>{brief.proof}</p>
+              <a className={local.railJumpLink} href="#desk-end-brief">
+                Jump to Desk Checklist ↓
+              </a>
             </div>
-
-            {FEATURED_PARTNER ? (
-              <div className={local.railCardPartner}>
-                <span className={local.railBadgeRed}>
-                  VERIFIED PARTNER
-                </span>
-                <h3>Start via {FEATURED_PARTNER.name}</h3>
-                <p>
-                  Open your challenge cleanly, then verify drawdown rules with
-                  our desk.
-                </p>
-                <a
-                  className={local.railRedBtn}
-                  href={FEATURED_PARTNER.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                >
-                  OPEN {FEATURED_PARTNER.name.toUpperCase()} ↗
-                </a>
-                <small>
-                  Disclosed affiliate link · zero extra cost to you.
-                </small>
-              </div>
-            ) : null}
           </aside>
         </div>
 
-        <section
-          className={local.whatsappBanner}
-          aria-labelledby="article-whatsapp-title"
-        >
-          <div>
-            <p className={local.whatsappEyebrow}>
-              MARKOS LIVE DESK · KERALA, BENGALURU, MUMBAI &amp; GCC
-            </p>
-            <h2 id="article-whatsapp-title">
-              Want a mentor to verify your prop-firm rules &amp; lot size free?
-            </h2>
-            <p>
-              Message our desk on WhatsApp (+91 91875 87488) for a free 0.5%
-              risk sheet, hidden-rule check, or daily Google Meet timings (EN /
-              ML), or open a clean evaluation via our verified{" "}
-              {FEATURED_PARTNER?.name ?? "partner"} link.
-            </p>
-          </div>
-          <div className={local.whatsappActions}>
-            <WhatsAppLink
-              className={local.whatsappPrimary}
-              href={getWhatsAppUrl(
-                `Hi MARKOS, I finished reading "${post.seo_title}". Please send the free 0.5% prop-safe lot sheet and share your daily Google Meet desk timings.`,
-              )}
-              placement={`article:${post.slug}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon size={18} />
-              <span>GET FREE LOT SHEET ON WHATSAPP</span>
-            </WhatsAppLink>
-            {FEATURED_PARTNER ? (
-              <a
-                className={local.partnerBannerPrimary}
-                href={FEATURED_PARTNER.url}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-              >
-                START FUNDED ACCOUNT ({FEATURED_PARTNER.name.toUpperCase()}) ↗
-              </a>
-            ) : null}
-          </div>
-        </section>
+        <EditorialEndBriefCard brief={brief} slug={post.slug} />
+        <EditorialDeskCard brief={brief} slug={post.slug} />
         <aside
           className={local.trustPanel}
           data-nosnippet

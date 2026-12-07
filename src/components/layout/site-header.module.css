@@ -309,6 +309,13 @@
   }
 }
 
+/* On mobile <=767px, MobileThumbNav owns the thumb-zone WhatsApp action (prevent duplicate top+bottom emerald pills) */
+@media (max-width: 767px) {
+  .whatsapp {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .header {
     min-height: 3.75rem;

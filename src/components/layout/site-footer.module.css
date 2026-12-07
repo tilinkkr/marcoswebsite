@@ -188,6 +188,11 @@
   font-size: 0.62rem;
   letter-spacing: 0.14em;
 }
+@media (max-width: 767px) {
+  .bottom {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 600px) {
   .footer {
     padding-top: 3.8rem;
@@ -216,7 +221,6 @@
   .bottom {
     align-items: flex-start;
     flex-direction: column;
-    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {

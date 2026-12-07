@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
-import { openWhatsAppConcierge } from "./WhatsAppConcierge";
+import { toggleWhatsAppConcierge } from "./WhatsAppConcierge";
 import styles from "./mobile-thumb-nav.module.css";
 
 const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
@@ -57,7 +57,7 @@ export function MobileThumbNav() {
       <button
         type="button"
         className={styles.waBtn}
-        onClick={openWhatsAppConcierge}
+        onClick={toggleWhatsAppConcierge}
         aria-label="Ask MARKOS trading desk on WhatsApp"
       >
         <span className={styles.waDot} aria-hidden />

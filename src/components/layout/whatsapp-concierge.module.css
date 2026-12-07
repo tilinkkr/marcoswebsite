@@ -378,11 +378,20 @@
   display: none;
 }
 
+/* On article pages, EditorialDeskCard owns the right/bottom surface; keep drawer available on explicit trigger only */
+.root[data-article-route="true"]:not([data-open="true"]) {
+  display: none;
+}
+
+.root[data-article-route="true"] .launcherRow {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .root {
     right: 0.65rem;
     left: 0.65rem;
-    bottom: calc(env(safe-area-inset-bottom) + 4.35rem);
+    bottom: calc(max(0.65rem, env(safe-area-inset-bottom)) + 4.45rem);
     align-items: stretch;
   }
 
@@ -439,8 +448,8 @@
     font-size: 0.72rem;
   }
 
-  /* On mobile, the bottom app dock already provides the permanent emerald WhatsApp button */
-  .root:not([data-open="true"]) .pill {
+  /* On mobile, MobileThumbNav owns the permanent WhatsApp action; never leak launcher pill when drawer opens */
+  .launcherRow {
     display: none;
   }
 }

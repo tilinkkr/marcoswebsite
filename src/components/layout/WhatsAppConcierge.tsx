@@ -17,15 +17,19 @@ import {
 import { getConciergeContext } from "@/lib/whatsapp-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-import { COOKIE_CONSENT_EVENT } from "./CookieConsentBanner";
+import {
+  COOKIE_BANNER_VISIBILITY_EVENT,
+  COOKIE_CONSENT_EVENT,
+} from "./CookieConsentBanner";
 import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./whatsapp-concierge.module.css";
 
 export const OPEN_CONCIERGE_EVENT = "markos:open-whatsapp-concierge";
+export const TOGGLE_CONCIERGE_EVENT = "markos:toggle-whatsapp-concierge";
 
 const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
-const POP_DELAY_MS = 9000;
-const POP_SCROLL_DEPTH = 0.28;
+const POP_DELAY_MS = 12000;
+const POP_SCROLL_DEPTH = 0.34;
 
 function trackConcierge(event: string, props: Record<string, unknown> = {}) {
   if (
@@ -50,6 +54,12 @@ export function openWhatsAppConcierge() {
   }
 }
 
+export function toggleWhatsAppConcierge() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(TOGGLE_CONCIERGE_EVENT));
+  }
+}
+
 export function WhatsAppConcierge() {
   const pathname = usePathname() ?? "/";
   const [mode, setMode] = useState<"closed" | "pop" | "drawer">("closed");
@@ -57,19 +67,39 @@ export function WhatsAppConcierge() {
   const [customText, setCustomText] = useState("");
   const [visits, setVisits] = useState(1);
   const [savedTopic, setSavedTopic] = useState<string | null>(null);
-  const [consentSet, setConsentSet] = useState(true);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
+  // Article routes are owned by our DSA-triggered EditorialDeskCard to prevent duplicate popups.
+  const isArticleRoute =
+    pathname.startsWith("/insights/") && pathname.length > "/insights/".length;
+
+  useEffect(() => {
+    const syncBanner = () =>
+      setCookieBannerOpen(
+        document.documentElement.dataset.cookieBannerOpen === "true",
+      );
+    syncBanner();
+    const onBannerVisibility = (event: Event) => {
+      const detail = (event as CustomEvent<{ visible?: boolean }>).detail;
+      setCookieBannerOpen(Boolean(detail?.visible));
+    };
+    window.addEventListener(COOKIE_BANNER_VISIBILITY_EVENT, onBannerVisibility);
+    return () => {
+      window.removeEventListener(
+        COOKIE_BANNER_VISIBILITY_EVENT,
+        onBannerVisibility,
+      );
+    };
+  }, []);
 
   // Sync cookie state and record session/topic context cleanly.
   useEffect(() => {
     if (excluded) return;
     const syncCookies = () => {
-      const hasConsent = Boolean(getCookie(COOKIE_KEYS.consent));
-      setConsentSet(hasConsent);
       const session = recordVisitorSession(pathname);
       setVisits(session.visits);
       setSavedTopic(session.lastTopic);
@@ -90,20 +120,34 @@ export function WhatsAppConcierge() {
     };
   }, [pathname, excluded]);
 
-  // Listen for open triggers from MobileThumbNav or inline article triggers.
+  // Listen for open/toggle triggers from MobileThumbNav or inline custom-question button.
   useEffect(() => {
     const handleOpen = () => {
       setMode("drawer");
       trackConcierge("whatsapp_concierge_opened", { trigger: "external" });
     };
+    const handleToggle = () => {
+      setMode((prev) => {
+        const next = prev === "drawer" ? "closed" : "drawer";
+        if (next === "drawer") {
+          trackConcierge("whatsapp_concierge_opened", { trigger: "toggle" });
+        }
+        return next;
+      });
+    };
     window.addEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
-    return () => window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
+    window.addEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
+    return () => {
+      window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
+      window.removeEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
+    };
   }, []);
 
-  // Gentle, cookie-capped WhatsApp Pop Card after genuine engagement.
-  // Waits cleanly on mobile if cookie banner is visible so the two never overlap.
+  // Gentle, cookie-capped pop on non-article landing pages only (article pages use DSA EditorialDeskCard).
   useEffect(() => {
-    if (excluded || mode !== "closed") return;
+    if (excluded || isArticleRoute || mode !== "closed" || cookieBannerOpen) {
+      return;
+    }
     if (typeof navigator !== "undefined" && navigator.webdriver) return;
     if (
       getCookie(COOKIE_KEYS.waDismissed) ||
@@ -111,10 +155,6 @@ export function WhatsAppConcierge() {
     ) {
       return;
     }
-
-    // Never hard-block first-time mobile readers behind cookie consent.
-    // On mobile engagement (scroll/time), let the gentle WhatsApp prompt surface.
-    void consentSet;
 
     let fired = false;
     const triggerPop = (source: string) => {
@@ -151,7 +191,7 @@ export function WhatsAppConcierge() {
       window.removeEventListener("scroll", onScroll);
     }
     return cleanup;
-  }, [excluded, mode, pathname, consentSet, visits]);
+  }, [excluded, isArticleRoute, mode, pathname, cookieBannerOpen, visits]);
 
   const dismissPop = useCallback(() => {
     setCookie(COOKIE_KEYS.waDismissed, "1", 3);
@@ -190,12 +230,13 @@ export function WhatsAppConcierge() {
     };
   }, [mode, dismissPop]);
 
-  // If visitor is on homepage/join, honor their cookie-remembered trading topic!
+  // Never override an active article's topic with a stale cookie from a prior visit.
   const effectivePath = useMemo(() => {
+    if (isArticleRoute) return pathname;
     if (inferTopicFromPath(pathname)) return pathname;
     if (savedTopic) return topicToSyntheticPath(savedTopic);
     return pathname;
-  }, [pathname, savedTopic]);
+  }, [isArticleRoute, pathname, savedTopic]);
 
   const context = useMemo(
     () => getConciergeContext(effectivePath, heading),
@@ -231,6 +272,7 @@ export function WhatsAppConcierge() {
       ref={panelRef}
       className={styles.root}
       data-open={mode !== "closed" || undefined}
+      data-article-route={isArticleRoute || undefined}
     >
       {mode === "pop" ? (
         <section
@@ -260,7 +302,8 @@ export function WhatsAppConcierge() {
             {popHeadline}
           </h2>
           <p className={styles.popSub}>
-            Free rule check or live desk timing in English or Malayalam.
+            {context.subcopy ??
+              "Free rule check or live desk timing in English or Malayalam."}
           </p>
 
           <div className={styles.popChips}>
