@@ -112,8 +112,9 @@ export function WhatsAppConcierge() {
       return;
     }
 
-    const isMobile = window.innerWidth < 768;
-    if (isMobile && !consentSet) return;
+    // Never hard-block first-time mobile readers behind cookie consent.
+    // On mobile engagement (scroll/time), let the gentle WhatsApp prompt surface.
+    void consentSet;
 
     let fired = false;
     const triggerPop = (source: string) => {

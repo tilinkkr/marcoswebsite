@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import {
   extractArticleSections,
   MarkdownArticle,
@@ -53,7 +54,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       siteName: "MARKOS",
       locale: "en_IN",
-      ...(socialImage ? { images: [absoluteUrl(socialImage)] } : {}),
+      ...(socialImage
+        ? {
+            images: [
+              {
+                url: absoluteUrl(socialImage),
+                width: 1280,
+                height: 720,
+                alt: post.title,
+              },
+            ],
+          }
+        : {}),
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
       authors: [
@@ -64,7 +76,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.seo_title,
       description: post.seo_description,
-      ...(socialImage ? { images: [absoluteUrl(socialImage)] } : {}),
+      ...(socialImage
+        ? {
+            images: [
+              {
+                url: absoluteUrl(socialImage),
+                width: 1280,
+                height: 720,
+                alt: post.title,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
@@ -122,7 +145,7 @@ export default async function ArticlePage({ params }: Props) {
       {
         "@type": "BlogPosting",
         "@id": `${articleUrl}#article`,
-        headline: post.title,
+        headline: post.title.length > 110 ? post.seo_title : post.title,
         description: post.seo_description,
         url: articleUrl,
         mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -195,7 +218,7 @@ export default async function ArticlePage({ params }: Props) {
           {
             "@type": "ListItem",
             position: 3,
-            name: post.title,
+            name: post.category,
             item: articleUrl,
           },
         ],
@@ -225,8 +248,6 @@ export default async function ArticlePage({ params }: Props) {
                 {byline.name}
                 <br />
                 <span>{byline.role}</span>
-                <br />
-                <small>{AUTHOR_REGISTRATION_DISCLOSURE}</small>
               </Link>
             ) : (
               <p>
@@ -267,23 +288,23 @@ export default async function ArticlePage({ params }: Props) {
           <WhatsAppLink
             className={local.quickLeadWa}
             href={getWhatsAppUrl(
-              `Hi MARKOS, I'm reading "${post.title}". Can I ask a quick doubt about this?`,
+              `Hi MARKOS, I am reading "${post.seo_title}". Can you send the free 0.5% prop-safe lot sheet and check my target prop firm rules?`,
             )}
             placement={`article-top-bar:${post.slug}`}
             target="_blank"
             rel="noreferrer"
           >
             <WhatsAppIcon size={16} />
-            <span>Have a Doubt? Ask Free on WhatsApp</span>
+            <span>Free 0.5% Lot Sheet &amp; Rule Check (WhatsApp)</span>
           </WhatsAppLink>
+          <a className={local.quickLeadCalc} href="#risk-calculator">
+            Free Lot-Size Calculator ↓
+          </a>
           {faqSection ? (
             <a className={local.quickLeadCourse} href={`#${faqSection.id}`}>
               Jump to FAQs ↓
             </a>
           ) : null}
-          <Link className={local.quickLeadCourse} href="/join" prefetch={false}>
-            Daily Google Meet Desk ($100) →
-          </Link>
         </div>
         {sections.length >= 2 ? (
           <details className={local.mobileToc}>
@@ -322,7 +343,48 @@ export default async function ArticlePage({ params }: Props) {
                 />
               </div>
             )}
-            <MarkdownArticle markdown={post.content_markdown} />
+            <MarkdownArticle
+              markdown={post.content_markdown}
+              midArticleSlot={
+                <FundedRiskCalculator
+                  slug={post.slug}
+                  category={post.category}
+                />
+              }
+              preFaqSlot={
+                <aside
+                  className={local.preFaqStrip}
+                  aria-label="Free 60-second prop firm rule check on WhatsApp"
+                >
+                  <div>
+                    <span className={local.preFaqEyebrow}>
+                      FREE 60-SECOND RULE CHECK · ZERO PAID SIGNALS
+                    </span>
+                    <h3>
+                      Don&apos;t lose ₹2,500 to ₹9,000 on a hidden prop-firm
+                      trap
+                    </h3>
+                    <p>
+                      Send your target prop firm and account size on WhatsApp.
+                      Our desk checks daily equity reset, consistency caps, and
+                      payout rails free in English or Malayalam.
+                    </p>
+                  </div>
+                  <WhatsAppLink
+                    className={local.preFaqCta}
+                    href={getWhatsAppUrl(
+                      `Hi MARKOS, before I pay for a funded challenge, can you do a free 60-second rule check on my target prop firm (daily drawdown, consistency & payout rail)?`,
+                    )}
+                    placement={`article-prefaq:${post.slug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon size={17} />
+                    <span>Check My Prop Firm Free</span>
+                  </WhatsAppLink>
+                </aside>
+              }
+            />
           </article>
           <aside
             className={local.stickyRail}
@@ -405,7 +467,54 @@ export default async function ArticlePage({ params }: Props) {
           </aside>
         </div>
 
-        <aside className={local.trustPanel} aria-label="Article standards">
+        <section
+          className={local.whatsappBanner}
+          aria-labelledby="article-whatsapp-title"
+        >
+          <div>
+            <p className={local.whatsappEyebrow}>
+              MARKOS LIVE DESK · KERALA, BENGALURU, MUMBAI &amp; GCC
+            </p>
+            <h2 id="article-whatsapp-title">
+              Want a mentor to verify your prop-firm rules &amp; lot size free?
+            </h2>
+            <p>
+              Message our desk on WhatsApp (+91 91875 87488) for a free 0.5%
+              risk sheet, hidden-rule check, or daily Google Meet timings (EN /
+              ML), or open a clean evaluation via our verified{" "}
+              {FEATURED_PARTNER?.name ?? "partner"} link.
+            </p>
+          </div>
+          <div className={local.whatsappActions}>
+            <WhatsAppLink
+              className={local.whatsappPrimary}
+              href={getWhatsAppUrl(
+                `Hi MARKOS, I finished reading "${post.seo_title}". Please send the free 0.5% prop-safe lot sheet and share your daily Google Meet desk timings.`,
+              )}
+              placement={`article:${post.slug}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <WhatsAppIcon size={18} />
+              <span>GET FREE LOT SHEET ON WHATSAPP</span>
+            </WhatsAppLink>
+            {FEATURED_PARTNER ? (
+              <a
+                className={local.partnerBannerPrimary}
+                href={FEATURED_PARTNER.url}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+              >
+                START FUNDED ACCOUNT ({FEATURED_PARTNER.name.toUpperCase()}) ↗
+              </a>
+            ) : null}
+          </div>
+        </section>
+        <aside
+          className={local.trustPanel}
+          data-nosnippet
+          aria-label="Article standards"
+        >
           <div>
             <span>METHOD</span>
             <p>{post.methodology}</p>
@@ -423,57 +532,16 @@ export default async function ArticlePage({ params }: Props) {
           <div>
             <span>DISCLOSURE</span>
             <p>{post.conflicts_disclosure}</p>
+            <p>{AUTHOR_REGISTRATION_DISCLOSURE}</p>
           </div>
         </aside>
-        <section
-          className={local.whatsappBanner}
-          aria-labelledby="article-whatsapp-title"
-        >
-          <div>
-            <p className={local.whatsappEyebrow}>
-              MARKOS LIVE DESK · KERALA, BENGALURU, MUMBAI &amp; GCC
-            </p>
-            <h2 id="article-whatsapp-title">
-              Ready to pass with a real strategy and mentor review?
-            </h2>
-            <p>
-              Message our desk on WhatsApp (+91 91875 87488) to ask for our live
-              Google Meet timings, or start a clean funded evaluation via our
-              verified {FEATURED_PARTNER?.name ?? "partner"} link.
-            </p>
-          </div>
-          <div className={local.whatsappActions}>
-            <WhatsAppLink
-              className={local.whatsappPrimary}
-              href={getWhatsAppUrl(
-                `Hi MARKOS, I finished reading "${post.title}" and want to ask about your exact strategy and daily Google Meet community.`,
-              )}
-              placement={`article:${post.slug}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon size={18} />
-              <span>MESSAGE ON WHATSAPP</span>
-            </WhatsAppLink>
-            {FEATURED_PARTNER ? (
-              <a
-                className={local.partnerBannerPrimary}
-                href={FEATURED_PARTNER.url}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-              >
-                START FUNDED ACCOUNT ({FEATURED_PARTNER.name.toUpperCase()}) ↗
-              </a>
-            ) : null}
-          </div>
-        </section>
         <nav
           className={local.relatedLinks}
           aria-label="Related guides and global city hubs"
         >
           <span>POPULAR GUIDES &amp; REGIONAL HUBS:</span>
-          <Link href="/insights/pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026">
-            Pass Funded Account with AI (Claude)
+          <Link href="/insights/how-to-use-claude-ai-for-xauusd-trading">
+            Use Claude AI for XAUUSD &amp; Funded Trading
           </Link>
           <Link href="/insights/funded-account-kaise-buy-kare-upi-binance-usdt-inr-no-bank-freeze-2026">
             Buy Funded Account (UPI/No Bank Freeze)

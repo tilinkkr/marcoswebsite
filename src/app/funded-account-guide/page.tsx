@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/app/public-pages.module.css";
+import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -11,7 +12,7 @@ import local from "./funded-account-guide.module.css";
 export const metadata: Metadata = {
   title: "Funded Account Guide: Rules, Payouts & India Check",
   description:
-    "Are funded accounts legit in India? Compare prop firms India rules (FTMO, FundingPips, BrightFunded, Alpha Capital), SEBI reality & consistency caps.",
+    "Are funded accounts legit in India? Use our free lot-size & drawdown calculator + compare FTMO, FundingPips, BrightFunded rules, SEBI check & payouts.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
     title: "Funded Account Guide: Rules, Payouts & India Check | MARKOS",
@@ -185,6 +186,11 @@ export default function FundedAccountGuidePage() {
               lose.
             </p>
           </div>
+
+          <FundedRiskCalculator
+            slug="funded-account-guide"
+            category="FUNDED ACCOUNTS"
+          />
 
           <div className={local.callout}>
             <span>THE MARKOS CHECK</span>

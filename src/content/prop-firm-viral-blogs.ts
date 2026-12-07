@@ -156,7 +156,7 @@ Oversized XAUUSD lots, trading during high-impact USD news (CPI/NFP), entering c
 
 ### How can I learn Rahul Raja's live XAUUSD entry plan?
 
-Message MARKOS directly on WhatsApp at **+91 91875 87488** (English or Malayalam) to ask about our daily private Google Meet live trading desk and $100 founding membership.`,
+[Message MARKOS directly on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please share details on your daily private Google Meet live trading desk and $100 founding membership.")}) (English or Malayalam) to ask about our daily private Google Meet live trading desk and $100 founding membership.`,
   }),
 
   // =========================================================================
@@ -261,7 +261,7 @@ Two of the highest-volume beginner searches in India right now are **"1000 dolla
 | **How to Get a Funded Account Free** | Official monthly demo **prop-firm trading competitions** & 14-day free trials | Only top leaderboard ranks win free $10K–$100K challenges (zero upfront fee) | Enter official firm competitions directly from the prop firm website, never pay UPI "unlock" fees |
 | **Earn ₹1,000/Day (~$12/Day) From Trading** | On ₹10,000 personal capital = **+10% EVERY day (guaranteed blowup)**. On a **$10,000 funded account** = just **+0.12% per day**! | Forcing a daily rupee quota leads to revenge trading on choppy days | Think in monthly averages (e.g., +2% to +4% per month on a $10K–$25K account at 0.5% fixed risk; zero profits guaranteed) |
 
-Want to learn **how to get a funded account in trading** without burning fees on promo traps? Read our [Funded Account Field Guide](/funded-account-guide) or message our mentors on WhatsApp (**+91 91875 87488**).
+Want to learn **how to get a funded account in trading** without burning fees on promo traps? Read our [Funded Account Field Guide](/funded-account-guide) or [message our mentors on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I want to learn how to get a funded account cleanly without falling for promo traps. Please send the free 0.5% lot sheet.")}).
 
 ## Frequently asked questions
 
@@ -295,7 +295,7 @@ Intraday trailing drawdowns that shrink during open profit pullbacks, hidden 20%
 
 ### Should I message a mentor before paying for my first challenge?
 
-Yes. Spending 2 minutes asking our team on WhatsApp (+91 91875 87488) to double-check your chosen firm's drawdown formula and daily reset hour can save you ₹5,000 to ₹45,000 in avoidable mistakes.`,
+Yes. Spending 2 minutes [asking our team on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please double-check my target prop firm's drawdown formula and daily reset hour before I pay.")}) to double-check your chosen firm's drawdown formula and daily reset hour can save you ₹5,000 to ₹45,000 in avoidable mistakes.`,
   }),
 
   // =========================================================================
@@ -371,7 +371,7 @@ In 2026, the **safest prop firm payout method** for traders in **India (Kerala, 
 4. **Trading out of boredom during dead Asian hours:** Choppy ranges bleed mental energy and drawdown before London/NY even opens.
 5. **Switching strategies every Friday after 2 losing days:** Real edges need 20 to 30 consistent executions, not weekly indicator-hopping.
 
-Ready to start fresh with clean rules and real mentor accountability? [Open your funded account via MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link)* and message **+91 91875 87488** on WhatsApp before trade #1.
+Ready to start fresh with clean rules and real mentor accountability? [Open your funded account via MARKOS's verified BrightFunded partner link](${PARTNER_LINK}) *(disclosed partner link)* and [message +91 91875 87488 on WhatsApp](${waLink("Hi MARKOS, I want a mentor to review my funded account drawdown rules and lot size before Trade #1.")}) before trade #1.
 
 ## Frequently asked questions
 
@@ -509,7 +509,7 @@ Use TradingView for clean chart analysis, Forex Factory for news schedules, a SE
 
 ### How can a beginner from Kerala, Bengaluru, Mumbai or GCC start safely?
 
-Spend 30 days learning pip math, session structure, and fixed 0.5% risk on demo first. Message MARKOS on WhatsApp (+91 91875 87488) to learn alongside our weekday Google Meet desk before risking real fees.`,
+Spend 30 days learning pip math, session structure, and fixed 0.5% risk on demo first. [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am building my 30-day demo discipline and want your free 0.5% risk sheet and Google Meet timings.")}) to learn alongside our weekday Google Meet desk before risking real fees.`,
   }),
 
   // =========================================================================

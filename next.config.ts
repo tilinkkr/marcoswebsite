@@ -34,19 +34,10 @@ const nextConfig: NextConfig = {
   },
   headers: async () => [
     {
-      // Prevent Googlebot from trying to index Next.js static chunks, fonts, and
-      // favicon assets as standalone pages ("Crawled - currently not indexed"),
-      // while still allowing full crawl access for page rendering.
+      // Prevent Googlebot from trying to index Next.js static JS/CSS/font chunks
+      // as standalone pages ("Crawled - currently not indexed"), while keeping
+      // /favicon.ico freely indexable for mobile SERP brand icons.
       source: "/_next/static/(.*)",
-      headers: [
-        {
-          key: "X-Robots-Tag",
-          value: "noindex, nofollow",
-        },
-      ],
-    },
-    {
-      source: "/favicon.ico",
       headers: [
         {
           key: "X-Robots-Tag",

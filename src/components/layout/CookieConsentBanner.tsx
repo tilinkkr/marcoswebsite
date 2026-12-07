@@ -37,8 +37,19 @@ export function CookieConsentBanner() {
     // Let the first viewport paint cleanly before sliding in the compact bar.
     const timer = window.setTimeout(() => {
       setVisible(true);
-    }, 1600);
-    return () => window.clearTimeout(timer);
+    }, 1800);
+    // On mobile, yield cleanly once the visitor actively scrolls into an article
+    // so the cookie bar never collides with or blocks WhatsApp engagement.
+    const onScroll = () => {
+      if (window.innerWidth < 768 && window.scrollY > 360) {
+        setVisible(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [excluded, pathname]);
 
   const saveChoice = (choice: CookieConsentValue) => {
@@ -62,6 +73,7 @@ export function CookieConsentBanner() {
       className={styles.banner}
       role="region"
       aria-label="Cookie preferences"
+      data-nosnippet
     >
       <div className={styles.top}>
         <span className={styles.badge}>

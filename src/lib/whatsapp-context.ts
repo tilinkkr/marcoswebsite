@@ -16,10 +16,8 @@ export function getConciergeContext(
   pageHeading = "",
 ): ConciergeContext {
   const path = pathname.toLowerCase();
-  const readingNote =
-    pageHeading && path !== "/"
-      ? ` (Page: "${pageHeading.slice(0, 72)}")`
-      : "";
+  void pageHeading;
+  const readingNote = "";
 
   if (path.startsWith("/social")) {
     return {

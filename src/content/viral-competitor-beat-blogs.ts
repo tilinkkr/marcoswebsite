@@ -372,7 +372,7 @@ Many traders search **"funded firm traders paradise," "fundednext official,"** o
 Forex traders across India frequently search **"is shark funded legal in india"**, **"funded firm 3.0"**, and **"best legal funded account in india"** before buying an evaluation. Here is the plain compliance reality:
 - **SEBI & RBI Reality:** Neither Shark Funded nor FundedFirm 3.0 (nor any offshore prop firm) is a SEBI-registered broker. Under RBI FEMA guidelines, Indian residents cannot remit personal margin to unauthorized offshore retail forex brokers; prop firms position their fees as **simulated educational skill evaluations** with contractual performance rewards.
 - **Payout Rail Comparison (Riseworks.io vs Crypto):** Established 2-step forex prop firms (such as BrightFunded, FTMO, FundingPips, The5ers, and Alpha Capital) settle rewards cleanly through **Rise (Riseworks.io)** directly to your Indian bank wire with downloadable invoices for your CA. Before purchasing Shark Funded or FundedFirm 3.0, verify live Indian KYC support, payout caps on early withdrawals, and whether **Riseworks.io** bank wire is available instead of risky P2P USDT.
-- **Compare Before Paying:** Read our [Top 10 Funded Prop Firms in India Comparison](/insights/top-10-prop-firms-funded-accounts-compared) or ask our mentors on WhatsApp (+91 91875 87488) to review the live rulebook with you free before checkout.
+- **Compare Before Paying:** Read our [Top 10 Funded Prop Firms in India Comparison](/insights/top-10-prop-firms-funded-accounts-compared) or [ask our mentors on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please review the live rulebook for Funded Firm 3.0 / Shark Funded with me free before I pay.")}) to review the live rulebook with you free before checkout.
 
 ---
 
@@ -555,7 +555,7 @@ Cap yourself at 1 to 2 A+ setups per day with a hard 1% daily stop loss. Taking 
       "The honest funded-account journey nobody posts on Instagram: why 90% keep failing challenges, what happens right after you get funded, how to make consistent payouts from a single funded account, best account size, and treating a funded account like your own.",
     seo_title: "Why You Keep Failing Funded Accounts + Payout Fix [2026]",
     seo_description:
-      "Fix why you keep failing funded accounts in 2026: what happens after getting funded, best account size, and consistent payouts from one account.",
+      "Why 90% fail Phase 1 funded accounts (2026 fix): real drawdown capital math, free 0.5% risk calculator, Week-1 trap & consistent single payouts.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "PAYOUT PSYCHOLOGY",
@@ -580,6 +580,10 @@ Cap yourself at 1 to 2 A+ setups per day with a hard 1% daily stop loss. Taking 
 **Short answer:** Most traders do NOT fail funded accounts because their strategy lacks entries: they fail because of **three sizing and psychology traps**: **(1) risking 1.5% to 2.5% per trade** (so a normal 3-trade losing streak triggers panic), **(2) rushing Phase 1 in 4 days, then immediately sizing UP once funded** ("I got funded, now I want a big payout by Friday"), and **(3) treating a $100K funded account like lottery money instead of a $10,000 personal cash account**. To make **consistent payouts from a single funded account**, cut risk in half (\`0.25% to 0.35%\`) during your first 10 funded days, lock a **+3% to +5% withdrawal rhythm**, and treat every dollar of drawdown as your own savings.
 
 > **Tired of passing Phase 1 and blowing Phase 2 or Funded Week 1?** [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I keep failing funded accounts / losing accounts right after passing. I want to join your daily Google Meet desk to fix my risk discipline.")}) and review your real trade log with our mentors.
+
+### The "Real Drawdown Capital" Reality Check (Why 90% Fail Phase 1)
+
+Here is the single math realization that fixes Phase 1 blowups overnight: a **$100,000 funded account with a 10% maximum drawdown is NOT a $100,000 trading account**: its real usable risk capital is **$10,000** (and on a $10,000 account, your real capital is **$1,000**). When a trader risks "1% of the $100K nominal balance" ($1,000 per trade), they are actually risking **10% of their real drawdown capital on one single candle**! Cutting risk to **0.25%–0.50% of nominal balance** ($250–$500 on $100K, or $25–$50 on $10K) puts your true risk at a disciplined **2.5%–5% of real drawdown capital**, giving you 20 to 40 trades of survival cushion across Phase 1, Phase 2, and Funded Payout #1.
 
 ---
 
@@ -787,7 +791,7 @@ Start on demo for 15 rule-clean days, choose a $5K or $10K 2-step static account
 
 ### How do I pick the best course for trading in Kerala without wasting money on theory?
 
-Look for live weekday chart sessions during London/New York volatility, written 0.5% risk-sizing rules, transparent mentor names, and zero guaranteed-return promises. Message MARKOS on WhatsApp (+91 91875 87488) to verify the live class format before enrolling.
+Look for live weekday chart sessions during London/New York volatility, written 0.5% risk-sizing rules, transparent mentor names, and zero guaranteed-return promises. [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I want to verify your live Malayalam & English trading class format before enrolling.")}) to verify the live class format before enrolling.
 
 ### Can NRI Malayali traders in UAE, UK, USA, Singapore, and Malaysia join the Malayalam live desk?
 

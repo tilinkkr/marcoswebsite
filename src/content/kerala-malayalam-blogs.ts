@@ -18,8 +18,8 @@ export const KERALA_MALAYALAM_POSTS: readonly BlogPost[] = [
       "Funded Account Malayalam Guide [2026]: Forex Challenge, Safe Passing Rules & Kerala Community",
     excerpt:
       "Complete Malayalam and English guide to funded accounts for Kerala and GCC traders: what a funded account is, how 1-step and 2-step forex challenges work, how to pass safely without scam passing groups, and top funded account company names.",
-    seo_title: "Funded Account & Futures Malayalam Guide [Kerala & GCC]",
-    seo_description: "Malayalam guide to forex & futures funded accounts for Kerala & GCC Malayalis (Dubai, Abu Dhabi, Saudi, Qatar, Kuwait, Oman, Bahrain) + order flow.",
+    seo_title: "Funded Account Malayalam [2026]: Passing & Futures Guide",
+    seo_description: "Funded account Malayalam guide [2026]: 1-step vs 2-step passing rules, free 0.5% lot calculator, order flow & Kerala/GCC Malayali WhatsApp desk.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     author_proof_url: null,
@@ -165,6 +165,6 @@ No offshore prop firm is SEBI-regulated. Kerala and GCC traders compare longevit
 No. Third-party account passing violates prop-firm terms on account sharing and copy trading. Firms flag device/IP mismatches and reject payouts. Learning to pass at 0.25% to 0.5% fixed risk with live mentor review protects both your money and future payouts.
 
 ### How can I join the MARKOS funded account study group in Kerala?
-Message +91 91875 87488 on WhatsApp in Malayalam or English. Our team walks you through our daily 6:30 PM IST (5:00 PM Dubai GST) Google Meet live desk, risk sheets, and $100 Founding Pass with zero pressure.`,
+[Message +91 91875 87488 on WhatsApp](${waLink("Hi MARKOS, I want to join the Kerala Malayalam funded account study group and daily Google Meet desk.")}) in Malayalam or English. Our team walks you through our daily 6:30 PM IST (5:00 PM Dubai GST) Google Meet live desk, risk sheets, and $100 Founding Pass with zero pressure.`,
   },
 ];

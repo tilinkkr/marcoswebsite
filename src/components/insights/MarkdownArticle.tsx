@@ -1,19 +1,26 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+
 export type ArticleSection = {
   id: string;
   label: string;
 };
 
 function slugifyHeading(text: string): string {
-  return text
+  const cleaned = text
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/[*_`]/g, "")
+    .replace(/^\d+\.\s*/, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 64);
+    .replace(/^-+|-+$/g, "");
+  if (cleaned.length <= 48) return cleaned;
+  const sliced = cleaned.slice(0, 48);
+  const lastDash = sliced.lastIndexOf("-");
+  const trimmed = lastDash >= 20 ? sliced.slice(0, lastDash) : sliced;
+  return trimmed.replace(/-+$/g, "");
 }
 
 export function extractArticleSections(markdown: string): ArticleSection[] {
@@ -51,6 +58,23 @@ function inline(text: string): ReactNode[] {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
       const [, label, href] = link;
+      const isWhatsApp = /^https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(
+        href,
+      );
+      if (isWhatsApp) {
+        return (
+          <WhatsAppLink
+            key={index}
+            href={href}
+            placement="article-inline"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="wa-inline-cta"
+          >
+            {label}
+          </WhatsAppLink>
+        );
+      }
       const isSponsored =
         /affiliates\.|brightfunded\.com|ref_id=|campaign_id=/i.test(href);
       return /^https?:\/\//i.test(href) ? (
@@ -84,10 +108,21 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-export function MarkdownArticle({ markdown }: { markdown: string }) {
+export function MarkdownArticle({
+  markdown,
+  midArticleSlot,
+  preFaqSlot,
+}: {
+  markdown: string;
+  midArticleSlot?: ReactNode;
+  preFaqSlot?: ReactNode;
+}) {
   const lines = markdown.split(/\r?\n/);
   const nodes: ReactNode[] = [];
   const headingSeen = new Map<string, number>();
+  let h2Count = 0;
+  let midInserted = false;
+  let preFaqInserted = false;
   let list: string[] = [];
   let listType: "ol" | "ul" = "ul";
   let paragraph: string[] = [];
@@ -240,12 +275,42 @@ export function MarkdownArticle({ markdown }: { markdown: string }) {
     }
     if (line.startsWith("### ")) {
       flushParagraph();
-      nodes.push(<h3 key={nodes.length}>{inline(line.slice(4))}</h3>);
+      const subText = line.slice(4).trim();
+      const subBase = slugifyHeading(subText);
+      let subId: string | undefined;
+      if (subBase) {
+        const subCount = (headingSeen.get(subBase) ?? 0) + 1;
+        headingSeen.set(subBase, subCount);
+        subId = subCount === 1 ? subBase : `${subBase}-${subCount}`;
+      }
+      nodes.push(
+        <h3 key={nodes.length} id={subId}>
+          {inline(subText)}
+        </h3>,
+      );
       continue;
     }
     if (line.startsWith("## ")) {
       flushParagraph();
       const headingText = line.slice(3).trim();
+      const isFaqH2 = /faq|frequently asked/i.test(headingText);
+      h2Count += 1;
+      if (midArticleSlot && !midInserted && !isFaqH2 && h2Count === 3) {
+        nodes.push(
+          <div key="mid-article-slot">{midArticleSlot}</div>,
+        );
+        midInserted = true;
+      }
+      if (preFaqSlot && !preFaqInserted && isFaqH2) {
+        if (midArticleSlot && !midInserted) {
+          nodes.push(
+            <div key="mid-article-slot">{midArticleSlot}</div>,
+          );
+          midInserted = true;
+        }
+        nodes.push(<div key="pre-faq-slot">{preFaqSlot}</div>);
+        preFaqInserted = true;
+      }
       const base =
         slugifyHeading(headingText) || `section-${headingSeen.size + 1}`;
       const count = (headingSeen.get(base) ?? 0) + 1;
@@ -272,5 +337,11 @@ export function MarkdownArticle({ markdown }: { markdown: string }) {
   flushBlockquote();
   flushList();
   flushTable();
+  if (midArticleSlot && !midInserted) {
+    nodes.push(<div key="mid-article-slot">{midArticleSlot}</div>);
+  }
+  if (preFaqSlot && !preFaqInserted) {
+    nodes.push(<div key="pre-faq-slot">{preFaqSlot}</div>);
+  }
   return <>{nodes}</>;
 }
