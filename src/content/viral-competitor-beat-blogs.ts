@@ -299,17 +299,17 @@ Copy the exact broker server name and master password from your prop-firm dashbo
       "Funded Firm 3.0 Rules & Review [2026]: Shark Funded Strike Account, Instant Funding & 60-Second Payout Truth",
     excerpt:
       "Unbiased 2026 audit of trending Indian prop-firm searches: Funded Firm 3.0 rules, instant funding India & Trustpilot reviews, Shark Funded Strike Account 3% drawdown catch, FundedNext official checks, and the reality behind 'daily payout in 60 seconds' firms.",
-    seo_title: "Funded Firm 3.0, Shark Strike & 60-Sec Payout Truth [2026]",
+    seo_title: "FundedFirm 3.0 & Shark Strike [2026]: Legit & 60s Payout?",
     seo_description:
-      "2026 audit of Funded Firm 3.0 rules, Shark Funded Strike Account (3% max loss), FundedNext checks & the fine print behind 60-second daily payouts.",
+      "Honest 2026 FundedFirm 3.0 & Shark Funded Strike audit: is FundedFirm legal in India, hidden trailing-DD rules, 60-second payout truth & safer picks.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM AUDITS",
     featured: true,
     reading_time: 10,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-08T04:30:00.000Z",
+    last_reviewed_at: "2026-12-08T04:30:00.000Z",
     tags: [
       "Funded Firm 3.0 Rules",
       "Shark Funded Strike",

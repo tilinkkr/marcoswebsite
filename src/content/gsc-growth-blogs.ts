@@ -339,16 +339,17 @@ Remember that a $50K futures account with a $2,000 drawdown is really a $2,000 r
       "Prop Firms India Rules [2026]: Are Funded Accounts Legit? FTMO, FundingPips, Alpha Capital, Goat, Blueberry & FundedNext",
     excerpt:
       "Complete 2026 rulebook for Indian traders: are funded accounts legit or a scam, is FTMO/FundedNext/Goat/Blueberry legal in India, FundingPips weekly payout rules, Alpha Capital qualified account rules, consistency rule explained, and cheapest/free funded accounts.",
-    seo_title: "Prop Firms India Rules [2026]: FTMO, FundingPips & Alpha",
-    seo_description: "2026 India legal & payout table: FTMO, FundingPips, Alpha Capital, Goat Funded, Blueberry & FundedNext rules checked before you risk your fee.",
+    seo_title: "Prop Firms India Rules [2026]: Legal, RBI & 6-Firm Table",
+    seo_description:
+      "Are prop firms legal in India? 2026 RBI/SEBI rules + exact Pass/Fail table for FTMO, FundingPips, Alpha, Goat, Blueberry & FundedNext + lot tool.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",
     featured: true,
     reading_time: 12,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-08T04:30:00.000Z",
+    last_reviewed_at: "2026-12-08T04:30:00.000Z",
     tags: [
       "Prop Firms India Rules",
       "FTMO India Legality",

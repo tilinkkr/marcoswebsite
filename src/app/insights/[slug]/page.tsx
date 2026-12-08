@@ -41,7 +41,11 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlog((await params).slug);
   if (!post) return {};
-  const socialImage = post.og_image ?? blogHeroImage(post);
+  const customImage = post.og_image ?? blogHeroImage(post);
+  const socialImage = customImage ?? "/images/brand/markos-og.jpg";
+  const imageDimensions = customImage
+    ? { width: 1280, height: 720 }
+    : { width: 1200, height: 630 };
   const canonical = blogCanonicalUrl(post);
   return {
     title: { absolute: post.seo_title },
@@ -54,18 +58,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       siteName: "MARKOS",
       locale: "en_IN",
-      ...(socialImage
-        ? {
-            images: [
-              {
-                url: absoluteUrl(socialImage),
-                width: 1280,
-                height: 720,
-                alt: post.title,
-              },
-            ],
-          }
-        : {}),
+      images: [
+        {
+          url: absoluteUrl(socialImage),
+          ...imageDimensions,
+          alt: post.title,
+        },
+      ],
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
       authors: [
@@ -76,18 +75,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.seo_title,
       description: post.seo_description,
-      ...(socialImage
-        ? {
-            images: [
-              {
-                url: absoluteUrl(socialImage),
-                width: 1280,
-                height: 720,
-                alt: post.title,
-              },
-            ],
-          }
-        : {}),
+      images: [
+        {
+          url: absoluteUrl(socialImage),
+          ...imageDimensions,
+          alt: post.title,
+        },
+      ],
     },
   };
 }

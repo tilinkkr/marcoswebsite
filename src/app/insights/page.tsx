@@ -126,6 +126,8 @@ const TOP_RANKED_SLUGS = new Set([
   "ftmo-terms-guide-indian-traders-2026",
   "safest-prop-firm-payout-india",
   "free-funded-accounts-india",
+  "trading-platforms-india-beginners",
+  "alpha-capital-rules-eligibility-payout-guide-2026",
   "funded-account-payout-rejection-reasons",
   "funded-account-malayalam-guide-challenge-passing-kerala-2026",
   "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
@@ -152,7 +154,7 @@ export default async function InsightsPage() {
   }
   const posts = [...topPosts, ...otherPosts];
   const featured =
-    posts.find((x) => x.slug === "how-to-use-claude-ai-for-xauusd-trading") ??
+    posts.find((x) => x.slug === "top-10-prop-firms-funded-accounts-compared") ??
     posts.find((x) => x.featured) ??
     posts[0];
   const remaining = posts.filter((post) => post.id !== featured?.id);

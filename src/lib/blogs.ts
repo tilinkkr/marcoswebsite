@@ -1,6 +1,10 @@
 import { unstable_cache } from "next/cache";
 
 import { CURATED_BLOG_POSTS } from "@/content/curated-blogs";
+import {
+  applyDbPostOverride,
+  applyDbPostSummaryOverride,
+} from "@/lib/db-blog-overrides";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { BLOG_POST_REDIRECTS } from "@/lib/blog-sitemap";
 
@@ -158,7 +162,9 @@ export async function getBlogSummaries(): Promise<BlogSummary[]> {
   const bySlug = new Map<string, BlogSummary>();
 
   for (const post of dbPosts) {
-    if (!REDIRECTED_SLUGS.has(post.slug)) bySlug.set(post.slug, post);
+    if (!REDIRECTED_SLUGS.has(post.slug)) {
+      bySlug.set(post.slug, applyDbPostSummaryOverride(post));
+    }
   }
   for (const post of CURATED_BLOG_POSTS) {
     if (!REDIRECTED_SLUGS.has(post.slug) && !bySlug.has(post.slug)) {
@@ -174,7 +180,9 @@ export async function getBlogs(): Promise<BlogPost[]> {
   const bySlug = new Map<string, BlogPost>();
 
   for (const post of dbPosts) {
-    if (!REDIRECTED_SLUGS.has(post.slug)) bySlug.set(post.slug, post);
+    if (!REDIRECTED_SLUGS.has(post.slug)) {
+      bySlug.set(post.slug, applyDbPostOverride(post));
+    }
   }
   for (const post of CURATED_BLOG_POSTS) {
     if (!REDIRECTED_SLUGS.has(post.slug) && !bySlug.has(post.slug)) {
@@ -206,6 +214,6 @@ export async function getBlog(requested: string): Promise<BlogPost | null> {
     { revalidate: 300, tags: ["blogs", `blog:${requested}`] },
   )();
 
-  if (dbPost) return dbPost;
+  if (dbPost) return applyDbPostOverride(dbPost);
   return CURATED_BY_SLUG.get(requested) ?? null;
 }

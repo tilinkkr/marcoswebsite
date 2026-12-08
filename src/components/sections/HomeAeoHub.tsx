@@ -59,34 +59,49 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
-    tag: "AI & CLAUDE FOREX · SAHAL",
-    title: "Pass Funded Account with AI [2026]: Claude Forex Trading Strategy, EA Rules & Bot Reality",
-    href: "/insights/pass-funded-account-with-ai-claude-forex-ea-bot-skills-2026",
+    tag: "TOP 10 INDIA AUDIT · DEC 2026",
+    title: "Top 10 Funded Prop Firms in India [Dec 2026]: FTMO, FundingPips, The5ers & FundedNext Compared",
+    href: "/insights/top-10-prop-firms-funded-accounts-compared",
   },
   {
-    tag: "BUYING & BANK SAFETY · LINU BABU",
-    title: "Funded Account Kaise Buy Kare (UPI / Binance) + Save Your Bank Account (No P2P Freeze)",
-    href: "/insights/funded-account-kaise-buy-kare-upi-binance-usdt-inr-no-bank-freeze-2026",
+    tag: "XAUUSD GOLD INDIA · RAHUL RAJA",
+    title: "How to Trade XAUUSD (Gold) in India Legally [2026]: SEBI MCX vs Prop Firms & 0.01 Lot Math",
+    href: "/insights/how-to-trade-xauusd-for-beginners",
   },
   {
-    tag: "SMC & GOLD PASS · RAHUL RAJA",
-    title: "Steal My SMC Strategy to Get Funded in 3 Steps [2026]: XAUUSD Plan (Malayalam, Tamil & South India)",
-    href: "/insights/smc-strategy-to-get-funded-xauusd-3-step-south-india-guide-2026",
+    tag: "PROP RULES & RBI · LINU BABU",
+    title: "Prop Firms India Rules [2026]: Legal Status, RBI FEMA & 6-Firm Pass/Fail Table",
+    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   },
   {
-    tag: "PROP FIRM AUDITS · LINU BABU",
-    title: "Funded Firm 3.0 Rules, Shark Funded Strike Account & 60-Second Daily Payout Truth [2026]",
-    href: "/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026",
+    tag: "WALL STREET 23/5 · BREAKING DEC 6",
+    title: "Wall Street Goes 23/5 (Dec 6): Nasdaq & NYSE Arca FAQ, NVDA, TSLA, AAPL, QQQ ETF & Reddit Truth",
+    href: "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
   },
   {
-    tag: "PAYOUT PSYCHOLOGY · RAHUL RAJA",
-    title: "Why You Keep Failing Funded Accounts (2026 Fix) & Consistent Payouts From a Single Account",
-    href: "/insights/why-you-keep-failing-funded-accounts-got-funded-single-account-payouts-2026",
+    tag: "NASDAQ PROP FIRMS · RAHUL RAJA",
+    title: "US Stock Market 23/5 Starting Dec 6: 5 Ways to Trade Nasdaq 23 Hours & Prop Firm Flatten Rules",
+    href: "/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026",
   },
   {
-    tag: "KERALA & MALAYALAM · RAHUL RAJA",
-    title: "Funded Account Malayalam Guide [2026]: Forex Challenge, Safe Passing Rules & Kerala Desk",
-    href: "/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026",
+    tag: "LIVE NQ / MNQ STREAM · SAHAL",
+    title: "Nasdaq Futures Live Today (NQ & MNQ): Real-Time Chart vs MarketWatch Delay & Live Stream",
+    href: "/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026",
+  },
+  {
+    tag: "FUNDINGPIPS PDF · LINU BABU",
+    title: "FundingPips Rules PDF [2026]: 2-Step 5K Account, India Legal Check & Riseworks Payouts",
+    href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",
+  },
+  {
+    tag: "SEBI FOREX APPS · INDIA 2026",
+    title: "Best Forex & Gold Trading Apps in India [2026]: SEBI-Registered Brokers vs RBI Alert List",
+    href: "/insights/trading-platforms-india-beginners",
+  },
+  {
+    tag: "FREE & UNDER-$10 · INDIA 2026",
+    title: "Free Funded Accounts in India [2026]: Official Competitions, Under-$10 Trials & Scam Check",
+    href: "/insights/free-funded-accounts-india",
   },
 ] as const;
 

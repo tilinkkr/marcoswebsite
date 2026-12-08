@@ -1115,16 +1115,16 @@ Yes: depending on your prop firm, you can connect via MT5 (Login ID + Password +
       "FundingPips Rules Explained [2024 to 2026]: Drawdown, Rewards & Printable PDF Checklist",
     excerpt:
       "Updated FundingPips rules PDF checklist for 2026: 1-Step, 2-Step & Zero rules, daily drawdown traps, news rules, rewards, and how Indian & GCC traders withdraw via Rise.",
-    seo_title: "FundingPips Rules Explained [2026 PDF & India Payouts]",
-    seo_description: "Don't breach FundingPips in 2026: 4%-5% equity daily loss, 15%/35% consistency dilution math, ±2m news trap, Master PDF & Riseworks India payouts.",
+    seo_title: "FundingPips Rules PDF [2026]: 2-Step 5K, Legal & Payouts",
+    seo_description: "FundingPips rules 2026 PDF & India legal check: exact 2-Step 5K ($250 daily DD), 15%/35% consistency math, ±2m news trap & Riseworks payouts.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",
     featured: true,
     reading_time: 9,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-08T04:30:00.000Z",
+    last_reviewed_at: "2026-12-08T04:30:00.000Z",
     tags: [
       "FundingPips Rules",
       "FundingPips Payouts",
@@ -1152,6 +1152,10 @@ Yes: depending on your prop firm, you can connect via MT5 (Login ID + Password +
 | Maximum Loss Limit | 10% static (varies by tier) | 6% | Confirm whether your specific plan is static or trailing |
 | Minimum Trading Days | 3 days per phase (varies) | 3 days | Do not open tiny random lots just to tick a day |
 | Reward / Payout Cycle | Tuesday / Bi-weekly / On-demand (plan-dependent) | Plan-dependent | Profit split & reward cycle depend on the payout option selected at checkout |
+
+### FundingPips Rules for a 2-Step $5K Account (Exact Dollar Math)
+
+For Indian beginners searching **"funding pips rules 2 step 5k account"**, here is the exact $5,000 starter math before placing trade #1: **Phase 1 target = $400 (8%)**, **Phase 2 target = $250 (5%)**, **Daily equity loss limit = $250 (5%)**, and **Maximum static loss = $500 (10%)**. Risking a calm **0.5% ($25/trade)** equals roughly **0.08 lots on XAUUSD** with a $3.00 stop-loss (or **0.25 lots on EURUSD** with a 10-pip stop), giving you 10 full losses of daily breathing room and 20 losses of overall survival buffer.
 
 *Exact percentages and reward schedules can change by account type and update date. Always read your live FundingPips Terms & FAQ before trading. Also read our deep-dive on [FundingPips payout rules & reward process](/insights/fundingpips-payout-rules-reward-process-2026).*
 
