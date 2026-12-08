@@ -129,6 +129,8 @@ const TOP_RANKED_SLUGS = new Set([
   "trading-platforms-india-beginners",
   "alpha-capital-rules-eligibility-payout-guide-2026",
   "funded-account-payout-rejection-reasons",
+  "instant-funding-tier-list-funded-account-guide-2026",
+  "kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
   "funded-account-malayalam-guide-challenge-passing-kerala-2026",
   "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
   "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",

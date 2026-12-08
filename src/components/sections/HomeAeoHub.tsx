@@ -74,6 +74,21 @@ const FEATURED_ARTICLES = [
     href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   },
   {
+    tag: "TIER LIST A-F · 31 PLANS AUDIT",
+    title: "Instant Funding Tier List (31 Plans Ranked A-F) & Complete Funded Account Mastery Guide 2026",
+    href: "/insights/instant-funding-tier-list-funded-account-guide-2026",
+  },
+  {
+    tag: "KERALA & MALAYALAM · RAHUL RAJA",
+    title: "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community",
+    href: "/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
+  },
+  {
+    tag: "PAYOUT SAFETY · RISEWORKS & FIRC",
+    title: "Safest Prop Firm Payouts in India [2026]: Riseworks Wire, FIRC & Avoiding Bank Freezes",
+    href: "/insights/safest-prop-firm-payout-india",
+  },
+  {
     tag: "WALL STREET 23/5 · BREAKING DEC 6",
     title: "Wall Street Goes 23/5 (Dec 6): Nasdaq & NYSE Arca FAQ, NVDA, TSLA, AAPL, QQQ ETF & Reddit Truth",
     href: "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",

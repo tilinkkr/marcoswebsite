@@ -313,6 +313,18 @@ export default function KeralaPage() {
               </Link>
             </li>
             <li>
+              <Link href="/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026">
+                Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI
+                Apps, MT5 &amp; Calicut/Kochi Scam-Free Communities
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
+                Instant Funding Tier List (31 Plans Ranked A-F): Real Pass
+                Rates, AI Agent Rules &amp; Funded vs Personal Account
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
                 Wall Street 23/5 (Dec 6): Nasdaq &amp; NYSE Arca FAQ, NVDA &amp;
                 QQQ ETF Hub

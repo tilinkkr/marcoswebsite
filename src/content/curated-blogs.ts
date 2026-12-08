@@ -5,6 +5,7 @@ import { GSC_GROWTH_POSTS } from "@/content/gsc-growth-blogs";
 import { KERALA_MALAYALAM_POSTS } from "@/content/kerala-malayalam-blogs";
 import { NASDAQ_23_5_BLOG_POSTS } from "@/content/nasdaq-23-5-blogs";
 import { PROP_FIRM_VIRAL_POSTS } from "@/content/prop-firm-viral-blogs";
+import { PROP_MASTERY_KERALA_POSTS } from "@/content/prop-mastery-kerala-blogs";
 import { VIRAL_COMPETITOR_BEAT_POSTS } from "@/content/viral-competitor-beat-blogs";
 
 const NOW = "2026-11-26T09:00:00.000Z";
@@ -74,6 +75,7 @@ function makePost(
 }
 
 export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
+  ...PROP_MASTERY_KERALA_POSTS,
   ...NASDAQ_23_5_BLOG_POSTS,
   ...VIRAL_COMPETITOR_BEAT_POSTS,
   ...FOREX_CLIENT_GROWTH_POSTS,

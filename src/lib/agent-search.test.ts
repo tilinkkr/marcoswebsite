@@ -61,5 +61,13 @@ describe("agent-search & Markdown for Agents", () => {
     const futuresRes = await searchMarcosForAgents("Nasdaq futures live MarketWatch MNQ chart", 5);
     expect(futuresRes.results.length).toBeGreaterThan(0);
     expect(futuresRes.markdown).toContain("MarketWatch");
+
+    const tierRes = await searchMarcosForAgents("instant funding tier list 31 plans Apex FundedNext AI agent", 5);
+    expect(tierRes.results.length).toBeGreaterThan(0);
+    expect(tierRes.markdown).toContain("instant-funding-tier-list-funded-account-guide-2026");
+
+    const keralaTaxRes = await searchMarcosForAgents("forex trader tax niyamangal Kerala Malayalam Calicut MT5", 5);
+    expect(keralaTaxRes.results.length).toBeGreaterThan(0);
+    expect(keralaTaxRes.markdown).toContain("kerala-forex-trading-malayalam-tax-mt5-community-guide-2026");
   });
 });

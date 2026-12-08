@@ -22,6 +22,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "instant-funding-tier-list-funded-account-guide-2026": {
+    id: "instant-funding-tier-list-2026",
+    kicker: "PROP RULE AUDIT · A-TO-F VERDICT",
+    headline: "Audit Any Instant or Evaluation Plan Before Paying",
+    proof:
+      "Verified 31 plans across 18 firms: static vs trailing DD, AI bot bans & 0.5% pass math.",
+    chips: [
+      {
+        label: "Compare A-Tier Static vs Instant Plans",
+        intentTag: "instant-tier-list-audit",
+        draftPreview: "Comparing A-tier static 2-step vs instant funding rules",
+        message:
+          "Hi MARKOS, I read your Instant Funding Tier List (31 plans A-F). Help me pick a clean static-drawdown account for my budget and country.",
+      },
+      {
+        label: "Check AI Agent / Consistency / Firm Safety",
+        intentTag: "prop-rule-compliance-check",
+        draftPreview: "Verifying AI agent rules, FundedNext/Apex/FundingPips or small firms",
+        message:
+          "Hi MARKOS, before I pay for a funded account (FundedNext 1-Step, FundingPips, Apex, PropStar or Funded Hive), can you verify consistency & payout caps?",
+      },
+      {
+        label: "5K First-Payout Plan & Live Desk Invite",
+        intentTag: "5k-journey-live-desk",
+        draftPreview: "Requesting 0.5% risk sheet & weekday Google Meet schedule",
+        message:
+          "Hi MARKOS, I want to pass my first $5K-$10K funded account cleanly without blowing daily drawdown. Share your 0.5% risk sheet & weekday desk timings.",
+      },
+    ],
+    primaryCtaLabel: "Send Rule Check on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your 2026 Instant Funding Tier List & Funded Account Mastery Guide and want a quick 60-second rule check before buying a plan.",
+    placeholder: "Ask about FundedNext, FundingPips, Apex, AI bots or 5K sizing...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  "kerala-forex-trading-malayalam-tax-mt5-community-guide-2026": {
+    id: "kerala-malayalam-tax-mt5-community",
+    kicker: "KERALA & MALAYALAM DESK · EN / ML",
+    headline: "Join Kerala's Scam-Free Malayalam & English Trading Desk",
+    proof:
+      "Zero signal spam: Calicut, Kochi & GCC Malayali weekday reviews (6:30 PM IST / 5 PM Dubai).",
+    chips: [
+      {
+        label: "Malayalam Tax Niyamangal & Riseworks Sheet",
+        intentTag: "kerala-tax-efira-checklist",
+        draftPreview: "Requesting ITR-3, RBI FEMA & Riseworks e-FIRA checklist",
+        message:
+          "Hi MARKOS, I read your Kerala Forex Malayalam guide (tax niyamangal). Please share your Riseworks e-FIRA & CA discussion checklist.",
+      },
+      {
+        label: "Verify Kerala App, MT5 Setup or Group",
+        intentTag: "kerala-scam-app-check",
+        draftPreview: "Checking SEBI apps vs MT5 demo & vetting a Kerala group",
+        message:
+          "Hi MARKOS, I am from Kerala/GCC and want help verifying SEBI trading apps vs safe MT5 prop demo setup without falling for Telegram/WhatsApp scams.",
+      },
+      {
+        label: "Join Free Malayalam Brief & Evening Desk",
+        intentTag: "kerala-community-join",
+        draftPreview: "Joining Kerala & Calicut/Kochi Malayalam trader desk",
+        message:
+          "Hi MARKOS, I am looking for a genuine Kerala Malayalam & English trading community (Calicut/Kochi/GCC). Share free study guides & weekday desk timings.",
+      },
+    ],
+    primaryCtaLabel: "Message Kerala Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your Kerala Forex Trading in Malayalam guide (Tax Niyamangal, MT5 & Community) and want to connect with your Malayalam/English mentor desk.",
+    placeholder: "Ask in English or Malayalam about MT5, tax trail or Kerala desk...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026": {
     id: "nasdaq-23-5-hub",
     kicker: "NASDAQ 23/5 DESK · INDIA & GCC",

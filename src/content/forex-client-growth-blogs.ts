@@ -72,8 +72,8 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
     featured: true,
     reading_time: 8,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-08T14:30:00.000Z",
+    last_reviewed_at: "2026-12-08T14:30:00.000Z",
     tags: [
       "Prop Firm Tax India",
       "Riseworks Payouts",
@@ -144,7 +144,7 @@ An e-FIRA (Electronic Foreign Inward Remittance Advice) is an official bank cert
 
 ### Does MARKOS provide CA or tax filing services?
 
-No. MARKOS is strictly a trading education and risk-discipline community. Always consult a licensed Chartered Accountant for your personal income tax, GST, and FEMA compliance.`,
+No. MARKOS is strictly a trading education and risk-discipline community. Always consult a licensed Chartered Accountant for your personal income tax, GST, and FEMA compliance. Traders in Kerala and the GCC can also read our bilingual [Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Community Guide](/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026).`,
   }),
 
   makeClientPost({
@@ -164,8 +164,8 @@ No. MARKOS is strictly a trading education and risk-discipline community. Always
     featured: true,
     reading_time: 9,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-08T14:30:00.000Z",
+    last_reviewed_at: "2026-12-08T14:30:00.000Z",
     tags: [
       "Instant vs 2-Step",
       "MT5 vs cTrader",
@@ -182,7 +182,7 @@ No. MARKOS is strictly a trading education and risk-discipline community. Always
 
 **Short answer:** For 90% of forex and XAUUSD traders in India, Kerala, and the GCC, a **2-Step Static Drawdown challenge** beats both **Instant Funding** and **1-Step** on real cost-to-first-payout: upfront fees are 3x to 4x lower than instant accounts, overall drawdown is wider (8% to 10% static instead of 5% to 6% trailing), and consistency caps are far less restrictive. At checkout, choose **cTrader or TradingView** for cleaner visual stop-loss sizing and partial closes, or **MetaTrader 5 (MT5)** if your broker feed supports it cleanly in your region.
 
-> **Stuck on the prop-firm checkout dropdown right now?** [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am about to choose between Instant Funding, 1-Step, and 2-Step (and MT5 vs cTrader). Can you help me pick the cleanest option?")}) for a free 2-minute pre-checkout audit before you pay.
+> **Stuck on the prop-firm checkout dropdown right now?** Read our full [Instant Funding Tier List (31 Plans Ranked A-F) & Complete Funded Account Mastery Guide 2026](/insights/instant-funding-tier-list-funded-account-guide-2026) or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am about to choose between Instant Funding, 1-Step, and 2-Step (and MT5 vs cTrader). Can you help me pick the cleanest option?")}) for a free 2-minute pre-checkout audit before you pay.
 
 ---
 

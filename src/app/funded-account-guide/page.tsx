@@ -337,6 +337,16 @@ export default function FundedAccountGuidePage() {
                 </Link>
               </li>
               <li>
+                <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
+                  Instant funding tier list (31 plans ranked A-F), real pass rates, AI agent rules &amp; 5 myths (2026)
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026">
+                  Kerala forex trading in Malayalam (2026): tax niyamangal, SEBI apps, MT5 &amp; scam-free communities
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
                   FundingPips rules explained (Master Account PDF checklist &amp; weekly payouts)
                 </Link>
