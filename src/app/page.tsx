@@ -14,18 +14,18 @@ import { ModernTrader } from "@/components/sections/ModernTrader";
 import { VisionReveal } from "@/components/sections/VisionReveal";
 
 export const metadata: Metadata = {
-  // Brand first: "markos" + "funded account" are our highest-traction queries.
+  // Brand first + high-intent India forex community & mentor terms for AI Overviews & Search.
   title: {
-    absolute: "MARKOS | Funded Account & Live Google Meet Trading Desk",
+    absolute: "MARKOS | Forex Trading Community, Mentor & Live Desk (India)",
   },
   description:
-    "India, Kerala & GCC funded-account trading community: daily Google Meet live streams, prop-firm rule audits, XAUUSD risk discipline & WhatsApp support.",
+    "India, Kerala & all-states forex trading community & mentor desk: weekday IST Google Meet sessions, zero signals, 0.5% risk math & WhatsApp support.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MARKOS | Funded Account & Live Google Meet Trading Desk",
+    title: "MARKOS | Forex Trading Community, Mentor & Live Desk (India)",
     description:
-      "Daily live Google Meet trading desk for funded accounts, prop-firm rule breakdowns, XAUUSD context & honest trade reviews across India & GCC.",
-    url: "/", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+      "Process-first forex trading community & mentor desk across Kerala, all Indian states & GCC: weekday IST Google Meet sessions, 0.5% risk math & zero signals.",
+    url: "/", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Forex Trading Community & Mentor Desk in India" }]
   },
 };
 

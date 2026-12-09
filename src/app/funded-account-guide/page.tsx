@@ -337,6 +337,16 @@ export default function FundedAccountGuidePage() {
                 </Link>
               </li>
               <li>
+                <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
+                  Forex trading community, groups, signals &amp; mentor in India (2026): legal &amp; scam audit
+                </Link>
+              </li>
+              <li>
+                <Link href="/trading-community">
+                  MARKOS forex trading community India: signals vs. mentorship comparison &amp; live IST desk
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
                   Instant funding tier list (31 plans ranked A-F), real pass rates, AI agent rules &amp; 5 myths (2026)
                 </Link>

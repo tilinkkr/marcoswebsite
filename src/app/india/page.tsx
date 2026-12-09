@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -8,12 +9,12 @@ import { INDIA_CITIES } from "@/config/india-cities";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
+import styles from "../marketing.module.css";
 
-const title = "Funded Trading Groups in India: City Hubs";
+const title = "Forex Trading Community, Groups & Mentor in India (All States)";
 const description =
-  "Join MARKOS's daily live Google Meet funded-account community across Bangalore, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata & Kochi.";
+  "2026 pan-India forex trading community & mentor hub across Kerala & all 28 states: RBI FEMA/SEBI legality table, 6-region IST schedule & 0.5% calculator.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -23,32 +24,109 @@ export const metadata: Metadata = {
     title: `${title} | MARKOS`,
     description,
     url: "/india",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS India Trading Community" }],
+    images: [
+      {
+        url: "/images/brand/markos-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MARKOS Pan-India Forex Trading Community & Mentorship Hub",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | MARKOS`,
+    description,
+    images: ["/images/brand/markos-og.jpg"],
   },
 };
 
+const ALL_INDIA_REGIONS = [
+  {
+    region: "South India",
+    states:
+      "Kerala, Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, Puducherry",
+    hubs: "Kochi, Kozhikode (Calicut), Trivandrum, Bengaluru, Chennai, Coimbatore, Hyderabad, Visakhapatnam",
+    languages: "English & Malayalam",
+    schedule: "6:30 PM to 9:30 PM IST (Mon-Fri after IT/office hours)",
+    focus:
+      "High retail FX/XAUUSD & prop-firm demand; strict anti-scam vetting against fake Telegram signal rooms",
+  },
+  {
+    region: "West India",
+    states: "Maharashtra, Gujarat, Goa, Dadra & Nagar Haveli, Daman & Diu",
+    hubs: "Mumbai, Pune, Nagpur, Ahmedabad, Surat, GIFT City, Vadodara, Panaji",
+    languages: "English",
+    schedule: "6:30 PM to 9:30 PM IST (London-NY Gold & FX overlap)",
+    focus:
+      "Strong bullion/XAUUSD & institutional-risk focus; separating domestic SEBI NSE/MCX from global prop evaluations",
+  },
+  {
+    region: "North India & NCR",
+    states:
+      "Delhi NCR, Haryana, Punjab, Chandigarh, Uttar Pradesh, Rajasthan, Uttarakhand, Himachal Pradesh, J&K, Ladakh",
+    hubs: "New Delhi, Gurugram, Noida, Chandigarh, Mohali, Jaipur, Lucknow, Kanpur, Dehradun",
+    languages: "English",
+    schedule: "6:30 PM to 9:30 PM IST (remote live Google Meet study desk)",
+    focus:
+      "Replacing ₹30,000 to ₹1,00,000 offline slide academies with transparent weekday risk-first live review",
+  },
+  {
+    region: "East India",
+    states: "West Bengal, Odisha, Bihar, Jharkhand",
+    hubs: "Kolkata, Bhubaneswar, Patna, Ranchi, Siliguri, Jamshedpur",
+    languages: "English",
+    schedule: "6:30 PM to 9:30 PM IST (remote live Google Meet study desk)",
+    focus:
+      "Direct online mentor accountability where local options are mostly unverified public WhatsApp groups",
+  },
+  {
+    region: "Central India",
+    states: "Madhya Pradesh, Chhattisgarh",
+    hubs: "Indore, Bhopal, Gwalior, Jabalpur, Raipur, Bilaspur",
+    languages: "English",
+    schedule: "6:30 PM to 9:30 PM IST (remote live Google Meet study desk)",
+    focus:
+      "Protecting commodity and retail traders from unregistered advisory/signal calls via 0.5% risk frameworks",
+  },
+  {
+    region: "Northeast India & GCC NRI",
+    states:
+      "Assam, Meghalaya, Manipur, Nagaland, Mizoram, Tripura, Arunachal Pradesh, Sikkim (+ UAE/GCC Indian Diaspora)",
+    hubs: "Guwahati, Shillong, Imphal, Agartala (+ Dubai, Doha, Riyadh, Muscat, Kuwait)",
+    languages: "English & Malayalam",
+    schedule: "6:30 PM IST / 5:00 PM Dubai GST / 4:00 PM Saudi-Qatar AST",
+    focus:
+      "Remote online cohort access across Northeast India plus NRI compliance clarity for GCC residents",
+  },
+];
+
 const faqs = [
   {
-    q: "How do I find legitimate funded trading groups near me in India?",
-    a: "Look for a community with transparent weekday live sessions (such as Google Meet screen sharing), written risk management rules, honest RBI/FEMA disclosures, and zero 'guaranteed pass' or account-management offers. MARKOS serves traders across Bangalore, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Ahmedabad, Kolkata, Kochi, and Kerala.",
+    q: "Is forex trading legal in India across Kerala, Maharashtra, Karnataka, Tamil Nadu, Delhi, and other states?",
+    a: "Forex legality in India is governed uniformly at the federal level by RBI (FEMA, 1999) and SEBI, not by individual state laws. Indian residents may trade permitted domestic exchange derivatives (MCX Gold/Commodities, NSE Equities/F&O, and NSE INR currency pairs strictly with underlying FX exposure per RBI 2024/Oct 2026 circulars) via SEBI-registered brokers. Depositing margin with unauthorized offshore spot-forex brokers on the 95-entity RBI Alert List violates FEMA.",
   },
   {
-    q: "Why is a daily Google Meet live trading stream better than an offline 'passing group'?",
-    a: "Offline passing groups that trade your funded challenge for you usually breach prop-firm IP and third-party trading rules: getting accounts terminated at payout review. A daily private Google Meet live stream teaches you the execution and drawdown discipline to pass and keep your own funded account.",
+    q: "How do I find a legitimate forex trading community or trading mentor in India?",
+    a: "Verify five non-negotiable standards before paying any mentor or group: (1) named instructors with transparent profiles, (2) zero buy/sell signal selling or guaranteed profit promises, (3) zero mandatory offshore broker IB referral deposits, (4) explicit 0.25% to 0.50% risk-sizing rules and losing-trade transparency, and (5) weekday evening study sessions in IST. MARKOS connects traders across all 28 Indian states via Google Meet and direct WhatsApp verification (+91 91875 87488).",
   },
   {
-    q: "What time are MARKOS live sessions in Indian Standard Time (IST)?",
-    a: "Sessions focus on active London and London–New York overlap windows (roughly 1:30 PM – 4:30 PM IST and 6:30 PM – 9:30 PM IST in winter), making them accessible for both full-time traders and working professionals across India.",
+    q: "Are forex trading signals in India legal or worth paying for?",
+    a: "Unregistered paid buy/sell trading signals violate SEBI Investment Adviser (2013) and Research Analyst (2014) regulations. Most free Telegram signal rooms monetize offshore broker IB kickbacks when beginners overtrade. Learning structured market analysis, risk sizing, and trade journaling with a transparent mentor community builds durable skill without relying on blind alerts.",
   },
   {
-    q: "Can beginners in India join MARKOS before buying a funded account?",
-    a: "Yes, in fact, learning drawdown rules, lot sizing, and XAUUSD/forex structure before paying an evaluation fee saves beginners from blowing challenges in the first week. Message us on WhatsApp (+91 91875 87488) to ask how it works.",
+    q: "Why is an online weekday Google Meet community better than local passing groups or offline institutes?",
+    a: "Paid prop-firm passing services violate prop-firm IP and third-party trading rules, causing payout bans at compliance review, while daytime offline classrooms miss active global liquidity. MARKOS runs private weekday evening Google Meet walkthroughs (6:30 PM to 9:30 PM IST) so traders from any Indian state learn execution and drawdown discipline live in their own name.",
+  },
+  {
+    q: "Can complete beginners in India join MARKOS before risking money on a funded account?",
+    a: "Yes. Beginners start with free educational guides, SEBI/RBI regulatory literacy, and demo position-sizing math (0.25% to 0.50% risk per trade) before paying any prop-firm fee. Message +91 91875 87488 on WhatsApp in English or Malayalam to inspect our weekly schedule first.",
   },
 ];
 
 export default function IndiaHubPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, I'm searching for a funded trading group in India and want details on your daily Google Meet live stream.",
+    "Hi MARKOS, I am searching for a legitimate forex trading community and mentor in India. Please share your weekday IST Google Meet schedule and details.",
   );
 
   const jsonLd = {
@@ -61,10 +139,40 @@ export default function IndiaHubPage() {
         name: title,
         description,
         inLanguage: "en-IN",
+        dateModified: "2026-12-09",
+        about: [
+          {
+            "@type": "Country",
+            name: "India",
+            sameAs: "https://www.wikidata.org/wiki/Q668",
+          },
+          {
+            "@type": "Thing",
+            name: "Foreign exchange market",
+            sameAs: "https://www.wikidata.org/wiki/Q4917",
+          },
+          {
+            "@type": "Thing",
+            name: "Risk management",
+            sameAs: "https://www.wikidata.org/wiki/Q189447",
+          },
+        ],
+        mentions: [
+          {
+            "@type": "GovernmentOrganization",
+            name: "Reserve Bank of India",
+            sameAs: "https://www.wikidata.org/wiki/Q208568",
+          },
+          {
+            "@type": "GovernmentOrganization",
+            name: "Securities and Exchange Board of India",
+            sameAs: "https://www.wikidata.org/wiki/Q2560654",
+          },
+        ],
         publisher: { "@id": `${SITE_URL}/#organization` },
         hasPart: INDIA_CITIES.map((city) => ({
           "@type": "WebPage",
-          name: `Funded Account Trading Community in ${city.name}`,
+          name: `Forex & Funded Trading Community in ${city.name}`,
           url: absoluteUrl(`/india/${city.slug}`),
         })),
       },
@@ -80,7 +188,7 @@ export default function IndiaHubPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "India Trading Communities",
+            name: "India Forex Trading Community & Mentor Hub",
             item: absoluteUrl("/india"),
           },
         ],
@@ -103,15 +211,22 @@ export default function IndiaHubPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / INDIA · FUNDED GROUPS NEAR ME
+              MARKOS / INDIA · ALL 28 STATES &amp; 8 UTS · FOREX COMMUNITY &amp;
+              MENTOR HUB
             </p>
-            <h1>Funded account trading groups across India&apos;s prime cities</h1>
+            <h1>
+              Forex trading community, groups &amp; mentorship across all Indian
+              states
+            </h1>
             <p className={styles.lede}>
-              Looking for funded firms groups in Bangalore, Mumbai, Delhi NCR,
-              Hyderabad, Pune, Chennai, Ahmedabad, Kolkata, or Kochi? MARKOS
-              connects serious Indian traders in one daily private Google Meet
-              live trading stream: focused on prop-firm rules, XAUUSD gold
-              context, and strict drawdown discipline.
+              <strong>Direct answer:</strong> Whether you are learning from
+              Kerala, Maharashtra, Karnataka, Tamil Nadu, Telangana, Delhi NCR,
+              Gujarat, West Bengal, Rajasthan, Punjab, Uttar Pradesh, Madhya
+              Pradesh, or Northeast India, RBI FEMA and SEBI rules apply
+              uniformly nationwide. MARKOS connects Indian traders in one
+              process-first weekday Google Meet community (6:30 PM to 9:30 PM
+              IST) focused on risk management (0.5% cap), market structure, and
+              scam-free peer review with zero signal selling.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink
@@ -122,21 +237,199 @@ export default function IndiaHubPage() {
                 rel="noreferrer"
                 data-whatsapp-primary
               >
-                Message MARKOS on WhatsApp: Join Today&apos;s Google Meet
+                Message MARKOS on WhatsApp (+91 91875 87488)
               </WhatsAppLink>
-              <Link className={styles.action} href="/funded-account-guide">
-                FUNDED ACCOUNT FIELD GUIDE →
+              <Link className={styles.action} href="/trading-community">
+                COMMUNITY VS SIGNALS MATRIX →
+              </Link>
+              <Link
+                className={styles.action}
+                href="/insights/forex-trading-community-groups-signals-mentor-india-2026"
+              >
+                2026 INDIA LEGAL &amp; MENTOR GUIDE →
               </Link>
             </div>
           </div>
         </section>
 
+        <section
+          className={styles.section}
+          aria-labelledby="all-india-state-coverage"
+        >
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>ALL 28 STATES &amp; 8 UNION TERRITORIES</p>
+            <h2 id="all-india-state-coverage">
+              Pan-India Forex Community &amp; IST Mentorship Coverage (2026)
+            </h2>
+          </div>
+          <p
+            style={{
+              maxWidth: "56rem",
+              color: "rgba(241, 238, 231, 0.8)",
+              lineHeight: 1.75,
+            }}
+          >
+            Because Indian Standard Time (IST, UTC+5:30) and federal RBI/SEBI
+            statutes apply uniformly across India, traders from every state join
+            the same structured evening London-to-New-York study desk without
+            needing expensive city-level classroom franchises.
+          </p>
+          <div className={local.table}>
+            <table>
+              <caption>
+                MARKOS Pan-India Online Trading Community Coverage Across All 6
+                Indian Macro-Regions (2026)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Macro-Region</th>
+                  <th scope="col">States &amp; UTs Covered</th>
+                  <th scope="col">Major Trader Metro Hubs</th>
+                  <th scope="col">Languages</th>
+                  <th scope="col">Live IST Schedule</th>
+                  <th scope="col">Regional Focus &amp; Safety Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ALL_INDIA_REGIONS.map((row) => (
+                  <tr key={row.region}>
+                    <td>
+                      <strong>{row.region}</strong>
+                    </td>
+                    <td>{row.states}</td>
+                    <td>{row.hubs}</td>
+                    <td>{row.languages}</td>
+                    <td>{row.schedule}</td>
+                    <td>{row.focus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          className={styles.section}
+          aria-labelledby="india-forex-legal-matrix"
+        >
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>2026 RBI FEMA &amp; SEBI REALITY</p>
+            <h2 id="india-forex-legal-matrix">
+              Forex Trading in India (2026): Legal Venues vs. Blocked Signal
+              Apps
+            </h2>
+          </div>
+          <div className={local.table}>
+            <table>
+              <caption>
+                2026 Regulatory Breakdown for Indian Residents Studying Forex,
+                Gold &amp; Derivatives
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Indian Legal / Regulatory Status (2026)</th>
+                  <th scope="col">Examples / Scope</th>
+                  <th scope="col">Actionable Safety Rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>SEBI-Registered Domestic Markets</strong>
+                  </td>
+                  <td>100% regulated domestic exchanges under SEBI &amp; RBI</td>
+                  <td>
+                    NSE Equities/F&amp;O, MCX Gold/Silver/Crude via Zerodha,
+                    Dhan, Groww, Angel One, Upstox; NSE INR pairs only with
+                    underlying FX exposure (Oct 2026 $5M threshold)
+                  </td>
+                  <td>
+                    Verify every broker registration directly on SEBI&apos;s
+                    official intermediary register
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Unauthorized Offshore Spot/CFD Apps</strong>
+                  </td>
+                  <td>
+                    Prohibited for Indian resident margin remittances under RBI
+                    FEMA (1999) &amp; LRS rules
+                  </td>
+                  <td>
+                    95 entities on the official RBI Alert List (non-exhaustive:
+                    absence does not mean authorized)
+                  </td>
+                  <td>
+                    Never deposit personal INR/UPI margin via offshore IB
+                    referral links
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Paid Telegram / WhatsApp Forex Signals</strong>
+                  </td>
+                  <td>
+                    Illegal unregistered advisory under SEBI IA (2013) &amp; RA
+                    (2014) norms
+                  </td>
+                  <td>
+                    Anonymous &quot;VIP signal&quot; channels, fake SEBI PDFs,
+                    account-management &amp; prop passing scams
+                  </td>
+                  <td>
+                    Verify SEBI registration via SEBI Check; report cyber fraud
+                    on cybercrime.gov.in or helpline 1930
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Educational Risk &amp; Process Mentorship</strong>
+                  </td>
+                  <td>
+                    Pure financial literacy &amp; risk-discipline education (not
+                    SEBI advisory)
+                  </td>
+                  <td>
+                    MARKOS weekday study desk: 0.5% risk sizing, market
+                    structure, drawdown literacy, journaling &amp; peer review
+                  </td>
+                  <td>
+                    Confirm named mentors, transparent fees, zero trade calls,
+                    and CA tax compliance (ITR-3 / Riseworks e-FIRA)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="india-risk-calc">
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>FREE RISK &amp; POSITION-SIZE TOOL</p>
+            <h2 id="india-risk-calc">
+              Test Your 0.5% Drawdown Survival Math Before Risking Capital
+            </h2>
+          </div>
+          <FundedRiskCalculator
+            slug="india-hub"
+            category="INDIA FOREX"
+            preset={{ account: 10000, instrument: "xauusd" }}
+          />
+        </section>
+
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <p className={styles.label}>CHOOSE YOUR CITY</p>
-            <h2>Local funded-account &amp; live Google Meet trader hubs</h2>
+            <p className={styles.label}>DEDICATED METRO CITY HUBS</p>
+            <h2>Local India trader pages &amp; Kerala Malayalam hub</h2>
           </div>
           <div className={local.countryGrid}>
+            <Link className={local.countryCard} href="/kerala">
+              <strong>Kerala (All 14 Districts)</strong>
+              <span>Malayalam &amp; English · IST (UTC+5:30)</span>
+              <span>Kochi · Kozhikode · Thrissur · Trivandrum</span>
+            </Link>
             {INDIA_CITIES.map((city) => (
               <Link
                 key={city.slug}
@@ -156,36 +449,43 @@ export default function IndiaHubPage() {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <p className={styles.label}>WHY ONLINE GOOGLE MEET BEATS LOCAL SCAMS</p>
-            <h2>What to check before joining any funded trading group near you</h2>
+            <p className={styles.label}>DIRECT ANSWERS (ALL-INDIA FAQ)</p>
+            <h2>
+              Key Questions Indian Forex Traders Ask Before Choosing a Mentor or
+              Community
+            </h2>
           </div>
-          <ul className={styles.benefits}>
-            <li>
-              <strong>Never pay a passing service:</strong> Third-party account
-              passing breaches prop-firm rules and risks payout denial.
-            </li>
-            <li>
-              <strong>Verify live transparency:</strong> MARKOS hosts daily
-              private Google Meet sessions where context, stops, and reviews are
-              shown live, not edited profit screenshots.
-            </li>
-            <li>
-              <strong>Check RBI &amp; FEMA realities:</strong> Understand
-              domestic vs. offshore rules and tax reporting with a CA before
-              paying evaluation fees.
-            </li>
-            <li>
-              <strong>Start with one message:</strong> Ask all your questions
-              free on WhatsApp (+91 91875 87488) before committing a rupee.
-            </li>
-          </ul>
-
-          <div className={local.faq}>
+          <div style={{ display: "grid", gap: "1rem" }}>
             {faqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
+              <article
+                key={item.q}
+                style={{
+                  border: "1px solid rgb(243 241 236 / 14%)",
+                  borderRadius: "0.75rem",
+                  padding: "1.15rem 1.35rem",
+                  background: "#0c0f0d",
+                }}
+              >
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: "1.08rem",
+                    lineHeight: 1.4,
+                    color: "#f6f2eb",
+                  }}
+                >
+                  {item.q}
+                </h3>
+                <p
+                  style={{
+                    margin: "0.6rem 0 0",
+                    lineHeight: 1.7,
+                    color: "rgba(241, 238, 231, 0.78)",
+                  }}
+                >
+                  {item.a}
+                </p>
+              </article>
             ))}
           </div>
 
@@ -202,14 +502,18 @@ export default function IndiaHubPage() {
             <Link className={styles.action} href="/kerala">
               KERALA / MALAYALAM HUB →
             </Link>
+            <Link className={styles.action} href="/trading-education">
+              MENTORSHIP SYLLABUS →
+            </Link>
             <Link className={styles.action} href="/gcc">
               UAE &amp; GCC HUB →
             </Link>
           </div>
           <p className={styles.legal}>
-            Education and community only, not SEBI-registered investment
-            advice, legal advice, or tax advice. Trading carries substantial
-            risk of loss; no pass, funded account, or payout is guaranteed.
+            Education and community only, not SEBI-registered investment advice,
+            buy/sell signals, legal advice, or tax advice. Trading carries
+            substantial risk of loss; no pass, funded account, or payout is
+            guaranteed.
           </p>
         </section>
 

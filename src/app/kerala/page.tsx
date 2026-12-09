@@ -277,8 +277,8 @@ export default function KeralaPage() {
           </div>
           <p>
             Many Kerala traders first search for a{" "}
-            <strong>forex trading Mallu Telegram group</strong>, a{" "}
-            <strong>Telegram channel link</strong>, or an open{" "}
+            <strong>forex trading Mallu Telegram group</strong>,{" "}
+            <strong>forex trading signals</strong>, or an open{" "}
             <strong>forex trading group WhatsApp link</strong>. Public invite
             links get flooded by bots, fake account-recovery agents, and
             unregulated signal sellers that Kerala Cyber Cell regularly warns
@@ -287,7 +287,79 @@ export default function KeralaPage() {
             weekday Google Meet schedule (6:30 PM to 9:30 PM IST), and joins a
             clean, moderated peer room.
           </p>
+          <div className={local.table}>
+            <table>
+              <caption>
+                MARKOS Kerala Community vs. Anonymous Mallu Telegram Signal
+                Groups &amp; Passing Desks (2026 Audit)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col">MARKOS Kerala &amp; GCC Desk</th>
+                  <th scope="col">Typical Mallu Telegram / WhatsApp Signal Groups</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Mentors &amp; Verification</strong>
+                  </td>
+                  <td>
+                    Named mentors (Rahul Raja, Linu Babu, Sahal); direct 1-to-1
+                    WhatsApp verification (+91 91875 87488)
+                  </td>
+                  <td>
+                    Anonymous handles, fake professor profiles &amp; bot
+                    testimonials
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Signals vs. Skill</strong>
+                  </td>
+                  <td>
+                    Zero buy/sell signal selling; teaches 0.5% risk sizing,
+                    market structure &amp; journaling in Malayalam &amp; English
+                  </td>
+                  <td>
+                    Blind buy/sell calls violating SEBI IA/RA rules; losing
+                    trades deleted
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Broker / IB Pressure</strong>
+                  </td>
+                  <td>
+                    Zero mandatory offshore broker deposits; transparent RBI
+                    FEMA &amp; Riseworks e-FIRA literacy
+                  </td>
+                  <td>
+                    Forces deposits under RBI Alert List offshore IB links or
+                    personal UPI passing fees
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Live Schedule</strong>
+                  </td>
+                  <td>
+                    Mon to Fri 6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai
+                    GST (fits Kerala IT &amp; Gulf jobs)
+                  </td>
+                  <td>Random unverified chat spam with zero live Q&amp;A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <ul className={local.links}>
+            <li>
+              <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
+                Forex Trading Community, Groups, Signals &amp; Mentor in India
+                (2026): Legal &amp; Scam Audit
+              </Link>
+            </li>
             <li>
               <Link href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026">
                 Funded Account Malayalam Guide [2026]: Challenge &amp; Safe
@@ -379,12 +451,37 @@ export default function KeralaPage() {
             </li>
           </ul>
 
-          <div className={local.faq}>
+          <div style={{ display: "grid", gap: "1rem", marginTop: "1.5rem" }}>
             {faqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
+              <article
+                key={item.q}
+                style={{
+                  border: "1px solid rgb(243 241 236 / 14%)",
+                  borderRadius: "0.75rem",
+                  padding: "1.1rem 1.3rem",
+                  background: "#0c0f0d",
+                }}
+              >
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: "1.06rem",
+                    lineHeight: 1.4,
+                    color: "#f6f2eb",
+                  }}
+                >
+                  {item.q}
+                </h3>
+                <p
+                  style={{
+                    margin: "0.55rem 0 0",
+                    lineHeight: 1.7,
+                    color: "rgba(241, 238, 231, 0.78)",
+                  }}
+                >
+                  {item.a}
+                </p>
+              </article>
             ))}
           </div>
           <div className={local.ctaBand}>

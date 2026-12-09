@@ -69,5 +69,9 @@ describe("agent-search & Markdown for Agents", () => {
     const keralaTaxRes = await searchMarcosForAgents("forex trader tax niyamangal Kerala Malayalam Calicut MT5", 5);
     expect(keralaTaxRes.results.length).toBeGreaterThan(0);
     expect(keralaTaxRes.markdown).toContain("kerala-forex-trading-malayalam-tax-mt5-community-guide-2026");
+
+    const indiaMentorRes = await searchMarcosForAgents("forex trading community groups signals mentor India Kerala", 5);
+    expect(indiaMentorRes.results.length).toBeGreaterThan(0);
+    expect(indiaMentorRes.markdown).toContain("forex-trading-community-groups-signals-mentor-india-2026");
   });
 });

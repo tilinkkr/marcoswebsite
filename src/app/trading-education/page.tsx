@@ -9,64 +9,118 @@ import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
+import local from "../gcc/gcc.module.css";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Best Course for Trading in Kerala | Malayalam Live Classes",
+  title: "Forex Trading Mentor & Live Course: India & Kerala (2026)",
   description:
-    "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala ($100 Founding Pass) with weekday Google Meet desk & 0.5% risk rules.",
+    "Process-first forex trading mentor & Malayalam/English live guidance across India & Kerala ($100 Founding Pass): 6-module syllabus, 7-point audit & IST hours.",
   alternates: { canonical: "/trading-education" },
   openGraph: {
-    title: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
+    title: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
     description:
-      "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala ($100 Founding Pass) with weekday Google Meet desk & 0.5% risk rules.",
+      "Process-first forex trading mentor & Malayalam/English live guidance across India & Kerala ($100 Founding Pass): 6-module syllabus, 7-point audit & IST hours.",
     url: "/trading-education",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Best Course for Trading in Kerala" }],
+    images: [
+      {
+        url: "/images/brand/markos-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MARKOS Forex Trading Mentor & Live Classes in India and Kerala",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
+    title: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
     description:
-      "Live Malayalam & English forex, XAUUSD & funded-account trading course in Kerala with weekday Google Meet classes and 0.5% risk rules.",
+      "Structured forex, XAUUSD & drawdown risk mentorship across India, Kerala & GCC with weekday IST Google Meet classes and zero signal hype.",
     images: ["/images/brand/markos-og.jpg"],
   },
 };
 
-const modules = [
-  "Module 01: Market structure, currency pairs, XAUUSD (Gold) & NASDAQ (MNQ) session behaviour in IST & GST",
-  "Module 02: Fixed 0.25% to 0.50% risk sizing, lot-size calculation, and hard 1% daily drawdown stops",
-  "Module 03: Prop-firm rulebook audits (static vs trailing drawdown, consistency caps, news windows & payouts)",
-  "Module 04: Weekday live Google Meet observation, pre-market levels, journaling and honest mistake review",
-  "Module 05: India & GCC compliance basics (SEBI/MCX vs offshore risks, Rise payouts & avoiding Telegram scams)",
-  "Module 06: Building a repeatable 30-day execution routine in Malayalam and English without signal dependency",
+const syllabusRows = [
+  {
+    module: "Module 01",
+    topic: "Market Structure & Liquidity Sessions",
+    skill:
+      "Currency pairs, XAUUSD (Gold) & NASDAQ (MNQ) session behaviour across London and NY overlaps",
+    rule: "Focus on 6:30 PM to 9:30 PM IST / 5:00 PM Dubai GST high-liquidity hours",
+  },
+  {
+    module: "Module 02",
+    topic: "Position Sizing & Drawdown Survival Math",
+    skill:
+      "Exact lot-size calculation (0.01 lot XAUUSD = $1/$1 move), stop-loss placement & daily circuit breakers",
+    rule: "Hard 0.25% to 0.50% risk per trade; 1.0% to 1.5% personal daily loss cap",
+  },
+  {
+    module: "Module 03",
+    topic: "Prop-Firm Rulebook & Evaluation Audits",
+    skill:
+      "Static vs EOD vs intraday trailing drawdown, consistency ceilings (20%-40%), news locks & payout rails",
+    rule: "Verify live firm ToS before checkout; never pay third-party passing services",
+  },
+  {
+    module: "Module 04",
+    topic: "Weekday Live Study Desk & Journaling",
+    skill:
+      "Pre-session planning, written invalidation, no-trade-day discipline & honest losing-trade post-mortems",
+    rule: "Process scored independently from single-trade PnL outcomes",
+  },
+  {
+    module: "Module 05",
+    topic: "India & GCC Regulatory & Tax Literacy",
+    skill:
+      "SEBI domestic apps (NSE/MCX) vs 95-entity RBI Alert List, Riseworks e-FIRA trail & CA ITR-3 readiness",
+    rule: "Educational compliance overview; consult a licensed CA for personal tax filings",
+  },
+  {
+    module: "Module 06",
+    topic: "30-Day Repeatable Independent Routine",
+    skill:
+      "Executing cleanly without Telegram signal dependency, overtrading, or emotional revenge spirals",
+    rule: "Log 20+ rule-clean demo trades before risking evaluation capital",
+  },
+];
+
+const mentorAuditChecklist = [
+  "Are the mentors named publicly with verifiable multi-year trading & operational roles (not anonymous Telegram handles)?",
+  "Do they explicitly refuse to sell buy/sell signals, guaranteed returns, or illegal account-passing services?",
+  "Is there zero requirement to deposit capital through an offshore broker IB referral link?",
+  "Do they teach fixed 0.25% to 0.50% per-trade risk math and show losing trades alongside winning setups?",
+  "Are sessions conducted live during working-professional IST evening hours (6:30 PM to 9:30 PM IST) rather than only stale recorded videos?",
+  "Do they publish transparent fees, clear scope, and honest SEBI/RBI non-advisory disclosures upfront?",
+  "Can you verify the real team directly on WhatsApp (+91 91875 87488) before committing any fee?",
 ];
 
 const courseFaqs = [
   {
-    q: "How is the MARKOS forex trading Malayalam course taught?",
-    a: "Classes combine plain-language Malayalam and English explanations with weekday live Google Meet screen-share sessions (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST) so working professionals in Kerala, India and the GCC can learn live after office hours.",
+    q: "How do I choose a genuine forex trading mentor in India or Kerala in 2026?",
+    a: "Audit four hard facts before paying any academy or mentor: (1) named instructors who show live session reasoning rather than edited PnL screenshots, (2) hard 0.25% to 0.50% risk-sizing and drawdown survival math, (3) zero buy/sell signal selling or offshore broker IB deposit requirements, and (4) clear RBI FEMA and SEBI non-advisory disclosures. MARKOS meets all four standards across Kerala, all Indian states, and the GCC.",
   },
   {
-    q: "Is this a recorded YouTube playlist or live Malayalam trading classes?",
-    a: "Unlike pre-recorded playlists that never answer your trade-log mistakes, MARKOS centers on live weekday Google Meet classes, pre-session planning, and direct mentor critique from Rahul Raja and our desk team.",
+    q: "Is MARKOS a recorded video playlist or live weekday mentorship classes?",
+    a: "Unlike pre-recorded playlists that leave beginners alone when volatility spikes, MARKOS centers on weekday evening live Google Meet classes (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST), pre-session planning, and direct trade-journal feedback from Rahul Raja and our desk team in English and Malayalam.",
   },
   {
-    q: "What should I look for when choosing the best course for trading in Kerala?",
-    a: "Verify four things before paying any academy fee: (1) live market walkthroughs during London/New York volatility instead of only textbook slides, (2) explicit 0.25% to 0.50% risk-sizing and drawdown rules, (3) transparent named mentors who do not promise guaranteed returns, and (4) bilingual Malayalam and English Q&A support for Kerala and Gulf NRI schedules.",
+    q: "Can working professionals from Mumbai, Bengaluru, Delhi, Hyderabad, Chennai, or Kochi attend?",
+    a: "Yes. Because active London-to-New-York liquidity occurs between 6:30 PM and 9:30 PM IST (5:00 PM to 8:00 PM Dubai GST), salaried engineers, finance professionals, and Gulf NRIs across all Indian states can join live after office hours without missing work.",
   },
   {
-    q: "Is an offline trading classroom in Kochi or Kozhikode better than a live execution desk?",
-    a: "Offline classrooms often teach general Indian stock theory during daytime hours, whereas forex and XAUUSD gold liquidity peaks during the London-to-New-York overlap (6:30 PM to 9:30 PM IST). A live weekday Google Meet desk lets Kerala and GCC traders practice in real time during active market hours from any city.",
+    q: "Does MARKOS teach in both English and Malayalam?",
+    a: "Yes. Core frameworks, risk sheets, and pan-India Q&A run in clear Indian English, with full bilingual Malayalam support for Kerala traders (Kochi, Kozhikode, Thrissur, Malappuram, Trivandrum) and Malayali expats across the GCC.",
   },
   {
-    q: "Can complete beginners join the forex trading Malayalam class?",
-    a: "Yes. Beginners start on demo accounts with written risk limits before ever paying a prop-firm evaluation fee. Message +91 91875 87488 on WhatsApp first to check whether the current batch fits your schedule.",
+    q: "Can complete beginners start safely without buying an expensive funded account first?",
+    a: "Yes. Complete beginners start on free demo platforms with written 0.5% risk limits and journaled execution practice before ever paying a prop-firm evaluation fee. Message +91 91875 87488 on WhatsApp first to check if the current schedule fits you.",
   },
 ];
 
 export default function TradingEducationPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, please share details about your forex trading Malayalam course, live Google Meet classes, and fees.",
+    "Hi MARKOS, I am looking for a structured forex trading mentor in India/Kerala (English or Malayalam). Please share your weekday live class syllabus and schedule.",
   );
 
   const jsonLd = {
@@ -76,48 +130,92 @@ export default function TradingEducationPage() {
         "@type": "WebPage",
         "@id": `${absoluteUrl("/trading-education")}#webpage`,
         url: absoluteUrl("/trading-education"),
-        name: "Best Course for Trading in Kerala | Malayalam Live Classes | MARKOS",
+        name: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
         inLanguage: ["en-IN", "ml-IN"],
-        mainEntity: { "@id": `${absoluteUrl("/trading-education")}#course` },
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: ["h1", "main section:first-of-type p"],
-        },
+        dateModified: "2026-12-09",
+        mainEntity: { "@id": `${absoluteUrl("/trading-education")}#curriculum-list` },
+        mentions: [
+          {
+            "@type": "GovernmentOrganization",
+            name: "Securities and Exchange Board of India",
+            sameAs: "https://www.wikidata.org/wiki/Q2560654",
+          },
+          {
+            "@type": "GovernmentOrganization",
+            name: "Reserve Bank of India",
+            sameAs: "https://www.wikidata.org/wiki/Q208568",
+          },
+        ],
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
-        "@type": "Course",
-        "@id": `${absoluteUrl("/trading-education")}#course`,
-        url: absoluteUrl("/trading-education"),
-        name: "MARKOS Best Course for Trading in Kerala: Forex, XAUUSD & Funded Accounts (Malayalam & English)",
-        description:
-          "Risk-first weekday live Google Meet classes covering XAUUSD, forex structure, drawdown management and funded-account preparation for India, Kerala and GCC traders.",
-        educationalLevel: "Beginner to Intermediate",
-        teaches: modules,
-        inLanguage: ["en-IN", "ml-IN"],
-        provider: { "@id": `${SITE_URL}/#organization` },
-        audience: {
-          "@type": "EducationalAudience",
-          educationalRole: "trader",
-        },
-        hasCourseInstance: {
-          "@type": "CourseInstance",
-          courseMode: "online",
-          courseWorkload: "PT15H",
-          instructor: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
-          location: {
-            "@type": "VirtualLocation",
-            url: absoluteUrl("/join"),
+        "@type": "ItemList",
+        "@id": `${absoluteUrl("/trading-education")}#curriculum-list`,
+        name: "MARKOS Structured Trading Mentorship Curriculum (India & Kerala)",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            item: {
+              "@type": "Course",
+              "@id": `${absoluteUrl("/trading-education")}#risk-management`,
+              name: "Position Sizing and Drawdown Risk Management",
+              description:
+                "Structured training on fixed 0.25% to 0.50% per-trade risk caps, daily loss limits, and capital preservation math for Indian and GCC traders.",
+              educationalLevel: "Beginner to Intermediate",
+              inLanguage: ["en-IN", "ml-IN"],
+              provider: { "@id": `${SITE_URL}/#organization` },
+              hasCourseInstance: {
+                "@type": "CourseInstance",
+                courseMode: "online",
+                courseWorkload: "PT15H",
+                instructor: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
+                location: {
+                  "@type": "VirtualLocation",
+                  url: absoluteUrl("/join"),
+                },
+              },
+            },
           },
-        },
-        offers: {
-          "@type": "Offer",
-          category: "Paid",
-          price: "100",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: absoluteUrl("/join"),
-        },
+          {
+            "@type": "ListItem",
+            position: 2,
+            item: {
+              "@type": "Course",
+              "@id": `${absoluteUrl("/trading-education")}#session-structure`,
+              name: "Market Structure and IST Session Planning Fundamentals",
+              description:
+                "Educational breakdown of London and New York overlap liquidity cycles (6:30 PM to 9:30 PM IST), macro catalysts, and post-session journaling.",
+              educationalLevel: "Beginner to Intermediate",
+              inLanguage: ["en-IN", "ml-IN"],
+              provider: { "@id": `${SITE_URL}/#organization` },
+              hasCourseInstance: {
+                "@type": "CourseInstance",
+                courseMode: "online",
+                instructor: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
+              },
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            item: {
+              "@type": "Course",
+              "@id": `${absoluteUrl("/trading-education")}#regulatory-literacy`,
+              name: "Indian FX Regulatory Literacy and Signal Scam Avoidance",
+              description:
+                "Overview of RBI FEMA 1999 boundaries, SEBI IA/RA rules, prop-firm rule audits, and vetting unauthorized Telegram/WhatsApp signal groups.",
+              educationalLevel: "Beginner to Intermediate",
+              inLanguage: ["en-IN", "ml-IN"],
+              provider: { "@id": `${SITE_URL}/#organization` },
+              hasCourseInstance: {
+                "@type": "CourseInstance",
+                courseMode: "online",
+                instructor: { "@id": `${SITE_URL}/team/authors/linu-babu#person` },
+              },
+            },
+          },
+        ],
       },
       {
         "@type": "BreadcrumbList",
@@ -131,7 +229,7 @@ export default function TradingEducationPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Trading Education",
+            name: "Forex Trading Mentor & Education",
             item: absoluteUrl("/trading-education"),
           },
         ],
@@ -156,18 +254,22 @@ export default function TradingEducationPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / BEST COURSE FOR TRADING IN KERALA · MALAYALAM &amp; ENGLISH
+              MARKOS / FOREX TRADING MENTOR &amp; GUIDANCE · INDIA, KERALA &amp;
+              MALAYALAM
             </p>
             <h1>
-              BEST COURSE FOR TRADING IN KERALA
+              FOREX TRADING MENTORSHIP &amp; LIVE CLASSES
               <br />
-              <span>MALAYALAM &amp; LIVE GOOGLE MEET CLASSES.</span>
+              <span>INDIA, KERALA &amp; GCC (ENGLISH / MALAYALAM).</span>
             </h1>
             <p className={styles.lede}>
-              Learn forex, XAUUSD (Gold) and funded-account risk management in
-              Malayalam and English through live weekday evening classes (6:30
-              PM IST / 5:00 PM Dubai GST). Built for traders across Kerala,
-              India and the GCC who want real desk process over recorded hype.
+              <strong>Direct answer:</strong> MARKOS provides process-first
+              forex, XAUUSD (Gold), and drawdown risk mentorship through live
+              weekday evening Google Meet classes (6:30 PM to 9:30 PM IST / 5:00
+              PM Dubai GST) led by named mentors Rahul Raja and Linu Babu.
+              Designed for beginners and working professionals across all Indian
+              states and Kerala who want structured risk discipline instead of
+              paid signal tips or recorded video playlists.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
               {whatsapp ? (
@@ -180,32 +282,66 @@ export default function TradingEducationPage() {
                   data-whatsapp-primary
                 >
                   <WhatsAppIcon size={17} />
-                  <span>ASK ABOUT MARKOS EDUCATION ON WHATSAPP</span>
+                  <span>ASK OUR MENTOR DESK ON WHATSAPP</span>
                   <ArrowUpRight size={17} aria-hidden />
                 </WhatsAppLink>
               ) : null}
               <Link className={styles.action} href="/join">
                 VIEW $100 FOUNDING PASS <ArrowUpRight size={17} aria-hidden />
               </Link>
+              <Link
+                className={styles.action}
+                href="/insights/forex-trading-community-groups-signals-mentor-india-2026"
+              >
+                7-POINT MENTOR &amp; SCAM AUDIT{" "}
+                <ArrowUpRight size={17} aria-hidden />
+              </Link>
             </div>
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={styles.section} aria-labelledby="syllabus-matrix">
           <div className={styles.sectionHeader}>
-            <p className={styles.label}>SYLLABUS &amp; LEARNING AREAS</p>
-            <h2>WHAT YOU STUDY INSIDE OUR LIVE CLASSES.</h2>
+            <p className={styles.label}>6-MODULE STRUCTURED SYLLABUS</p>
+            <h2 id="syllabus-matrix">
+              What You Learn Inside MARKOS Weekday Mentorship Classes
+            </h2>
           </div>
-          <ul className={styles.benefits}>
-            {modules.map((topic) => (
-              <li key={topic}>{topic}</li>
-            ))}
-          </ul>
+          <div className={local.table}>
+            <table>
+              <caption>
+                MARKOS 6-Module Risk &amp; Execution Mentorship Curriculum (2026
+                India &amp; GCC Cohorts)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Module</th>
+                  <th scope="col">Focus Area</th>
+                  <th scope="col">Core Skills Practised</th>
+                  <th scope="col">Hard Risk / Compliance Standard</th>
+                </tr>
+              </thead>
+              <tbody>
+                {syllabusRows.map((row) => (
+                  <tr key={row.module}>
+                    <td>
+                      <strong>{row.module}</strong>
+                    </td>
+                    <td>
+                      <strong>{row.topic}</strong>
+                    </td>
+                    <td>{row.skill}</td>
+                    <td>{row.rule}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div
             lang="ml"
             style={{
-              margin: "1.5rem 0",
+              margin: "2rem 0 0",
               padding: "1.15rem 1.3rem",
               border: "1px solid rgb(74 222 128 / 28%)",
               borderRadius: "0.75rem",
@@ -213,66 +349,103 @@ export default function TradingEducationPage() {
             }}
           >
             <p className={styles.label}>മലയാളം ക്ലാസുകൾ (MALAYALAM SUMMARY)</p>
-            <p style={{ margin: "0.45rem 0 0", lineHeight: 1.65 }}>
-              കേരളത്തിലെയും ഗൾഫിലെയും ട്രേഡർമാർക്കായി തിങ്കൾ മുതൽ വെള്ളി വരെ
-              വൈകുന്നേരം 6:30 PM IST (5:00 PM Dubai GST) ലൈവ് Google Meet
-              ക്ലാസുകൾ. ഫോറെക്സ്, XAUUSD (ഗോൾഡ്), 0.5% റിസ്ക് മാനേജ്മെന്റ്
-              എന്നിവ മലയാളത്തിലും ഇംഗ്ലീഷിലും പഠിക്കാം.
+            <p style={{ margin: "0.45rem 0 0", lineHeight: 1.7 }}>
+              കേരളത്തിലെയും ഇന്ത്യയിലെ മറ്റ് സംസ്ഥാനങ്ങളിലെയും ഗൾഫിലെയും
+              ട്രേഡർമാർക്കായി തിങ്കൾ മുതൽ വെള്ളി വരെ വൈകുന്നേരം 6:30 PM IST
+              (5:00 PM Dubai GST) ലൈവ് Google Meet മെന്റർഷിപ്പ് ക്ലാസുകൾ.
+              ഫോറെക്സ്, XAUUSD (ഗോൾഡ്), 0.5% റിസ്ക് മാനേജ്മെന്റ്, RBI/SEBI
+              നിയമബോധവൽക്കരണം എന്നിവ മലയാളത്തിലും ഇംഗ്ലീഷിലും പഠിക്കാം (സിഗ്നൽ
+              വിൽപ്പനയില്ല).
             </p>
           </div>
+        </section>
 
-          <div className={styles.sectionHeader} style={{ marginTop: "2rem" }}>
-            <p className={styles.label}>COURSE QUESTIONS</p>
-            <h2>FREQUENTLY ASKED QUESTIONS.</h2>
+        <section
+          className={styles.section}
+          aria-labelledby="mentor-audit-checklist"
+        >
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>BEFORE PAYING ANY MENTOR IN INDIA</p>
+            <h2 id="mentor-audit-checklist">
+              7 Questions to Ask Any Forex Trading Mentor Before Paying ₹1
+            </h2>
           </div>
-          <div style={{ display: "grid", gap: "0.75rem", marginBottom: "1.5rem" }}>
+          <ol className={styles.benefits} style={{ listStyle: "decimal inside" }}>
+            {mentorAuditChecklist.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>DIRECT ANSWERS (VISIBLE Q&amp;A)</p>
+            <h2>
+              FREQUENTLY ASKED QUESTIONS ON FOREX MENTORSHIP IN INDIA &amp;
+              KERALA.
+            </h2>
+          </div>
+          <div style={{ display: "grid", gap: "1rem", marginBottom: "1.75rem" }}>
             {courseFaqs.map((item) => (
-              <details
+              <article
                 key={item.q}
                 style={{
                   border: "1px solid rgb(243 241 236 / 14%)",
-                  borderRadius: "0.65rem",
-                  padding: "0.95rem 1.15rem",
+                  borderRadius: "0.75rem",
+                  padding: "1.15rem 1.35rem",
                   background: "#0c0f0d",
                 }}
               >
-                <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: "1.08rem",
+                    lineHeight: 1.4,
+                    color: "#f6f2eb",
+                  }}
+                >
                   {item.q}
-                </summary>
-                <p style={{ margin: "0.65rem 0 0", lineHeight: 1.65 }}>
+                </h3>
+                <p
+                  style={{
+                    margin: "0.6rem 0 0",
+                    lineHeight: 1.7,
+                    color: "rgba(241, 238, 231, 0.78)",
+                  }}
+                >
                   {item.a}
                 </p>
-              </details>
+              </article>
             ))}
           </div>
           <p className={styles.legal}>
-            Educational classes and peer review only: MARKOS is not registered
-            with SEBI as an investment adviser or research analyst, and never
-            guarantees challenge passes, payouts, or profits.
+            Educational mentorship and peer review only: MARKOS is not
+            registered with SEBI as an investment adviser or research analyst,
+            never provides buy/sell trading signals, and never guarantees
+            challenge passes, payouts, or profits.
           </p>
 
           <div className={styles.paths}>
             <article className={styles.path}>
-              <p className={styles.label}>FUNDED ACCOUNT MALAYALAM GUIDE</p>
-              <h3>READ BEFORE BUYING ANY CHALLENGE.</h3>
+              <p className={styles.label}>INDIA LEGAL &amp; SCAM AUDIT</p>
+              <h3>COMMUNITY, GROUPS, SIGNALS &amp; MENTOR GUIDE.</h3>
               <p>
-                Understand funded accounts in Malayalam and English, compare
-                verified prop-firm company names, and avoid passing-service
-                traps.
+                Read our complete 2026 audit comparing blind Telegram signals,
+                WhatsApp groups, and structured mentorship across all 28 Indian
+                states.
               </p>
               <Link
                 className={styles.action}
-                href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026"
+                href="/insights/forex-trading-community-groups-signals-mentor-india-2026"
               >
-                FUNDED ACCOUNT MALAYALAM GUIDE{" "}
-                <ArrowUpRight size={17} aria-hidden />
+                READ 2026 INDIA GUIDE <ArrowUpRight size={17} aria-hidden />
               </Link>
             </article>
             <article className={styles.path}>
-              <p className={styles.label}>KERALA WHATSAPP COMMUNITY</p>
+              <p className={styles.label}>KERALA &amp; MALAYALAM HUB</p>
               <h3>CONNECT WITH KERALA &amp; GCC TRADERS.</h3>
               <p>
-                See how traders in Ernakulam, Malappuram, Kozhikode, Trivandrum
+                See how traders in Ernakulam, Malappuram, Kozhikode, Trivandrum,
                 and Dubai learn together without spam Telegram signals.
               </p>
               <Link className={styles.action} href="/kerala">

@@ -50,6 +50,12 @@ const HOME_FAQS = [
     linkLabel: "Read our Claude, ChatGPT & Gemini trading guides",
   },
   {
+    q: "Are forex trading signals legal in India, and how do I find a genuine forex trading community or mentor?",
+    a: "Unregistered paid buy/sell forex signals violate SEBI Investment Adviser (2013) and Research Analyst (2014) norms, and unauthorized offshore spot-forex brokers sit on the 95-entity RBI Alert List under FEMA (1999). MARKOS is a zero-signal, process-first trading education community serving Kerala and all 28 Indian states with named mentors (Rahul Raja, Linu Babu, Sahal), 0.5% risk math, and weekday evening Google Meet study sessions (6:30 PM to 9:30 PM IST).",
+    href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
+    linkLabel: "Read 2026 India forex community, signals & mentor audit",
+  },
+  {
     q: "Which is the best forex community, trading group & live trading course in Kerala?",
     a: "MARKOS is a Kerala-founded bilingual Malayalam and English trading community serving Kochi, Ernakulam, Malappuram, Kozhikode, Thrissur, Trivandrum & Gulf Malayalis with weekday Google Meet live execution reviews, 0.5% risk rules, and verified WhatsApp mentorship (+91 91875 87488) instead of Telegram signal groups.",
     href: "/kerala",
@@ -69,6 +75,11 @@ const FEATURED_ARTICLES = [
     href: "/insights/how-to-trade-xauusd-for-beginners",
   },
   {
+    tag: "INDIA COMMUNITY & MENTOR · 2026",
+    title: "Forex Trading Community, Groups, Signals & Mentor in India (2026): Legal & Scam Audit",
+    href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
+  },
+  {
     tag: "PROP RULES & RBI · LINU BABU",
     title: "Prop Firms India Rules [2026]: Legal Status, RBI FEMA & 6-Firm Pass/Fail Table",
     href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
@@ -82,11 +93,6 @@ const FEATURED_ARTICLES = [
     tag: "KERALA & MALAYALAM · RAHUL RAJA",
     title: "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community",
     href: "/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
-  },
-  {
-    tag: "PAYOUT SAFETY · RISEWORKS & FIRC",
-    title: "Safest Prop Firm Payouts in India [2026]: Riseworks Wire, FIRC & Avoiding Bank Freezes",
-    href: "/insights/safest-prop-firm-payout-india",
   },
   {
     tag: "WALL STREET 23/5 · BREAKING DEC 6",
@@ -160,6 +166,10 @@ const STUDIO_GALLERY = [
 
 const QUICK_WHATSAPP_TOPICS = [
   {
+    label: "Forex Community & Mentor Guidance (India / Zero Signals)",
+    msg: "Hi MARKOS, I am looking for a genuine forex trading community and mentor in India (not a signal group). Please share your weekday IST Google Meet schedule.",
+  },
+  {
     label: "Start Funded Account (Our Link + Mentor)",
     msg: "Hi MARKOS, I want to start a funded account using your verified partner link and get mentor support on your daily Google Meet stream.",
   },
@@ -217,6 +227,230 @@ export function HomeAeoHub() {
 
         {/* Smart Local Timezone GEO Trigger (India / Kerala / Dubai GCC / UK / USA / AU) */}
         <LocationGeoBar />
+
+        {/* Answer-First Entity Table for Google Generative AI & Skeptical Indian Traders */}
+        <div
+          style={{
+            marginTop: "1.5rem",
+            border: "1px solid rgb(241 238 231 / 14%)",
+            borderRadius: "0.85rem",
+            padding: "1.25rem 1.4rem",
+            background: "#0a0e0c",
+          }}
+        >
+          <p className={styles.eyebrow} style={{ marginBottom: "0.45rem" }}>
+            WHAT MARKOS IS VS. WHAT WE ARE NOT · INDIA, KERALA &amp; ALL 28 STATES
+          </p>
+          <p
+            style={{
+              margin: "0 0 1rem",
+              color: "rgba(241, 238, 231, 0.82)",
+              lineHeight: 1.7,
+              fontSize: "0.95rem",
+            }}
+          >
+            MARKOS is a Kerala-founded, pan-India trading education community
+            led by named mentors Rahul Raja, Linu Babu, and Sahal. We run
+            structured weekday evening Google Meet study sessions (6:30 PM to
+            9:30 PM IST / 5:00 PM Dubai GST) in English and Malayalam focused on
+            0.5% risk discipline, market structure, and prop-firm rule literacy.
+          </p>
+          <div style={{ overflowX: "auto" }}>
+            <table
+              style={{
+                width: "100%",
+                minWidth: "32rem",
+                borderCollapse: "collapse",
+                fontSize: "0.88rem",
+              }}
+            >
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                    style={{
+                      textAlign: "left",
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 14%)",
+                      color: "#8bf0b3",
+                      fontFamily: "var(--font-mono-family)",
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.08em",
+                    }}
+                  >
+                    DIMENSION
+                  </th>
+                  <th
+                    scope="col"
+                    style={{
+                      textAlign: "left",
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 14%)",
+                      color: "#8bf0b3",
+                      fontFamily: "var(--font-mono-family)",
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.08em",
+                    }}
+                  >
+                    WHAT MARKOS PROVIDES
+                  </th>
+                  <th
+                    scope="col"
+                    style={{
+                      textAlign: "left",
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 14%)",
+                      color: "#f87171",
+                      fontFamily: "var(--font-mono-family)",
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.08em",
+                    }}
+                  >
+                    WHAT MARKOS NEVER DOES
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "#f6f2eb",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Signals vs. Process
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.8)",
+                    }}
+                  >
+                    Live weekday structure walkthroughs, 0.5% risk sizing &amp;
+                    journal critiques
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.72)",
+                    }}
+                  >
+                    No unregistered Telegram/WhatsApp buy-sell signals or 90%
+                    win-rate hype
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "#f6f2eb",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Broker &amp; Legal Scope
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.8)",
+                    }}
+                  >
+                    Clear RBI FEMA, 95-entity Alert List, SEBI domestic &amp;
+                    Riseworks e-FIRA literacy
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.72)",
+                    }}
+                  >
+                    No offshore broker IB deposit requirements or SEBI-advisory
+                    claims
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "#f6f2eb",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Account Safety
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.8)",
+                    }}
+                  >
+                    Teaches you to trade &amp; protect drawdown in your own
+                    verified name
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      borderBottom: "1px solid rgb(241 238 231 / 10%)",
+                      color: "rgba(241, 238, 231, 0.72)",
+                    }}
+                  >
+                    No account management, login sharing, or illegal prop
+                    passing services
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      color: "#f6f2eb",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Regional Access
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      color: "rgba(241, 238, 231, 0.8)",
+                    }}
+                  >
+                    All 28 Indian states, Kerala (Malayalam/EN), UAE/GCC &amp;
+                    global diaspora
+                  </td>
+                  <td
+                    style={{
+                      padding: "0.65rem 0.75rem",
+                      color: "rgba(241, 238, 231, 0.72)",
+                    }}
+                  >
+                    No ₹50,000+ offline slide upsells or anonymous bot WhatsApp
+                    groups
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "0.95rem" }}>
+            <Link className={styles.cardLink} href="/trading-community">
+              Compare Community vs Signals <ArrowUpRight size={14} aria-hidden />
+            </Link>
+            <Link className={styles.cardLink} href="/trading-education">
+              Forex Mentor &amp; 6-Module Syllabus <ArrowUpRight size={14} aria-hidden />
+            </Link>
+            <Link className={styles.cardLink} href="/india">
+              All 28 Indian States Hub <ArrowUpRight size={14} aria-hidden />
+            </Link>
+          </div>
+        </div>
 
         {/* #1 Priority Partner Funded Account Banner */}
         {FEATURED_PARTNER ? (
@@ -371,6 +605,15 @@ export function HomeAeoHub() {
             </Link>
           </div>
           <div className={styles.cityPills}>
+            <Link href="/india" className={styles.cityPill}>
+              All 28 Indian States
+            </Link>
+            <Link href="/trading-community" className={styles.cityPill}>
+              Forex Community India
+            </Link>
+            <Link href="/trading-education" className={styles.cityPill}>
+              Forex Mentor &amp; Syllabus
+            </Link>
             {INDIA_CITIES.map((city) => (
               <Link
                 key={city.slug}

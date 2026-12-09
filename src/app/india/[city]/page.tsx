@@ -21,7 +21,7 @@ export function generateStaticParams() {
 }
 
 function cityTitle(city: IndiaCity) {
-  return `Funded Trading Group in ${city.name}`;
+  return `Forex Trading Community & Mentor in ${city.name}`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const path = `/india/${city.slug}`;
   const title = cityTitle(city);
-  const description = `Join MARKOS's daily live Google Meet funded-account group in ${city.name} (${city.neighborhoods.slice(0, 2).join(", ")}) for XAUUSD, forex & 0.5% risk rules.`;
+  const description = `Join MARKOS's forex trading community & mentor desk in ${city.name}, ${city.state} (${city.neighborhoods.slice(0, 2).join(", ")}): 6:30 PM IST Google Meet, zero signals & 0.5% risk math.`;
   return {
     title,
     description,
@@ -54,6 +54,10 @@ export default async function IndiaCityPage({ params }: Props) {
 
   const faqs = [
     ...city.extraFaqs,
+    {
+      q: `Are forex trading signals legal or safe for traders in ${city.name}, ${city.state}?`,
+      a: `No. Unregistered paid buy/sell forex signals violate SEBI Investment Adviser (2013) and Research Analyst (2014) norms across India, and unauthorized offshore spot-forex brokers sit on the 95-entity RBI Alert List under FEMA (1999). Instead of selling signals, MARKOS teaches ${city.name} traders 0.5% risk sizing, market structure, and journal discipline during weekday IST evening Google Meet sessions.`,
+    },
     {
       q: `Is a funded account legal for traders in ${city.name}, India?`,
       a: "There is no one-word legal answer. Under RBI and FEMA rules, Indian residents may trade permitted currency derivatives only on recognised Indian exchanges through SEBI-registered brokers. Global prop-firm evaluations are typically structured as simulated skill assessments: check current RBI/FEMA guidance and consult a qualified CA before paying.",
@@ -134,15 +138,16 @@ export default async function IndiaCityPage({ params }: Props) {
               MARKOS / INDIA / {city.name.toUpperCase()}
             </p>
             <h1>
-              Funded account &amp; live Google Meet trading community in{" "}
-              {city.name}
+              Forex trading community, mentor &amp; live desk in {city.name}
             </h1>
             <p className={styles.lede}>
-              <strong>Quick answer:</strong> Searching for funded firms groups in{" "}
-              {city.name} ({city.neighborhoods.slice(0, 4).join(", ")})? MARKOS
-              runs a daily private Google Meet live trading stream, prop-firm
-              rule education (FundingPips, FTMO, Alpha Capital), and strict risk
-              review for traders across {city.name} and {city.state}.
+              <strong>Direct answer:</strong> Searching for a legitimate forex
+              trading community, trading mentor, or funded-account group in{" "}
+              {city.name} ({city.neighborhoods.slice(0, 4).join(", ")}) without
+              Telegram signal scams? MARKOS runs weekday evening Google Meet
+              study sessions (6:30 PM to 9:30 PM IST), 0.5% risk discipline, and
+              honest RBI/SEBI compliance guidance for traders across {city.name}{" "}
+              and {city.state}.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink
@@ -207,6 +212,24 @@ export default async function IndiaCityPage({ params }: Props) {
           </div>
           <ul className={local.links}>
             <li>
+              <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
+                Forex Trading Community, Groups, Signals &amp; Mentor in India
+                (2026): Legal &amp; Scam Audit
+              </Link>
+            </li>
+            <li>
+              <Link href="/trading-community">
+                MARKOS Forex Trading Community India: Signals vs. Mentorship
+                Matrix &amp; 0.5% Calculator
+              </Link>
+            </li>
+            <li>
+              <Link href="/trading-education">
+                Forex Trading Mentor Syllabus &amp; 7-Point Verification
+                Checklist (India &amp; Kerala)
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
                 FundingPips rules explained (2024–2026) &amp; printable PDF checklist
               </Link>
@@ -239,12 +262,37 @@ export default async function IndiaCityPage({ params }: Props) {
             <p className={styles.label}>FAQ · {city.name.toUpperCase()}</p>
             <h2>Questions from {city.name} traders</h2>
           </div>
-          <div className={local.faq}>
+          <div style={{ display: "grid", gap: "1rem", marginTop: "1.25rem" }}>
             {faqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
+              <article
+                key={item.q}
+                style={{
+                  border: "1px solid rgb(243 241 236 / 14%)",
+                  borderRadius: "0.75rem",
+                  padding: "1.1rem 1.3rem",
+                  background: "#0c0f0d",
+                }}
+              >
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: "1.06rem",
+                    lineHeight: 1.4,
+                    color: "#f6f2eb",
+                  }}
+                >
+                  {item.q}
+                </h3>
+                <p
+                  style={{
+                    margin: "0.55rem 0 0",
+                    lineHeight: 1.7,
+                    color: "rgba(241, 238, 231, 0.78)",
+                  }}
+                >
+                  {item.a}
+                </p>
+              </article>
             ))}
           </div>
 

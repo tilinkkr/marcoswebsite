@@ -22,6 +22,43 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "forex-trading-community-groups-signals-mentor-india-2026": {
+    id: "india-forex-community-mentor-2026",
+    kicker: "INDIA FOREX MENTOR DESK · ZERO SIGNALS",
+    headline: "Verify India's Zero-Signal Forex Mentor Desk First",
+    proof:
+      "All 28 Indian states & Kerala: weekday 6:30 PM IST Google Meet, 0.5% risk math & named mentors.",
+    chips: [
+      {
+        label: "Skip Blind Signals · See Live IST Process",
+        intentTag: "india-signals-vs-mentor",
+        draftPreview: "Asking how MARKOS weekday 6:30 PM IST mentorship works without signals",
+        message:
+          "Hi MARKOS, I want to avoid Telegram signal scams and learn forex risk management cleanly. Please explain your weekday 6:30 PM IST Google Meet mentorship.",
+      },
+      {
+        label: "Verify Forex Mentor & Syllabus (India/Kerala)",
+        intentTag: "india-mentor-syllabus",
+        draftPreview: "Requesting 6-module syllabus, mentor profiles & $100 Founding Pass details",
+        message:
+          "Hi MARKOS, I am looking for a genuine forex trading mentor in India (English/Malayalam). Please share your 6-module syllabus and weekly schedule.",
+      },
+      {
+        label: "Audit a WhatsApp Group or Check RBI/SEBI Rules",
+        intentTag: "india-scam-rbi-audit",
+        draftPreview: "Checking a trading group/app before depositing or joining",
+        message:
+          "Hi MARKOS, before I join a forex group or pay any fee in India, can you share your 7-point scam audit and RBI/SEBI compliance checklist?",
+      },
+    ],
+    primaryCtaLabel: "Verify Desk 1-to-1 on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your 2026 India Forex Community, Groups, Signals & Mentor Legal Audit and want to check your weekday IST Google Meet schedule.",
+    placeholder: "Ask about India mentorship, IST timings, or vetting a group...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "instant-funding-tier-list-funded-account-guide-2026": {
     id: "instant-funding-tier-list-2026",
     kicker: "PROP RULE AUDIT · A-TO-F VERDICT",
