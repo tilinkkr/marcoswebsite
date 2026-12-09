@@ -344,8 +344,12 @@ export function EditorialDeskCard({
 
         <WhatsAppLink
           className={styles.deskPrimaryLink}
-          href={getWhatsAppUrl(targetMessage)}
+          href={getWhatsAppUrl(
+            `${targetMessage} [Ref: DESK-${brief.id.slice(0, 10).toUpperCase()}]`,
+          )}
           placement={`desk-card:${brief.id}:${activeChip?.intentTag ?? "default"}:${slug}`}
+          intentTag={activeChip?.intentTag ?? "desk-card-default"}
+          captionVariant={`desk-card:${brief.id}`}
           data-whatsapp-primary
           target="_blank"
           rel="noopener noreferrer"
@@ -444,8 +448,12 @@ export function EditorialEndBriefCard({
 
         <WhatsAppLink
           className={styles.deskPrimaryLink}
-          href={getWhatsAppUrl(targetMessage)}
+          href={getWhatsAppUrl(
+            `${targetMessage} [Ref: END-${brief.id.slice(0, 10).toUpperCase()}]`,
+          )}
           placement={`desk-end:${brief.id}:${activeChip?.intentTag ?? "default"}:${slug}`}
+          intentTag={activeChip?.intentTag ?? "desk-end-default"}
+          captionVariant={`desk-end:${brief.id}`}
           target="_blank"
           rel="noopener noreferrer"
         >

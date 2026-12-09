@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { MARCOS_AUTHORS } from "@/lib/authors";
+import type { DeskHandoffSummary } from "@/lib/desk-handoff-stats";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 import styles from "./admin.module.css";
@@ -68,6 +69,7 @@ export function AdminConsole({
   blogs,
   audit,
   heartbeat,
+  waStats,
 }: {
   adminName: string;
   adminCount: number;
@@ -75,6 +77,7 @@ export function AdminConsole({
   blogs: Blog[];
   audit: Audit[];
   heartbeat: string | null;
+  waStats?: DeskHandoffSummary;
 }) {
   const router = useRouter();
   const [notice, setNotice] = useState("");
@@ -190,6 +193,13 @@ export function AdminConsole({
 
       <section className={styles.metrics} aria-label="Admin overview">
         <article>
+          <span>WHATSAPP CLICKS</span>
+          <strong>{waStats ? waStats.todayCount : 0}</strong>
+          <small>
+            today ({waStats?.todayUnique ?? 0} unique) · {waStats?.last7dCount ?? 0} in 7d
+          </small>
+        </article>
+        <article>
           <span>SUBMISSIONS</span>
           <strong>{submissions.length}</strong>
           <small>latest 100</small>
@@ -214,6 +224,123 @@ export function AdminConsole({
           </small>
         </article>
       </section>
+
+      {waStats ? (
+        <section className={styles.panel}>
+          <div className={styles.panelHeading}>
+            <div>
+              <p className={styles.eyebrow}>00 / WHATSAPP TELEMETRY (FIRST-PARTY)</p>
+              <h2>WHATSAPP CLICK FUNNEL &amp; A/B CAPTION PERFORMANCE</h2>
+            </div>
+            <span>
+              30d total: {waStats.last30dCount} clicks · 7d avg: {waStats.dailyAvg7d}/day
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(15rem, 1fr))",
+              gap: "1rem",
+              marginBottom: "1.25rem",
+            }}
+          >
+            <div>
+              <p className={styles.eyebrow}>BY CAPTION VARIANT (A / B / CTRL)</p>
+              {waStats.byCaptionVariant.length ? (
+                <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
+                  {waStats.byCaptionVariant.map((item) => (
+                    <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.86rem" }}>
+                      <span>{item.key}</span>
+                      <strong>{item.count} ({item.sharePct}%)</strong>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p style={{ opacity: 0.65, fontSize: "0.84rem" }}>Tracking starts today as visitors click WhatsApp.</p>
+              )}
+            </div>
+
+            <div>
+              <p className={styles.eyebrow}>TOP PLACEMENTS (30D)</p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
+                {waStats.byPlacement.slice(0, 6).map((item) => (
+                  <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", gap: "0.5rem" }}>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.key}</span>
+                    <strong>{item.count}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className={styles.eyebrow}>TOP PAGES &amp; DEVICES (30D)</p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
+                {waStats.byPage.slice(0, 5).map((item) => (
+                  <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", gap: "0.5rem" }}>
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.key}</span>
+                    <strong>{item.count}</strong>
+                  </li>
+                ))}
+                {waStats.byDevice.map((item) => (
+                  <li key={`dev-${item.key}`} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8rem", opacity: 0.78 }}>
+                    <span>Device: {item.key}</span>
+                    <span>{item.count} ({item.sharePct}%)</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <p className={styles.eyebrow}>14-DAY IST DAILY CLICK TREND</p>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(14, minmax(0, 1fr))",
+                gap: "0.35rem",
+                alignItems: "end",
+                marginTop: "0.65rem",
+              }}
+            >
+              {waStats.dailySeries.map((day) => {
+                const maxVal = Math.max(
+                  1,
+                  ...waStats.dailySeries.map((d) => d.count),
+                );
+                const heightPct = Math.max(8, Math.round((day.count / maxVal) * 100));
+                return (
+                  <div
+                    key={day.date}
+                    title={`${day.date}: ${day.count} clicks`}
+                    style={{ textAlign: "center", fontSize: "0.68rem" }}
+                  >
+                    <div
+                      style={{
+                        height: "48px",
+                        display: "flex",
+                        alignItems: "flex-end",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: "100%",
+                          height: `${heightPct}%`,
+                          background: day.count > 0 ? "#22c55e" : "rgba(255,255,255,0.12)",
+                          borderRadius: "3px 3px 0 0",
+                        }}
+                      />
+                    </div>
+                    <div style={{ marginTop: "0.25rem", opacity: 0.7 }}>{day.label}</div>
+                    <div>{day.count}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {notice && (
         <p className={styles.notice} role="status">

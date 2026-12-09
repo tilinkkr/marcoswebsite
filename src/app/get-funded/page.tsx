@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -110,6 +111,8 @@ export default function GetFundedPage() {
         </section>
 
         <section className={styles.section}>
+          <BuyerBudgetTool slug="get-funded" />
+
           <div className={styles.sectionHeader}>
             <p className={styles.label}>HOW IT WORKS</p>
             <h2>Four steps to your funded account</h2>
@@ -157,6 +160,11 @@ export default function GetFundedPage() {
             <h2>Free guides</h2>
           </div>
           <ul className={local.links}>
+            <li>
+              <Link href="/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026">
+                Which funded account to buy in 2026? Funded vs forex vs crypto &amp; passing service audit
+              </Link>
+            </li>
             <li>
               <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
                 Best funded accounts: top 10 forex prop firms compared (2026)

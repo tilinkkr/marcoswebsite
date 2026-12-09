@@ -184,7 +184,8 @@ export function FundedRiskCalculator({
   const sizeText = spec.formatSize(riskUsd);
   const isDanger = riskPct >= 1.5;
 
-  const waMessage = `Hi MARKOS, I used the calculator for a ${formatK(account)} funded account (${spec.shortLabel}, ${riskPct}% risk = $${riskUsd}/trade, ${sizeText}). Please send the free 0.5% drawdown PDF sheet & check my prop firm rules.`;
+  const waRef = `[Ref: CALC-${spec.shortLabel}-${account / 1000}K]`;
+  const waMessage = `Hi MARKOS, I used the calculator for a ${formatK(account)} funded account (${spec.shortLabel}, ${riskPct}% risk = $${riskUsd}/trade, ${sizeText}). Please send the free 0.5% drawdown PDF sheet & check my prop firm rules. ${waRef}`;
 
   return (
     <section
@@ -314,6 +315,8 @@ export function FundedRiskCalculator({
           className={styles.waCta}
           href={getWhatsAppUrl(waMessage)}
           placement={`article-calc:${slug}`}
+          intentTag={`calc-${instrument}-${account}`}
+          captionVariant="risk-calc"
           data-whatsapp-primary
           target="_blank"
           rel="noreferrer"

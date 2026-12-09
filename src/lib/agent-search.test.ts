@@ -81,5 +81,9 @@ describe("agent-search & Markdown for Agents", () => {
     const brokerRes = await searchMarcosForAgents("best funded account brokers Axi Select Blueberry OANDA prop firm", 5);
     expect(brokerRes.results.length).toBeGreaterThan(0);
     expect(brokerRes.markdown).toContain("best-funded-account-brokers-prop-firms-vs-forex-brokers-2026");
+
+    const buyerRes = await searchMarcosForAgents("which funded account to buy forex vs crypto passing service budget", 5);
+    expect(buyerRes.results.length).toBeGreaterThan(0);
+    expect(buyerRes.markdown).toContain("which-funded-account-to-buy-forex-crypto-passing-service-guide-2026");
   });
 });

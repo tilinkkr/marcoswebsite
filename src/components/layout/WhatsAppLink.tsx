@@ -1,11 +1,13 @@
 "use client";
 
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode, Ref } from "react";
-import { initializePostHog } from "@/lib/analytics/posthog";
+import { recordDeskHandoff } from "@/lib/desk-handoff";
 
 type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
   placement: string;
+  intentTag?: string;
+  captionVariant?: string;
   children: ReactNode;
   ref?: Ref<HTMLAnchorElement>;
 };
@@ -13,6 +15,8 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
 export function WhatsAppLink({
   href,
   placement,
+  intentTag,
+  captionVariant,
   children,
   onClick,
   ...props
@@ -21,16 +25,11 @@ export function WhatsAppLink({
     onClick?.(event);
     if (event.defaultPrevented) return;
 
-    const analytics = initializePostHog();
-    if (
-      process.env.NEXT_PUBLIC_POSTHOG_KEY &&
-      process.env.NEXT_PUBLIC_POSTHOG_HOST
-    ) {
-      analytics.capture("whatsapp_click", {
-        placement,
-        page_path: window.location.pathname,
-      });
-    }
+    recordDeskHandoff({
+      placement,
+      intentTag: intentTag ?? null,
+      captionVariant: captionVariant ?? null,
+    });
   };
 
   return (

@@ -14,6 +14,12 @@ import {
   setCookie,
   topicToSyntheticPath,
 } from "@/lib/cookies";
+import {
+  getDeskCaptionBucket,
+  recordDeskHandoff,
+  type DeskCaptionBucket,
+} from "@/lib/desk-handoff";
+import { resolveFloatingCaption } from "@/lib/whatsapp-captions";
 import { getConciergeContext } from "@/lib/whatsapp-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -68,7 +74,39 @@ export function WhatsAppConcierge() {
   const [visits, setVisits] = useState(1);
   const [savedTopic, setSavedTopic] = useState<string | null>(null);
   const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
+  const [captionBucket, setCaptionBucket] = useState<DeskCaptionBucket>("A");
+  const [hintReady, setHintReady] = useState(false);
+  const [hintDismissed, setHintDismissed] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setCaptionBucket(getDeskCaptionBucket("wa-caption-v1"));
+      try {
+        if (window.sessionStorage.getItem("markos_wa_hint_closed") === "1") {
+          setHintDismissed(true);
+        }
+      } catch {
+        // Ignore storage failures in private browsers.
+      }
+    });
+    const timer = window.setTimeout(() => {
+      let alreadyClosed = false;
+      try {
+        alreadyClosed =
+          window.sessionStorage.getItem("markos_wa_hint_closed") === "1";
+      } catch {
+        // Ignore storage failures in private browsers.
+      }
+      if (!alreadyClosed) {
+        setHintReady(true);
+      }
+    }, 4500);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
@@ -243,15 +281,34 @@ export function WhatsAppConcierge() {
     [effectivePath, heading],
   );
 
+  const floatingCaption = useMemo(
+    () => resolveFloatingCaption(pathname, captionBucket),
+    [pathname, captionBucket],
+  );
+
+  const dismissHint = () => {
+    setHintDismissed(true);
+    try {
+      window.sessionStorage.setItem("markos_wa_hint_closed", "1");
+    } catch {
+      // Ignore storage errors.
+    }
+  };
+
   const handleCustomSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const cleaned = customText.trim();
     const pageTag =
       heading && pathname !== "/" ? ` (Page: "${heading.slice(0, 72)}")` : "";
     const message = cleaned
-      ? `Hi MARKOS, ${cleaned}${pageTag}`
-      : context.defaultMessage;
+      ? `Hi MARKOS, ${cleaned}${pageTag} [Ref: CUSTOM-${floatingCaption.cluster.toUpperCase()}]`
+      : `${context.defaultMessage} [Ref: ${floatingCaption.refCode}]`;
     const url = getWhatsAppUrl(message);
+    recordDeskHandoff({
+      placement: `concierge-custom:${pathname}`,
+      intentTag: cleaned ? "custom-question" : "default-send",
+      captionVariant: floatingCaption.refCode,
+    });
     trackConcierge("whatsapp_concierge_custom_send", {
       has_custom_text: Boolean(cleaned),
     });
@@ -311,8 +368,10 @@ export function WhatsAppConcierge() {
               <WhatsAppLink
                 key={item.label}
                 className={styles.questionChip}
-                href={getWhatsAppUrl(item.message)}
+                href={getWhatsAppUrl(`${item.message} [Ref: POP-${idx + 1}-${floatingCaption.bucket}]`)}
                 placement={`wa-pop-chip-${idx + 1}:${pathname}`}
+                intentTag={floatingCaption.cluster}
+                captionVariant={`POP-${floatingCaption.cluster}-${floatingCaption.bucket}`}
                 target="_blank"
                 rel="noreferrer"
                 onClick={markConverted}
@@ -326,8 +385,10 @@ export function WhatsAppConcierge() {
           <div className={styles.popActions}>
             <WhatsAppLink
               className={styles.popPrimaryBtn}
-              href={getWhatsAppUrl(context.defaultMessage)}
+              href={getWhatsAppUrl(`${context.defaultMessage} [Ref: POP-MAIN-${floatingCaption.bucket}]`)}
               placement={`wa-pop-primary:${pathname}`}
+              intentTag={floatingCaption.cluster}
+              captionVariant={`POP-MAIN-${floatingCaption.bucket}`}
               target="_blank"
               rel="noreferrer"
               onClick={markConverted}
@@ -429,6 +490,36 @@ export function WhatsAppConcierge() {
       ) : null}
 
       <div className={styles.launcherRow}>
+        {mode === "closed" &&
+        !cookieBannerOpen &&
+        hintReady &&
+        !hintDismissed &&
+        floatingCaption.pillText ? (
+          <div className={styles.launcherHint}>
+            <WhatsAppLink
+              className={styles.launcherHintLink}
+              href={getWhatsAppUrl(floatingCaption.prefillMessage)}
+              placement={`floating-caption-pill:${pathname}`}
+              intentTag={floatingCaption.cluster}
+              captionVariant={floatingCaption.refCode}
+              target="_blank"
+              rel="noreferrer"
+              onClick={markConverted}
+            >
+              <span>{floatingCaption.pillText}</span>
+              <ArrowUpRight size={13} aria-hidden />
+            </WhatsAppLink>
+            <button
+              type="button"
+              className={styles.launcherHintClose}
+              onClick={dismissHint}
+              aria-label="Dismiss caption"
+            >
+              <X size={12} strokeWidth={2.3} aria-hidden />
+            </button>
+          </div>
+        ) : null}
+
         <button
           type="button"
           className={styles.pill}

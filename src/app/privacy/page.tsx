@@ -38,11 +38,14 @@ export default function Privacy() {
         are not intended to be public website files. MARKOS uses Supabase for
         submitted records and authentication where those services are enabled.
         Optional PostHog analytics runs only when its public key and host are
-        configured. When enabled, clicking a MARKOS WhatsApp link records the
-        page path and button placement as an outbound-click event; it does not
-        confirm that a message was sent or read. Authentication may use browser
-        cookies to maintain a session. These providers process information to
-        deliver the configured website services.
+        configured. Clicking a MARKOS WhatsApp link also sends a lightweight
+        first-party outbound-click record (page path, button placement, device
+        type, caption variant, and a one-way hashed network address) so our team
+        can measure which guides help readers reach the desk; it never captures
+        your phone number or confirms that a WhatsApp message was sent or read.
+        Authentication may use browser cookies to maintain a session. These
+        providers process information to deliver the configured website
+        services.
       </p>
       <h2>Retention and your choices</h2>
       <p>

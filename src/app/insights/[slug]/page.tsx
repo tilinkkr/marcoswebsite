@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
 import {
   EditorialDeskCard,
   EditorialEndBriefCard,
@@ -335,11 +336,23 @@ export default async function ArticlePage({ params }: Props) {
             <MarkdownArticle
               markdown={post.content_markdown}
               midArticleSlot={
-                <FundedRiskCalculator
-                  slug={post.slug}
-                  category={post.category}
-                  preset={brief.calculatorPreset}
-                />
+                post.slug ===
+                "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026" ? (
+                  <>
+                    <BuyerBudgetTool slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : (
+                  <FundedRiskCalculator
+                    slug={post.slug}
+                    category={post.category}
+                    preset={brief.calculatorPreset}
+                  />
+                )
               }
             />
           </article>
@@ -407,6 +420,9 @@ export default async function ArticlePage({ params }: Props) {
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
           <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
             Best Funded Accounts &amp; Top 10 Prop Firms (2026)
+          </Link>
+          <Link href="/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026">
+            Which Funded Account to Buy? Forex vs Crypto &amp; Passing Audit
           </Link>
           <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
             Best Funded Account Brokers (Prop Firms vs Brokers)

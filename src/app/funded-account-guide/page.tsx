@@ -337,6 +337,11 @@ export default function FundedAccountGuidePage() {
                 </Link>
               </li>
               <li>
+                <Link href="/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026">
+                  Which funded account to buy in 2026? Funded vs forex vs crypto &amp; passing service audit
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
                   Best funded account brokers (2026): regulated broker-backed funding vs. prop firms
                 </Link>

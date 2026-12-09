@@ -24,6 +24,43 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026": {
+    id: "buyer-budget-funded-forex-crypto-2026",
+    kicker: "BUYER CAPITAL AUDIT · STATIC RULES 2026",
+    headline: "Compare Funded Account, Forex & Crypto Splits First",
+    proof:
+      "Unbiased 2-minute budget & static-drawdown rule audit for $50 to $1,000+ buyers worldwide.",
+    chips: [
+      {
+        label: "Match My $50-$500 Budget to Clean Static Rules",
+        intentTag: "buyer-budget-match",
+        draftPreview: "Matching budget ($50-$1,000+) to a clean funded account vs forex/crypto split",
+        message:
+          "Hi MARKOS, I have capital ready to start and want an honest 2-minute audit comparing which static-drawdown funded account vs personal forex/crypto split fits my budget.",
+      },
+      {
+        label: "Audit a Prop Firm or Passing Service Before Paying",
+        intentTag: "buyer-passing-scam-check",
+        draftPreview: "Checking IP/CID ban risks and payout rules before paying any fee",
+        message:
+          "Hi MARKOS, before I spend money on a funded account or a passing service, can you verify the firm's drawdown/payout terms and show me the safe self-pass math?",
+      },
+      {
+        label: "Join Weekday Live Desk Before Challenge #1",
+        intentTag: "buyer-live-desk-prep",
+        draftPreview: "Preparing with 0.5% risk sizing on weekday Google Meet before buying",
+        message:
+          "Hi MARKOS, I am planning to buy a funded account and want to learn 0.5% risk discipline on your weekday live Google Meet desk before risking my fee.",
+      },
+    ],
+    primaryCtaLabel: "Get 2-Min Budget & Rule Audit on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your 2026 Funded Account vs Forex vs Crypto Buyer Guide and want a quick 2-minute budget and static-drawdown rule check before I spend my fee.",
+    placeholder: "Share your budget ($50/$150/$500+), country & market doubt...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026": {
     id: "global-major-forex-pairs-2026",
     kicker: "MAJOR FOREX PAIRS · GLOBAL DESK",

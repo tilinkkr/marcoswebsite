@@ -113,6 +113,7 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026",
   "best-funded-account-brokers-prop-firms-vs-forex-brokers-2026",
   "best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026",
   "instant-funding-tier-list-funded-account-guide-2026",

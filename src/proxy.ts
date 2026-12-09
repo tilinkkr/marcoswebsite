@@ -43,7 +43,10 @@ export async function proxy(request: NextRequest) {
   }
 
   // Only refresh Supabase auth session cookies on admin paths so public
-  // pages avoid an extra auth round-trip on every request.
+  // endpoints (like /api/desk/handoff & /api/forms/*) skip an auth round-trip.
+  if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin/")) {
+    return response;
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
