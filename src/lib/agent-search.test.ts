@@ -73,5 +73,13 @@ describe("agent-search & Markdown for Agents", () => {
     const indiaMentorRes = await searchMarcosForAgents("forex trading community groups signals mentor India Kerala", 5);
     expect(indiaMentorRes.results.length).toBeGreaterThan(0);
     expect(indiaMentorRes.markdown).toContain("forex-trading-community-groups-signals-mentor-india-2026");
+
+    const pairsRes = await searchMarcosForAgents("best forex pairs EURUSD GBPUSD USDJPY GBPJPY XAUUSD pip", 5);
+    expect(pairsRes.results.length).toBeGreaterThan(0);
+    expect(pairsRes.markdown).toContain("best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026");
+
+    const brokerRes = await searchMarcosForAgents("best funded account brokers Axi Select Blueberry OANDA prop firm", 5);
+    expect(brokerRes.results.length).toBeGreaterThan(0);
+    expect(brokerRes.markdown).toContain("best-funded-account-brokers-prop-firms-vs-forex-brokers-2026");
   });
 });

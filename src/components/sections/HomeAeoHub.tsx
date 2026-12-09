@@ -32,10 +32,10 @@ const HOME_FAQS = [
     linkLabel: "FundingPips rules explained & printable PDF checklist",
   },
   {
-    q: "Which prop firm is safe now, and is FTMO legal in India?",
-    a: "No offshore prop firm is SEBI-regulated. Traders judge safety by longevity, written drawdown formulas, and proven Rise/wire payout rails (such as FTMO, The5ers, FundingPips, Alpha Capital, and FundedNext). Under RBI/FEMA, Indian residents should check live country eligibility and consult a CA before paying.",
-    href: "/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026",
-    linkLabel: "Safest prop firms, payouts & FTMO India legal check",
+    q: "Which prop firm is safe now, and how do FTMO rules work in 2026?",
+    a: "Online prop firms are private simulated evaluation companies, not regulated retail brokers. Traders evaluate safety by longevity, static drawdown transparency, broker backing (Axi Select, Blueberry Funded, OANDA Prop), and proven Riseworks/wire payout rails (BrightFunded, FTMO, The5ers, FundingPips, Alpha Capital). Always verify live country eligibility and local tax compliance before paying.",
+    href: "/insights/ftmo-terms-guide-indian-traders-2026",
+    linkLabel: "Read FTMO rules, payouts & eligibility check",
   },
   {
     q: "How do I link a funded account to TradingView, MT5, or Tradovate?",
@@ -65,24 +65,19 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
-    tag: "TOP 10 INDIA AUDIT · DEC 2026",
-    title: "Top 10 Funded Prop Firms in India [Dec 2026]: FTMO, FundingPips, The5ers & FundedNext Compared",
+    tag: "BEST FUNDED ACCOUNTS · DEC 2026",
+    title: "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Compared",
     href: "/insights/top-10-prop-firms-funded-accounts-compared",
   },
   {
-    tag: "XAUUSD GOLD INDIA · RAHUL RAJA",
-    title: "How to Trade XAUUSD (Gold) in India Legally [2026]: SEBI MCX vs Prop Firms & 0.01 Lot Math",
-    href: "/insights/how-to-trade-xauusd-for-beginners",
+    tag: "FUNDED BROKERS · GLOBAL 2026",
+    title: "Best Funded Account Brokers (2026): Regulated Broker-Backed Funding vs. Prop Firms",
+    href: "/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026",
   },
   {
-    tag: "INDIA COMMUNITY & MENTOR · 2026",
-    title: "Forex Trading Community, Groups, Signals & Mentor in India (2026): Legal & Scam Audit",
-    href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
-  },
-  {
-    tag: "PROP RULES & RBI · LINU BABU",
-    title: "Prop Firms India Rules [2026]: Legal Status, RBI FEMA & 6-Firm Pass/Fail Table",
-    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
+    tag: "MAJOR FOREX PAIRS · 9-PAIR TOOL",
+    title: "Best Forex Pairs to Trade (2026): EURUSD, GBPUSD, USDJPY, GBPJPY & XAUUSD Guide",
+    href: "/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026",
   },
   {
     tag: "TIER LIST A-F · 31 PLANS AUDIT",
@@ -90,9 +85,24 @@ const FEATURED_ARTICLES = [
     href: "/insights/instant-funding-tier-list-funded-account-guide-2026",
   },
   {
-    tag: "KERALA & MALAYALAM · RAHUL RAJA",
-    title: "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community",
-    href: "/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
+    tag: "XAUUSD GOLD · RAHUL RAJA",
+    title: "How to Trade XAUUSD (Gold) Legally [2026]: MCX, Tokenized Gold, Prop Firms & 0.01 Lot Math",
+    href: "/insights/how-to-trade-xauusd-for-beginners",
+  },
+  {
+    tag: "COMMUNITY & SIGNALS · 2026 AUDIT",
+    title: "Forex Trading Community, Groups, Signals & Mentor in India (2026): Legal & Scam Audit",
+    href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
+  },
+  {
+    tag: "CONSISTENCY MATH · LINU BABU",
+    title: "Consistency Rule in Funded Accounts (2026): 15%-50% Formula, Dilution Math & Payout Safety",
+    href: "/insights/consistency-rule-funded-account",
+  },
+  {
+    tag: "FTMO AUDIT · GLOBAL & INDIA",
+    title: "FTMO Rules & Terms Guide (2026): Drawdown, Swing Account, Payouts & Country Eligibility",
+    href: "/insights/ftmo-terms-guide-indian-traders-2026",
   },
   {
     tag: "WALL STREET 23/5 · BREAKING DEC 6",
@@ -100,29 +110,19 @@ const FEATURED_ARTICLES = [
     href: "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
   },
   {
-    tag: "NASDAQ PROP FIRMS · RAHUL RAJA",
-    title: "US Stock Market 23/5 Starting Dec 6: 5 Ways to Trade Nasdaq 23 Hours & Prop Firm Flatten Rules",
-    href: "/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026",
-  },
-  {
-    tag: "LIVE NQ / MNQ STREAM · SAHAL",
-    title: "Nasdaq Futures Live Today (NQ & MNQ): Real-Time Chart vs MarketWatch Delay & Live Stream",
-    href: "/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026",
-  },
-  {
     tag: "FUNDINGPIPS PDF · LINU BABU",
-    title: "FundingPips Rules PDF [2026]: 2-Step 5K Account, India Legal Check & Riseworks Payouts",
+    title: "FundingPips Rules PDF [2026]: 2-Step 5K Account, Drawdown Math & Riseworks Payouts",
     href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",
   },
   {
-    tag: "SEBI FOREX APPS · INDIA 2026",
-    title: "Best Forex & Gold Trading Apps in India [2026]: SEBI-Registered Brokers vs RBI Alert List",
-    href: "/insights/trading-platforms-india-beginners",
+    tag: "PROP RULES & RBI · LINU BABU",
+    title: "Prop Firms India Rules [2026]: SEBI Pro-Account vs Retail Prop, FIRC, GST & 6-Firm Table",
+    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   },
   {
-    tag: "FREE & UNDER-$10 · INDIA 2026",
-    title: "Free Funded Accounts in India [2026]: Official Competitions, Under-$10 Trials & Scam Check",
-    href: "/insights/free-funded-accounts-india",
+    tag: "KERALA & MALAYALAM · RAHUL RAJA",
+    title: "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community",
+    href: "/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
   },
 ] as const;
 
@@ -219,9 +219,9 @@ export function HomeAeoHub() {
             </h2>
           </div>
           <p className={styles.intro}>
-            Straight facts on funded accounts in India, FundingPips &amp; FTMO
-            rules, linking TradingView/MT5/Tradovate, AI trading tools, and our
-            daily private Google Meet live stream.
+            Straight facts on best funded accounts, funded account brokers,
+            major forex pairs (EURUSD, GBPUSD, USDJPY, XAUUSD), prop-firm
+            drawdown rules, and our global weekday Google Meet live study desk.
           </p>
         </header>
 

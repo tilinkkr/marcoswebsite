@@ -235,7 +235,7 @@ export default function FAQPage() {
         <section className={styles.hero}>
           <p className={styles.eyebrow}>MARKOS / FAQ</p>
           <h1 className={styles.title}>
-            PROP-FIRM RULES.
+            PROP-FIRM RULES.{" "}
             <br />
             ASK BEFORE YOU COMMIT.
           </h1>

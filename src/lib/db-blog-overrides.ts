@@ -1,6 +1,6 @@
 import type { BlogPost, BlogSummary } from "@/lib/blogs";
 
-const FRESH_DEC_2026 = "2026-12-08T04:30:00.000Z";
+const FRESH_DEC_2026 = "2026-12-09T12:30:00.000Z";
 const PARTNER_LINK =
   "https://affiliates.brightfunded.com/click?campaign_id=3&ref_id=103";
 
@@ -30,32 +30,35 @@ type DbPostOverride = {
 export const DB_POST_SEO_OVERRIDES: Readonly<Record<string, DbPostOverride>> = {
   "top-10-prop-firms-funded-accounts-compared": {
     title:
-      "Top 10 Funded Prop Firms in India [Dec 2026]: Best Forex & CFD Accounts Compared",
-    seo_title: "Top 10 Funded Prop Firms in India [Dec 2026]: Rules & Fees",
+      "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Compared",
+    seo_title: "Best Funded Accounts & Top 10 Prop Firms 2026: Rules & Fees",
     seo_description:
-      "Compare the top 10 funded prop firms in India (Dec 2026): ₹2,500+ fees, Top 5 shortlist, static drawdown, Riseworks payouts & free lot-size calculator.",
+      "Compare the best funded accounts & top 10 forex/futures prop firms globally (Dec 2026): $29+ fees, static drawdown, broker-backed tiers & 9-pair lot tool.",
     hero_image: "/images/insights/top-10-prop-firms-india-2026-compared.jpg",
     updated_at: FRESH_DEC_2026,
-    reading_time: 10,
+    reading_time: 11,
     tags: [
-      "Top 10 Prop Firms India",
-      "Best Funded Account",
-      "Top 5 Funded Prop Firms",
-      "CFD Prop Firms 2026",
+      "Best Funded Accounts",
+      "Top 10 Prop Firms 2026",
+      "Funded Account Brokers",
+      "CFD & Futures Prop Firms",
+      "Static Drawdown Rules",
       "Riseworks Payouts",
     ],
-    enrichmentBeforeFaq: `## December 2026 Update: Top 5 Shortlist, Cheapest Starter Tiers & Best CFD Prop Firms in India
+    enrichmentBeforeFaq: `## December 2026 Update: Global Top 5 Shortlist, Broker-Backed Funded Programs & CME Futures Tiers
 
-Traders searching **"top 10 funded prop firms in india"**, **"top 5 funded prop firms"**, **"which funded account is best"**, **"no 1 funded account"**, or **"best funded account under $10"** need a clear, rule-first filter before paying any evaluation fee:
+Traders worldwide (UK, USA, UAE/GCC, Europe, Australia, Canada, Singapore, South Africa, Nigeria, and India) searching **"best funded account"**, **"top 10 funded prop firms"**, **"top 5 funded prop firms"**, **"best funded account forex"**, or **"best funded account under $10"** need a clean, rule-first filter before paying any evaluation fee:
 
-| Shortlist Tier | Prop Firms Compared (Verify Live India List) | Entry Cost (INR / USD) | Drawdown & Rule Highlight | Cleanest India Payout Rail |
+| Shortlist Tier | Prop Firms & Broker Programs Compared (Verify Live Country List) | Entry Cost (USD / INR) | Drawdown & Rule Highlight | Cleanest Global & India Payout Rail |
 | --- | --- | --- | --- | --- |
-| **Top 5 Core Forex & Gold CFD Firms** | [BrightFunded (MARKOS Partner Link)](${PARTNER_LINK}), **FTMO**, **FundingPips**, **The5ers**, **Alpha Capital Group** | ₹2,500 – ₹9,500 ($29–$110 for $5K–$10K) | Static 2-step 8%–10% max loss; clear daily equity caps; zero monthly subscription | **Riseworks.io** bank wire + e-FIRA/FIRC |
-| **Budget & High-Volume 2-Step Peers** | **FundedNext**, **Blueberry Funded**, **Goat Funded Trader**, **Maven**, **E8 Markets** | ₹2,200 – ₹8,500 ($25–$99 starter tiers) | Compare exact payout caps, 15%–40% consistency limits, and news-window clauses | Riseworks / audited wire or stablecoin rails |
-| **Cheapest / Under-$10 Promo Challenges** | Select mini-challenge promos & free monthly competitions | ₹0 – ₹850 ($0–$10 upfront) | Always inspect post-pass activation fees ($30–$100+) and tight 3%–5% trailing drawdown | Verify live KYC & minimum payout floor first |
+| **Top 5 Core Forex & Gold CFD Firms** | [BrightFunded (MARKOS Partner Link)](${PARTNER_LINK}), **FTMO**, **FundingPips**, **The5ers**, **Alpha Capital Group** | $29 - $110 (₹2,500 - ₹9,500 for $5K-$10K) | Static 2-step 8%-10% max loss; clear daily equity caps; watch 14-30 day inactivity rules | **Riseworks.io** wire (SEPA/Faster Payments/AUD/CAD/INR e-FIRA) |
+| **Broker-Backed Funded Programs** | **Axi Select**, **Blueberry Funded**, **OANDA Prop Trader**, **IC Funded**, **ThinkCapital** | $0 challenge fee (Axi Select deposit model) or $35-$99 eval | Institutional broker feeds (MT5/cTrader/Match-Trader), raw spreads, clearer liquidity execution | Direct broker rail / Riseworks / bank wire |
+| **CME Futures Prop Firms (US & Global)** | **Topstep**, **Tradeify**, **Apex Trader Funding**, **MyFundedFutures** | $49 - $150/mo or one-time Straight-to-Sim | EOD or intraday trailing drawdown; mandatory daily flatten before 5:00 PM ET CME break | ACH / Wise / Riseworks / Plane wire |
+| **Budget & High-Volume 2-Step Peers** | **FundedNext** (80%-95% Stellar 1-Step/2-Step), **Goat Funded Trader**, **Maven**, **E8 Markets** | $25 - $99 starter tiers | Compare payout caps, 15%-40% consistency ceilings, and +/-5 min news retention clauses | Riseworks / audited bank wire or USDC |
+| **Under-$10 & Free Competition Tiers** | Official monthly demo competitions & select mini-challenge promos | $0 - $10 upfront | Always inspect post-pass activation fees ($30-$100+) and tight 3%-5% trailing drawdown | Verify live KYC & minimum payout floor first |
 
-- **Which is the No. 1 funded account in India?** There is no single universal #1 firm for every style. For clean static-drawdown XAUUSD and EURUSD trading with zero recurring monthly fee, most disciplined Indian traders shortlist a **$5K or $10K 2-step static account** from the Top 5 tier above, cap risk at **0.5% per trade**, and verify live country acceptance before checkout.
-- **Want a free 60-second rule check or genuine forex mentor guidance in India?** [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am comparing the Top 10 funded prop firms in India. Can you help me verify drawdown & payout rules for my target firm?")}) in English or Malayalam, explore our [Zero-Signal Forex Trading Community & Mentor Hub](/trading-community), read our [2026 India Forex Community, Signals & Mentor Legal Audit](/insights/forex-trading-community-groups-signals-mentor-india-2026), see our full [Instant Funding Tier List (31 Plans Ranked A-F)](/insights/instant-funding-tier-list-funded-account-guide-2026), or check [2026 Prop Firms India Rules & RBI Check](/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext).`,
+- **Which is the No. 1 best funded account in 2026?** There is no single universal #1 firm for every trader or country. For clean static-drawdown **EURUSD, GBPUSD, USDJPY, and XAUUSD** trading with zero recurring monthly fee, most disciplined traders shortlist a **$5K or $10K 2-step static account** from the Top 5 tier above (or **CME Futures MNQ/ES** for US residents), cap risk at **0.5% per trade**, and verify live country eligibility before checkout.
+- **Comparing broker-backed funded accounts or choosing your best forex pairs?** Read our [Best Funded Account Brokers (2026) Audit](/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026), [Best Forex Pairs to Trade (EURUSD, GBPUSD, USDJPY & XAUUSD)](/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026), [Instant Funding Tier List (31 Plans Ranked A-F)](/insights/instant-funding-tier-list-funded-account-guide-2026), [Zero-Signal Global Forex Trading Community](/trading-community), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am comparing the Best Funded Accounts & Top 10 prop firms globally. Can you help me verify drawdown & payout rules for my country?")}) for a free 60-second rule check.`,
     extraFaqs: `### Which are the top 5 funded prop firms for forex traders in India in 2026?
 
 Indian forex and XAUUSD traders most frequently shortlist BrightFunded, FTMO (verify live India residency availability), FundingPips, The5ers, and Alpha Capital Group (alongside FundedNext) for established track records, static 2-step drawdown clarity, and Riseworks.io bank-wire payout rails.
@@ -87,8 +90,9 @@ Most beginners searching **"how to trade xauusd in india"**, **"how can i trade 
 
 | Route to Trade Gold From India | Legal / Regulatory Status (India 2026) | Exact Instrument & Lot Math | Best Fit |
 | --- | --- | --- | --- |
-| **SEBI-Registered MCX Brokers** (Zerodha, Dhan, Angel One, Upstox) | **100% SEBI-regulated** domestic Indian commodity exchange | **MCX Gold / Gold Mini / Gold Petal** (tracks international XAUUSD + USD/INR) | Indian residents wanting direct regulated INR personal-capital gold trading |
-| **Offshore Simulated Prop-Firm Evaluations** (e.g., [BrightFunded](${PARTNER_LINK}), FundingPips, The5ers, FTMO) | **NOT SEBI-registered**; structured as offshore simulated skill evaluations with contractual Riseworks rewards | Spot **XAUUSD**: **0.01 lot = $1.00 per $1 move** (at a $3 stop-loss, 0.01 lot risks $3; 0.16 lots = $50 risk on $10K) | Disciplined traders practicing 0.5% risk during **6:30 PM – 9:30 PM IST** (consult a CA for FEMA/ITR compliance) |
+| **SEBI-Registered MCX Brokers** (Zerodha, Dhan, Angel One, Upstox) | **100% SEBI-regulated** domestic Indian commodity exchange | **MCX Gold / Gold Mini / Gold Guinea** & NSE Gold ETFs (tracks international XAUUSD + USD/INR) | Indian residents wanting direct regulated INR personal-capital gold trading |
+| **FIU-IND Tokenized Gold Exchanges** (Mudrex, Delta Exchange, CoinDCX) | **FIU-IND registered** VDA exchanges (subject to India 30% VDA tax & 1% TDS rules) | **PAXG / XAUT** gold-backed tokens settled in INR/USDT | Indian traders comparing tokenized gold exposure with strict VDA tax tracking |
+| **Offshore Simulated Prop-Firm Evaluations** (e.g., [BrightFunded](${PARTNER_LINK}), FundingPips, The5ers, FTMO) | **NOT SEBI-registered**; structured as offshore simulated skill evaluations with contractual Riseworks rewards | Spot **XAUUSD**: **0.01 lot = $1.00 per $1 move** (at a $3 stop-loss, 0.01 lot risks $3; 0.16 lots = $50 risk on $10K) | Disciplined traders practicing 0.5% risk during **6:30 PM - 9:30 PM IST** (consult a CA for FEMA/ITR compliance) |
 | **Unregulated Offshore Forex Margin Apps** (RBI Alert List) | **Not authorized** under RBI FEMA for Indian resident margin remittance | High-leverage spot CFDs with bank-freeze & withdrawal risk | **Avoid** depositing personal INR/UPI margin |
 
 - **Exact XAUUSD Beginner Sizing Formula:** Never open 0.50 or 1.00 lot on Gold as a beginner. On standard 100-oz contracts, **0.01 lot moves $1.00 for every $1.00 shift in XAUUSD** (e.g., 2650.00 to 2651.00). Stick strictly to **0.25%–0.50% risk per trade** during the **London-to-New-York overlap (6:30 PM – 9:30 PM IST / 5:00 PM – 8:00 PM Dubai GST)** and stay flat during US CPI/NFP news spikes.
@@ -195,6 +199,65 @@ To ensure your first funded reward lands cleanly inside your Indian bank account
 3. **Pass Automated Compliance Audits Cleanly:** Keep single-day profit below **25% of total gain**, stay flat during restricted **±2 to ±5 minute** red-folder USD news windows, and never use shared VPNs or third-party account passers.
 
 Read our full [Prop Firm Payout Tax, ITR & FIRC Guide for India](/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026), verify our [Zero-Signal India Forex Trading Community & Mentor Desk](/trading-community), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please send your clean Riseworks India payout & pre-withdrawal compliance checklist.")}) before requesting payout #1.`,
+  },
+
+  "consistency-rule-funded-account": {
+    title:
+      "Consistency Rule in Funded Accounts (2026): 15%-50% Formula, Dilution Math & Payout Safety",
+    seo_title: "Consistency Rule in Funded Accounts 2026: Formula & Limits",
+    seo_description:
+      "Master the prop-firm consistency rule in 2026 (15%, 20%, 30%, 40% & 50% caps): exact dilution formula, worked tables & how to avoid payout locks.",
+    hero_image: "/images/insights/consistency-rule-funded-account-2026.jpg",
+    updated_at: FRESH_DEC_2026,
+    reading_time: 8,
+    tags: [
+      "Consistency Rule Prop Firm",
+      "Funded Account Payout Lock",
+      "Best Day Rule Formula",
+      "Prop Firm Risk Math",
+      "Drawdown Survival 2026",
+    ],
+    enrichmentBeforeFaq: `## 2026 Consistency Score Formula & Dilution Table (15% to 50% Caps)
+
+Most prop firms calculate consistency using one formula: **Consistency Score = (Best Single Trading Day Profit / Total Cumulative Profit) x 100**. If one lucky CPI or XAUUSD trade breaches your plan's ceiling, your account is usually **soft-locked** (not hard-breached) until you trade additional profit to dilute that peak day:
+
+| Consistency Ceiling | Typical Prop Firm Plans Using This Cap | If Your Best Day Makes $600 | Minimum Total Profit Needed Before Payout | Safe Daily Profit Cap |
+| --- | --- | --- | --- | --- |
+| **15% - 20% Cap** | Strict Instant Funding & promo accounts | $600 single day | **$3,000 - $4,000** total profit | Max 15% of target/day |
+| **30% Cap** | Common 1-Step & Futures Express accounts | $600 single day | **$2,000** total profit | Max 20%-25% of target/day |
+| **40% Cap** | Alpha Capital Qualified & select 2-Step funded | $600 single day | **$1,500** total profit | Max 30% of target/day |
+| **50% Cap** | Apex Trader Funding PA (CME Futures) | $600 single day | **$1,200** total profit | Max 35%-40% of target/day |
+
+- **How MARKOS traders avoid consistency locks completely:** Risk a fixed **0.25% to 0.50% per trade**, cap daily profit at **+1.5% to +2.0%**, and stop trading for the day once hit. Compare plans with zero or transparent consistency rules on our [Best Funded Accounts & Top 10 Prop Firms (2026) guide](/insights/top-10-prop-firms-funded-accounts-compared) or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please check the exact consistency rule on my funded account before I request a payout.")}).`,
+  },
+
+  "ftmo-terms-guide-indian-traders-2026": {
+    title:
+      "FTMO Rules & Terms Guide (2026): Drawdown, Swing Account, Payouts & India Eligibility",
+    seo_title: "FTMO Rules & Terms 2026: Drawdown, Payouts & India Check",
+    seo_description:
+      "Verified 2026 FTMO rules & terms: 2-Step Classic (10%/5% targets, 5%/10% static loss), Swing news/weekend rules, 80%-90% splits & India eligibility.",
+    hero_image: "/images/insights/ftmo-rules-terms-2026.jpg",
+    updated_at: FRESH_DEC_2026,
+    reading_time: 9,
+    tags: [
+      "FTMO Rules 2026",
+      "FTMO India Eligibility",
+      "FTMO Swing Account",
+      "FTMO Static Drawdown",
+      "FTMO Payout Split",
+    ],
+    enrichmentBeforeFaq: `## December 2026 FTMO Account Comparison: Classic 2-Step vs. Swing vs. 1-Step & Instant
+
+Before paying any FTMO fee from India, UAE/GCC, UK, Europe, Australia, or Canada, compare the live structural differences across FTMO's core tracks (always confirm live country acceptance at checkout):
+
+| FTMO Track | Profit Target | Daily / Max Drawdown | News & Weekend Holding | Profit Split & Fee Refund |
+| --- | --- | --- | --- | --- |
+| **FTMO 2-Step Classic** | 10% Step 1 / 5% Step 2 (no time limit) | **5% Daily / 10% Static Max** | Restricted +/-2 min red-folder news & weekend close on standard funded | **80% base** (90% via Scaling Plan) + fee refunded on 1st payout |
+| **FTMO Swing Account** | 10% Step 1 / 5% Step 2 (1:30 leverage) | **5% Daily / 10% Static Max** | **Allowed** to hold across news releases & weekends cleanly | **80% base** (90% via Scaling Plan) + fee refund |
+| **FTMO 1-Step / Instant** | 10% (1-Step) or No Eval (Instant) | Tighter 3% daily / trailing limits | Verify live consistency caps (30%-50% single-day profit rules) | Up to 90% split (check live refund & activation terms) |
+
+- **Comparing FTMO against BrightFunded, FundingPips, The5ers, and broker-backed programs?** Inspect our [Best Funded Accounts & Top 10 Prop Firms (2026) table](/insights/top-10-prop-firms-funded-accounts-compared), [Best Funded Account Brokers Audit](/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am evaluating FTMO rules and want to compare FTMO Swing vs BrightFunded/FundingPips for my country.")}) for a free 60-second rule check.`,
   },
 
   "alpha-capital-rules-eligibility-payout-guide-2026": {

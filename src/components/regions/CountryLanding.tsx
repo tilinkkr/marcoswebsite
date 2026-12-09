@@ -61,7 +61,7 @@ export function CountryLanding({
 }) {
   const path = `${hub.path}/${country.slug}`;
   const whatsapp = getWhatsAppUrl(
-    `Hi MARKOS, I'm a Malayali trader in ${country.shortName}. I'd like to join the community and learn forex / funded accounts.`,
+    `Hi MARKOS, I am trading forex and funded accounts from ${country.shortName}. Please share your weekday live Google Meet schedule and community details.`,
   );
   const items = faqs(country);
   const tzAbbr = country.timeZone.match(/\(([^)]+)\)/)?.[1] ?? "";
@@ -73,8 +73,8 @@ export function CountryLanding({
         "@type": "WebPage",
         "@id": `${absoluteUrl(path)}#webpage`,
         url: absoluteUrl(path),
-        name: `Best Forex & Funded Accounts in ${country.name} for Indian, South Indian & Malayali Traders`,
-        inLanguage: ["en", "ml"],
+        name: `Best Forex Funded Accounts, Brokers & Trading Community in ${country.name} (2026)`,
+        inLanguage: "en",
         about: [
           { "@type": "Country", name: country.name },
           ...country.cities.map((city) => ({ "@type": "City", name: city })),
@@ -128,16 +128,16 @@ export function CountryLanding({
               {country.shortName.toUpperCase()}
             </p>
             <h1>
-              Forex &amp; funded accounts in {country.name} for Indian &amp;
-              Malayali traders
+              Best forex funded accounts &amp; trading community in{" "}
+              {country.name} (2026)
             </h1>
             <p className={styles.lede}>
-              Trading forex, gold (XAUUSD), or NASDAQ futures from{" "}
-              {country.cities.slice(0, 4).join(", ")}? MARKOS is a Kerala-founded
-              funded-account community for Indian, South Indian, and Malayali
-              traders in {country.shortName}: live weekday sessions, local
-              regulator &amp; payout checks, and 0.5% risk training in English
-              and Malayalam.
+              Trading major forex pairs (EURUSD, GBPUSD, USDJPY), gold (XAUUSD),
+              or NASDAQ futures from {country.cities.slice(0, 4).join(", ")}?
+              MARKOS is a global process-first trading community serving traders
+              in {country.shortName} (including English &amp; Malayalam-speaking
+              expats): weekday London-NY live Google Meet sessions, local
+              regulator &amp; payout checks, and 0.5% risk discipline.
             </p>
             <div className={local.ctaBand}>
               <WhatsAppLink

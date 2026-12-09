@@ -1,3 +1,5 @@
+import type { InstrumentKey } from "@/components/insights/FundedRiskCalculator";
+
 export type LeadQualificationChip = {
   label: string;
   intentTag: string;
@@ -17,11 +19,85 @@ export type BlogLeadBrief = {
   showBrightFundedPartner: boolean;
   calculatorPreset: {
     account: 5000 | 10000 | 25000 | 50000 | 100000;
-    instrument: "xauusd" | "eurusd" | "mnq";
+    instrument: InstrumentKey;
   };
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026": {
+    id: "global-major-forex-pairs-2026",
+    kicker: "MAJOR FOREX PAIRS · GLOBAL DESK",
+    headline: "Master Major Forex Pairs With 0.5% Risk Discipline",
+    proof:
+      "Live London-NY overlap desk (13:00-17:00 GMT / 8 AM EST / 5 PM Dubai / 6:30 PM IST) for any country.",
+    chips: [
+      {
+        label: "Get 9-Pair Pip & Lot-Size Cheat Sheet",
+        intentTag: "forex-pairs-lot-sheet",
+        draftPreview: "Requesting EURUSD, GBPUSD, USDJPY, GBPJPY & XAUUSD lot-size sheet",
+        message:
+          "Hi MARKOS, I am trading major forex pairs (EURUSD/GBPUSD/USDJPY/XAUUSD). Please send your 9-pair 0.5% prop-safe lot sheet and session overlap timings.",
+      },
+      {
+        label: "Pick My First 2 Pairs for a Funded Account",
+        intentTag: "forex-pairs-prop-match",
+        draftPreview: "Choosing the cleanest 2 low-spread pairs for my timezone",
+        message:
+          "Hi MARKOS, help me pick the best 2 major forex pairs for my local timezone and funded-account drawdown rules.",
+      },
+      {
+        label: "Join Global Weekday London-NY Study Desk",
+        intentTag: "global-forex-community-join",
+        draftPreview: "Checking global weekday Google Meet desk from my country",
+        message:
+          "Hi MARKOS, I want to join a disciplined global forex trading community (zero signals) during the London-NY overlap. Please share schedule and details.",
+      },
+    ],
+    primaryCtaLabel: "Message Global Forex Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your 2026 Best Forex Pairs guide (EURUSD, GBPUSD, USDJPY, GBPJPY, XAUUSD) and want your 9-pair risk sheet and weekday live desk schedule.",
+    placeholder: "Ask about EURUSD, GBPUSD, USDJPY, GBPJPY, Gold or sessions...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "eurusd" },
+  },
+
+  "best-funded-account-brokers-prop-firms-vs-forex-brokers-2026": {
+    id: "global-funded-account-brokers-2026",
+    kicker: "FUNDED BROKER AUDIT · GLOBAL 2026",
+    headline: "Compare Funded Account Brokers & Raw Feeds First",
+    proof:
+      "Verified Axi Select, Blueberry, OANDA, BrightFunded, FTMO & MT5/cTrader raw spread audits.",
+    chips: [
+      {
+        label: "Compare Broker-Backed vs Prop Firm Feeds",
+        intentTag: "funded-broker-comparison",
+        draftPreview: "Comparing Axi Select / Blueberry / OANDA vs FTMO / BrightFunded",
+        message:
+          "Hi MARKOS, I am looking for a funded account broker. Help me compare broker-backed programs vs independent prop firms for my country and platform (MT5/cTrader).",
+      },
+      {
+        label: "Check Live Country Eligibility & Payout Rail",
+        intentTag: "funded-broker-country-check",
+        draftPreview: "Verifying live country acceptance & Riseworks/SWIFT/SEPA/Wise rails",
+        message:
+          "Hi MARKOS, before I open a funded account, can you verify live country eligibility, raw spread costs, and cleanest payout rails for my location?",
+      },
+      {
+        label: "Join Global Funded Account Community",
+        intentTag: "funded-broker-community",
+        draftPreview: "Joining weekday Google Meet risk desk before evaluation #1",
+        message:
+          "Hi MARKOS, I am planning to get a funded account and want to join your global weekday Google Meet community to prepare cleanly first.",
+      },
+    ],
+    primaryCtaLabel: "Audit Your Broker Choice on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS, I read your 2026 Best Funded Account Brokers guide and want a quick 60-second audit comparing broker-backed funding vs prop firms for my country.",
+    placeholder: "Ask about Axi Select, Blueberry, FTMO, BrightFunded, MT5/cTrader...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "forex-trading-community-groups-signals-mentor-india-2026": {
     id: "india-forex-community-mentor-2026",
     kicker: "INDIA FOREX MENTOR DESK · ZERO SIGNALS",

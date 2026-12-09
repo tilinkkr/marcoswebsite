@@ -14,18 +14,20 @@ import { ModernTrader } from "@/components/sections/ModernTrader";
 import { VisionReveal } from "@/components/sections/VisionReveal";
 
 export const metadata: Metadata = {
-  // Brand first + high-intent India forex community & mentor terms for AI Overviews & Search.
+  // Brand first + global forex, funded account & live trading community positioning.
   title: {
-    absolute: "MARKOS | Forex Trading Community, Mentor & Live Desk (India)",
+    absolute: "MARKOS | Global Forex, Funded Accounts & Live Trading Desk",
   },
   description:
-    "India, Kerala & all-states forex trading community & mentor desk: weekday IST Google Meet sessions, zero signals, 0.5% risk math & WhatsApp support.",
+    "Global forex, major pairs & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India): weekday Google Meet sessions, 0.5% risk math & mentor desk.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MARKOS | Forex Trading Community, Mentor & Live Desk (India)",
+    title: "MARKOS | Global Forex, Funded Accounts & Live Trading Desk",
     description:
-      "Process-first forex trading community & mentor desk across Kerala, all Indian states & GCC: weekday IST Google Meet sessions, 0.5% risk math & zero signals.",
-    url: "/", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Forex Trading Community & Mentor Desk in India" }]
+      "Process-first global forex & funded-account trading community across UAE/GCC, UK, USA, EU, Australia, Canada, Singapore & India: weekday Google Meet sessions & 0.5% risk rules.",
+    url: "/",
+    locale: "en_US",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Global Forex & Funded Account Trading Community" }]
   },
 };
 

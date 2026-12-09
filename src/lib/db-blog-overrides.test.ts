@@ -51,8 +51,8 @@ function makeStubPost(slug: string): BlogPost {
 describe("DB_POST_SEO_OVERRIDES", () => {
   const entries = Object.entries(DB_POST_SEO_OVERRIDES);
 
-  it("covers the top 6 DB traffic winners with valid SEO/AEO bounds and zero em-dashes", () => {
-    expect(entries.length).toBeGreaterThanOrEqual(6);
+  it("covers the top 8 DB traffic winners with valid SEO/AEO bounds and zero em-dashes", () => {
+    expect(entries.length).toBeGreaterThanOrEqual(8);
 
     for (const [slug, ov] of entries) {
       expect(ov.seo_title.length, `${slug} seo_title <= 60`).toBeLessThanOrEqual(60);
@@ -130,7 +130,7 @@ describe("DB_POST_SEO_OVERRIDES", () => {
 
     const upgraded = applyDbPostSummaryOverride(summary);
     expect(upgraded.hero_image).toBe("/images/insights/top-10-prop-firms-india-2026-compared.jpg");
-    expect(upgraded.title).toContain("India");
+    expect(upgraded.title).toContain("Best Funded Accounts");
 
     const untouched = applyDbPostSummaryOverride({
       ...summary,

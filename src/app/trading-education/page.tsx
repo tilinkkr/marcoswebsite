@@ -258,7 +258,7 @@ export default function TradingEducationPage() {
               MALAYALAM
             </p>
             <h1>
-              FOREX TRADING MENTORSHIP &amp; LIVE CLASSES
+              FOREX TRADING MENTORSHIP &amp; LIVE CLASSES{" "}
               <br />
               <span>INDIA, KERALA &amp; GCC (ENGLISH / MALAYALAM).</span>
             </h1>

@@ -34,6 +34,14 @@ export const BLOG_CANONICAL_CONSOLIDATIONS: Readonly<Record<string, string>> = {
   // Zero-impression XAUUSD India legal draft -> XAUUSD beginners winner
   "how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms":
     "how-to-trade-xauusd-for-beginners",
+
+  // Zero-impression duplicate Claude XAUUSD draft -> Claude XAUUSD winner
+  "turn-claude-code-into-master-xauusd-gold-trader-5-prompts-2026":
+    "how-to-use-claude-ai-for-xauusd-trading",
+
+  // Duplicate India prop-firm rules stub -> primary Prop Firms India Rules hub
+  "prop-firms-india-10-names-before-paying":
+    "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
 };
 
 export function isConsolidatedBlogSlug(slug: string): boolean {

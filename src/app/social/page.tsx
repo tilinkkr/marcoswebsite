@@ -106,7 +106,9 @@ const PROOF_VIDEOS: readonly ProofVideo[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Official Social Channels & Live Trading Video Proof | MARKOS",
+  title: {
+    absolute: "Official Social Channels & Live Trading Video Proof | MARKOS",
+  },
   description:
     "Watch verified MARKOS & Topctrader live MNQ futures sessions, Tradovate & TradingView Malayalam tutorials on YouTube (@topctraderr) and Instagram (@topctrader).",
   alternates: { canonical: "/social" },
@@ -137,7 +139,7 @@ export default function SocialPage() {
         name: "MARKOS Official Social Channels & Live Trading Video Proof",
         description:
           "Verified YouTube live streams, Malayalam Tradovate and TradingView setup tutorials, and official Instagram handle for MARKOS.",
-        inLanguage: "en-IN",
+        inLanguage: "en",
         isPartOf: { "@id": absoluteUrl("/#website") },
         about: { "@id": absoluteUrl("/#organization") },
       },

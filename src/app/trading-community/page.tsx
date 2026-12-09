@@ -14,31 +14,30 @@ import local from "../gcc/gcc.module.css";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Forex Trading Community & Groups in India (2026): Mentor vs Signals",
+  title: "Global Forex & Funded Account Trading Community (2026)",
   description:
-    "Compare forex trading communities, groups & signal scams in India (2026): SEBI/RBI rules, 4-way mentor audit table, 0.5% risk calculator & IST schedule.",
+    "Join MARKOS's global forex, major pairs & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India): weekday Google Meet, 0.5% risk & zero signals.",
   alternates: { canonical: "/trading-community" },
   openGraph: {
-    title:
-      "Forex Trading Community & Groups in India (2026): Mentor vs Signals | MARKOS",
+    title: "Global Forex & Funded Account Trading Community (2026) | MARKOS",
     description:
-      "Compare forex trading communities, groups & signal scams in India (2026): SEBI/RBI rules, 4-way mentor audit table, 0.5% risk calculator & IST schedule.",
+      "Process-first global forex & funded-account trading community open to any country: weekday London-NY live Google Meet, 0.5% risk calculator & zero signal spam.",
     url: "/trading-community",
+    locale: "en_US",
     images: [
       {
         url: "/images/brand/markos-og.jpg",
         width: 1200,
         height: 630,
-        alt: "MARKOS Forex Trading Community & Mentorship in India and Kerala",
+        alt: "MARKOS Global Forex & Funded Account Trading Community",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Forex Trading Community & Groups in India (2026): Mentor vs Signals | MARKOS",
+    title: "Global Forex & Funded Account Trading Community (2026) | MARKOS",
     description:
-      "Transparent forex trading community across India, Kerala & GCC: zero signal selling, 0.5% risk math, named mentors & weekday IST Google Meet sessions.",
+      "Global forex & funded-account trading community across UK, USA, UAE/GCC, EU, AU, CA, SG & India: weekday Google Meet & 0.5% risk math.",
     images: ["/images/brand/markos-og.jpg"],
   },
 };
@@ -112,42 +111,6 @@ export default function TradingCommunityPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["EducationalOrganization", "Organization"],
-        "@id": `${SITE_URL}/#organization`,
-        name: "MARKOS",
-        alternateName: "MARKOS Forex Trading Community India",
-        url: `${SITE_URL}/`,
-        areaServed: [
-          {
-            "@type": "Country",
-            name: "India",
-            sameAs: "https://www.wikidata.org/wiki/Q668",
-          },
-          {
-            "@type": "State",
-            name: "Kerala",
-            sameAs: "https://www.wikidata.org/wiki/Q1186",
-          },
-        ],
-        knowsAbout: [
-          {
-            "@type": "Thing",
-            name: "Foreign exchange market",
-            sameAs: "https://www.wikidata.org/wiki/Q4917",
-          },
-          {
-            "@type": "Thing",
-            name: "Risk management",
-            sameAs: "https://www.wikidata.org/wiki/Q189447",
-          },
-          {
-            "@type": "Thing",
-            name: "Financial literacy",
-            sameAs: "https://www.wikidata.org/wiki/Q1416374",
-          },
-        ],
-      },
-      {
         "@type": "Person",
         "@id": `${SITE_URL}/team/authors/rahul-raja#person`,
         name: "Rahul Raja",
@@ -158,6 +121,7 @@ export default function TradingCommunityPage() {
         knowsAbout: [
           "Risk management",
           "Foreign exchange market",
+          "Major forex pairs",
           "XAUUSD market structure",
           "Position sizing",
         ],
@@ -172,16 +136,16 @@ export default function TradingCommunityPage() {
         knowsLanguage: ["en", "ml"],
         knowsAbout: [
           "Prop-firm drawdown rules",
+          "Funded account brokers",
           "Trading risk discipline",
-          "Indian trading regulatory literacy",
         ],
       },
       {
         "@type": "WebPage",
         "@id": `${absoluteUrl("/trading-community")}#webpage`,
         url: absoluteUrl("/trading-community"),
-        name: "Forex Trading Community & Groups in India (2026): Mentor vs Signals | MARKOS",
-        inLanguage: ["en-IN", "ml-IN"],
+        name: "Global Forex & Funded Account Trading Community (2026) | MARKOS",
+        inLanguage: "en",
         dateModified: "2026-12-09",
         mainEntity: { "@id": `${SITE_URL}/#organization` },
         author: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
@@ -202,21 +166,21 @@ export default function TradingCommunityPage() {
       {
         "@type": "Service",
         "@id": `${absoluteUrl("/trading-community")}#community-service`,
-        name: "MARKOS Risk-First Forex Trading Community & Weekday Google Meet Study Desk",
+        name: "MARKOS Global Forex & Funded Account Trading Community",
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: [
-          {
-            "@type": "Country",
-            name: "India",
-            sameAs: "https://www.wikidata.org/wiki/Q668",
-          },
-          {
-            "@type": "State",
-            name: "Kerala",
-            sameAs: "https://www.wikidata.org/wiki/Q1186",
-          },
+          "Worldwide",
+          "United Kingdom",
+          "United States",
           "United Arab Emirates",
-          "GCC",
+          "Saudi Arabia",
+          "Australia",
+          "Canada",
+          "Germany",
+          "Singapore",
+          "South Africa",
+          "Nigeria",
+          "India",
         ],
         offers: {
           "@type": "Offer",
@@ -229,7 +193,7 @@ export default function TradingCommunityPage() {
       {
         "@type": "FAQPage",
         "@id": `${absoluteUrl("/trading-community")}#faq`,
-        inLanguage: ["en-IN", "ml-IN"],
+        inLanguage: "en",
         mainEntity: communityFaqs.map((item) => ({
           "@type": "Question",
           name: item.q,
@@ -248,7 +212,7 @@ export default function TradingCommunityPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Forex Trading Community India",
+            name: "Global Forex Trading Community",
             item: absoluteUrl("/trading-community"),
           },
         ],
@@ -263,23 +227,24 @@ export default function TradingCommunityPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>
-              MARKOS / FOREX TRADING COMMUNITY &amp; GROUPS · INDIA, KERALA &amp;
-              GCC (2026)
+              MARKOS / GLOBAL FOREX &amp; FUNDED ACCOUNT COMMUNITY · WORLDWIDE
+              (2026)
             </p>
             <h1>
-              FOREX TRADING COMMUNITY &amp; MENTOR DESK
+              GLOBAL FOREX &amp; FUNDED ACCOUNT COMMUNITY{" "}
               <br />
-              <span>FOR INDIA, KERALA &amp; THE GCC.</span>
+              <span>OPEN TO TRADERS IN ANY COUNTRY.</span>
             </h1>
             <p className={styles.lede}>
-              <strong>Direct answer:</strong> MARKOS is a Kerala-founded,
-              pan-India trading education community serving learners across all
-              28 Indian states and the GCC in English and Malayalam. Instead of
-              selling illegal Telegram forex signals or pushing offshore broker
-              deposit links, we run structured weekday evening Google Meet study
-              sessions (6:30 PM to 9:30 PM IST / 5:00 PM to 8:00 PM Dubai GST)
-              centered on 0.5% risk sizing, market structure, and honest
-              trade-log accountability.
+              <strong>Direct answer:</strong> MARKOS is a global, process-first
+              forex and funded-account trading community welcoming disciplined
+              traders from any country (UK, USA, UAE/GCC, Europe, Australia,
+              Canada, Singapore, South Africa, Nigeria, and all 28 Indian
+              states). Instead of selling Telegram buy/sell signals or pushing
+              broker IB deposit links, we run weekday London-to-New-York Google
+              Meet study sessions (13:00-17:00 GMT / 8 AM EST / 5 PM Dubai GST /
+              6:30 PM IST) focused on major forex pairs (EURUSD, GBPUSD, USDJPY,
+              XAUUSD), 0.5% risk sizing, and prop-firm rule discipline.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
               {whatsapp ? (

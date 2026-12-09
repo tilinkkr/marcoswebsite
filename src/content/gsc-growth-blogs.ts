@@ -348,8 +348,8 @@ Remember that a $50K futures account with a $2,000 drawdown is really a $2,000 r
     featured: true,
     reading_time: 12,
     published_at: NOW,
-    updated_at: "2026-12-08T04:30:00.000Z",
-    last_reviewed_at: "2026-12-08T04:30:00.000Z",
+    updated_at: "2026-12-09T12:30:00.000Z",
+    last_reviewed_at: "2026-12-09T12:30:00.000Z",
     tags: [
       "Prop Firms India Rules",
       "FTMO India Legality",
@@ -367,6 +367,20 @@ Remember that a $50K futures account with a $2,000 drawdown is really a $2,000 r
 **Short answer:** Legitimate proprietary trading evaluations (such as **BrightFunded, FTMO, The5ers, FundingPips, Alpha Capital, and FundedNext**) are **real businesses that pay verified rewards**, NOT automatic scams: **provided you treat them as simulated skill evaluations and follow every written rule**. However, **no offshore prop firm is SEBI-regulated in India**, and around 90% of buyers lose their challenge fees because they ignore hidden clauses like consistency caps, news-window locks, or trailing drawdown resets. The safest firms **publish their full Terms of Service, drawdown formula, consistency rule, restricted countries list, and payout schedule publicly BEFORE checkout**.
 
 > **Before paying ₹4,000 to ₹50,000 to ANY prop firm:** [Send the firm name to MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please check the current rules and India payout safety for the prop firm I am planning to buy.")}). Our desk checks drawdown traps and consistency rules free in English or Malayalam.
+
+---
+
+## 0. Regulatory Reality First: SEBI Institutional Prop Desks vs. Retail Online Prop Firms in India (2026)
+
+Indian law separates **two completely different structures** that searchers often confuse when looking up **"prop firms india rules"**:
+
+| Regulatory Dimension | Category 1: SEBI-Regulated Institutional Prop Desks (India) | Category 2: Retail Online Funded Prop Firms (Offshore / Global) |
+|---|---|---|
+| **Legal Oversight** | Regulated directly by **SEBI**, NSE, BSE & MCX (corporate broker net-worth, exchange Pro-Account terminal approval & HFT/algo audit rules) | **NOT SEBI-regulated**; private offshore technology entities offering simulated skill evaluations & contractor reward splits |
+| **Capital & FEMA / LRS Rule** | Trades firm's own domestic INR capital on recognized Indian exchanges | Indian residents **cannot remit margin** via RBI LRS to unauthorized offshore retail spot-forex brokers (95-entity RBI Alert List); avoid unlicensed "dabba trading" apps |
+| **Payout & Tax Compliance** | Domestic corporate salary / profit-sharing payroll | Cleanest rail: **Riseworks -> Indian AD Bank wire + e-FIRA/FIRC** (RBI purpose codes like **P0802 / P0807** verified with your AD bank & CA), **ITR-3** Business Income, and **GST Form RFD-11 (LUT)** if foreign service receipts exceed **₹20 Lakhs/year** |
+
+For our full statutory breakdown, see [FTMO Rules & Terms Guide (2026)](/insights/ftmo-terms-guide-indian-traders-2026), [Consistency Rule Formula & Dilution Math](/insights/consistency-rule-funded-account), and [Best Funded Account Brokers (2026)](/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026).
 
 ---
 

@@ -122,7 +122,7 @@ export default function FundedAccountGuidePage() {
         headline: "Funded Accounts: Rules, Payouts and Prop-Firm Checks",
         description: metadata.description,
         mainEntityOfPage: absoluteUrl("/funded-account-guide"),
-        inLanguage: "en-IN",
+        inLanguage: "en",
         publisher: {
           "@type": "Organization",
           name: "MARKOS",
@@ -148,15 +148,15 @@ export default function FundedAccountGuidePage() {
         <section className={[styles.hero, local.hero].join(" ")}>
           <p className={styles.eyebrow}>MARKOS / FUNDED-ACCOUNT FIELD GUIDE</p>
           <h1 className={styles.title}>
-            FUNDED ACCOUNTS.
+            FUNDED ACCOUNTS.{" "}
             <br />
             READ THE RULES.
           </h1>
           <p className={styles.lede}>
             What a funded account means, how evaluations work, why payout
-            requests need careful checking, and how to compare prop-firm terms
-            before you pay. Written for traders in India; not a firm ranking or
-            a promise of passing or payout.
+            requests need careful checking, and how to compare global prop-firm
+            and broker-backed terms before you pay. Not a promise of passing or
+            payout.
           </p>
           <a className={styles.cta} href="#quick-answers">
             START WITH THE DIRECT ANSWERS ↓
@@ -333,7 +333,22 @@ export default function FundedAccountGuidePage() {
             <ul>
               <li>
                 <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-                  Top 10 funded prop firms &amp; best forex funded accounts in India compared (2026)
+                  Best funded accounts &amp; top 10 prop firms compared globally (2026)
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
+                  Best funded account brokers (2026): regulated broker-backed funding vs. prop firms
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026">
+                  Best forex pairs to trade (2026): EURUSD, GBPUSD, USDJPY, GBPJPY &amp; XAUUSD spreads &amp; sessions
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/consistency-rule-funded-account">
+                  Consistency rule in funded accounts (2026): 15%-50% formula &amp; payout safety
                 </Link>
               </li>
               <li>

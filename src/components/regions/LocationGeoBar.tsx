@@ -21,19 +21,32 @@ type GeoProfile = {
 };
 
 const DEFAULT_PROFILE: GeoProfile = {
-  id: "india-kerala",
-  badge: "KERALA & INDIA DESK · IST (UTC+5:30)",
-  headline: "Joining from Kerala, Bangalore, Mumbai or India?",
+  id: "global-desk",
+  badge: "GLOBAL FOREX & FUNDED DESK · LONDON-NY OVERLAP (UTC / GMT / EST / GST / IST)",
+  headline: "Trading major forex pairs, Gold (XAUUSD) or funded accounts worldwide?",
   subline:
-    "Today's live London to New York Google Meet desk opens at 6:30 PM IST (Malayalam & English support).",
-  hubHref: "/kerala",
-  hubLabel: "KERALA & INDIA GUIDE",
+    "Join our weekday London-to-New-York Google Meet study desk (13:00-17:00 GMT / 8 AM EST / 5 PM Dubai / 6:30 PM IST) from any country.",
+  hubHref: "/trading-community",
+  hubLabel: "GLOBAL TRADING COMMUNITY",
   whatsappMsg:
-    "Hi MARKOS, I'm trading from Kerala / India and want to join your 6:30 PM IST Google Meet desk and funded-account community.",
+    "Hi MARKOS, I want to join your global forex & funded-account trading community and see today's weekday Google Meet schedule.",
 };
 
 function detectGeoProfile(tz: string): GeoProfile {
   const lower = tz.toLowerCase();
+  if (lower.includes("kolkata") || lower.includes("calcutta")) {
+    return {
+      id: "india-kerala",
+      badge: "INDIA & KERALA DESK · IST (UTC+5:30)",
+      headline: "Joining from Kerala, Bengaluru, Mumbai, Delhi or anywhere in India?",
+      subline:
+        "Today's weekday London-to-New-York Google Meet desk opens at 6:30 PM IST (English & Malayalam support).",
+      hubHref: "/india",
+      hubLabel: "ALL-INDIA & KERALA HUB",
+      whatsappMsg:
+        "Hi MARKOS, I am trading from India and want to join your 6:30 PM IST Google Meet desk and forex trading community.",
+    };
+  }
   if (lower.includes("dubai") || lower.includes("muscat")) {
     return {
       id: "gcc-gst",

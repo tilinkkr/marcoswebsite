@@ -9,7 +9,16 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "./funded-risk-calculator.module.css";
 
-type InstrumentKey = "xauusd" | "eurusd" | "mnq";
+export type InstrumentKey =
+  | "xauusd"
+  | "eurusd"
+  | "gbpusd"
+  | "usdjpy"
+  | "gbpjpy"
+  | "audusd"
+  | "usdcad"
+  | "eurjpy"
+  | "mnq";
 
 type InstrumentSpec = {
   label: string;
@@ -32,7 +41,7 @@ const INSTRUMENTS: Record<InstrumentKey, InstrumentSpec> = {
     unitHint: "At $3 Gold stop-loss",
   },
   eurusd: {
-    label: "EURUSD / Forex",
+    label: "EURUSD",
     shortLabel: "EURUSD",
     slLabel: "10-pip SL",
     formatSize: (riskUsd) => {
@@ -40,7 +49,73 @@ const INSTRUMENTS: Record<InstrumentKey, InstrumentSpec> = {
       const lots = Math.max(0.01, Math.round((riskUsd / 100) * 100) / 100);
       return `${lots.toFixed(2)} lots`;
     },
-    unitHint: "At 10-pip FX stop-loss",
+    unitHint: "At 10-pip SL ($10/pip)",
+  },
+  gbpusd: {
+    label: "GBPUSD",
+    shortLabel: "GBPUSD",
+    slLabel: "15-pip SL",
+    formatSize: (riskUsd) => {
+      // 1.00 lot = $10/pip -> 15-pip SL = $150/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 150) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 15-pip SL ($10/pip)",
+  },
+  usdjpy: {
+    label: "USDJPY",
+    shortLabel: "USDJPY",
+    slLabel: "15-pip SL",
+    formatSize: (riskUsd) => {
+      // 1.00 lot ~= $6.70/pip -> 15-pip SL ~= $100.5/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 100.5) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 15-pip SL (~$6.7/pip)",
+  },
+  gbpjpy: {
+    label: "GBPJPY",
+    shortLabel: "GBPJPY",
+    slLabel: "25-pip SL",
+    formatSize: (riskUsd) => {
+      // High-ADR Dragon pair: 1.00 lot ~= $6.70/pip -> 25-pip SL ~= $167.5/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 167.5) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 25-pip SL (high ADR)",
+  },
+  audusd: {
+    label: "AUDUSD",
+    shortLabel: "AUDUSD",
+    slLabel: "12-pip SL",
+    formatSize: (riskUsd) => {
+      // 1.00 lot = $10/pip -> 12-pip SL = $120/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 120) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 12-pip SL ($10/pip)",
+  },
+  usdcad: {
+    label: "USDCAD",
+    shortLabel: "USDCAD",
+    slLabel: "15-pip SL",
+    formatSize: (riskUsd) => {
+      // 1.00 lot ~= $7.25/pip -> 15-pip SL ~= $108.75/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 108.75) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 15-pip SL (~$7.25/pip)",
+  },
+  eurjpy: {
+    label: "EURJPY",
+    shortLabel: "EURJPY",
+    slLabel: "20-pip SL",
+    formatSize: (riskUsd) => {
+      // 1.00 lot ~= $6.70/pip -> 20-pip SL ~= $134/lot.
+      const lots = Math.max(0.01, Math.round((riskUsd / 134) * 100) / 100);
+      return `${lots.toFixed(2)} lots`;
+    },
+    unitHint: "At 20-pip SL (~$6.7/pip)",
   },
   mnq: {
     label: "NASDAQ (MNQ)",
@@ -65,6 +140,9 @@ function getInitialPreset(slug: string, category: string): {
   const s = `${slug} ${category}`.toLowerCase();
   if (s.includes("mnq") || s.includes("nasdaq") || s.includes("futures")) {
     return { account: 50000, instrument: "mnq" };
+  }
+  if (s.includes("eurusd") || s.includes("forex-pairs")) {
+    return { account: 10000, instrument: "eurusd" };
   }
   if (s.includes("free") || s.includes("malayalam") || s.includes("beginner")) {
     return { account: 5000, instrument: "xauusd" };

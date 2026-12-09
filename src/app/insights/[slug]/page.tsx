@@ -47,6 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? { width: 1280, height: 720 }
     : { width: 1200, height: 630 };
   const canonical = blogCanonicalUrl(post);
+  const isIndiaFocused =
+    post.category === "KERALA & MALAYALAM" ||
+    /\b(india|kerala|malayalam|kaise|sebi|rbi)\b/i.test(post.slug);
   return {
     title: { absolute: post.seo_title },
     description: post.seo_description,
@@ -57,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.seo_description,
       url: canonical,
       siteName: "MARKOS",
-      locale: "en_IN",
+      locale: isIndiaFocused ? "en_IN" : "en_US",
       images: [
         {
           url: absoluteUrl(socialImage),
@@ -185,7 +188,11 @@ export default async function ArticlePage({ params }: Props) {
         },
         articleSection: post.category,
         inLanguage:
-          post.category === "KERALA & MALAYALAM" ? ["en-IN", "ml-IN"] : "en-IN",
+          post.category === "KERALA & MALAYALAM"
+            ? ["en-IN", "ml-IN"]
+            : /\b(india|kerala|malayalam|kaise|sebi|rbi)\b/i.test(post.slug)
+              ? "en-IN"
+              : "en",
         isAccessibleForFree: true,
         copyrightYear: 2026,
         copyrightHolder: { "@id": `${SITE_URL}/#organization` },
@@ -395,45 +402,52 @@ export default async function ArticlePage({ params }: Props) {
         </aside>
         <nav
           className={local.relatedLinks}
-          aria-label="Related guides and global city hubs"
+          aria-label="Related guides and global regional hubs"
         >
-          <span>POPULAR GUIDES &amp; REGIONAL HUBS:</span>
+          <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
+            Best Funded Accounts &amp; Top 10 Prop Firms (2026)
+          </Link>
+          <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
+            Best Funded Account Brokers (Prop Firms vs Brokers)
+          </Link>
+          <Link href="/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026">
+            Best Forex Pairs to Trade (EURUSD, GBPUSD, USDJPY &amp; XAUUSD)
+          </Link>
+          <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
+            Instant Funding Tier List (31 Plans Ranked A-F)
+          </Link>
+          <Link href="/insights/consistency-rule-funded-account">
+            Consistency Rule in Funded Accounts (Formula &amp; Limits)
+          </Link>
+          <Link href="/insights/ftmo-terms-guide-indian-traders-2026">
+            FTMO Rules &amp; Terms Guide (2026)
+          </Link>
+          <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
+            FundingPips Rules &amp; Payout Checklist
+          </Link>
+          <Link href="/insights/how-to-trade-xauusd-for-beginners">
+            How to Trade XAUUSD (Gold) Step by Step
+          </Link>
+          <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
+            Forex Community, Signals &amp; Mentor Legal Audit
+          </Link>
           <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
             Wall Street 23/5: Nasdaq &amp; NYSE Arca FAQ
           </Link>
-          <Link href="/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026">
-            23/5 Nasdaq Prop Firm Rules &amp; 5 Tips
+          <Link href="/trading-community">
+            Global Forex &amp; Funded Trading Community
           </Link>
-          <Link href="/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026">
-            Nasdaq Futures Live (NQ/MNQ Chart &amp; Stream)
+          <Link href="/trading-education">
+            Forex Mentorship &amp; 6-Module Syllabus
           </Link>
-          <Link href="/insights/how-to-use-claude-ai-for-xauusd-trading">
-            Use Claude AI for XAUUSD &amp; Funded Trading
-          </Link>
-          <Link href="/insights/funded-account-kaise-buy-kare-upi-binance-usdt-inr-no-bank-freeze-2026">
-            Buy Funded Account (UPI/No Bank Freeze)
-          </Link>
-          <Link href="/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026">
-            Funded Firm 3.0, Shark Strike &amp; 60s Payouts
-          </Link>
-          <Link href="/insights/smc-strategy-to-get-funded-xauusd-3-step-south-india-guide-2026">
-            3-Step SMC XAUUSD Strategy
-          </Link>
-          <Link href="/insights/why-you-keep-failing-funded-accounts-got-funded-single-account-payouts-2026">
-            Why You Keep Failing &amp; Consistent Payouts
-          </Link>
-          <Link href="/insights/forex-trading-beginners-full-course-malayalam-india-funded-vs-broker-2026">
-            Forex Beginners Full Course
-          </Link>
-          <Link href="/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026">
-            Funded Account Malayalam Guide
-          </Link>
-          <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
-            Funded Account Company List
-          </Link>
-          <Link href="/kerala">Best Forex Community in Kerala</Link>
-          <Link href="/trading-community">Best Trading Group in Kerala</Link>
-          <Link href="/trading-education">Best Course for Trading in Kerala</Link>
+          <Link href="/gcc/uae">Dubai &amp; UAE Hub</Link>
+          <Link href="/abroad/uk">UK Hub</Link>
+          <Link href="/abroad/usa">USA Hub</Link>
+          <Link href="/abroad/australia">Australia Hub</Link>
+          <Link href="/abroad/canada">Canada Hub</Link>
+          <Link href="/india">India (All 28 States)</Link>
+          <Link href="/kerala">Kerala (Malayalam)</Link>
         </nav>
         <section className={local.evidence} aria-labelledby="evidence-title">
           <div>

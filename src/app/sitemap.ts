@@ -9,13 +9,36 @@ import { absoluteUrl } from "@/lib/site";
 // Rebuild periodically so newly published articles enter the sitemap without a redeploy.
 export const revalidate = 300;
 
-const LAST_CORE_UPDATE = new Date("2026-12-09T10:15:00.000Z");
+// Genuine per-route modification dates (Google Search Central lastmod hygiene:
+// never stamp unchanged static pages with today's date).
+const UPDATED_DEC_09_GLOBAL = new Date("2026-12-09T12:30:00.000Z");
+const UPDATED_DEC_09_INDIA = new Date("2026-12-09T10:15:00.000Z");
+const UPDATED_DEC_04_EVERGREEN = new Date("2026-12-04T09:00:00.000Z");
+
+const ROUTE_LAST_MOD: Readonly<Record<string, Date>> = {
+  "": UPDATED_DEC_09_GLOBAL,
+  "/insights": UPDATED_DEC_09_GLOBAL,
+  "/trading-community": UPDATED_DEC_09_GLOBAL,
+  "/trading-education": UPDATED_DEC_09_INDIA,
+  "/funded-account-guide": UPDATED_DEC_09_GLOBAL,
+  "/india": UPDATED_DEC_09_INDIA,
+  "/kerala": UPDATED_DEC_09_INDIA,
+  "/gcc": UPDATED_DEC_09_GLOBAL,
+  "/abroad": UPDATED_DEC_09_GLOBAL,
+  "/faq": UPDATED_DEC_09_GLOBAL,
+  "/social": UPDATED_DEC_09_GLOBAL,
+};
+
+function lastModForRoute(route: string): Date {
+  if (ROUTE_LAST_MOD[route]) return ROUTE_LAST_MOD[route];
+  if (route.startsWith("/india/")) return UPDATED_DEC_09_INDIA;
+  if (route.startsWith("/gcc/") || route.startsWith("/abroad/")) {
+    return UPDATED_DEC_09_GLOBAL;
+  }
+  return UPDATED_DEC_04_EVERGREEN;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Keep sitemap focused strictly on high-value, index-worthy canonical pages.
-  // Utility/form/legal pages (/team/join, /more, /privacy, /terms, /risk-disclosure)
-  // remain crawlable via internal navigation without diluting sitemap crawl priority
-  // or triggering "Crawled - currently not indexed" bloat in Google Search Console.
   const routes = [
     "",
     "/join",
@@ -40,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/funded-account-guide",
   ].map((route) => ({
     url: absoluteUrl(route || "/"),
-    lastModified: LAST_CORE_UPDATE,
+    lastModified: lastModForRoute(route),
     changeFrequency:
       route === "" || route === "/insights"
         ? ("weekly" as const)
@@ -48,30 +71,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       route === ""
         ? 1
-        : route === "/insights" || route === "/funded-account-guide"
+        : route === "/insights" ||
+            route === "/trading-community" ||
+            route === "/trading-education" ||
+            route === "/funded-account-guide" ||
+            route === "/kerala" ||
+            route === "/india" ||
+            route === "/gcc" ||
+            route === "/abroad" ||
+            route === "/get-funded" ||
+            route === "/join"
           ? 0.9
-          : route === "/kerala" ||
-              route === "/gcc" ||
-              route === "/social" ||
-              route === "/get-funded" ||
-              route === "/trading-education" ||
-              route === "/trading-community" ||
-              route.startsWith("/india")
+          : route.startsWith("/gcc/") ||
+              route.startsWith("/abroad/") ||
+              route.startsWith("/india/")
             ? 0.85
-            : 0.75,
+            : 0.8,
   }));
 
-  const posts = blogSitemapEntries(await getBlogSummaries());
   const authors = MARCOS_AUTHORS.map((author) => ({
     url: absoluteUrl(authorPath(author.slug)),
-    lastModified: LAST_CORE_UPDATE,
+    lastModified: UPDATED_DEC_04_EVERGREEN,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));
 
-  const uniqueEntries = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const entry of [...routes, ...authors, ...posts]) {
-    uniqueEntries.set(entry.url, entry);
-  }
-  return [...uniqueEntries.values()];
+  const posts = await getBlogSummaries();
+  const blogEntries = blogSitemapEntries(posts);
+
+  return [...routes, ...authors, ...blogEntries];
 }

@@ -15,15 +15,17 @@ import local from "./insights.module.css";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Trading Guides: Prop-Firm Rules, Forex & Risk",
+  title: "Funded Account, Prop Firm & Forex Trading Guides [2026]",
   description:
-    "Clear guides for Indian traders: prop-firm rules to check before paying, forex and futures basics, drawdown, trade review and risk-aware decisions.",
+    "Global & India trading research library: best funded accounts, funded account brokers, major forex pairs (EURUSD/GBPUSD/XAUUSD), prop-firm rules & risk math.",
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Trading Guides: Prop-Firm Rules, Forex & Risk | MARKOS",
+    title: "Funded Account, Prop Firm & Forex Trading Guides [2026] | MARKOS",
     description:
-      "Answer-first guides to prop-firm evaluation rules, Indian forex and futures questions, trade process and risk.",
-    url: "/insights", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+      "Answer-first research guides on best funded accounts, funded account brokers, major forex pairs, prop-firm drawdown rules, and disciplined risk math.",
+    url: "/insights",
+    locale: "en_US",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account, Forex & Prop Firm Research Guides" }]
   },
 };
 
@@ -108,53 +110,64 @@ const indiaSearchGuides = [
   },
 ] as const;
 
-// Proven top-ranking canonical guides pinned to protect above-the-fold internal link equity.
-const TOP_RANKED_SLUGS = new Set([
+// Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
+const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
-  "how-to-use-claude-ai-for-xauusd-trading",
-  "how-to-trade-xauusd-for-beginners",
-  "fundingpips-payout-rules-reward-process-2026",
+  "best-funded-account-brokers-prop-firms-vs-forex-brokers-2026",
+  "best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026",
+  "instant-funding-tier-list-funded-account-guide-2026",
+  "forex-trading-community-groups-signals-mentor-india-2026",
   "fundingpips-rules-explained-challenge-rewards-pdf-checklist",
-  "funded-account-in-india-meaning-price-free-challenge-2026",
-  "safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026",
-  "funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026",
-  "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
-  "best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
-  "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
-  "pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026",
-  "is-funded-account-a-scam",
+  "how-to-trade-xauusd-for-beginners",
+  "consistency-rule-funded-account",
   "ftmo-terms-guide-indian-traders-2026",
+  "how-to-use-claude-ai-for-xauusd-trading",
+  "automatic-stock-trading-with-claude",
+  "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
+  "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
   "safest-prop-firm-payout-india",
   "free-funded-accounts-india",
+  "kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
+  "safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026",
+  "funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026",
   "trading-platforms-india-beginners",
   "alpha-capital-rules-eligibility-payout-guide-2026",
+  "fundingpips-payout-rules-reward-process-2026",
+  "funded-account-in-india-meaning-price-free-challenge-2026",
+  "best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
+  "is-funded-account-a-scam",
   "funded-account-payout-rejection-reasons",
-  "forex-trading-community-groups-signals-mentor-india-2026",
-  "instant-funding-tier-list-funded-account-guide-2026",
-  "kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
-  "funded-account-malayalam-guide-challenge-passing-kerala-2026",
-  "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
-  "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
   "wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
   "us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026",
   "nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026",
+  "nasdaq-23-hour-trading-hours-december-2026-ist-gcc-mnq-guide",
+  "nasdaq-mnq-futures-funded-account-india-gcc-usa-2026",
+  "pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026",
+  "funded-account-malayalam-guide-challenge-passing-kerala-2026",
   "daily-google-meet-live-trading-stream-funded-account-community",
   "best-futures-prop-firms-2026-chronos-funding-topstep-rules-payouts",
-]);
+];
+const TOP_RANKED_INDEX = new Map(
+  TOP_RANKED_SLUGS.map((slug, idx) => [slug, idx]),
+);
 
 export default async function InsightsPage() {
   const allPosts = await getBlogSummaries();
-  // Single O(N) partition: pinned GSC winners first, then remaining chronological posts.
   const topPosts: typeof allPosts = [];
   const otherPosts: typeof allPosts = [];
   for (const post of allPosts) {
     if (isConsolidatedBlogSlug(post.slug)) continue;
-    if (TOP_RANKED_SLUGS.has(post.slug)) {
+    if (TOP_RANKED_INDEX.has(post.slug)) {
       topPosts.push(post);
     } else {
       otherPosts.push(post);
     }
   }
+  topPosts.sort(
+    (a, b) =>
+      (TOP_RANKED_INDEX.get(a.slug) ?? 999) -
+      (TOP_RANKED_INDEX.get(b.slug) ?? 999),
+  );
   const posts = [...topPosts, ...otherPosts];
   const featured =
     posts.find((x) => x.slug === "top-10-prop-firms-funded-accounts-compared") ??
@@ -164,11 +177,11 @@ export default async function InsightsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "MARKOS Trading Insights",
+    name: "MARKOS Funded Account, Prop Firm & Forex Trading Guides",
     description:
-      "Educational articles about trading process, risk, Indian markets, and responsible participation.",
+      "Evidence-led global and regional research guides covering best funded accounts, funded account brokers, major forex pairs, prop-firm drawdown rules, and risk math.",
     url: absoluteUrl("/insights"),
-    inLanguage: "en-IN",
+    inLanguage: "en",
     mainEntity: {
       "@type": "ItemList",
       itemListElement: posts.map((post, index) => ({
@@ -185,16 +198,17 @@ export default async function InsightsPage() {
       <SiteHeader />
       <main className={styles.main}>
         <section className={styles.hero}>
-          <p className={styles.eyebrow}>MARKOS / INSIGHTS</p>
+          <p className={styles.eyebrow}>MARKOS / INSIGHTS · 2026 RESEARCH LIBRARY</p>
           <h1 className={styles.title}>
-            STUDY THE
+            FUNDED ACCOUNT, PROP FIRM{" "}
             <br />
-            RULES FIRST.
+            &amp; FOREX GUIDES.
           </h1>
           <p className={styles.lede}>
-            Evidence-led guides to prop-firm rules, forex and futures questions
-            in India. Understand the terms, define the risk, and review the
-            decision, not chase tips.
+            Evidence-led global and regional guides to best funded accounts,
+            funded account brokers, major forex pairs (EURUSD, GBPUSD, USDJPY,
+            XAUUSD), and prop-firm drawdown rules. Understand the terms, define
+            your 0.5% risk cap, and never chase blind tips.
           </p>
           <div className={local.principles} aria-label="Editorial principles">
             <span>PROCESS OVER IMPULSE</span>
@@ -339,7 +353,7 @@ export default async function InsightsPage() {
                       {hero ? (
                         <span className={local.cardTag}>{post.category}</span>
                       ) : null}
-                      <h2>{post.title}</h2>
+                      <h3>{post.title}</h3>
                       <p>{post.excerpt}</p>
                       <div className={local.cardFooter}>
                         <small>
@@ -442,12 +456,15 @@ export default async function InsightsPage() {
               ))}
             </div>
             <p>
-              Looking for a comparison of{" "}
-              <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
-                prop firms for Indian traders
-              </Link>
-              ? Compare current written terms rather than relying on an
-              unverified “best” or “top” ranking.
+              Compare global written rules directly on our{" "}
+              <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
+                Best Funded Accounts &amp; Top 10 Prop Firms (2026) comparison
+              </Link>{" "}
+              and{" "}
+              <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
+                Best Funded Account Brokers guide
+              </Link>{" "}
+              before risking any evaluation fee.
             </p>
           </section>
 

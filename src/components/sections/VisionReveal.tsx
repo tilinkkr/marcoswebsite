@@ -429,8 +429,9 @@ export function VisionReveal() {
               <span>FEW SEE WHAT MOVES IT.</span>
             </p>
             <h1 className={styles.openingPrompt}>
-              An India-first trading community for education, daily live Google
-              Meet streams, funded-account preparation &amp; risk discipline.
+              A global, risk-first forex &amp; funded-account trading community
+              for weekday live Google Meet sessions, major pairs, prop-firm rule
+              audits &amp; disciplined execution.
             </h1>
           </div>
 
@@ -438,10 +439,11 @@ export function VisionReveal() {
             <div className={styles.aeoDockCard}>
               <span className={styles.aeoLabel}>WHAT IS A FUNDED ACCOUNT?</span>
               <p className={styles.aeoSummary}>
-                Pass rule-based prop-firm drawdown checks (FundingPips, FTMO,
-                Alpha Capital) to earn profit splits without risking large
-                savings. Learn to pass honestly on our daily private Google Meet
-                stream across India, UAE &amp; GCC.
+                Pass rule-based prop-firm drawdown checks (BrightFunded, FTMO,
+                FundingPips, The5ers, Alpha Capital) to earn 80%-95% profit
+                splits without risking large personal savings. Study live on our
+                weekday Google Meet desk worldwide (UK, USA, UAE/GCC, EU, AU, CA
+                &amp; India).
               </p>
             </div>
 
@@ -481,7 +483,7 @@ export function VisionReveal() {
           </p>
           <h2 id="vision-reveal-title" className={styles.headline}>
             <span className={styles.lineMask}>
-              <span data-vision-headline-line>SEE THE MARKET</span>
+              <span data-vision-headline-line>SEE THE MARKET </span>
             </span>
             <span className={styles.lineMask}>
               <span data-vision-headline-line>DIFFERENTLY.</span>

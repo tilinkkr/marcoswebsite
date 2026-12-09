@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | MARKOS",
   },
   description:
-    "MARKOS is a Kerala-founded forex, XAUUSD & funded-account trading community across India & GCC with daily live Google Meet streams and 0.5% risk rules.",
+    "MARKOS is a global forex, major pairs, XAUUSD, NASDAQ & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India) with weekday live Google Meet sessions and 0.5% risk rules.",
   applicationName: "MARKOS",
   metadataBase: new URL(SITE_URL),
   category: "finance",
@@ -31,10 +31,11 @@ export const metadata: Metadata = {
   },
   keywords: [
     "MARKOS",
-    "funded trading accounts",
-    "prop firm rules India",
-    "Kerala forex community",
-    "XAUUSD risk management",
+    "best funded accounts",
+    "funded account broker",
+    "forex trading community",
+    "major forex pairs EURUSD GBPUSD XAUUSD",
+    "prop firm rules 2026",
     "daily live Google Meet trading desk",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -55,7 +56,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    locale: "en_IN",
+    locale: "en_US",
+    alternateLocale: ["en_GB", "en_AU", "en_CA", "en_IN"],
     images: [
       {
         url: "/images/brand/markos-og.jpg",
