@@ -21,7 +21,7 @@ export async function GET() {
       .map((p) => p.updated_at)
       .filter(Boolean)
       .sort()
-      .at(-1) ?? "2026-12-10T10:00:00.000Z";
+      .at(-1) ?? "2026-12-10T08:00:00.000Z";
 
   const lines: string[] = [
     `# ${SITE_NAME}`,

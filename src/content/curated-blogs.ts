@@ -1009,8 +1009,8 @@ XAUUSD and prop-firm trading involve high risk of loss. MARKOS is an educational
     featured: true,
     reading_time: 13,
     published_at: NOW,
-    updated_at: "2026-12-10T10:00:00.000Z",
-    last_reviewed_at: "2026-12-10T10:00:00.000Z",
+    updated_at: "2026-12-10T08:00:00.000Z",
+    last_reviewed_at: "2026-12-10T08:00:00.000Z",
     requires_regulatory_review: true,
     tags: [
       "Funded Account India",
@@ -1217,8 +1217,8 @@ The cleanest withdrawal path for Indian residents is Riseworks direct SWIFT bank
     featured: true,
     reading_time: 10,
     published_at: NOW,
-    updated_at: "2026-12-10T10:00:00.000Z",
-    last_reviewed_at: "2026-12-10T10:00:00.000Z",
+    updated_at: "2026-12-10T08:00:00.000Z",
+    last_reviewed_at: "2026-12-10T08:00:00.000Z",
     requires_regulatory_review: true,
     tags: [
       "FundingPips Rules",
@@ -1389,8 +1389,8 @@ No. FundingPips and Riseworks enforce strict anti-money-laundering name-matching
     featured: false,
     reading_time: 9,
     published_at: NOW,
-    updated_at: "2026-12-10T10:00:00.000Z",
-    last_reviewed_at: "2026-12-10T10:00:00.000Z",
+    updated_at: "2026-12-10T08:00:00.000Z",
+    last_reviewed_at: "2026-12-10T08:00:00.000Z",
     requires_regulatory_review: true,
     tags: [
       "Safest Prop Firms",

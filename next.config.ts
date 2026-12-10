@@ -185,6 +185,19 @@ const nextConfig: NextConfig = {
       ],
     },
     {
+      source: "/sitemap\\.xml",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, s-maxage=300, stale-while-revalidate=3600",
+        },
+        {
+          key: "Cross-Origin-Resource-Policy",
+          value: "cross-origin",
+        },
+      ],
+    },
+    {
       source: "/(llms\\.txt|llms-full\\.txt)",
       headers: [
         {

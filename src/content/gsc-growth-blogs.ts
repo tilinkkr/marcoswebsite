@@ -348,8 +348,8 @@ Remember that a $50K futures account with a $2,000 drawdown is really a $2,000 r
     featured: true,
     reading_time: 13,
     published_at: NOW,
-    updated_at: "2026-12-10T10:00:00.000Z",
-    last_reviewed_at: "2026-12-10T10:00:00.000Z",
+    updated_at: "2026-12-10T08:00:00.000Z",
+    last_reviewed_at: "2026-12-10T08:00:00.000Z",
     tags: [
       "Prop Firms India Rules",
       "FTMO India Legality",

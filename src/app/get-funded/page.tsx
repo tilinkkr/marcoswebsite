@@ -60,7 +60,7 @@ export default function GetFundedPage() {
         url: absoluteUrl("/get-funded"),
         name: title,
         description,
-        dateModified: "2026-12-10T10:00:00.000Z",
+        dateModified: "2026-12-10T08:00:00.000Z",
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {

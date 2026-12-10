@@ -13,7 +13,7 @@ import local from "./funded-account-guide.module.css";
 const PAGE_URL = absoluteUrl("/funded-account-guide");
 const HERO_IMAGE = "/images/insights/funded-account-meaning-india-2026.jpg";
 const PUBLISHED_AT = "2026-11-17T09:00:00.000Z";
-const MODIFIED_AT = "2026-12-10T10:00:00.000Z";
+const MODIFIED_AT = "2026-12-10T08:00:00.000Z";
 
 const DEFINED_TERM_TEXT =
   "A funded account is a proprietary trading firm account stage unlocked after passing a written risk-and-profit evaluation (or buying an instant tier). Most retail funded stages remain simulated accounts that pay verified contractual 80% to 90% profit-split rewards when traders obey daily drawdown, max loss, and consistency rules.";

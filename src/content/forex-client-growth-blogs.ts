@@ -72,8 +72,8 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
     featured: true,
     reading_time: 12,
     published_at: NOW,
-    updated_at: "2026-12-10T10:00:00.000Z",
-    last_reviewed_at: "2026-12-10T10:00:00.000Z",
+    updated_at: "2026-12-10T08:00:00.000Z",
+    last_reviewed_at: "2026-12-10T08:00:00.000Z",
     tags: [
       "Prop Firm Tax India",
       "Riseworks Payouts",

@@ -1,6 +1,6 @@
 import type { BlogPost, BlogSummary } from "@/lib/blogs";
 
-const FRESH_DEC_2026 = "2026-12-10T10:00:00.000Z";
+const FRESH_DEC_2026 = "2026-12-10T08:00:00.000Z";
 const PARTNER_LINK =
   "https://affiliates.brightfunded.com/click?campaign_id=3&ref_id=103";
 

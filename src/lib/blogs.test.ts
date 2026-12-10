@@ -103,7 +103,7 @@ describe("blog sitemap URLs", () => {
       {
         slug: winner,
         status: "published",
-        updated_at: "2026-12-10T10:00:00.000Z",
+        updated_at: "2026-12-10T08:00:00.000Z",
         canonical_url: null,
       },
       {
@@ -117,7 +117,7 @@ describe("blog sitemap URLs", () => {
     expect(entries).toHaveLength(1);
     expect(entries[0]?.url).toBe(`https://markos.in/insights/${winner}`);
     expect(entries[0]?.lastModified.toISOString()).toBe(
-      "2026-12-10T10:00:00.000Z",
+      "2026-12-10T08:00:00.000Z",
     );
 
     // Every redirect destination must be a final 200 winner (zero multi-hop chains)
