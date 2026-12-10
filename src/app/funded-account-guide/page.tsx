@@ -1,116 +1,285 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "@/app/public-pages.module.css";
 import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
-import { absoluteUrl, safeJsonLd } from "@/lib/site";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./funded-account-guide.module.css";
 
+const PAGE_URL = absoluteUrl("/funded-account-guide");
+const HERO_IMAGE = "/images/insights/funded-account-meaning-india-2026.jpg";
+const PUBLISHED_AT = "2026-11-17T09:00:00.000Z";
+const MODIFIED_AT = "2026-12-10T10:00:00.000Z";
+
+const DEFINED_TERM_TEXT =
+  "A funded account is a proprietary trading firm account stage unlocked after passing a written risk-and-profit evaluation (or buying an instant tier). Most retail funded stages remain simulated accounts that pay verified contractual 80% to 90% profit-split rewards when traders obey daily drawdown, max loss, and consistency rules.";
+
 export const metadata: Metadata = {
-  title: "Funded Account Guide: Rules, Payouts & India Check",
+  title: {
+    absolute: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
+  },
   description:
-    "Are funded accounts legit in India? Use our free lot-size & drawdown calculator + compare FTMO, FundingPips, BrightFunded rules, SEBI check & payouts.",
+    "What is a funded trading account in 2026? Compare 2-step vs 1-step vs instant rules, static vs trailing drawdown tables, payout rails & lot-size tool.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
-    title: "Funded Account Guide: Rules, Payouts & India Check | MARKOS",
+    title: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
     description:
-      "Clear 2026 guide to funded-account evaluations, prop firms India rules, consistency limits, payout requests, and pre-purchase checks.",
+      "Complete 2026 funded account rulebook: 2-step vs 1-step vs instant models, static vs trailing drawdown math, USD/INR costs, payout rails & free lot-size calculator.",
     url: "/funded-account-guide",
-    type: "article", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+    type: "article",
+    locale: "en_US",
+    publishedTime: PUBLISHED_AT,
+    modifiedTime: MODIFIED_AT,
+    authors: ["Linu Babu"],
+    images: [
+      {
+        url: absoluteUrl(HERO_IMAGE),
+        width: 1280,
+        height: 720,
+        alt: "Funded account rules, drawdown mechanics, and evaluation guide",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
+    description:
+      "What is a funded trading account in 2026? Compare 2-step vs 1-step vs instant rules, static vs trailing drawdown tables, payout rails & lot-size tool.",
+    images: [
+      {
+        url: absoluteUrl(HERO_IMAGE),
+        width: 1280,
+        height: 720,
+        alt: "Funded account rules, drawdown mechanics, and evaluation guide",
+      },
+    ],
   },
 };
 
-const questions = [
-  {
-    question: "What is a funded account?",
-    answer:
-      "It is a provider-defined account or programme stage after an evaluation, or sometimes an instant-access purchase. The phrase does not prove that trades use live capital: some providers describe funded stages as simulated and rewards as conditional on their terms. Read the exact contract for the product you are considering.",
-  },
-  {
-    question: "Can I pass a funded-account challenge in 3 days?",
-    answer:
-      "Only if that exact programme's current rules permit completion in that time, and meeting a target does not guarantee approval. Check minimum trading days, consistency rules, review timing and all loss limits. Do not increase risk or force trades to meet an arbitrary deadline.",
-  },
-  {
-    question: "Why can a prop-firm payout request be rejected or delayed?",
-    answer:
-      "There is no universal reason or provider-wide process. Depending on the contract, a review may involve rule compliance, identity or payment verification, eligibility timing, or missing information. Ask support to identify the exact clause and account event in writing, then compare it with the version of the terms that applied to your account.",
-  },
-  {
-    question: "How do I choose between CFD prop firms?",
-    answer:
-      "Compare the specific programme, not a headline rating: simulated or live structure, instruments, total fee and recurring costs, drawdown calculation, minimum days, prohibited practices, payout conditions, country eligibility, dispute process and how changes to terms are handled. No checklist can establish that a firm is the safest or guarantee a payout.",
-  },
-  {
-    question: "Do the rules change after I pass the evaluation?",
-    answer:
-      "They can. Treat the funded stage as a separate agreement and read it before accepting. Re-check drawdown, payout timing and eligibility, consistency rules, permitted strategies, identity checks and account termination provisions rather than assuming evaluation rules carry over unchanged.",
-  },
-  {
-    question: "Funded account kya hota hai, and can I get a funded account free?",
-    answer:
-      "In simple terms, a funded account lets you trade prop-firm capital after passing drawdown and profit rules, earning an 80%–90% profit split on verified rewards. Legitimate free routes are limited to official monthly prop-firm trading competitions and free practice trials, never pay personal UPI 'release fees' to strangers.",
-  },
-  {
-    question: "How do I link a funded account to TradingView, MT5, or Tradovate?",
-    answer:
-      "For MetaTrader 5 (MT5), use File -> Login to Trade Account with your firm's exact server name and master password. For Tradovate and TradingView, log into trader.tradovate.com first to sign CME data agreements, then connect inside TradingView's Trading Panel under the Demo environment.",
-  },
-  {
-    question: "Are funded accounts legit or SEBI-registered in India?",
-    answer:
-      "Established offshore prop firms (FTMO, BrightFunded, FundingPips, The5ers, Alpha Capital) are legitimate skill-evaluation businesses that pay verified rewards, NOT SEBI-registered Indian brokers. No online challenge-fee prop firm is SEBI-registered; Indian residents should verify live country eligibility and consult a Chartered Accountant on FEMA and income tax reporting.",
-  },
-  {
-    question: "What does the consistency rule mean in funded accounts?",
-    answer:
-      "A consistency rule caps how much of your total profit can come from a single trading day (commonly 20% to 40%). If one big XAUUSD candle makes 60% of your total profit, payouts remain locked until you earn additional steady days so your best day drops below the cap.",
-  },
-  {
-    question: "Which is the best funded account for forex traders in India in 2026?",
-    answer:
-      "Forex traders in India typically compare established 2-step static-drawdown CFD prop firms with transparent Riseworks.io payout rails, such as BrightFunded, FTMO (verify live India availability), FundingPips, The5ers, Alpha Capital Group, and FundedNext. Always verify current daily loss formulas, spreads on XAUUSD/EURUSD, and country eligibility before paying.",
-  },
-  {
-    question: "Are $1, $10, or free funded account challenges legit in India?",
-    answer:
-      "Legitimate free routes are official monthly prop-firm trading competitions and free 14-day practice trials. Occasional $1 to $10 promotional mini-challenges exist, but check the fine print for tight trailing drawdowns or post-pass activation fees. Never pay personal UPI release fees to strangers claiming to unlock a free funded account.",
-  },
-  {
-    question: "How do Riseworks.io prop-firm payouts work for Indian forex traders?",
-    answer:
-      "Rise (Riseworks.io) is the primary contractor payroll and payout rail used by major forex and futures prop firms. Once your prop firm approves a reward and you pass Rise KYC with matching legal ID, you can withdraw directly to your Indian bank account via international wire and keep invoices/FIRC records for your Chartered Accountant.",
-  },
+const accountModels = [
+  [
+    "2-Step Static Evaluation",
+    "$29-$540 (₹2,500-₹46,000)",
+    "8% Phase 1 / 5% Phase 2",
+    "5% Daily / 10% Static Max",
+    "Usually none on standard tiers",
+    "Disciplined forex, XAUUSD & beginner prop traders",
+  ],
+  [
+    "1-Step Evaluation",
+    "$45-$600 (₹3,800-₹51,000)",
+    "10% single phase",
+    "3%-4% Daily / 6% Trailing or Static",
+    "Often 20%-40% best-day cap",
+    "Experienced traders avoiding Phase 2 wait times",
+  ],
+  [
+    "Instant / Direct Funding",
+    "$95-$1,800+ (₹8,000-₹1.5L+)",
+    "No eval target (5%-10% payout buffer)",
+    "3%-4% Daily / 5%-6% Tight Trailing",
+    "Strict 15%-25% consistency cap",
+    "Small-test veterans; poor math for most beginners",
+  ],
+  [
+    "CME Futures Evaluation",
+    "$49-$165/mo + activation",
+    "6% ($3,000 on $50K)",
+    "EOD Trailing ($2,000 on $50K)",
+    "30%-50% best-day + 5 winning days",
+    "NASDAQ (MNQ/NQ) & Gold (MGC) futures traders",
+  ],
+  [
+    "Broker-Backed Capital",
+    "$0 eval ($500 live deposit) or $35+",
+    "Live Edge Score / 8%-10% tier",
+    "6%-10% Quarantine / Static",
+    "Score or consistency-based",
+    "Traders prioritizing regulated broker execution feeds",
+  ],
+] as const;
+
+const drawdownTable = [
+  [
+    "Balance-Based Daily Loss (5%)",
+    "Resets at server midnight on starting day balance; floating swings below the line still breach.",
+    "$500 max daily drop from day start",
+    "$2,500 max daily drop from day start",
+    "Hard stop trading at -1.5% (-$150 / -$750)",
+  ],
+  [
+    "Equity-Based Daily Loss (4%-5%)",
+    "Calculates from the higher of starting balance or starting equity at rollover (punishes open overnight profit).",
+    "Start $10,400 equity -> breach at $9,880",
+    "Start $52,000 equity -> breach at $49,400",
+    "Close open winners before server rollover",
+  ],
+  [
+    "Static Max Drawdown (8%-10%)",
+    "Fixed dollar floor locked below initial balance (never trails upward as you earn profit).",
+    "Locked floor at $9,000",
+    "Locked floor at $45,000",
+    "0.25%-0.50% risk per trade (20-loss runway)",
+  ],
+  [
+    "End-of-Day (EOD) Trailing",
+    "Floor rises only after closing-bell realized gains, typically locking at initial balance once in profit.",
+    "Day close $10,300 -> floor trails up $300",
+    "Day close $51,000 -> floor trails up $1,000",
+    "Lock gains cleanly; avoid late-day tilt",
+  ],
+  [
+    "Intraday Trailing Equity",
+    "Floor trails your highest unrealized open profit tick-by-tick; a normal pullback can fail a winning trade.",
+    "Peak +$400 then pull back -> floor stays raised",
+    "Peak +$1,500 then pull back -> floor stays raised",
+    "Avoid on first funded account; scale out fast",
+  ],
+] as const;
+
+const costBreakdown = [
+  [
+    "$5,000",
+    "$29-$59 (₹2,500-₹5,000)",
+    "Reset fee, swap/commission, payout min ($50-$100)",
+    "$25 / trade (0.5%)",
+    "$75 / day (1.5%)",
+  ],
+  [
+    "$10,000",
+    "$55-$109 (₹4,700-₹9,300)",
+    "Card 2%-3.5% FX markup, news SL slippage",
+    "$50 / trade (0.5%)",
+    "$150 / day (1.5%)",
+  ],
+  [
+    "$25,000",
+    "$139-$249 (₹11,800-₹21,200)",
+    "Inactivity breach (14-30d), platform add-ons",
+    "$125 / trade (0.5%)",
+    "$375 / day (1.5%)",
+  ],
+  [
+    "$50,000",
+    "$249-$349 (₹21,200-₹29,700) or $49/mo futures",
+    "Futures activation ($125-$149), CME data fee",
+    "$250 / trade (0.5%)",
+    "$750 / day (1.5%)",
+  ],
+  [
+    "$100,000",
+    "$439-$599 (₹37,300-₹51,000)",
+    "Consistency profit lock, weekend hold rules",
+    "$500 / trade (0.5%)",
+    "$1,500 / day (1.5%)",
+  ],
 ] as const;
 
 const comparison = [
   [
     "Account model",
-    "Is the evaluation/funded stage simulated, live, or described differently by product?",
+    "Verify whether evaluation and funded stages are simulated or live, and exact reward-contract wording.",
   ],
   [
     "Loss rules",
-    "How are daily and total drawdown calculated, including floating P&L, fees and reset time?",
+    "Confirm daily and max drawdown formulas (balance vs equity, static vs trailing, floating P&L, and reset clock).",
   ],
   [
     "Completion",
-    "Are there minimum trading days, consistency conditions, time limits or review periods?",
+    "Check minimum trading days, best-day consistency caps (15%-50%), inactivity limits (14-30d), and review windows.",
   ],
   [
-    "Payout",
-    "What conditions, timing, verification steps and documented appeal/support route apply?",
+    "Payout terms",
+    "Audit first-payout wait days, profit split (80%-90%), payout caps, KYC timing, and written dispute routes.",
   ],
   [
     "Total cost",
-    "Include evaluation, subscription, reset, platform/data and payment fees, not just the entry price.",
+    "Sum challenge fee, resets, activation fees, raw spread + commission per lot, and card FX markup before paying.",
   ],
   [
-    "Availability",
-    "Confirm the exact product accepts your country and the payment/payout route works for you.",
+    "Country eligibility",
+    "Verify live acceptance for your exact country (India, UAE/GCC, UK, US, EU, AU, CA) and working local payout rails.",
   ],
+] as const;
+
+const payoutRails = [
+  [
+    "Riseworks (Rise) -> Local Bank Wire",
+    "1-3 business days after firm approval",
+    "Passport/PAN KYC, contractor contract, bank e-FIRA/FIRC",
+    "Cleanest documented audit trail for India & global traders",
+  ],
+  [
+    "Direct SWIFT / SEPA / ACH / Wise",
+    "1-4 business days",
+    "Exact matching legal name, invoice + purpose code",
+    "Low compliance friction; verify local bank inward wire fees",
+  ],
+  [
+    "Regulated Broker Withdrawal",
+    "1-2 business days",
+    "Standard broker KYC + funding source match",
+    "Strongest transparency (e.g., broker-backed capital tracks)",
+  ],
+  [
+    "Audited USDC / Crypto Wallet",
+    "Minutes to 24 hours",
+    "On-chain hash + exchange compliance records",
+    "Triggering 30% VDA tax in India if converted carelessly",
+  ],
+  [
+    "Informal P2P USDT -> Personal UPI/IMPS",
+    "Immediate (HIGH RISK)",
+    "Unverified third-party counterparty funds",
+    "Severe cyber-cell bank freeze risk (BNSS Sec 106) - AVOID",
+  ],
+] as const;
+
+const questions = [
+  {
+    question: "What is a funded account and how does it work?",
+    answer:
+      "A funded account is a proprietary trading firm evaluation model where you prove risk discipline on a $5,000 to $200,000 simulated or live-backed account by hitting a written profit target without breaking daily or maximum loss limits. Once funded, you keep 80% to 90% of verified contractual profits while capping personal loss to the challenge fee.",
+  },
+  {
+    question: "Are funded accounts legit or SEBI-registered in India?",
+    answer:
+      "Established international prop firms (BrightFunded, FTMO, FundingPips, The5ers, Alpha Capital, FundedNext) are private skill-evaluation businesses, NOT SEBI-registered Indian brokers. No online challenge-fee prop firm is SEBI-regulated; Indian residents must verify live country eligibility, use compliant bank-wire payout rails like Riseworks, and consult a Chartered Accountant on FEMA and ITR-3 reporting.",
+  },
+  {
+    question: "What is the real pass rate for a funded account challenge?",
+    answer:
+      "Published industry audits show roughly 5% to 14% of evaluation attempts pass Phase 1 and Phase 2, around 7% of unique buyers ever reach Payout #1, and roughly 78% of mechanical failures happen from breaching the daily drawdown cap. Risking 0.25% to 0.50% per trade rather than 2% dramatically raises survival odds.",
+  },
+  {
+    question: "Can you pass a funded account in 3 days or buy a passing service?",
+    answer:
+      "Rushing a 3-day pass usually trips minimum trading days, 20% to 40% consistency caps, or daily equity limits. Paid third-party passing services ($150 to $300) are a major payout trap: firms detect IP, device, MAC, and copy-trade clusters at Payout #1, banning the account and forfeiting both your evaluation fee and passing fee.",
+  },
+  {
+    question: "What is the difference between static drawdown and trailing drawdown?",
+    answer:
+      "Static maximum drawdown locks your breach floor at a fixed dollar level below starting balance (such as $9,000 on a $10,000 account), so earned profit expands your safety cushion. Trailing drawdown moves your breach floor upward with your highest closed (EOD) or open unrealized (intraday) peak, punishing normal pullbacks.",
+  },
+  {
+    question: "What does the consistency rule mean in a funded account?",
+    answer:
+      "A consistency rule caps how much of your total payout profit may come from any single trading day (typically 15% to 40%). If one big XAUUSD candle generates 60% of your profit on a 30% cap plan, withdrawals remain paused until additional steady sessions dilute that best day below 30%.",
+  },
+  {
+    question: "Can I get a free funded account with no deposit?",
+    answer:
+      "Genuine free routes are strictly limited to official monthly prop-firm demo trading competitions (where top leaderboard winners receive challenge vouchers) and free 14-day practice trials. Never pay personal UPI release fees, activation charges, or KYC deposits to Telegram strangers promising an instant free funded account.",
+  },
+  {
+    question: "Why do prop firms reject or delay funded-account payouts?",
+    answer:
+      "Most payout rejections stem from quantifiable rule breaks: exceeding a consistency cap, opening or closing SL/TP orders inside +/-2 to +/-5 minute high-impact news windows, third-party copy trading or VPN/IP anomalies, exceeding max lot/margin rules, or mismatched KYC/Riseworks legal names. Always request the exact contract clause in writing.",
+  },
 ] as const;
 
 export default function FundedAccountGuidePage() {
@@ -119,19 +288,69 @@ export default function FundedAccountGuidePage() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "Funded Accounts: Rules, Payouts and Prop-Firm Checks",
+        "@id": `${PAGE_URL}#article`,
+        headline: "Funded Account Guide (2026): Rules, Costs, Drawdown & Payouts",
         description: metadata.description,
-        mainEntityOfPage: absoluteUrl("/funded-account-guide"),
+        mainEntityOfPage: { "@type": "WebPage", "@id": PAGE_URL },
+        url: PAGE_URL,
+        datePublished: PUBLISHED_AT,
+        dateModified: MODIFIED_AT,
         inLanguage: "en",
-        publisher: {
-          "@type": "Organization",
-          name: "MARKOS",
-          url: absoluteUrl("/"),
+        image: {
+          "@type": "ImageObject",
+          url: absoluteUrl(HERO_IMAGE),
+          width: 1280,
+          height: 720,
         },
+        author: {
+          "@type": "Person",
+          "@id": `${absoluteUrl("/team/authors/linu-babu")}#person`,
+          name: "Linu Babu",
+          jobTitle: "Chief Financial Officer & Prop-Firm Compliance Lead",
+          url: absoluteUrl("/team/authors/linu-babu"),
+          worksFor: { "@id": `${SITE_URL}/#organization` },
+        },
+        reviewedBy: {
+          "@type": "Person",
+          "@id": `${absoluteUrl("/team/authors/rahul-raja")}#person`,
+          name: "Rahul Raja",
+          jobTitle: "Chief Operating Officer & Lead Trading Mentor",
+          url: absoluteUrl("/team/authors/rahul-raja"),
+        },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "#funded-account-definition"],
+        },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "DefinedTerm",
+        "@id": `${PAGE_URL}#defined-term`,
+        name: "Funded Account",
+        alternateName: ["Funded Trading Account", "Prop Firm Funded Account"],
+        description: DEFINED_TERM_TEXT,
+        url: PAGE_URL,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Funded Account Guide",
+            item: PAGE_URL,
+          },
+        ],
       },
       {
         "@type": "FAQPage",
-        "@id": `${absoluteUrl("/funded-account-guide")}#faq`,
+        "@id": `${PAGE_URL}#faq`,
         mainEntity: questions.map(({ question, answer }) => ({
           "@type": "Question",
           name: question,
@@ -146,44 +365,72 @@ export default function FundedAccountGuidePage() {
       <SiteHeader />
       <main className={styles.main}>
         <section className={[styles.hero, local.hero].join(" ")}>
-          <p className={styles.eyebrow}>MARKOS / FUNDED-ACCOUNT FIELD GUIDE</p>
+          <p className={styles.eyebrow}>
+            MARKOS / COMPLETE FUNDED ACCOUNT RULEBOOK (2026)
+          </p>
           <h1 className={styles.title}>
-            FUNDED ACCOUNTS.{" "}
-            <br />
-            READ THE RULES.
+            Funded Account Guide (2026): Rules, Costs, Drawdown &amp; Payouts
           </h1>
           <p className={styles.lede}>
-            What a funded account means, how evaluations work, why payout
-            requests need careful checking, and how to compare global prop-firm
-            and broker-backed terms before you pay. Not a promise of passing or
-            payout.
+            Compare how funded trading accounts actually work in 2026: 2-step vs
+            1-step vs instant rules, static vs trailing drawdown formulas,
+            USD/INR fees, payout rails, and our free 0.5% lot-size calculator.
+            Educational research only, not a guarantee of passing or payout.
           </p>
-          <a className={styles.cta} href="#quick-answers">
-            START WITH THE DIRECT ANSWERS ↓
+          <p className={local.bylineMeta}>
+            Last reviewed: December 10, 2026 · Written by{" "}
+            <Link href="/team/authors/linu-babu">Linu Babu (CFO)</Link> ·
+            Reviewed by{" "}
+            <Link href="/team/authors/rahul-raja">
+              Rahul Raja (COO &amp; Lead Trader)
+            </Link>
+          </p>
+          <a className={styles.cta} href="#risk-calculator">
+            OPEN FREE LOT-SIZE &amp; DRAWDOWN CALCULATOR ↓
           </a>
         </section>
 
         <section className={[styles.section, local.content].join(" ")}>
-          <p className={styles.sectionLabel}>THE SHORT ANSWER</p>
+          <div className={local.heroMedia}>
+            <Image
+              src={HERO_IMAGE}
+              alt="Funded account rules, drawdown mechanics, and evaluation guide"
+              width={1280}
+              height={720}
+              preload
+              sizes="(max-width: 1024px) 100vw, 68rem"
+              className={local.heroImg}
+            />
+          </div>
+
+          <div id="funded-account-definition" className={local.defBox}>
+            <span className={local.defLabel}>
+              DIRECT DEFINITION · FUNDED TRADING ACCOUNT (2026)
+            </span>
+            <p>{DEFINED_TERM_TEXT}</p>
+          </div>
+
+          <p className={styles.sectionLabel}>01 / DEFINITION &amp; REALITY</p>
           <h2 className={styles.sectionTitle}>
-            A “FUNDED” LABEL IS NOT THE CONTRACT.
+            What Is a Funded Trading Account? (2026 Definition &amp; Reality)
           </h2>
           <div className={styles.prose}>
             <p>
-              A funded account is a provider&apos;s name for a programme stage
-              with its own rules. It may follow a paid evaluation or be offered
-              as instant access. The account can be simulated, and any reward
-              may depend on continued compliance, checks and provider-specific
-              terms. Confirm the exact product, legal entity and agreement
-              before spending money.
+              In retail proprietary trading, a funded account lets you trade a
+              notional $5,000 to $200,000 balance without depositing personal
+              margin. Industry audits across major CFD and futures firms show
+              that only 5% to 14% of evaluation attempts pass both phases,
+              roughly 7% of unique buyers reach Payout #1, and nearly 78% of
+              mechanical failures occur from hitting the daily loss cap rather
+              than running out of overall drawdown.
             </p>
             <p>
-              There is no reliable shortcut that makes everyone pass in three
-              days. A payout is not guaranteed by reaching a displayed target,
-              and “safest prop firm” is not a meaningful conclusion without a
-              defined measure and independently verifiable evidence. Start with
-              written rules and costs; do not risk money you cannot afford to
-              lose.
+              Both FTMO&apos;s official Futures FAQ and FundedNext&apos;s CFD
+              Challenge Terms explicitly confirm that evaluation and initial
+              funded stages operate on simulated demo accounts where verified
+              rewards are paid contractually upon rule compliance. Read the
+              written agreement before buying, and size your risk at 0.25% to
+              0.50% per trade using the calculator below.
             </p>
           </div>
 
@@ -192,48 +439,128 @@ export default function FundedAccountGuidePage() {
             category="FUNDED ACCOUNTS"
           />
 
-          <div className={local.callout}>
-            <span>THE MARKOS CHECK</span>
-            <p>
-              Before purchase, save a copy of the current terms, product rules,
-              checkout price and payout policy. If the sales page and contract
-              appear to conflict, ask the provider for written clarification
-              before paying.
-            </p>
-          </div>
-
-          <section id="quick-answers" className={local.answers}>
-            <p className={styles.sectionLabel}>QUESTIONS TRADERS ASK</p>
-            <h2 className={local.subheading}>
-              CLEAR ANSWERS BEFORE YOU COMMIT.
-            </h2>
-            {questions.map(({ question, answer }, index) => (
-              <article className={local.answer} key={question}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{question}</h3>
-                  <p>{answer}</p>
-                </div>
-              </article>
-            ))}
-          </section>
-
-          <section className={local.compare} aria-labelledby="compare-title">
-            <p className={styles.sectionLabel}>CFD PROP-FIRM COMPARISON</p>
-            <h2 id="compare-title" className={local.subheading}>
-              COMPARE THE RULES, NOT THE SALES CLAIM.
+          <section className={local.compare} aria-labelledby="models-title">
+            <p className={styles.sectionLabel}>02 / ACCOUNT MODELS</p>
+            <h2 id="models-title" className={local.subheading}>
+              Funded Account Models Compared: 2-Step vs. 1-Step vs. Instant vs.
+              Broker-Backed
             </h2>
             <p className={local.intro}>
-              Use this checklist for any CFD evaluation or funded programme.
-              Products from one provider may also have different terms. This is
-              a research framework, not a “top” list or endorsement.
+              Every funding model trades off upfront price against drawdown room
+              and payout restrictions. Compare exact 2026 baselines below before
+              choosing a structure.
             </p>
             <div className={local.tableWrap}>
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">CHECK</th>
-                    <th scope="col">WHAT TO VERIFY IN WRITING</th>
+                    <th scope="col">MODEL</th>
+                    <th scope="col">TYPICAL FEE (USD / INR)</th>
+                    <th scope="col">PROFIT TARGET</th>
+                    <th scope="col">DRAWDOWN TYPE</th>
+                    <th scope="col">CONSISTENCY CAP</th>
+                    <th scope="col">BEST FIT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {accountModels.map(
+                    ([model, fee, target, dd, consistency, fit]) => (
+                      <tr key={model}>
+                        <th scope="row">{model}</th>
+                        <td>{fee}</td>
+                        <td>{target}</td>
+                        <td>{dd}</td>
+                        <td>{consistency}</td>
+                        <td>{fit}</td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className={local.compare} aria-labelledby="drawdown-title">
+            <p className={styles.sectionLabel}>03 / DRAWDOWN MATH</p>
+            <h2 id="drawdown-title" className={local.subheading}>
+              Static vs. Trailing Drawdown &amp; Daily Equity Loss Formulas
+            </h2>
+            <p className={local.intro}>
+              Headline percentages hide how quickly a firm liquidates open
+              trades. Verify which of these five formulas governs your account
+              before Trade #1.
+            </p>
+            <div className={local.tableWrap}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">DRAWDOWN RULE</th>
+                    <th scope="col">HOW IT CALCULATES</th>
+                    <th scope="col">$10K BREACH EXAMPLE</th>
+                    <th scope="col">$50K BREACH EXAMPLE</th>
+                    <th scope="col">SAFE MARKOS LIMIT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {drawdownTable.map(
+                    ([rule, calc, ex10, ex50, safeLimit]) => (
+                      <tr key={rule}>
+                        <th scope="row">{rule}</th>
+                        <td>{calc}</td>
+                        <td>{ex10}</td>
+                        <td>{ex50}</td>
+                        <td>{safeLimit}</td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className={local.compare} aria-labelledby="costs-title">
+            <p className={styles.sectionLabel}>
+              04 / COSTS &amp; CONTRACT AUDIT
+            </p>
+            <h2 id="costs-title" className={local.subheading}>
+              Funded Account Cost Breakdown &amp; 6-Point Pre-Buy Contract Audit
+            </h2>
+            <p className={local.intro}>
+              Budget for total cost-to-payout, not just the cheapest checkout
+              banner. Keep risk fixed at 0.5% per trade and cap daily loss at
+              1.5% across every tier below.
+            </p>
+            <div className={local.tableWrap}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">ACCOUNT SIZE</th>
+                    <th scope="col">TYPICAL 2-STEP FEE (USD / INR)</th>
+                    <th scope="col">HIDDEN FEES TO AUDIT</th>
+                    <th scope="col">0.5% MAX RISK / TRADE</th>
+                    <th scope="col">DAILY 1.5% STOP CAP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {costBreakdown.map(([size, fee, hidden, risk, daily]) => (
+                    <tr key={size}>
+                      <th scope="row">{size}</th>
+                      <td>{fee}</td>
+                      <td>{hidden}</td>
+                      <td>{risk}</td>
+                      <td>{daily}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className={[local.tableWrap, local.tableSpacer].join(" ")}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">CONTRACT CHECK</th>
+                    <th scope="col">WHAT TO VERIFY IN WRITING BEFORE PAYING</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -247,9 +574,8 @@ export default function FundedAccountGuidePage() {
               </table>
             </div>
             <p className={local.note}>
-              Provider terms change. The examples below illustrate why the
-              product-specific documents matter; they are not recommendations
-              and should be rechecked at the time of purchase.
+              Provider terms change frequently. Save PDF copies of the live
+              agreement at checkout and verify primary official documents below:
             </p>
             <ul className={local.sources}>
               <li>
@@ -283,217 +609,181 @@ export default function FundedAccountGuidePage() {
           </section>
 
           <section className={local.payout} aria-labelledby="payout-title">
-            <p className={styles.sectionLabel}>IF A PAYOUT IS REJECTED</p>
+            <p className={styles.sectionLabel}>
+              05 / PAYOUT RAILS &amp; DISPUTES
+            </p>
             <h2 id="payout-title" className={local.subheading}>
-              GET THE SPECIFIC CLAUSE, NOT A GUESS.
+              How Prop-Firm Payouts Work &amp; Why Withdrawals Get Rejected
             </h2>
+            <p className={local.intro}>
+              Choosing the right withdrawal rail matters as much as passing
+              Phase 1, especially for Indian and global traders needing clean
+              tax documentation.
+            </p>
+            <div className={local.tableWrap}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">PAYOUT RAIL</th>
+                    <th scope="col">SETTLEMENT WINDOW</th>
+                    <th scope="col">KYC &amp; DOCUMENTATION</th>
+                    <th scope="col">INDIA &amp; GLOBAL COMPLIANCE RISK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {payoutRails.map(([rail, speed, docs, risk]) => (
+                    <tr key={rail}>
+                      <th scope="row">{rail}</th>
+                      <td>{speed}</td>
+                      <td>{docs}</td>
+                      <td>{risk}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className={local.callout}>
+              <span>IF A PAYOUT IS DELAYED OR REJECTED</span>
+              <p>
+                Never rely on anonymous Telegram rumors. Follow this 5-step
+                written escalation audit directly inside the firm&apos;s
+                official ticket channel:
+              </p>
+            </div>
             <ol>
               <li>
-                Save the request date, account ID, dashboard status and provider
-                response.
+                Save the request timestamp, account ID, full trade history CSV,
+                and dashboard status screenshot.
               </li>
               <li>
-                Ask which exact clause and account activity the decision refers
-                to.
+                Ask support to quote the exact contract clause and trade ticket
+                ID behind the review or denial.
               </li>
               <li>
-                Check the contract version, payout window, verification requests
-                and any stated deadlines.
+                Cross-check against the signed agreement version, consistency
+                formula, and +/-2 to +/-5 minute news buffer.
               </li>
               <li>
-                Keep communication in the provider&apos;s official support
-                channel; avoid sharing passwords or one-time codes.
+                Keep all replies in official support tickets; never share login
+                passwords, 2FA codes, or remote desk access.
               </li>
               <li>
-                If the explanation remains unclear, use the documented complaint
-                or dispute process and seek qualified advice where appropriate.
+                Escalate through the provider&apos;s written dispute process and
+                seek independent professional guidance where material funds are
+                involved.
               </li>
             </ol>
-            <p>
-              A forum post or screenshot can flag a question, but it does not
-              establish what happened in another trader&apos;s case or prove a
-              provider-wide pattern. Avoid assuming every rejected request has
-              the same cause.
-            </p>
+          </section>
+
+          <section id="quick-answers" className={local.answers}>
+            <p className={styles.sectionLabel}>06 / DIRECT FAQS</p>
+            <h2 className={local.subheading}>
+              Frequently Asked Questions About Funded Accounts
+            </h2>
+            {questions.map(({ question, answer }, index) => (
+              <article className={local.answer} key={question}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              </article>
+            ))}
           </section>
 
           <section
             className={local.relatedGuides}
             aria-labelledby="related-guides-title"
           >
-            <p className={styles.sectionLabel}>CONTINUE YOUR RESEARCH</p>
+            <p className={styles.sectionLabel}>07 / DEEP-DIVE PILLARS</p>
             <h2 id="related-guides-title" className={local.subheading}>
-              MORE PROP-FIRM CHECKS, FROM THE SOURCE
+              Deep-Dive Funded Account Guides
             </h2>
             <p className={local.intro}>
-              Use these focused guides to compare written rules and verify
-              claims. They are research starting points, not provider rankings
-              or endorsements.
+              Continue to our six focused, dated 2026 audits for India pricing,
+              top-10 firm scores, rulebooks, payouts, and tax documentation.
             </p>
             <ul>
               <li>
-                <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-                  Best funded accounts &amp; top 10 prop firms compared globally (2026)
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026">
-                  Which funded account to buy in 2026? Funded vs forex vs crypto &amp; passing service audit
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
-                  Best funded account brokers (2026): regulated broker-backed funding vs. prop firms
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026">
-                  Best forex pairs to trade (2026): EURUSD, GBPUSD, USDJPY, GBPJPY &amp; XAUUSD spreads &amp; sessions
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/consistency-rule-funded-account">
-                  Consistency rule in funded accounts (2026): 15%-50% formula &amp; payout safety
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
-                  Forex trading community, groups, signals &amp; mentor in India (2026): legal &amp; scam audit
-                </Link>
-              </li>
-              <li>
-                <Link href="/trading-community">
-                  MARKOS forex trading community India: signals vs. mentorship comparison &amp; live IST desk
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
-                  Instant funding tier list (31 plans ranked A-F), real pass rates, AI agent rules &amp; 5 myths (2026)
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026">
-                  Kerala forex trading in Malayalam (2026): tax niyamangal, SEBI apps, MT5 &amp; scam-free communities
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
-                  FundingPips rules explained (Master Account PDF checklist &amp; weekly payouts)
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026">
-                  Best legal funded account in India: FTMO, Blueberry Funded &amp; Riseworks.io check
-                </Link>
-              </li>
-              <li>
                 <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
-                  Funded account meaning, ₹2,500+ price, $1/$10 &amp; free funded challenges (2026)
+                  Funded Account in India (2026): ₹2,500+ Price, RBI/SEBI Rules
+                  &amp; UPI Checkout
                 </Link>
               </li>
               <li>
-                <Link href="/insights/free-funded-accounts-india">
-                  Free funded accounts in India: real competitions vs fake UPI scams
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/funded-firm-3-0-review-shark-funded-strike-60-second-payout-india-2026">
-                  Funded Firm 3.0 &amp; Shark Funded Strike Account audit (India legal &amp; payout check)
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/how-to-trade-xauusd-for-beginners">
-                  How to trade XAUUSD (Gold) in India legally: risk &amp; beginner blueprint
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/ftmo-terms-guide-indian-traders-2026">
-                  FTMO terms guide for Indian forex traders (2026 rules &amp; legality)
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/is-funded-account-a-scam">
-                  Are funded accounts legit or a scam? Honest payout &amp; rule audit
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
-                  Funded account company list (2026): best forex &amp; gold prop firms for India &amp; GCC
+                <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
+                  Best Funded Accounts (Dec 2026): Top 10 Forex, Gold &amp;
+                  Futures Firms Scored
                 </Link>
               </li>
               <li>
                 <Link href="/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext">
-                  Prop firms India rules audit: FTMO, FundingPips, Alpha Capital, Goat &amp; Blueberry
+                  Prop Firms India Rules (2026): 8-Firm Drawdown, Consistency
+                  &amp; Legal Audit
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
+                  FundingPips Rules (2026): 2-Step 5K Dollar Math &amp; Master
+                  Payout Checklist
                 </Link>
               </li>
               <li>
                 <Link href="/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026">
-                  Prop firm payout tax in India (2026): ITR filing, Riseworks.io, FIRC &amp; bank safety
+                  Prop Firm Payout Tax in India: ITR-3, ₹12L Rebate &amp;
+                  Riseworks e-FIRA
                 </Link>
               </li>
               <li>
-                <Link href="/insights/nasdaq-mnq-futures-funded-account-india-gcc-usa-2026">
-                  NASDAQ (MNQ) &amp; Order Flow futures funded accounts: Volume Profile &amp; 50K risk math
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/us-stock-market-23-5-5-tips-nasdaq-funded-account-prop-firm-2026">
-                  US Stock Market 23/5 (Dec 6): 5 trading tips &amp; Nasdaq prop firm flatten rules
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
-                  Wall Street 23/5 Hub: Nasdaq &amp; NYSE Arca FAQ, NVDA, TSLA, AAPL &amp; QQQ ETF
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/nasdaq-futures-live-today-nq-mnq-chart-marketwatch-stream-2026">
-                  Nasdaq Futures Live Today (NQ &amp; MNQ): Real-time chart vs MarketWatch delay &amp; live stream
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/pass-funded-account-in-3-days-3-trades-8-accounts-strategy-2026">
-                  Can you pass a funded account in 3 days? Honest XAUUSD risk &amp; consistency math
-                </Link>
-              </li>
-              <li>
-                <Link href="/insights/daily-google-meet-live-trading-stream-funded-account-community">
-                  Join MARKOS: funded trading community &amp; daily Google Meet live desk
+                <Link href="/get-funded">
+                  Get a Funded Account: Budget Split Tool &amp; Verified Partner
+                  Links
                 </Link>
               </li>
             </ul>
           </section>
 
-          <aside className={local.whatsapp} aria-labelledby="whatsapp-title">
+          <aside
+            className={local.whatsapp}
+            data-nosnippet
+            aria-labelledby="whatsapp-title"
+          >
             <div>
-              <p className={styles.sectionLabel}>MARKOS / EDUCATION</p>
+              <p className={styles.sectionLabel}>MARKOS / RULE AUDIT DESK</p>
               <h2 id="whatsapp-title">
-                WANT TO UNDERSTAND THE PROCESS BEFORE YOU CHOOSE?
+                WANT A 2-MINUTE RULE CHECK BEFORE YOU PAY A CHALLENGE FEE?
               </h2>
               <p>
-                Ask what MARKOS membership and trading education include. We can
-                explain our learning format; we do not select a firm for you or
-                promise a pass, payout or financial result.
+                Ask our desk on WhatsApp to verify a firm&apos;s drawdown
+                formula, consistency cap, or India payout rail before checkout.
+                Educational guidance only; we do not sell signals, run passing
+                services, or guarantee passes or payouts.
               </p>
             </div>
             <WhatsAppLink
               href={getWhatsAppUrl(
-                "Hi MARKOS, I read your funded-account guide. Could you explain what your trading education covers for understanding prop-firm rules?",
+                "Hi MARKOS desk, I read your 2026 Funded Account Guide and want a quick 2-minute rule and drawdown sanity check before paying a challenge fee. [Ref: GUIDE-MAIN]",
               )}
               placement="funded-account-guide"
+              intentTag="guide-rule-audit"
+              captionVariant="guide-bottom"
               data-whatsapp-primary
               target="_blank"
               rel="noopener noreferrer"
             >
-              ASK ABOUT MARKOS EDUCATION <span aria-hidden="true">↗</span>
+              CHECK MY PROP-FIRM RULES ON WHATSAPP{" "}
+              <span aria-hidden="true">↗</span>
             </WhatsAppLink>
           </aside>
 
-          <p className={local.related}>
+          <p className={local.related} data-nosnippet>
             Continue with our <Link href="/faq">prop-firm rules FAQ</Link>,{" "}
-            <Link href="/risk-disclosure">risk disclosure</Link> or{" "}
-            <Link href="/insights">trading guides for India</Link>. Information
-            here is general education, not financial, legal or tax advice.
+            <Link href="/risk-disclosure">risk disclosure</Link>,{" "}
+            <Link href="/editorial-standards">editorial standards</Link> or{" "}
+            <Link href="/insights">full insights library</Link>. MARKOS is an
+            educational trading community, not a SEBI-registered adviser or CA
+            firm.
           </p>
         </section>
         <script

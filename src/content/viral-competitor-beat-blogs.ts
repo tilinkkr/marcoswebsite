@@ -156,7 +156,7 @@ By automating pre-trade lot-size calculations at 0.25% to 0.50% risk, warning yo
 
 ### Where can I test my Claude forex strategy before paying a challenge fee?
 
-Run at least 20 to 30 forward-tested trades on a free demo account (or review your trades inside MARKOS's weekday live Google Meet desk) and check our [10,000+ strategy Claude Code backtesting guide](/insights/backtest-10000-trading-strategies-claude-code-tradingview-2026) first.`,
+Run at least 20 to 30 forward-tested trades on a free demo account (or review your trades inside MARKOS's weekday live Google Meet desk) and check our [Claude AI & TradingView strategy automation guide](/insights/automatic-stock-trading-with-claude) first.`,
   }),
 
   // =========================================================================
@@ -708,7 +708,7 @@ Every beginner asks: *"Should I open a $200 personal broker account or buy a $60
 
 Here is the exact beginner progression we teach inside the [MARKOS Kerala & India community](/kerala):
 
-- **Week 1 (Foundations & Legal Clarity):** Understand Major pairs (EURUSD, GBPUSD), Gold (XAUUSD), pips, spreads, swap fees, and India's exact RBI/SEBI legal boundary ([read our Legal XAUUSD India Roadmap](/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms)).
+- **Week 1 (Foundations & Legal Clarity):** Understand Major pairs (EURUSD, GBPUSD), Gold (XAUUSD), pips, spreads, swap fees, and India's exact RBI/SEBI legal boundary ([read our Legal XAUUSD India Roadmap](/insights/how-to-trade-xauusd-for-beginners)).
 - **Week 2 (Chart Reading & Session Timing):** Learn Higher-Timeframe Market Structure, Liquidity Sweeps, and IST/GST peak windows (London 1:30 PM IST; Gold Prime 6:30 PM – 9:30 PM IST / 5:00 PM – 8:00 PM Dubai GST).
 - **Week 3 (Risk Math & Demo Execution):** Execute 15 consecutive demo trades risking strictly 0.25%–0.50% with written pre-trade stop loss and 1:2 RR targets.
 - **Week 4 (Trade Review & Funded Prep):** Audit your 15-trade journal for rule discipline before ever touching a funded challenge ([read Funded Account Malayalam Guide](/insights/funded-account-malayalam-guide-challenge-passing-kerala-2026)).

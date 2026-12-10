@@ -14,7 +14,7 @@ import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./site-header.module.css";
 
 const primaryLinks = [
-  ["FUNDED GUIDE", "/funded-account-guide"],
+  ["FUNDED ACCOUNT", "/funded-account-guide"],
   ["INSIGHTS", "/insights"],
   ["LIVE DESK", "/join"],
   ["COURSE", "/trading-education"],
@@ -28,6 +28,7 @@ const hubLinks = [
 ] as const;
 
 const moreLinks = [
+  ["GET FUNDED", "/get-funded"],
   ["SOCIAL & VIDEOS", "/social"],
   ["TRADING COMMUNITY", "/trading-community"],
   ["INDICATORS", "/indicators"],

@@ -5,6 +5,7 @@ import { extractFaqs } from "@/lib/faq";
 
 import {
   BLOG_CANONICAL_CONSOLIDATIONS,
+  BLOG_POST_REDIRECTS,
   blogCanonicalUrl,
   blogSitemapEntries,
 } from "./blog-sitemap";
@@ -91,6 +92,52 @@ describe("blog sitemap URLs", () => {
     expect(entries.map((entry) => entry.url)).toEqual([
       `https://markos.in/insights/${expectedTarget}`,
     ]);
+  });
+
+  it("never overwrites a newer winner lastmod with a consolidated stub date and avoids redirect chains", () => {
+    const winner =
+      "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext";
+    const stub = "prop-firms-india-10-names-before-paying";
+
+    const entries = blogSitemapEntries([
+      {
+        slug: winner,
+        status: "published",
+        updated_at: "2026-12-10T10:00:00.000Z",
+        canonical_url: null,
+      },
+      {
+        slug: stub,
+        status: "published",
+        updated_at: "2026-11-22T16:06:36.847Z",
+        canonical_url: null,
+      },
+    ]);
+
+    expect(entries).toHaveLength(1);
+    expect(entries[0]?.url).toBe(`https://markos.in/insights/${winner}`);
+    expect(entries[0]?.lastModified.toISOString()).toBe(
+      "2026-12-10T10:00:00.000Z",
+    );
+
+    // Every redirect destination must be a final 200 winner (zero multi-hop chains)
+    for (const [source, dest] of Object.entries(BLOG_POST_REDIRECTS)) {
+      expect(
+        BLOG_POST_REDIRECTS[dest],
+        `redirect chain detected: ${source} -> ${dest}`,
+      ).toBeUndefined();
+      expect(
+        BLOG_CANONICAL_CONSOLIDATIONS[dest],
+        `redirect targets consolidated slug: ${source} -> ${dest}`,
+      ).toBeUndefined();
+    }
+
+    // Every consolidated slug must also be backed by a matching 308 redirect
+    for (const [source, dest] of Object.entries(
+      BLOG_CANONICAL_CONSOLIDATIONS,
+    )) {
+      expect(BLOG_POST_REDIRECTS[source]).toBe(dest);
+    }
   });
 
   it("enforces SEO, AEO FAQ & anti-stuffing standards across every curated blog", () => {

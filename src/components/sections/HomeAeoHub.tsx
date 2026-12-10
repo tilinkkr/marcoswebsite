@@ -15,9 +15,9 @@ import styles from "./home-aeo-hub.module.css";
 const HOME_FAQS = [
   {
     q: "What is a funded account? (Funded account kya hota hai?)",
-    a: "A funded account is a prop-firm trading account where you prove discipline by passing rule-based drawdown and profit objectives: earning an 80%–90% profit split on verified rewards without risking large personal savings. Always verify whether a firm's funded stage is simulated and check written payout terms.",
-    href: "/insights/funded-account-in-india-meaning-price-free-challenge-2026",
-    linkLabel: "Read full meaning, price & free challenge guide",
+    a: "A funded account is a prop-firm trading account where you prove discipline by passing rule-based drawdown and profit objectives: earning an 80% to 90% profit split on verified rewards without risking large personal savings. Always verify whether a firm's funded stage is simulated and check written payout terms.",
+    href: "/funded-account-guide",
+    linkLabel: "Read our complete funded account guide & lot calculator",
   },
   {
     q: "Which community runs a daily live Google Meet trading stream for passing funded accounts?",
@@ -65,19 +65,39 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
+    tag: "FUNDED ACCOUNT GUIDE · 2026",
+    title: "Funded Account Guide (2026): Rules, Costs, Drawdown & Free Calculator",
+    href: "/funded-account-guide",
+  },
+  {
+    tag: "INDIA HEAD GUIDE · ₹2,500+",
+    title: "Funded Account in India (2026): Meaning (Kya Hota Hai), ₹2,500+ Price & RBI Rules",
+    href: "/insights/funded-account-in-india-meaning-price-free-challenge-2026",
+  },
+  {
     tag: "BEST FUNDED ACCOUNTS · DEC 2026",
-    title: "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Compared",
+    title: "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Scored",
     href: "/insights/top-10-prop-firms-funded-accounts-compared",
   },
   {
-    tag: "FUNDED BROKERS · GLOBAL 2026",
-    title: "Best Funded Account Brokers (2026): Regulated Broker-Backed Funding vs. Prop Firms",
-    href: "/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026",
+    tag: "PROP RULES & RBI · 8-FIRM AUDIT",
+    title: "Prop Firms India Rules (2026): RBI/SEBI Boundaries & 8-Firm Rulebook Audit",
+    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   },
   {
-    tag: "MAJOR FOREX PAIRS · 9-PAIR TOOL",
-    title: "Best Forex Pairs to Trade (2026): EURUSD, GBPUSD, USDJPY, GBPJPY & XAUUSD Guide",
-    href: "/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026",
+    tag: "XAUUSD GOLD · RAHUL RAJA",
+    title: "How to Trade XAUUSD in India (2026): 0.01 Lot Math, Legal Routes & IST Sessions",
+    href: "/insights/how-to-trade-xauusd-for-beginners",
+  },
+  {
+    tag: "FUNDINGPIPS · 2026 CHECKLIST",
+    title: "FundingPips Rules (2026): 2-Step 5K Dollar Math, Payouts & Printable Checklist",
+    href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",
+  },
+  {
+    tag: "INDIA TAX & e-FIRA · FY 2026-27",
+    title: "Prop Firm Payout Tax in India (2026): ITR-3, ₹12L Rebate & Riseworks e-FIRA",
+    href: "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
   },
   {
     tag: "TIER LIST A-F · 31 PLANS AUDIT",
@@ -85,19 +105,9 @@ const FEATURED_ARTICLES = [
     href: "/insights/instant-funding-tier-list-funded-account-guide-2026",
   },
   {
-    tag: "XAUUSD GOLD · RAHUL RAJA",
-    title: "How to Trade XAUUSD (Gold) Legally [2026]: MCX, Tokenized Gold, Prop Firms & 0.01 Lot Math",
-    href: "/insights/how-to-trade-xauusd-for-beginners",
-  },
-  {
     tag: "COMMUNITY & SIGNALS · 2026 AUDIT",
     title: "Forex Trading Community, Groups, Signals & Mentor in India (2026): Legal & Scam Audit",
     href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
-  },
-  {
-    tag: "CONSISTENCY MATH · LINU BABU",
-    title: "Consistency Rule in Funded Accounts (2026): 15%-50% Formula, Dilution Math & Payout Safety",
-    href: "/insights/consistency-rule-funded-account",
   },
   {
     tag: "FTMO AUDIT · GLOBAL & INDIA",
@@ -108,16 +118,6 @@ const FEATURED_ARTICLES = [
     tag: "WALL STREET 23/5 · BREAKING DEC 6",
     title: "Wall Street Goes 23/5 (Dec 6): Nasdaq & NYSE Arca FAQ, NVDA, TSLA, AAPL, QQQ ETF & Reddit Truth",
     href: "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
-  },
-  {
-    tag: "FUNDINGPIPS PDF · LINU BABU",
-    title: "FundingPips Rules PDF [2026]: 2-Step 5K Account, Drawdown Math & Riseworks Payouts",
-    href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",
-  },
-  {
-    tag: "PROP RULES & RBI · LINU BABU",
-    title: "Prop Firms India Rules [2026]: SEBI Pro-Account vs Retail Prop, FIRC, GST & 6-Firm Table",
-    href: "/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   },
   {
     tag: "KERALA & MALAYALAM · RAHUL RAJA",

@@ -114,7 +114,7 @@ For our full side-by-side breakdown with payout proofs and rules, read our [2026
 
 - **Join our verified Kerala WhatsApp community**: [Read Kerala hub & district guide](/kerala) or [message +91 91875 87488 directly on WhatsApp](${waLink("Hi MARKOS, please share details about the Kerala Malayalam funded-account community and live Google Meet classes.")})
 - **Looking for live Malayalam classes?** [Explore the MARKOS Malayalam Forex Course & Syllabus](/trading-education)
-- **Want to verify India legality & SEBI apps first?** [Read our 2026 Legal XAUUSD & SEBI Apps Guide](/insights/how-to-trade-xauusd-gold-legally-in-india-2026-sebi-apps-prop-firms)
+- **Want to verify India legality & SEBI apps first?** [Read our 2026 Legal XAUUSD & SEBI Apps Guide](/insights/how-to-trade-xauusd-for-beginners)
 
 ---
 

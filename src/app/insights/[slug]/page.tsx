@@ -38,6 +38,47 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
+const INDIA_TARGETED_SLUGS = new Set([
+  "how-to-trade-xauusd-for-beginners",
+  "fundingpips-rules-explained-challenge-rewards-pdf-checklist",
+  "ftmo-terms-guide-indian-traders-2026",
+  "trade-indian-stock-market-with-funded-capital",
+  "funded-account-in-india-meaning-price-free-challenge-2026",
+  "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
+  "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
+  "safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026",
+]);
+
+function isIndiaTargetedPost(post: {
+  slug: string;
+  category: string;
+  seo_title: string;
+}): boolean {
+  if (post.slug === "top-10-prop-firms-funded-accounts-compared") return false;
+  if (
+    post.category === "KERALA & MALAYALAM" ||
+    INDIA_TARGETED_SLUGS.has(post.slug)
+  ) {
+    return true;
+  }
+  return /\b(india|indian|kerala|malayalam|kaise|sebi|rbi|inr|upi|itr|firc|mcx|nifty)\b/i.test(
+    `${post.slug} ${post.seo_title}`,
+  );
+}
+
+const TOP_10_FUNDED_ITEMLIST = [
+  { position: 1, name: "BrightFunded", url: "https://brightfunded.com/" },
+  { position: 2, name: "FTMO", url: "https://ftmo.com/" },
+  { position: 3, name: "FundingPips", url: "https://www.fundingpips.com/" },
+  { position: 4, name: "The5ers", url: "https://the5ers.com/" },
+  { position: 5, name: "Alpha Capital Group", url: "https://alphacapitalgroup.uk/" },
+  { position: 6, name: "FundedNext", url: "https://fundednext.com/" },
+  { position: 7, name: "Blueberry Funded", url: "https://blueberryfunded.com/" },
+  { position: 8, name: "Axi Select", url: "https://www.axi.com/" },
+  { position: 9, name: "Topstep", url: "https://www.topstep.com/" },
+  { position: 10, name: "Tradeify", url: "https://tradeify.co/" },
+] as const;
+
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlog((await params).slug);
@@ -48,9 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? { width: 1280, height: 720 }
     : { width: 1200, height: 630 };
   const canonical = blogCanonicalUrl(post);
-  const isIndiaFocused =
-    post.category === "KERALA & MALAYALAM" ||
-    /\b(india|kerala|malayalam|kaise|sebi|rbi)\b/i.test(post.slug);
+  const isIndiaFocused = isIndiaTargetedPost(post);
   return {
     title: { absolute: post.seo_title },
     description: post.seo_description,
@@ -191,7 +230,7 @@ export default async function ArticlePage({ params }: Props) {
         inLanguage:
           post.category === "KERALA & MALAYALAM"
             ? ["en-IN", "ml-IN"]
-            : /\b(india|kerala|malayalam|kaise|sebi|rbi)\b/i.test(post.slug)
+            : isIndiaTargetedPost(post)
               ? "en-IN"
               : "en",
         isAccessibleForFree: true,
@@ -222,6 +261,40 @@ export default async function ArticlePage({ params }: Props) {
           },
         ],
       },
+      ...(post.slug === "top-10-prop-firms-funded-accounts-compared"
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${articleUrl}#top10`,
+              name: "Best Funded Accounts & Top 10 Prop Firms Scored (Dec 2026)",
+              itemListOrder: "https://schema.org/ItemListOrderAscending",
+              numberOfItems: TOP_10_FUNDED_ITEMLIST.length,
+              itemListElement: TOP_10_FUNDED_ITEMLIST.map((item) => ({
+                "@type": "ListItem",
+                position: item.position,
+                name: item.name,
+                url: item.url,
+              })),
+            },
+          ]
+        : []),
+      ...(post.slug ===
+      "funded-account-in-india-meaning-price-free-challenge-2026"
+        ? [
+            {
+              "@type": "DefinedTerm",
+              "@id": `${articleUrl}#defined-term`,
+              name: "Funded Account (India)",
+              alternateName: [
+                "Funded Trading Account in India",
+                "Funded Account Kya Hota Hai",
+              ],
+              description:
+                "A funded account in India refers to an offshore proprietary trading firm simulated evaluation stage where traders keep 80% to 90% contractual profit splits by obeying daily loss and static drawdown rules. These evaluations are not SEBI-regulated Indian brokerage accounts.",
+              inDefinedTermSet: absoluteUrl("/funded-account-guide"),
+            },
+          ]
+        : []),
       ...faqPage,
     ],
   };
@@ -418,52 +491,54 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/funded-account-guide">
+            Funded Account Guide (Rules &amp; Calculator)
+          </Link>
+          <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
+            Funded Account in India (₹2,500+ Price &amp; RBI Rules)
+          </Link>
           <Link href="/insights/top-10-prop-firms-funded-accounts-compared">
-            Best Funded Accounts &amp; Top 10 Prop Firms (2026)
+            Best Funded Accounts: Top 10 Prop Firms (Dec 2026)
           </Link>
-          <Link href="/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026">
-            Which Funded Account to Buy? Forex vs Crypto &amp; Passing Audit
-          </Link>
-          <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
-            Best Funded Account Brokers (Prop Firms vs Brokers)
-          </Link>
-          <Link href="/insights/best-forex-pairs-to-trade-eurusd-gbpusd-usdjpy-gbpjpy-xauusd-2026">
-            Best Forex Pairs to Trade (EURUSD, GBPUSD, USDJPY &amp; XAUUSD)
-          </Link>
-          <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
-            Instant Funding Tier List (31 Plans Ranked A-F)
-          </Link>
-          <Link href="/insights/consistency-rule-funded-account">
-            Consistency Rule in Funded Accounts (Formula &amp; Limits)
-          </Link>
-          <Link href="/insights/ftmo-terms-guide-indian-traders-2026">
-            FTMO Rules &amp; Terms Guide (2026)
-          </Link>
-          <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
-            FundingPips Rules &amp; Payout Checklist
+          <Link href="/insights/prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext">
+            Prop Firms India Rules (8-Firm Audit)
           </Link>
           <Link href="/insights/how-to-trade-xauusd-for-beginners">
-            How to Trade XAUUSD (Gold) Step by Step
+            How to Trade XAUUSD (Gold) in India
           </Link>
-          <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
-            Forex Community, Signals &amp; Mentor Legal Audit
+          <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
+            FundingPips Rules &amp; 2-Step 5K Checklist
           </Link>
-          <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
-            Wall Street 23/5: Nasdaq &amp; NYSE Arca FAQ
+          <Link href="/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026">
+            Prop Firm Payout Tax India (ITR-3 &amp; e-FIRA)
+          </Link>
+          <Link href="/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026">
+            Safest Prop Firms &amp; FTMO India Legal Check
+          </Link>
+          <Link href="/insights/ftmo-terms-guide-indian-traders-2026">
+            FTMO Rules &amp; Swing Account Terms (2026)
+          </Link>
+          <Link href="/insights/consistency-rule-funded-account">
+            Consistency Rule Formula (15% to 50% Caps)
+          </Link>
+          <Link href="/insights/instant-funding-tier-list-funded-account-guide-2026">
+            Instant Funding Tier List (31 Plans A-F)
+          </Link>
+          <Link href="/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026">
+            Broker-Backed Funding vs. Prop Firms
+          </Link>
+          <Link href="/get-funded">
+            Get Funded &amp; Compare Partner Terms
           </Link>
           <Link href="/trading-community">
-            Global Forex &amp; Funded Trading Community
+            Zero-Signal Forex Trading Community
           </Link>
           <Link href="/trading-education">
-            Forex Mentorship &amp; 6-Module Syllabus
+            6-Module Live Mentorship Syllabus
           </Link>
-          <Link href="/gcc/uae">Dubai &amp; UAE Hub</Link>
-          <Link href="/abroad/uk">UK Hub</Link>
-          <Link href="/abroad/usa">USA Hub</Link>
-          <Link href="/abroad/australia">Australia Hub</Link>
-          <Link href="/abroad/canada">Canada Hub</Link>
-          <Link href="/india">India (All 28 States)</Link>
-          <Link href="/kerala">Kerala (Malayalam)</Link>
+          <Link href="/india">India Hub (All 28 States)</Link>
+          <Link href="/kerala">Kerala Hub (Malayalam &amp; English)</Link>
+          <Link href="/gcc/uae">Dubai &amp; GCC Hub</Link>
         </nav>
         <section className={local.evidence} aria-labelledby="evidence-title">
           <div>

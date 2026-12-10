@@ -7,14 +7,16 @@ import {
   applyDbPostSummaryOverride,
   DB_POST_SEO_OVERRIDES,
 } from "@/lib/db-blog-overrides";
+import { extractFaqs } from "@/lib/faq";
 
-function makeStubPost(slug: string): BlogPost {
+function makeStubPost(slug: string, customBody?: string): BlogPost {
   return {
     id: `test-${slug}`,
     slug,
     title: "Original DB Title",
     excerpt: "Original DB excerpt",
     content_markdown:
+      customBody ??
       "Intro paragraph.\n\n## Frequently asked questions\n\n### Existing question?\n\nExisting answer.\n",
     hero_image: "",
     og_image: null,
@@ -51,8 +53,9 @@ function makeStubPost(slug: string): BlogPost {
 describe("DB_POST_SEO_OVERRIDES", () => {
   const entries = Object.entries(DB_POST_SEO_OVERRIDES);
 
-  it("covers the top 8 DB traffic winners with valid SEO/AEO bounds and zero em-dashes", () => {
-    expect(entries.length).toBeGreaterThanOrEqual(8);
+  it("covers the top 7 canonical DB traffic winners with valid SEO/AEO bounds and zero em/en-dashes", () => {
+    expect(entries.length).toBeGreaterThanOrEqual(7);
+    expect(DB_POST_SEO_OVERRIDES["safest-prop-firm-payout-india"]).toBeUndefined();
 
     for (const [slug, ov] of entries) {
       expect(ov.seo_title.length, `${slug} seo_title <= 60`).toBeLessThanOrEqual(60);
@@ -77,17 +80,71 @@ describe("DB_POST_SEO_OVERRIDES", () => {
         ov.title,
         ov.seo_title,
         ov.seo_description,
+        ov.excerpt ?? "",
         ov.enrichmentBeforeFaq ?? "",
+        ov.replaceContentMarkdown ?? "",
         ov.extraFaqs ?? "",
       ].join("\n");
       expect(fullText, `${slug} must not contain em-dash`).not.toContain("\u2014");
+      expect(fullText, `${slug} must not contain en-dash`).not.toContain("\u2013");
 
-      const publicFile = path.join(process.cwd(), "public", ov.hero_image.replace(/^\//, ""));
-      expect(fs.existsSync(publicFile), `${slug} thumbnail exists at ${publicFile}`).toBe(true);
+      const publicFile = path.join(
+        process.cwd(),
+        "public",
+        ov.hero_image.replace(/^\//, ""),
+      );
+      expect(fs.existsSync(publicFile), `${slug} thumbnail exists at ${publicFile}`).toBe(
+        true,
+      );
     }
   });
 
-  it("injects enrichment before FAQ idempotently and sets hero/og images", () => {
+  it("replaces legacy toxic DB copy cleanly for top-10-prop-firms-funded-accounts-compared", () => {
+    const slug = "top-10-prop-firms-funded-accounts-compared";
+    const toxicBody = [
+      "This page is not a ranking of prop firms.",
+      "We do not quote prices for evaluations.",
+      "Guide coming soon for several firms.",
+      "",
+      "## Frequently asked questions",
+      "",
+      "### Old question?",
+      "",
+      "Old answer.",
+    ].join("\n");
+
+    const once = applyDbPostOverride(makeStubPost(slug, toxicBody));
+    const twice = applyDbPostOverride(once);
+
+    expect(once.title).toContain("Best Funded Accounts");
+    expect(once.seo_title).toContain("Best Funded Accounts");
+    expect(once.excerpt).toContain("Scored December 2026 comparison");
+    expect(once.hero_image).toBe("/images/insights/top-10-prop-firms-india-2026-compared.jpg");
+    expect(once.og_image).toBe(once.hero_image);
+
+    expect(once.content_markdown).not.toContain("We do not quote prices");
+    expect(once.content_markdown).not.toContain("Guide coming");
+    expect(once.content_markdown).not.toContain("not a ranking");
+    expect(once.content_markdown).toContain("## Top 10 Best Funded Accounts Scored (December 2026)");
+    expect(once.content_markdown).toContain("BLOG-TOP10");
+
+    const guideLinkIdx = once.content_markdown.indexOf("(/funded-account-guide)");
+    expect(guideLinkIdx).toBeGreaterThan(-1);
+    expect(guideLinkIdx).toBeLessThan(Math.floor(once.content_markdown.length * 0.4));
+
+    expect(once.content_markdown).not.toContain("safest-prop-firm-payout-india");
+    expect(once.content_markdown).not.toContain("fundingpips-payout-rules-reward-process-2026");
+    expect(once.content_markdown).not.toContain("prop-firms-india-10-names-before-paying");
+    expect(once.content_markdown).not.toContain(
+      "/insights/top-10-prop-firms-funded-accounts-compared",
+    );
+
+    const faqs = extractFaqs(once.content_markdown);
+    expect(faqs.length).toBeGreaterThanOrEqual(5);
+    expect(twice.content_markdown).toBe(once.content_markdown);
+  });
+
+  it("replaces legacy DB copy cleanly for how-to-trade-xauusd-for-beginners with India legal table and FAQs", () => {
     const slug = "how-to-trade-xauusd-for-beginners";
     const post = makeStubPost(slug);
 
@@ -98,18 +155,47 @@ describe("DB_POST_SEO_OVERRIDES", () => {
     expect(once.og_image).toBe(once.hero_image);
     expect(once.seo_title).toContain("XAUUSD");
     expect(once.seo_title).toContain("India");
+    expect(once.excerpt).toContain("XAUUSD (Gold)");
 
-    const enrichmentIdx = once.content_markdown.indexOf(
+    const legalIdx = once.content_markdown.indexOf(
       "## How to Trade XAUUSD in India Legally",
+    );
+    const faqIdx = once.content_markdown.indexOf("## Frequently asked questions");
+    expect(legalIdx).toBeGreaterThan(-1);
+    expect(faqIdx).toBeGreaterThan(legalIdx);
+    expect(once.content_markdown).toContain(
+      "### How can I trade XAUUSD legally in India in 2026?",
+    );
+    expect(once.content_markdown).toContain("BLOG-XAUUSD");
+
+    const guideLinkIdx = once.content_markdown.indexOf("(/funded-account-guide)");
+    expect(guideLinkIdx).toBeGreaterThan(-1);
+    expect(guideLinkIdx).toBeLessThan(Math.floor(once.content_markdown.length * 0.4));
+
+    const faqs = extractFaqs(once.content_markdown);
+    expect(faqs.length).toBeGreaterThanOrEqual(5);
+    expect(twice.content_markdown).toBe(once.content_markdown);
+  });
+
+  it("preserves injectBeforeFaq and extraFaqs idempotently for non-replacement overrides", () => {
+    const slug = "free-funded-accounts-india";
+    const once = applyDbPostOverride(makeStubPost(slug));
+    const twice = applyDbPostOverride(once);
+
+    expect(once.content_markdown).toContain("Intro paragraph.");
+    const enrichmentIdx = once.content_markdown.indexOf(
+      "## Free Funded Account vs Best Funded Account Under $10",
     );
     const faqIdx = once.content_markdown.indexOf("## Frequently asked questions");
     expect(enrichmentIdx).toBeGreaterThan(-1);
     expect(faqIdx).toBeGreaterThan(enrichmentIdx);
-    expect(once.content_markdown).toContain("### How can I trade XAUUSD legally in India in 2026?");
+    expect(once.content_markdown).toContain(
+      "### Is there any legitimate best funded account under $10 in India?",
+    );
     expect(twice.content_markdown).toBe(once.content_markdown);
   });
 
-  it("applies summary override and leaves unrelated slugs untouched", () => {
+  it("applies summary override including excerpt and leaves unrelated slugs untouched", () => {
     const summary: BlogSummary = {
       id: "1",
       slug: "top-10-prop-firms-funded-accounts-compared",
@@ -131,6 +217,7 @@ describe("DB_POST_SEO_OVERRIDES", () => {
     const upgraded = applyDbPostSummaryOverride(summary);
     expect(upgraded.hero_image).toBe("/images/insights/top-10-prop-firms-india-2026-compared.jpg");
     expect(upgraded.title).toContain("Best Funded Accounts");
+    expect(upgraded.excerpt).toContain("Scored December 2026 comparison");
 
     const untouched = applyDbPostSummaryOverride({
       ...summary,
@@ -138,5 +225,6 @@ describe("DB_POST_SEO_OVERRIDES", () => {
     });
     expect(untouched.hero_image).toBe("");
     expect(untouched.title).toBe("Old");
+    expect(untouched.excerpt).toBe("Old");
   });
 });

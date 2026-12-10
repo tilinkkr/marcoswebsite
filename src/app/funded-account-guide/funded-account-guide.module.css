@@ -1,5 +1,57 @@
 .hero {
-  min-height: 68svh;
+  min-height: 58svh;
+}
+.bylineMeta {
+  margin: 1rem 0 0;
+  color: rgb(239 230 220 / 62%);
+  font-family: var(--font-mono-family);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bylineMeta a {
+  color: #e4a274;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.heroMedia {
+  max-width: 68rem;
+  margin: 0 0 3rem;
+  overflow: hidden;
+  border: 1px solid rgb(235 217 200 / 15%);
+  background: #0c0f0d;
+}
+.heroImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.defBox {
+  max-width: 68rem;
+  margin: 0 0 2.5rem;
+  border: 1px solid rgb(201 121 65 / 40%);
+  border-left: 3px solid #c97941;
+  padding: 1.4rem 1.6rem;
+  background: linear-gradient(90deg, rgb(201 121 65 / 12%), rgb(12 15 13 / 92%));
+}
+.defLabel {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: #d18b5b;
+  font-family: var(--font-mono-family);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+.defBox p {
+  margin: 0;
+  color: #f3e8dc;
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+.tableSpacer {
+  margin-top: 2rem;
 }
 .content {
   max-width: 90rem;

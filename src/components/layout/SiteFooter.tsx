@@ -29,6 +29,8 @@ const groups = [
       ["TRADING EDUCATION", "/trading-education"],
       ["TRADING COMMUNITY", "/trading-community"],
       ["FUNDED ACCOUNT GUIDE", "/funded-account-guide"],
+      ["FUNDED ACCOUNT IN INDIA", "/insights/funded-account-in-india-meaning-price-free-challenge-2026"],
+      ["BEST FUNDED ACCOUNTS", "/insights/top-10-prop-firms-funded-accounts-compared"],
       ["GET FUNDED", "/get-funded"],
       ["INDIA CITIES (NEAR ME)", "/india"],
       ["BANGALORE TRADERS", "/india/bangalore"],
@@ -36,17 +38,16 @@ const groups = [
       ["MALAYALIS IN THE GCC", "/gcc"],
       ["UK, USA, CANADA & AU", "/abroad"],
       ["CONTACT", "/contact"],
-      ["EDITORIAL STANDARDS", "/editorial-standards"],
       ["FAQ", "/faq"],
     ],
   },
   {
-    label: "LEGAL & AI INDEX",
+    label: "LEGAL & STANDARDS",
     links: [
       ["PRIVACY", "/privacy"],
       ["TERMS", "/terms"],
       ["RISK DISCLOSURE", "/risk-disclosure"],
-      ["LLMS.TXT (AI INDEX)", "/llms.txt"],
+      ["EDITORIAL STANDARDS", "/editorial-standards"],
     ],
   },
 ];
@@ -178,7 +179,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <p className={styles.risk}>
+      <p className={styles.risk} data-nosnippet>
         Trading involves substantial risk and is not suitable for every person.
         MARKOS provides education and community, not financial advice or
         guaranteed outcomes.

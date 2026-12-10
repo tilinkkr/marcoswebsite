@@ -55,22 +55,30 @@ export default function GetFundedPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "HowTo",
-        name: "How to get a funded trading account with MARKOS",
-        description,
-        step: steps.map((step, index) => ({
-          "@type": "HowToStep",
-          position: index + 1,
-          name: step.title,
-          text: step.body,
-        })),
-      },
-      {
         "@type": "WebPage",
         "@id": `${absoluteUrl("/get-funded")}#webpage`,
         url: absoluteUrl("/get-funded"),
         name: title,
+        description,
+        dateModified: "2026-12-10T10:00:00.000Z",
         publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Get Funded",
+            item: absoluteUrl("/get-funded"),
+          },
+        ],
       },
     ],
   };

@@ -60,20 +60,20 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
     slug: "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
     hero_image: "/images/insights/prop-firm-payout-tax-india-itr-riseworks-2026.jpg",
     title:
-      "Prop Firm Payout Tax in India [2026]: ITR Filing, Riseworks, FIRC & Avoiding Bank Freezes",
+      "Prop Firm Payout Tax in India (2026): ITR-3, ₹12L Rebate, GST LUT & Riseworks e-FIRA Guide",
     excerpt:
-      "Practical 2026 checklist for Indian funded traders receiving payouts: Riseworks bank wire vs 30% VDA crypto tax traps, ITR-3 / Section 44ADA questions for your CA, FIRC records, and clean payout documentation.",
-    seo_title: "Prop Firm Payout Tax India [2026]: ITR, Riseworks & FIRC",
+      "Educational 2026 tax and banking checklist for Indian funded traders: FY 2026-27 ₹12L New Regime rebate, ITR-3 vs 44ADA CA matrix, GST ₹20L LUT, Riseworks e-FIRA RBI purpose codes, NRI rules & BNSS P2P bank-freeze matrix.",
+    seo_title: "Prop Firm Tax India (2026): ITR-3, e-FIRA & ₹12L Rebate",
     seo_description:
-      "Avoid 30% crypto tax & P2P bank freezes on prop firm payouts in India (2026): Riseworks wire, e-FIRA/FIRC checklist & ITR-3/44ADA CA guide.",
+      "2026 India prop firm payout tax guide: FY 2026-27 ₹12L New Regime rebate, ITR-3 vs 44ADA, GST ₹20L LUT, Riseworks e-FIRA codes & P2P bank-freeze matrix.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PAYOUTS & TAX AWARENESS",
     featured: true,
-    reading_time: 8,
+    reading_time: 12,
     published_at: NOW,
-    updated_at: "2026-12-08T14:30:00.000Z",
-    last_reviewed_at: "2026-12-08T14:30:00.000Z",
+    updated_at: "2026-12-10T10:00:00.000Z",
+    last_reviewed_at: "2026-12-10T10:00:00.000Z",
     tags: [
       "Prop Firm Tax India",
       "Riseworks Payouts",
@@ -84,67 +84,133 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
     source_urls: [
       "https://www.incometax.gov.in/",
       "https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx",
+      "https://www.gst.gov.in/",
       "https://www.riseworks.io/",
     ],
-    content_markdown: `## Direct Answer: How Are Prop Firm Payouts Handled for Tax & Banking in India (2026)?
+    content_markdown: `## Direct Statutory Answer: Prop Firm Payout Tax in India for FY 2026-27
 
-**Short answer:** In India, simulated proprietary trading payouts received from overseas firms (such as BrightFunded, FundingPips, FTMO, or Alpha Capital) are **taxable income** that must be declared cleanly in your annual **Income Tax Return (ITR)** with a qualified Chartered Accountant. Most disciplined Indian traders prefer **Riseworks to direct Indian bank wire (inward remittance)** with proper contractor/service invoices and **e-FIRA / FIRC** bank records rather than P2P USDT crypto withdrawals, which risk **30% flat VDA tax (Section 115BBH), 1% TDS, and cyber-fraud bank account freezes**.
+**Last verified: December 10, 2026.** Under India's **Income-tax Act, 2025** (effective April 1, 2026, governing **Tax Year / FY 2026-27**), simulated proprietary trading payouts received by Resident Indians from overseas firms (such as BrightFunded, FundingPips, FTMO, The5ers, or Alpha Capital) are **taxable global income** that must be declared cleanly in your annual Income Tax Return. Under the **FY 2026-27 New Tax Regime**, resident individuals pay **zero effective income tax up to ₹12 Lakh** of normal slab income via the resident tax rebate (erstwhile **Section 87A** / Income-tax Act, 2025 **Section 156**) when payouts arrive cleanly via **Riseworks direct bank wire** and are classified as normal business or slab income by your Chartered Accountant. By contrast, if a trader mishandles payouts as crypto / Virtual Digital Assets (VDA), flat **30% special-rate VDA tax is excluded from the ₹12 Lakh rebate**, creating an avoidable multi-lakh tax bill plus cyber-cell bank freeze risk.
 
-> **Getting ready for your first funded payout from India or Kerala?** [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am preparing for prop-firm payouts in India and want your clean Riseworks / payout-checklist guidance.")}) for our free pre-payout documentation checklist (educational guidance only, not tax advice).
-
----
-
-## 1. Riseworks Bank Wire vs Crypto (USDT P2P) for Indian Funded Traders
-
-Before clicking "Withdraw" on your funded dashboard, compare the two payout rails carefully:
-
-| Payout Method | Banking & Documentation Trail | Key Tax / Compliance Risk in India | Recommended Practice |
-|---|---|---|---|
-| **Riseworks -> Direct Bank Inward Wire** | Clean KYC match, contractor agreement, downloadable **e-FIRA / FIRC** from your Indian bank | Bank may ask for purpose code and invoice on first wire; report cleanly under slab/business income with your CA | **Safest documented route** for repeat payouts in India |
-| **Crypto (USDT) -> Indian P2P Sellers** | No FIRC; third-party stranger sends INR via UPI/IMPS | **High danger of Layer 2/3 cyber-crime bank lien freezes** + **30% VDA tax** if classified as crypto disposal | **Avoid P2P cashouts** completely for prop payouts |
+**Mandatory Non-CA Educational Disclaimer:** MARKOS is strictly a trading education community, NOT a Chartered Accountant firm, NOT a law firm, and NOT SEBI-registered. We never sell passing services, paid signals, or guaranteed payouts. Every framework below is an educational preparation checklist to review with a practicing Indian Chartered Accountant based on your signed prop-firm agreement and banking records. If you are still selecting a compliant challenge structure before your first payout, start with our [funded account guide](/funded-account-guide).
 
 ---
 
-## 2. Four Exact Questions to Ask Your Chartered Accountant Before Filing ITR
+## Table 1: FY 2026-27 New Tax Regime Slabs & Prop Payout Worked Comparison
 
-MARKOS does not provide tax or legal advice. Instead, bring these four exact records to a licensed Indian CA so your return stays clean:
-1. **Your Prop Firm Independent Contractor Agreement & Payout Certificates:** Most funded agreements classify rewards as **independent contractor / simulated performance payouts** rather than SEBI-exchange capital gains.
-2. **ITR-3 (Business/Profession Income) vs Other Sources:** Ask your CA whether regular simulated trading payouts should be reported under **ITR-3** (allowing verified business expenses like evaluation fees, internet, and TradingView subscriptions under applicable rules) or **Income from Other Sources**.
-3. **e-FIRA / FIRC Certificates & Purpose Codes:** Request an electronic Foreign Inward Remittance Advice from your Indian bank for every Riseworks/wire settlement and archive it with your monthly invoice.
-4. **GST Threshold & Advance Tax Dates:** If your annual foreign inward service/contractor receipts cross statutory thresholds (commonly ₹20 lakh for service turnover), confirm with your CA whether **GST registration + LUT (0% export of services)** or quarterly advance tax applies to your exact facts.
+For **Tax Year / FY 2026-27**, the New Tax Regime progressive slab structure for resident individuals is: **₹0 to ₹4L = 0%**, **₹4L to ₹8L = 5%**, **₹8L to ₹12L = 10%**, **₹12L to ₹16L = 15%**, **₹16L to ₹20L = 20%**, **₹20L to ₹24L = 25%**, and **above ₹24L = 30%** (plus 4% Health & Education Cess, with full resident rebate up to ₹60,000 eliminating tax on normal income up to ₹12 Lakh, and marginal relief just above ₹12 Lakh).
 
----
+See how dramatically your payout rail changes your illustrative annual tax outgo on net prop-firm profit (assuming non-salaried business/contractor income with no other income sources; verify your exact computation and quarterly advance-tax dates on June 15, September 15, December 15, and March 15 with your CA):
 
-## 3. Clean Pre-Payout Checklist Before Requesting Withdrawal #1
+| Net Annual Prop Payout Profit (INR) | New Regime Slab Tax on Clean Bank Wire (Normal Income + 4% Cess) | 30% Flat VDA + 4% Cess Penalty (If Mishandled as Crypto Disposal) | Extra Tax Paid via Crypto VDA Mistake |
+| --- | --- | --- | --- |
+| **₹6,00,000 (₹6 Lakh)** | **₹0** (₹10,000 slab tax offset by ₹12L resident rebate) | **₹1,87,200** (30% = ₹1,80,000 + ₹7,200 cess; no rebate) | **+₹1,87,200 lost** |
+| **₹12,00,000 (₹12 Lakh)** | **₹0** (₹60,000 slab tax fully offset by ₹12L resident rebate) | **₹3,74,400** (30% = ₹3,60,000 + ₹14,400 cess; no rebate) | **+₹3,74,400 lost** |
+| **₹18,00,000 (₹18 Lakh)** | **₹1,66,400** (₹1,60,000 slab tax + ₹6,400 cess; ~9.24% effective) | **₹5,61,600** (30% = ₹5,40,000 + ₹21,600 cess; 31.2% effective) | **+₹3,95,200 lost** |
+| **₹25,00,000 (₹25 Lakh)** | **₹3,43,200** (₹3,30,000 slab tax + ₹13,200 cess; ~13.73% effective) | **₹7,80,000** (30% = ₹7,50,000 + ₹30,000 cess; 31.2% effective) | **+₹4,36,800 lost** |
 
-- **Exact Name Match:** Your prop-firm KYC name, Riseworks account name, and Indian bank account name must match letter-for-letter.
-- **No Unresolved Rule Flags:** Verify your best trading day sits safely below the firm's **20% to 40% consistency cap** and zero trades opened inside restricted red-folder news windows.
-- **Keep Evaluation Receipts:** Save PDF invoices for every challenge fee and software subscription from day one.
-- **Need a clean firm to start with?** [Explore BrightFunded via MARKOS's verified partner link](${PARTNER_LINK}) *(disclosed affiliate link)* or [join our weekday Google Meet desk](/join).
+*Important nuance:* Under **ITR-3** regular business books, legitimate documented expenses (challenge fees, reset invoices, TradingView subscriptions, broadband, hardware depreciation) may further reduce net taxable profit before slab calculation when approved by your CA, whereas special-rate VDA rules prohibit deducting any operating expenses.
 
 ---
 
-## Frequently Asked Questions (Prop Firm Payout Tax in India 2026)
+## Table 2: ITR-3 vs. Section 44ADA vs. Income From Other Sources (CA Classification Matrix)
 
-### Do I have to pay tax on prop firm payouts in India?
+Because offshore prop-firm funded contracts usually classify traders as **independent contractors delivering simulated trading performance** rather than SEBI-exchange investors, bring this exact classification matrix to your practicing Chartered Accountant:
 
-Yes. Income earned by Indian residents from overseas prop-firm payouts is taxable in India and must be disclosed accurately in your annual Income Tax Return with guidance from a qualified Chartered Accountant.
+| Tax Filing Head / Form | How It Works for Prop Payouts | Expense Deduction & Books Rules | Mandatory CA Verification Point |
+| --- | --- | --- | --- |
+| **ITR-3 (Business or Profession - Regular Books)** | Most widely reviewed structure for active Indian funded traders receiving recurring monthly/bi-weekly Riseworks wires | Allows documented business expenses (evaluation challenge fees, platform data, TradingView, dedicated internet, laptop/monitor depreciation) when proper books and invoices are maintained | Confirm profit-and-loss maintenance, audit thresholds, and exact business nature code with your CA |
+| **Section 44ADA (50% Presumptive Profession)** | Declares 50% of gross professional receipts as taxable income without detailed expense ledgers (up to notified receipt limits) | **Caution:** Section 44ADA applies **strictly to notified professions listed under Section 44AA(1)** (legal, medical, engineering, accountancy, technical consultancy, interior decoration, etc.) | **Do NOT self-select 44ADA blindly.** Obtain explicit written CA confirmation on whether your signed prop contractor agreement legally qualifies as a notified technical profession |
+| **Income From Other Sources (Schedule OS)** | Occasionally considered by CAs for isolated, non-recurring, or one-off evaluation payouts | Generally disallows broader trading business deductions compared to regular ITR-3 business books | Review with your CA if payouts are irregular or secondary to a full-time salaried job |
 
-### Is Riseworks safer than USDT P2P for Indian prop firm withdrawals?
+### Mandatory Check: Schedule FA & Schedule FSI for Foreign Riseworks / Wallet Balances
 
-Yes. Riseworks direct bank wire creates a verifiable KYC and inward-remittance trail (e-FIRA/FIRC) directly from a regulated payout processor, whereas USDT P2P transfers from unknown buyers frequently trigger Indian bank cyber-lien freezes and VDA tax complications.
+If you qualify as a **Resident and Ordinarily Resident (ROR)** in India and hold **undrawn USD balances** inside a foreign **Riseworks account, offshore payout wallet, or overseas bank account** at any point during the relevant foreign calendar year, ask your CA explicitly about **Schedule FA (Foreign Assets)** and **Schedule FSI (Foreign Source Income)** reporting in your ITR. Even small unwithdrawn foreign balances can trigger severe statutory penalties under the Black Money Act if omitted from Schedule FA. Keeping clean statements of peak balance and closing balance every year protects you completely.
 
-### Which ITR form do Indian funded traders usually discuss with their CA?
+---
 
-Many active funded traders discuss ITR-3 (business or profession income) with their Chartered Accountant so payout receipts, challenge fees, and platform costs are documented systematically, though exact classification depends on your individual agreement and facts.
+## Table 3: Riseworks e-FIRA / FIRC RBI Purpose Codes & GST ₹20 Lakh Export LUT Checklist
 
-### What is an e-FIRA or FIRC for prop firm payouts?
+When Riseworks wires USD or INR inward into your Indian Authorized Dealer (AD) bank (HDFC, ICICI, SBI, Axis, Kotak, Federal Bank, etc.), your bank's forex compliance desk requires an **RBI Purpose Code**, a matching **contractor invoice**, and supporting remittance proof before releasing an **e-FIRA (Electronic Foreign Inward Remittance Advice)** or **FIRC**.
 
-An e-FIRA (Electronic Foreign Inward Remittance Advice) is an official bank certificate confirming that USD or foreign currency entered your Indian bank account legally from abroad. Always download and store it for every Riseworks or wire payout.
+| Compliance Document / Code | Practical Role in Indian Banking & Tax Audits | Action Required by Trader & CA |
+| --- | --- | --- |
+| **e-FIRA / FIRC Certificate** | Official bank-issued proof that foreign currency entered India legally via an AD Category-I bank | Download and archive the PDF e-FIRA for **every single Riseworks wire** alongside the prop-firm payout certificate |
+| **RBI Purpose Code P0802** | Software implementation and consultancy services *(frequently reviewed when contracts specify algorithmic/systems consultancy)* | **Always confirm exact code with your bank's forex desk and CA** matching the wording of your signed prop agreement |
+| **RBI Purpose Code P0807** | Off-site software, technical, and data analytics services *(commonly verified for remote analytical/performance services)* | Never guess a code randomly; ensure your invoice description aligns truthfully with your signed contractor terms |
+| **RBI Purpose Code P1006** | Business and management consultancy services *(sometimes checked for market analysis/consultancy contracts)* | Keep the same verified purpose code consistently across repeat wires once confirmed by your AD bank and CA |
+| **GST Registration + Form RFD-11 LUT (₹20 Lakh Threshold)** | Mandatory GST registration applies once aggregate annual turnover from foreign service/contractor receipts crosses **₹20 Lakh** (**₹10 Lakh** in notified special-category states) | File **Form RFD-11 Letter of Undertaking (LUT)** online on the GST portal so qualifying exports of services remain **zero-rated (0% IGST)** without paying 18% GST upfront; reconcile GSTR-1 / GSTR-3B with your e-FIRA certificates |
 
-### Does MARKOS provide CA or tax filing services?
+*Do not wait until ₹25 Lakh hits your bank account to speak with a CA.* If your cumulative Riseworks receipts cross ₹15 Lakh in a financial year, schedule a GST and advance-tax check immediately so your LUT is active before crossing the ₹20 Lakh mark.
 
-No. MARKOS is strictly a trading education and risk-discipline community. Always consult a licensed Chartered Accountant for your personal income tax, GST, and FEMA compliance. Traders in Kerala and the GCC can also read our bilingual [Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Community Guide](/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026).`,
+---
+
+## Table 4: Riseworks Bank Wire vs. USDT P2P Cashout (30% VDA + 1% TDS + BNSS Bank Freeze Matrix)
+
+Many new funded traders lose far more money from **unsafe crypto P2P cashouts** than from prop-firm fees. Compare the statutory and banking risks side by side:
+
+| Risk & Compliance Factor | Riseworks -> Direct Indian AD Bank SWIFT Wire | USDT / USDC P2P to Personal UPI / IMPS (AVOID) |
+| --- | --- | --- |
+| **Income Tax Rate & Rebate** | Normal slab rates (eligible for FY 2026-27 **₹12 Lakh New Regime rebate** when classified as normal income by CA) | **Section 115BBH:** Flat **30% VDA tax** (+ 4% cess), strictly **excluded** from the ₹12 Lakh rebate |
+| **Expense Deductions & Loss Set-Off** | Challenge fees, TradingView, internet & hardware depreciation deductible under ITR-3 books (subject to CA verification) | **Zero business expense deductions** and **zero loss set-off** permitted against other income under Section 115BBH |
+| **TDS Compliance Exposure** | No 1% crypto TDS on standard inward SWIFT wire | **Section 194S:** 1% TDS obligations on VDA transfers above statutory thresholds |
+| **Bank Freeze & Cyber-Cell Risk** | **Minimal** when KYC name matches 100%, invoice is clean, and e-FIRA is archived | **Severe Danger:** Under **BNSS Section 106** (Bharatiya Nagarik Suraksha Sanhita), cyber-police routinely place **Layer-2 and Layer-3 lien freezes** on Indian bank accounts that receive fraud-tainted INR from anonymous P2P USDT buyers |
+
+**Bottom line:** Even if a P2P buyer offers ₹2 extra per dollar on Telegram or an exchange orderbook, one cyber-cell lien can freeze your entire savings account for months and cost ₹50,000+ in legal travel fees. Stick strictly to **Riseworks direct bank wire** into your own matching personal bank account.
+
+---
+
+## Verified NRI (<182 Days Abroad in UAE/GCC/UK/AU/CA) vs. Resident Indian Rules
+
+South Indian, Kerala, and Indian diaspora traders working overseas frequently misapply Indian resident RBI/FEMA and ITR rules to their accounts abroad:
+
+- **Who Qualifies as a Verified NRI:** Under Indian tax and FEMA principles, individuals living and working abroad (spending fewer than 182 days in India during the financial year, subject to exact statutory tie-breaker rules verified by a CA) in **UAE / Dubai, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, UK, Australia, Canada, Germany, Ireland, or Singapore** are governed by their **resident country's banking and tax laws** for foreign-sourced prop payouts.
+- **The Golden NRI Banking Rule (Never Mix Indian NRO Accounts):** Pay your evaluation challenge fees from a **foreign local card/bank** and withdraw Riseworks / Wise / SEPA / Faster Payments / AUD / CAD payouts strictly into your **foreign local bank account** (such as Emirates NBD, ADCB, Al Rajhi, QNB, Barclays, CommBank, or TD). **Never route foreign prop-firm payouts directly into an Indian NRO account**, and never mix Resident Indian PAN/bank rails with overseas NRI residency.
+- **Local Foreign Tax Compliance:** Note that while UAE/GCC residents generally face 0% personal income tax on verified foreign contractor receipts (subject to local corporate/freelance permit rules), traders in the UK (HMRC), Australia (ATO), Canada (CRA), Germany (Finanzamt), and Ireland (Revenue) must report systematic prop payouts locally as self-employed or business income.
+
+---
+
+## Pre-Payout Documentation Checklist & MARKOS Educational Desk
+
+Before clicking Request Reward on your funded dashboard, lock down these four habits from withdrawal #1:
+
+1. **Letter-for-Letter Name Match:** Your prop-firm registration, PAN/Passport KYC, Riseworks account, and receiving Indian bank account must share the exact same legal spelling.
+2. **Monthly Compliance Folder:** Store a single Google Drive folder per financial year containing (a) signed prop contractor agreement, (b) every challenge-fee receipt, (c) payout certificates, (d) Riseworks transfer receipts, and (e) bank-issued **e-FIRA / FIRC** PDFs.
+3. **Rule-Clean Trading Hygiene:** Keep every winning day safely below 25% of total cycle profit and avoid +/-2 minute to +/-5 minute CPI/NFP/FOMC news windows (see our [Safest Prop Firms & India Payout Safety Audit](/insights/safest-prop-firms-and-payouts-in-india-ftmo-legal-guide-2026)).
+4. **Regional Kerala & Malayalam Resource:** Traders in Kerala and the GCC can also read our bilingual [Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Community Guide](/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026).
+
+**Prepare Cleanly With MARKOS:** You can [explore BrightFunded via MARKOS's disclosed partner link](${PARTNER_LINK}) *(disclosed affiliate link, zero extra cost to you)*, [join our weekday Google Meet live trading desk](/join), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS [Ref: BLOG-TAX-INDIA], I am preparing for prop-firm payouts in India and want your free pre-payout Riseworks and e-FIRA documentation checklist.")}) for our free pre-payout documentation checklist (educational guidance only, never personal CA or legal advice).
+
+---
+
+## Frequently asked questions
+
+### Does the FY 2026-27 ₹12 Lakh New Tax Regime rebate apply to prop firm payouts in India?
+
+When overseas prop-firm payouts arrive via Riseworks direct bank wire and are classified by your Chartered Accountant as normal business or slab income, resident individuals under the FY 2026-27 New Tax Regime generally qualify for zero effective tax up to ₹12 Lakh via the Income-tax Act, 2025 Section 156 rebate (erstwhile Section 87A). Flat 30% crypto VDA income is excluded.
+
+### Should Indian funded traders file ITR-3 or use Section 44ADA for prop firm payouts?
+
+Most active Indian funded traders review ITR-3 regular business or profession books with their Chartered Accountant so documented challenge fees, TradingView subscriptions, and internet costs are recorded cleanly. Because Section 44ADA 50% presumptive taxation applies strictly to notified professions listed under Section 44AA(1), never select 44ADA automatically without explicit written validation from a practicing CA.
+
+### When do I need GST registration and Form RFD-11 LUT for prop firm payouts?
+
+Once your aggregate annual turnover from foreign inward contractor or service receipts crosses ₹20 Lakh in a financial year (or ₹10 Lakh in notified special-category states), consult a practicing Chartered Accountant immediately for GST registration. Filing Form RFD-11 Letter of Undertaking (LUT) allows qualifying exports of services backed by e-FIRA records to remain zero-rated at 0% IGST.
+
+### Which RBI purpose codes (P0802, P0807, P1006) are checked for Riseworks e-FIRA wires?
+
+Indian Authorized Dealer banks require a truthful RBI export-of-service purpose code before issuing an e-FIRA or FIRC certificate. Traders and CAs commonly verify codes such as P0802 (software consultancy), P0807 (off-site technical and data analytics services), or P1006 (business consultancy), depending strictly on your signed prop-firm contractor wording. Always confirm the exact code directly with your bank's forex desk and CA.
+
+### Do I need to report a Riseworks USD balance in Schedule FA of my Indian ITR?
+
+Yes, you should verify this carefully with your Chartered Accountant every filing season. If you are a Resident and Ordinarily Resident Indian holding unwithdrawn USD balances in a foreign Riseworks wallet, offshore payout portal, or overseas account during the calendar year, disclosing foreign accounts and income in Schedule FA and Schedule FSI helps avoid severe statutory penalties.
+
+### How can Indian funded traders avoid BNSS Section 106 cyber-cell bank freezes from P2P USDT?
+
+Stop using P2P USDT exchanges or Telegram buyers to cash out prop-firm profits into personal UPI or IMPS accounts. When an unknown buyer pays you using fraud-linked rupees, cyber-police issue Layer-2 and Layer-3 bank freezes under BNSS Section 106. Withdraw strictly through Riseworks direct SWIFT bank wire into your matching personal account and archive every e-FIRA PDF.
+
+### Does MARKOS provide Chartered Accountant, tax filing, or FEMA legal services?
+
+No. MARKOS is strictly an educational trading and risk-discipline community; we are not a Chartered Accountant firm, not legal counsel, and not SEBI-registered, and we never sell passing services or paid signals. Use this guide purely as an educational checklist to discuss your exact ITR-3, GST LUT, e-FIRA, and FEMA compliance directly with a practicing Indian Chartered Accountant.`,
   }),
 
   makeClientPost({
