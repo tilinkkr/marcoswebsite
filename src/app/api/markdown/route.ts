@@ -9,10 +9,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const path =
-    request.headers.get("x-markdown-path") ??
-    request.nextUrl.searchParams.get("path") ??
-    "/";
+  // Always derive target path from ?path= (not untrusted request headers) to prevent CDN cache poisoning.
+  const rawPath = request.nextUrl.searchParams.get("path") ?? "/";
+  const path = rawPath.replace(/[\r\n\u0000-\u001F]+/g, "").slice(0, 300) || "/";
   const { status, markdown } = await renderPageAsMarkdown(path);
 
   return new NextResponse(markdown, {
@@ -23,7 +22,10 @@ export async function GET(request: NextRequest) {
       "Content-Signal": AGENT_CONTENT_SIGNAL,
       "X-Robots-Tag": "noindex, nofollow",
       "x-markdown-tokens": String(estimateMarkdownTokens(markdown)),
-      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+      "Cache-Control":
+        status === 200
+          ? "public, s-maxage=300, stale-while-revalidate=3600"
+          : "no-store",
     },
   });
 }

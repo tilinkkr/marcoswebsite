@@ -4,6 +4,8 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+const isProd = process.env.NODE_ENV === "production";
+
 export async function createSupabaseServerClient(): Promise<SupabaseClient | null> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey =
@@ -22,7 +24,12 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options),
+            cookieStore.set(name, value, {
+              ...options,
+              httpOnly: true,
+              sameSite: "lax",
+              secure: isProd,
+            }),
           );
         } catch {
           // Server Components cannot mutate cookies. Route handlers can.

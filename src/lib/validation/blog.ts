@@ -9,7 +9,13 @@ const slug = z
   .max(120)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
-const nullableUrl = z.union([z.url(), z.literal(""), z.null()]).optional();
+const httpsUrl = z.url({ protocol: /^https$/ });
+const localPath = z
+  .string()
+  .trim()
+  .regex(/^\/(?!\/)/, "Must be a local path starting with /")
+  .max(300);
+const nullableUrl = z.union([httpsUrl, z.literal(""), z.null()]).optional();
 const editorialMarker =
   /\[(?:verify|author proof required|source required|insert topic)\]/i;
 
@@ -18,16 +24,16 @@ export const blogFieldsSchema = z.object({
   title: z.string().trim().min(8).max(180),
   excerpt: z.string().trim().min(30).max(500),
   content_markdown: z.string().trim().min(100).max(100_000),
-  hero_image: z.string().trim().startsWith("/").max(300),
+  hero_image: localPath,
   author_name: z.string().trim().min(2).max(120),
   author_slug: z.union([slug, z.literal("")]).default(""),
   author_proof_url: nullableUrl,
   status: z.enum(["draft", "review", "published", "archived"]),
   seo_title: z.string().trim().min(8).max(180),
   seo_description: z.string().trim().min(30).max(320),
-  canonical_url: z.union([z.url(), z.literal(""), z.null()]).optional(),
+  canonical_url: z.union([httpsUrl, z.literal(""), z.null()]).optional(),
   og_image: z
-    .union([z.string().startsWith("/"), z.url(), z.literal(""), z.null()])
+    .union([localPath, httpsUrl, z.literal(""), z.null()])
     .optional(),
   featured: z.boolean().default(false),
   category: z.string().trim().min(2).max(80),
@@ -40,7 +46,7 @@ export const blogFieldsSchema = z.object({
   methodology: z.string().trim().max(2_000).default(""),
   limitations: z.string().trim().max(2_000).default(""),
   conflicts_disclosure: z.string().trim().max(1_000).default(""),
-  source_urls: z.array(z.url()).max(20).default([]),
+  source_urls: z.array(httpsUrl).max(20).default([]),
   editorial_verified: z.boolean().default(false),
 });
 

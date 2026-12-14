@@ -19,7 +19,9 @@ export const teamApplicationSchema = z.object({
   area: z.string().trim().min(2).max(80),
   why_marcos: z.string().trim().min(30).max(5000),
   contribution: z.string().trim().min(30).max(5000),
-  portfolio_url: z.union([z.url(), z.literal("")]).optional(),
+  portfolio_url: z
+    .union([z.url({ protocol: /^https?$/ }), z.literal("")])
+    .optional(),
 });
 
 export const checkoutAgreementSchema = z

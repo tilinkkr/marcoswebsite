@@ -3,7 +3,9 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { writeAuditEvent } from "@/lib/audit";
+import { recordSecurityEvent, recordSiteIssue } from "@/lib/security/ops";
 import { guardPublicMutation } from "@/lib/security/route-guards";
+import { detectThreatInText } from "@/lib/security/threat-detector";
 import { isAllowedResume } from "@/lib/security/uploads";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { teamApplicationSchema } from "@/lib/validation/submissions";
@@ -20,7 +22,7 @@ export async function POST(request: NextRequest) {
   if (!form)
     return NextResponse.json({ error: "Invalid form" }, { status: 400 });
 
-  const parsed = teamApplicationSchema.safeParse({
+  const fields = {
     full_name: form.get("full_name"),
     email: form.get("email"),
     mobile: form.get("mobile"),
@@ -29,7 +31,28 @@ export async function POST(request: NextRequest) {
     why_marcos: form.get("why_marcos"),
     contribution: form.get("contribution"),
     portfolio_url: form.get("portfolio_url"),
-  });
+  };
+
+  const threat = detectThreatInText(
+    Object.values(fields)
+      .filter((v): v is string => typeof v === "string")
+      .join(" "),
+  );
+  if (threat) {
+    void recordSecurityEvent(request, {
+      severity: threat.severity,
+      category: threat.category,
+      signature: `team-form:${threat.signature}`,
+      payloadSnippet: threat.snippet,
+      blocked: true,
+    });
+    return NextResponse.json(
+      { error: "Application rejected by security filter" },
+      { status: 400 },
+    );
+  }
+
+  const parsed = teamApplicationSchema.safeParse(fields);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid application" }, { status: 400 });
   }
@@ -67,11 +90,19 @@ export async function POST(request: NextRequest) {
         contentType: resume.type,
         upsert: false,
       });
-    if (error)
+    if (error) {
+      void recordSiteIssue({
+        source: "api_error",
+        severity: "critical",
+        routePath: "/api/forms/team",
+        message: "Failed to store team resume in Supabase storage",
+        detail: error.message,
+      });
       return NextResponse.json(
         { error: "Could not store resume" },
         { status: 500 },
       );
+    }
   }
 
   const { data, error } = await client
@@ -96,6 +127,13 @@ export async function POST(request: NextRequest) {
   if (error) {
     if (attachmentPath)
       await client.storage.from("team-resumes").remove([attachmentPath]);
+    void recordSiteIssue({
+      source: "db_error",
+      severity: "critical",
+      routePath: "/api/forms/team",
+      message: "Failed to save team application to database",
+      detail: error.message,
+    });
     return NextResponse.json(
       { error: "Could not save application" },
       { status: 500 },

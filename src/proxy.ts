@@ -2,6 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { prefersMarkdown } from "@/lib/markdown-negotiation";
+import { isIpHashBlocked, recordSecurityEvent } from "@/lib/security/ops";
+import { getClientIp, hashIp } from "@/lib/security/request";
+import { detectThreatInUrl } from "@/lib/security/threat-detector";
+
+const isProd = process.env.NODE_ENV === "production";
 
 const MARKDOWN_BYPASS_PREFIXES = [
   "/api/",
@@ -13,8 +18,35 @@ const MARKDOWN_BYPASS_PREFIXES = [
   "/sitemap.xml",
 ];
 
+function applyAdminHeaders(response: NextResponse) {
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("Referrer-Policy", "no-referrer");
+}
+
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+
+  // Lightweight zero-DB URL WAF: blocks SQLi, XSS, path traversal, and CMS/env
+  // scanner probes without adding any latency or headers to normal SEO pages.
+  const threat = detectThreatInUrl(pathname, search);
+  if (threat) {
+    void recordSecurityEvent(request, {
+      severity: threat.severity,
+      category: threat.category,
+      signature: threat.signature,
+      payloadSnippet: threat.snippet,
+      blocked: true,
+    });
+    return new NextResponse("Forbidden", {
+      status: 403,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
 
   // Markdown for Agents content negotiation (Cloudflare standard):
   // If an AI agent requests any public page with Accept: text/markdown,
@@ -27,11 +59,7 @@ export async function proxy(request: NextRequest) {
     const rewriteUrl = request.nextUrl.clone();
     rewriteUrl.pathname = "/api/markdown";
     rewriteUrl.searchParams.set("path", pathname);
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-markdown-path", pathname);
-    return NextResponse.rewrite(rewriteUrl, {
-      request: { headers: requestHeaders },
-    });
+    return NextResponse.rewrite(rewriteUrl);
   }
 
   let response = NextResponse.next({ request });
@@ -47,6 +75,28 @@ export async function proxy(request: NextRequest) {
   if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin/")) {
     return response;
   }
+
+  // Enforce admin-managed attacker IP blocklist on all /admin and /api/admin paths.
+  const ipHash = hashIp(getClientIp(request));
+  if (await isIpHashBlocked(ipHash)) {
+    void recordSecurityEvent(request, {
+      severity: "critical",
+      category: "blocked_ip_attempt",
+      signature: "blocked-ip:admin-surface",
+      blocked: true,
+    });
+    return new NextResponse("Access denied", {
+      status: 403,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
+
+  applyAdminHeaders(response);
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
@@ -59,8 +109,14 @@ export async function proxy(request: NextRequest) {
       setAll: (cookies) => {
         cookies.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
+        applyAdminHeaders(response);
         cookies.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
+          response.cookies.set(name, value, {
+            ...options,
+            httpOnly: true,
+            sameSite: "lax",
+            secure: isProd,
+          }),
         );
       },
     },

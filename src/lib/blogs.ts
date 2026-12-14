@@ -196,7 +196,12 @@ export async function getBlogs(): Promise<BlogPost[]> {
   return sortByPublishedDesc([...bySlug.values()]);
 }
 
+const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export async function getBlog(requested: string): Promise<BlogPost | null> {
+  if (!requested || requested.length > 160 || !SLUG_REGEX.test(requested)) {
+    return null;
+  }
   const dbPost = await unstable_cache(
     async () => {
       const client = createSupabasePublicClient();

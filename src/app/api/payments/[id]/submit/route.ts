@@ -1,14 +1,19 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import { writeAuditEvent } from "@/lib/audit";
+import { recordSiteIssue } from "@/lib/security/ops";
+import { readJsonWithLimit } from "@/lib/security/request";
 import { guardPublicMutation } from "@/lib/security/route-guards";
 import { isAllowedReceipt } from "@/lib/security/uploads";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { paymentSubmissionSchema } from "@/lib/validation/submissions";
 
 type Context = { params: Promise<{ id: string }> };
+
+const uuidSchema = z.uuid();
 
 export async function POST(request: NextRequest, { params }: Context) {
   const blocked = await guardPublicMutation(request, {
@@ -18,9 +23,27 @@ export async function POST(request: NextRequest, { params }: Context) {
   });
   if (blocked) return blocked;
 
-  const parsed = paymentSubmissionSchema.safeParse(
-    await request.json().catch(() => null),
-  );
+  const { id } = await params;
+  if (!uuidSchema.safeParse(id).success) {
+    return NextResponse.json(
+      { error: "Invalid payment submission" },
+      { status: 400 },
+    );
+  }
+
+  const read = await readJsonWithLimit(request, 2_900_000);
+  if (!read.ok) {
+    return NextResponse.json(
+      {
+        error: read.tooLarge
+          ? "Payment receipt is too large"
+          : "Invalid payment submission",
+      },
+      { status: read.tooLarge ? 413 : 400 },
+    );
+  }
+
+  const parsed = paymentSubmissionSchema.safeParse(read.data);
   const accessToken = request.headers.get("x-order-token");
   if (!parsed.success || !accessToken) {
     return NextResponse.json(
@@ -32,7 +55,7 @@ export async function POST(request: NextRequest, { params }: Context) {
   const client = createSupabaseAdminClient();
   if (!client)
     return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
-  const { id } = await params;
+
   const { data: payment } = await client
     .from("form_submissions")
     .select("id,payload,status")
@@ -82,17 +105,27 @@ export async function POST(request: NextRequest, { params }: Context) {
         contentType: parsed.data.screenshot_content_type,
         upsert: false,
       });
-    if (error)
+    if (error) {
+      void recordSiteIssue({
+        source: "api_error",
+        severity: "critical",
+        routePath: "/api/payments/[id]/submit",
+        message: "Failed to upload payment receipt to Supabase storage",
+        detail: error.message,
+      });
       return NextResponse.json(
         { error: "Could not store receipt" },
         { status: 500 },
       );
+    }
   }
 
   const originalPayload = payment.payload as Record<string, unknown>;
   const safePayload = { ...originalPayload };
   delete safePayload.access_token_hash;
-  const { error } = await client
+
+  // Atomic conditional update prevents concurrent double-submission / TOCTOU races.
+  const { data: updated, error } = await client
     .from("form_submissions")
     .update({
       status: "reviewing",
@@ -103,13 +136,31 @@ export async function POST(request: NextRequest, { params }: Context) {
         submitted_at: new Date().toISOString(),
       },
     })
-    .eq("id", id);
-  if (error) {
-    if (attachmentPath)
+    .eq("id", id)
+    .eq("status", "new")
+    .select("id")
+    .maybeSingle();
+
+  if (error || !updated) {
+    if (attachmentPath) {
       await client.storage.from("payment-receipts").remove([attachmentPath]);
+    }
+    if (error) {
+      void recordSiteIssue({
+        source: "db_error",
+        severity: "critical",
+        routePath: "/api/payments/[id]/submit",
+        message: "Failed to update payment submission status",
+        detail: error.message,
+      });
+      return NextResponse.json(
+        { error: "Could not submit payment" },
+        { status: 500 },
+      );
+    }
     return NextResponse.json(
-      { error: "Could not submit payment" },
-      { status: 500 },
+      { error: "Payment was already submitted" },
+      { status: 409 },
     );
   }
 

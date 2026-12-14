@@ -3,6 +3,7 @@ import "server-only";
 import type { User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 
+import { getSiteSecurityControls } from "@/lib/security/ops";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -24,6 +25,19 @@ function allowedAdminEmails() {
 export async function getAdminForUser(
   user: User,
 ): Promise<MarcosAdmin | null> {
+  // Security hardening: never authorize or auto-provision unconfirmed accounts.
+  if (!user.email_confirmed_at) return null;
+
+  // Enforce emergency session revocation ("Force Sign-Out All Admins") if triggered.
+  const controls = await getSiteSecurityControls();
+  if (controls.adminSessionMinIat) {
+    const minTs = Date.parse(controls.adminSessionMinIat);
+    const signInTs = user.last_sign_in_at ? Date.parse(user.last_sign_in_at) : 0;
+    if (!Number.isNaN(minTs) && (!signInTs || signInTs < minTs)) {
+      return null;
+    }
+  }
+
   const adminClient = createSupabaseAdminClient();
   if (!adminClient) return null;
 

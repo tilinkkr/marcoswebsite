@@ -610,13 +610,30 @@ export default async function ArticlePage({ params }: Props) {
             <article className={local.sources}>
               <span>PRIMARY / AUTHORITATIVE SOURCES</span>
               <ol>
-                {post.source_urls.map((source, index) => (
-                  <li key={source}>
-                    <a href={source} target="_blank" rel="noreferrer noopener">
-                      Source {index + 1}: {new URL(source).hostname}
-                    </a>
-                  </li>
-                ))}
+                {post.source_urls.map((source, index) => {
+                  let safeHref: string | null = null;
+                  let hostLabel = "reference";
+                  try {
+                    const parsed = new URL(source);
+                    if (
+                      parsed.protocol === "https:" ||
+                      parsed.protocol === "http:"
+                    ) {
+                      safeHref = parsed.toString();
+                      hostLabel = parsed.hostname;
+                    }
+                  } catch {
+                    safeHref = null;
+                  }
+                  if (!safeHref) return null;
+                  return (
+                    <li key={source}>
+                      <a href={safeHref} target="_blank" rel="noreferrer noopener">
+                        Source {index + 1}: {hostLabel}
+                      </a>
+                    </li>
+                  );
+                })}
               </ol>
             </article>
           </div>

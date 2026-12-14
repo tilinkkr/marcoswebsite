@@ -4,11 +4,22 @@ import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
 
 export function getClientIp(request: NextRequest) {
-  return (
-    request.headers.get("x-vercel-forwarded-for") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown"
-  );
+  const vercelForwarded = request.headers
+    .get("x-vercel-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
+  if (vercelForwarded) return vercelForwarded;
+
+  const forwarded = request.headers
+    .get("x-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
+  if (forwarded) return forwarded;
+
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  return "unknown";
 }
 
 export function hashIp(ip: string) {
@@ -17,25 +28,53 @@ export function hashIp(ip: string) {
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
+function buildAllowedOrigins(): string[] {
+  const candidates = [
+    "https://markos.in",
+    "https://www.markos.in",
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : null,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+    process.env.NODE_ENV !== "production" ? "http://localhost:3000" : null,
+    process.env.NODE_ENV !== "production" ? "http://127.0.0.1:3000" : null,
+  ].filter(Boolean) as string[];
+
+  const origins = new Set<string>();
+  for (const candidate of candidates) {
+    try {
+      origins.add(new URL(candidate).origin);
+    } catch {
+      // Ignore malformed env values
+    }
+  }
+  return [...origins];
+}
+
 export function isSameOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (!origin) return false;
 
   try {
     const originUrl = new URL(origin);
-    const forwardedHost =
-      request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-    if (forwardedHost && originUrl.host === forwardedHost) return true;
+    if (
+      process.env.NODE_ENV === "production" &&
+      originUrl.protocol !== "https:"
+    ) {
+      return false;
+    }
 
-    const allowed = [
-      process.env.NEXT_PUBLIC_SITE_URL,
-      process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : null,
-      process.env.NODE_ENV === "development" ? "http://localhost:3000" : null,
-    ].filter(Boolean) as string[];
+    const allowed = buildAllowedOrigins();
+    if (allowed.includes(originUrl.origin)) return true;
 
-    return allowed.some((value) => new URL(value).origin === originUrl.origin);
+    // Allow same-origin host match on non-production preview/test servers only when protocol matches request URL.
+    if (process.env.NODE_ENV !== "production") {
+      const host = request.headers.get("host");
+      if (host && originUrl.host === host) return true;
+    }
+
+    return false;
   } catch {
     return false;
   }
@@ -46,6 +85,60 @@ export function hasAcceptableBodySize(request: NextRequest, maxBytes: number) {
   if (!raw) return true;
   const length = Number(raw);
   return Number.isFinite(length) && length >= 0 && length <= maxBytes;
+}
+
+export async function readTextWithLimit(
+  request: NextRequest,
+  maxBytes: number,
+): Promise<{ ok: true; text: string } | { ok: false; tooLarge: boolean }> {
+  if (!hasAcceptableBodySize(request, maxBytes)) {
+    return { ok: false, tooLarge: true };
+  }
+  const reader = request.body?.getReader();
+  if (!reader) {
+    const text = await request.text().catch(() => "");
+    if (Buffer.byteLength(text, "utf8") > maxBytes) {
+      return { ok: false, tooLarge: true };
+    }
+    return { ok: true, text };
+  }
+
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, tooLarge: false };
+  }
+
+  const merged = Buffer.concat(chunks);
+  return { ok: true, text: merged.toString("utf8") };
+}
+
+export async function readJsonWithLimit(
+  request: NextRequest,
+  maxBytes: number,
+): Promise<
+  | { ok: true; data: unknown; rawText: string }
+  | { ok: false; tooLarge: boolean }
+> {
+  const read = await readTextWithLimit(request, maxBytes);
+  if (!read.ok) return read;
+  try {
+    return { ok: true, data: JSON.parse(read.text), rawText: read.text };
+  } catch {
+    return { ok: false, tooLarge: false };
+  }
 }
 
 export function getSafeUserAgent(request: NextRequest) {

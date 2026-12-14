@@ -5,6 +5,8 @@ import {
   estimateMarkdownTokens,
   searchMarcosForAgents,
 } from "@/lib/agent-search";
+import { checkRateLimit } from "@/lib/security/redis";
+import { getClientIp, readTextWithLimit } from "@/lib/security/request";
 
 export const dynamic = "force-dynamic";
 
@@ -33,13 +35,44 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const rate = await checkRateLimit(
+    `agent-search-post:${getClientIp(request)}`,
+    60,
+    "10 m",
+  );
+  if (!rate.success) {
+    return new NextResponse("Too many search requests", {
+      status: 429,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
   let query = "";
   let limit = 6;
+
+  const read = await readTextWithLimit(request, 2_048);
+  if (!read.ok) {
+    return new NextResponse(
+      read.tooLarge ? "Search payload too large" : "Invalid request",
+      {
+        status: read.tooLarge ? 413 : 400,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "Access-Control-Allow-Origin": "*",
+        },
+      },
+    );
+  }
 
   try {
     const contentType = request.headers.get("content-type") ?? "";
     if (contentType.includes("application/json")) {
-      const json = (await request.json()) as {
+      const json = JSON.parse(read.text) as {
         q?: unknown;
         query?: unknown;
         limit?: unknown;
@@ -48,7 +81,7 @@ export async function POST(request: NextRequest) {
       else if (typeof json.query === "string") query = json.query;
       if (typeof json.limit === "number") limit = json.limit;
     } else {
-      query = (await request.text()).trim();
+      query = read.text.trim();
     }
   } catch {
     query = request.nextUrl.searchParams.get("q") ?? "";

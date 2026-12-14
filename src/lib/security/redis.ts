@@ -5,12 +5,19 @@ import { Redis } from "@upstash/redis";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+let cachedRedis: Redis | null | undefined;
+
 export function createRedisClient() {
+  if (cachedRedis !== undefined) return cachedRedis;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
-  if (!url || !token) return null;
-  return new Redis({ url, token });
+  if (!url || !token) {
+    cachedRedis = null;
+    return null;
+  }
+  cachedRedis = new Redis({ url, token });
+  return cachedRedis;
 }
 
 export function createRateLimiter(
@@ -34,7 +41,15 @@ export async function checkRateLimit(
   window: `${number} ${"s" | "m" | "h"}`,
 ) {
   const limiter = createRateLimiter(requests, window);
-  if (limiter) return limiter.limit(identifier);
+  if (limiter) {
+    try {
+      return await limiter.limit(identifier);
+    } catch (error) {
+      console.error("Upstash rate limit failed, falling back to Supabase", {
+        message: error instanceof Error ? error.message : "unknown",
+      });
+    }
+  }
 
   const client = createSupabaseAdminClient();
   if (client) {

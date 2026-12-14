@@ -76,8 +76,365 @@
 }
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   margin-bottom: 1.5rem;
+}
+.quickNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.quickNav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #2e2722;
+  padding: 0.5rem 0.85rem;
+  color: #d9d1c8;
+  background: #0e100f;
+  font: 600 0.68rem var(--font-mono-family);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.quickNav a:hover {
+  border-color: #8b462d;
+  color: #fff;
+}
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.kpiCard {
+  border: 1px solid #26211d;
+  padding: 1rem;
+  background: #090b0a;
+}
+.kpiCard span,
+.kpiCard small {
+  display: block;
+  color: #8b847c;
+  font: 500 0.65rem/1.4 var(--font-mono-family);
+  letter-spacing: 0.12em;
+}
+.kpiCard strong {
+  display: block;
+  margin: 0.55rem 0 0.35rem;
+  color: #f4efe6;
+  font: 600 2rem var(--font-display-family);
+}
+.progressTrack {
+  width: 100%;
+  height: 6px;
+  margin-top: 0.65rem;
+  background: #1c1916;
+  overflow: hidden;
+}
+.progressFillAmber {
+  height: 100%;
+  background: #d37345;
+}
+.progressFillGreen {
+  height: 100%;
+  background: #22c55e;
+}
+.progressFillSand {
+  height: 100%;
+  background: #c8a96b;
+}
+.chartCard,
+.subCard {
+  border: 1px solid #24201c;
+  padding: 1rem;
+  background: #090b0a;
+}
+.chartCard {
+  margin-bottom: 1.25rem;
+}
+.chartHeader,
+.subHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pillButton,
+.pillActive {
+  border: 1px solid #352c26;
+  padding: 0.42rem 0.75rem;
+  font: 600 0.68rem var(--font-mono-family);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.pillButton {
+  color: #a9a198;
+  background: #101210;
+}
+.pillActive {
+  border-color: #d37345;
+  color: #fff;
+  background: #3d1d13;
+}
+.svgChartWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.svgChart {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: 170px;
+}
+.chartAxisRow {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(2.2rem, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  min-width: 34rem;
+}
+.chartAxisTick {
+  text-align: center;
+  font: 500 0.62rem/1.35 var(--font-mono-family);
+  color: #827c75;
+}
+.chartAxisTick strong {
+  display: block;
+  color: #dfd8ce;
+}
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.barList {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.barItem {
+  display: grid;
+  gap: 0.2rem;
+}
+.barLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #cfc8be;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mutedText {
+  color: #8b847c;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.defenseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.defenseCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid #2b2420;
+  padding: 1rem;
+  background: #0a0c0b;
+}
+.defenseTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 600 0.68rem var(--font-mono-family);
+  letter-spacing: 0.12em;
+  color: #d9d1c8;
+}
+.dangerButton,
+.dangerButtonActive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  border: 1px solid #8a2e2e;
+  padding: 0.5rem 0.85rem;
+  color: #fecaca;
+  background: #2b1010;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dangerButtonActive {
+  border-color: #ef4444;
+  color: #fff;
+  background: #7f1d1d;
+}
+.inlineBlockForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+.inlineBlockForm input {
+  min-height: 42px;
+  border: 1px solid #3a3029;
+  padding: 0 0.75rem;
+  color: #eee8dc;
+  background: #070908;
+  font: inherit;
+  font-size: 0.8rem;
+}
+.inlineBlockForm button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 42px;
+  border: 1px solid #8a2e2e;
+  padding: 0 1rem;
+  color: #fecaca;
+  background: #2b1010;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.blockChipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.blockChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #382824;
+  padding: 0.35rem 0.6rem;
+  background: #120d0c;
+  font-size: 0.72rem;
+}
+.compactSelect {
+  min-height: 36px;
+  border: 1px solid #3a3029;
+  padding: 0.35rem 0.65rem;
+  color: #eee8dc;
+  background: #0a0c0b;
+  font-size: 0.76rem;
+}
+.badgeCritical,
+.badgeHigh,
+.badgeMedium,
+.badgeSolved,
+.badgeNeutral {
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  font: 700 0.62rem/1.3 var(--font-mono-family);
+  letter-spacing: 0.08em;
+}
+.badgeCritical {
+  border: 1px solid #b91c1c;
+  color: #fecaca;
+  background: #3b1111;
+}
+.badgeHigh {
+  border: 1px solid #c2410c;
+  color: #fed7aa;
+  background: #33190c;
+}
+.badgeMedium {
+  border: 1px solid #a16207;
+  color: #fef08a;
+  background: #29200b;
+}
+.badgeSolved {
+  border: 1px solid #15803d;
+  color: #bbf7d0;
+  background: #0d2818;
+}
+.badgeNeutral {
+  border: 1px solid #3f3a35;
+  color: #bdb4aa;
+  background: #171614;
+}
+.tinyMeta {
+  margin-top: 0.25rem;
+  color: #847d75;
+  font: 500 0.66rem/1.4 var(--font-mono-family);
+}
+.snippetPre {
+  margin: 0.35rem 0 0;
+  max-width: 22rem;
+  border: 1px solid #27211d;
+  padding: 0.35rem 0.5rem;
+  background: #070908;
+  font-size: 0.66rem;
+  word-break: break-all;
+}
+.triageNoteBox input {
+  width: 100%;
+  min-width: 9rem;
+  margin-top: 0.4rem;
+  border: 1px solid #322a24;
+  padding: 0.35rem 0.5rem;
+  color: #eee8dc;
+  background: #080a09;
+  font-size: 0.74rem;
+}
+.actionStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.miniAction,
+.miniActionSuccess,
+.miniActionDanger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 1px solid #3f342d;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.miniAction {
+  color: #d9d1c8;
+  background: #141311;
+}
+.miniActionSuccess {
+  border-color: #166534;
+  color: #bbf7d0;
+  background: #0c2617;
+}
+.miniActionDanger {
+  border-color: #991b1b;
+  color: #fecaca;
+  background: #2b1010;
+}
+@media (max-width: 760px) {
+  .inlineBlockForm {
+    grid-template-columns: 1fr;
+  }
 }
 .metrics article {
   min-height: 9rem;

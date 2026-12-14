@@ -4,10 +4,19 @@ import { ExternalLink, LogOut, RefreshCw, Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import {
+  formatDurationSeconds,
+  type BlockedIpRow,
+  type SecurityEventRow,
+  type SiteAnalyticsSummary,
+  type SiteIssueRow,
+} from "@/lib/admin-analytics";
 import { MARCOS_AUTHORS } from "@/lib/authors";
 import type { DeskHandoffSummary } from "@/lib/desk-handoff-stats";
-import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import type { SiteSecurityControls } from "@/lib/security/ops";
 
+import { AnalyticsPanel } from "./AnalyticsPanel";
+import { SecurityOpsPanel } from "./SecurityOpsPanel";
 import styles from "./admin.module.css";
 
 type Submission = {
@@ -70,6 +79,12 @@ export function AdminConsole({
   audit,
   heartbeat,
   waStats,
+  analytics,
+  securityEvents,
+  siteIssues,
+  blockedIps,
+  securityControls,
+  schemaReady,
 }: {
   adminName: string;
   adminCount: number;
@@ -77,7 +92,13 @@ export function AdminConsole({
   blogs: Blog[];
   audit: Audit[];
   heartbeat: string | null;
-  waStats?: DeskHandoffSummary;
+  waStats: DeskHandoffSummary;
+  analytics: SiteAnalyticsSummary;
+  securityEvents: SecurityEventRow[];
+  siteIssues: SiteIssueRow[];
+  blockedIps: BlockedIpRow[];
+  securityControls: SiteSecurityControls;
+  schemaReady: boolean;
 }) {
   const router = useRouter();
   const [notice, setNotice] = useState("");
@@ -85,10 +106,18 @@ export function AdminConsole({
   const [editing, setEditing] = useState<Blog | null>(null);
 
   async function logout() {
-    await createSupabaseBrowserClient()?.auth.signOut();
+    await fetch("/api/admin/logout", {
+      method: "POST",
+      credentials: "same-origin",
+    }).catch(() => {});
     router.replace("/admin/login");
     router.refresh();
   }
+
+  const openCriticalThreats = securityEvents.filter(
+    (e) => e.severity === "critical" && e.status !== "solved",
+  ).length;
+  const openSiteIssues = siteIssues.filter((i) => i.status !== "solved").length;
 
   async function changeStatus(id: string, status: string) {
     const response = await fetch(`/api/admin/submissions/${id}`, {
@@ -191,156 +220,68 @@ export function AdminConsole({
         </div>
       </header>
 
+      <nav className={styles.quickNav} aria-label="Control room sections">
+        <a href="#sec-analytics">Analytics &amp; WA CTR</a>
+        <a href="#sec-security">
+          Cyber Defense ({openCriticalThreats} critical)
+        </a>
+        <a href="#sec-errors">Site Errors ({openSiteIssues} open)</a>
+        <a href="#sec-intake">Submissions ({submissions.length})</a>
+      </nav>
+
       <section className={styles.metrics} aria-label="Admin overview">
         <article>
-          <span>WHATSAPP CLICKS</span>
-          <strong>{waStats ? waStats.todayCount : 0}</strong>
+          <span>WHATSAPP CLICK RATE</span>
+          <strong>{analytics.overallWaClickRatePct}%</strong>
           <small>
-            today ({waStats?.todayUnique ?? 0} unique) · {waStats?.last7dCount ?? 0} in 7d
+            {waStats.todayCount} today ({waStats.todayUnique} unique) ·{" "}
+            {waStats.last7dCount} in 7d
           </small>
         </article>
         <article>
-          <span>SUBMISSIONS</span>
-          <strong>{submissions.length}</strong>
-          <small>latest 100</small>
-        </article>
-        <article>
-          <span>ARTICLES</span>
-          <strong>{blogs.length}</strong>
-          <small>all states</small>
-        </article>
-        <article>
-          <span>ADMINS</span>
-          <strong>{adminCount}/3</strong>
-          <small>hard database limit</small>
-        </article>
-        <article>
-          <span>AUTOMATION</span>
-          <strong>{heartbeat ? "ONLINE" : "PENDING"}</strong>
+          <span>BLOG VIEW RATIO</span>
+          <strong>{analytics.blogViewRatioPct}%</strong>
           <small>
-            {heartbeat
-              ? new Date(heartbeat).toLocaleString("en-IN")
-              : "first cron run"}
+            {analytics.blogViews30d} blog / {analytics.last30dViews} views (30d)
+          </small>
+        </article>
+        <article>
+          <span>AVG TIME ON PAGE</span>
+          <strong>{formatDurationSeconds(analytics.avgDwellSecondsAll)}</strong>
+          <small>
+            blogs: {formatDurationSeconds(analytics.avgDwellSecondsBlog)}
+          </small>
+        </article>
+        <article>
+          <span>CYBER THREATS</span>
+          <strong>{securityEvents.filter((e) => e.status !== "solved").length}</strong>
+          <small>
+            {openCriticalThreats} critical ·{" "}
+            {blockedIps.filter((b) => b.active).length} IPs blocked
+          </small>
+        </article>
+        <article>
+          <span>SITE ERRORS</span>
+          <strong>{openSiteIssues}</strong>
+          <small>
+            {siteIssues.filter((i) => i.severity === "critical" && i.status !== "solved").length}{" "}
+            critical unsolved
+          </small>
+        </article>
+        <article>
+          <span>ADMINS &amp; SHIELD</span>
+          <strong>{adminCount}/5</strong>
+          <small>
+            {securityControls.lockdownPublicForms
+              ? "LOCKDOWN ACTIVE"
+              : securityControls.strictRateLimits
+                ? "STRICT SHIELD"
+                : heartbeat
+                  ? "ONLINE"
+                  : "READY"}
           </small>
         </article>
       </section>
-
-      {waStats ? (
-        <section className={styles.panel}>
-          <div className={styles.panelHeading}>
-            <div>
-              <p className={styles.eyebrow}>00 / WHATSAPP TELEMETRY (FIRST-PARTY)</p>
-              <h2>WHATSAPP CLICK FUNNEL &amp; A/B CAPTION PERFORMANCE</h2>
-            </div>
-            <span>
-              30d total: {waStats.last30dCount} clicks · 7d avg: {waStats.dailyAvg7d}/day
-            </span>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(15rem, 1fr))",
-              gap: "1rem",
-              marginBottom: "1.25rem",
-            }}
-          >
-            <div>
-              <p className={styles.eyebrow}>BY CAPTION VARIANT (A / B / CTRL)</p>
-              {waStats.byCaptionVariant.length ? (
-                <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
-                  {waStats.byCaptionVariant.map((item) => (
-                    <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.86rem" }}>
-                      <span>{item.key}</span>
-                      <strong>{item.count} ({item.sharePct}%)</strong>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p style={{ opacity: 0.65, fontSize: "0.84rem" }}>Tracking starts today as visitors click WhatsApp.</p>
-              )}
-            </div>
-
-            <div>
-              <p className={styles.eyebrow}>TOP PLACEMENTS (30D)</p>
-              <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
-                {waStats.byPlacement.slice(0, 6).map((item) => (
-                  <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", gap: "0.5rem" }}>
-                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.key}</span>
-                    <strong>{item.count}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className={styles.eyebrow}>TOP PAGES &amp; DEVICES (30D)</p>
-              <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "grid", gap: "0.35rem" }}>
-                {waStats.byPage.slice(0, 5).map((item) => (
-                  <li key={item.key} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", gap: "0.5rem" }}>
-                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.key}</span>
-                    <strong>{item.count}</strong>
-                  </li>
-                ))}
-                {waStats.byDevice.map((item) => (
-                  <li key={`dev-${item.key}`} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8rem", opacity: 0.78 }}>
-                    <span>Device: {item.key}</span>
-                    <span>{item.count} ({item.sharePct}%)</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div>
-            <p className={styles.eyebrow}>14-DAY IST DAILY CLICK TREND</p>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(14, minmax(0, 1fr))",
-                gap: "0.35rem",
-                alignItems: "end",
-                marginTop: "0.65rem",
-              }}
-            >
-              {waStats.dailySeries.map((day) => {
-                const maxVal = Math.max(
-                  1,
-                  ...waStats.dailySeries.map((d) => d.count),
-                );
-                const heightPct = Math.max(8, Math.round((day.count / maxVal) * 100));
-                return (
-                  <div
-                    key={day.date}
-                    title={`${day.date}: ${day.count} clicks`}
-                    style={{ textAlign: "center", fontSize: "0.68rem" }}
-                  >
-                    <div
-                      style={{
-                        height: "48px",
-                        display: "flex",
-                        alignItems: "flex-end",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "100%",
-                          height: `${heightPct}%`,
-                          background: day.count > 0 ? "#22c55e" : "rgba(255,255,255,0.12)",
-                          borderRadius: "3px 3px 0 0",
-                        }}
-                      />
-                    </div>
-                    <div style={{ marginTop: "0.25rem", opacity: 0.7 }}>{day.label}</div>
-                    <div>{day.count}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       {notice && (
         <p className={styles.notice} role="status">
@@ -348,7 +289,18 @@ export function AdminConsole({
         </p>
       )}
 
-      <section className={styles.panel}>
+      <AnalyticsPanel analytics={analytics} waStats={waStats} />
+
+      <SecurityOpsPanel
+        events={securityEvents}
+        issues={siteIssues}
+        blockedIps={blockedIps}
+        controls={securityControls}
+        schemaReady={schemaReady}
+        onNotice={setNotice}
+      />
+
+      <section id="sec-intake" className={styles.panel}>
         <div className={styles.panelHeading}>
           <div>
             <p className={styles.eyebrow}>01 / INTAKE</p>
