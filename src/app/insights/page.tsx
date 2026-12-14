@@ -120,6 +120,8 @@ const TOP_RANKED_SLUGS: readonly string[] = [
   "how-to-trade-xauusd-for-beginners",
   "fundingpips-rules-explained-challenge-rewards-pdf-checklist",
   "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
+  "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027",
+  "forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027",
   "how-to-pass-100k-funded-account-coaching-kerala-india-2026",
   "forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026",
   "best-global-forex-crypto-trading-communities-gcc-india-kerala-2026",

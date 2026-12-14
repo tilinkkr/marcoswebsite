@@ -42,15 +42,15 @@ export const BLOG_TOPICS: ReadonlyArray<{
 ];
 
 export const POPULAR_BLOG_QUERIES: readonly string[] = [
+  "LVN vs FVG",
+  "Forex Basics",
   "FundingPips",
   "XAUUSD Gold",
   "India Tax",
   "Pass 100K",
   "Kerala Malayalam",
   "Nasdaq 23/5",
-  "FTMO",
-  "Mentor & $1K",
-  "Riseworks",
+  "Fibonacci & ORB",
 ];
 
 const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
@@ -86,6 +86,21 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   "100k": ["50k", "passing", "coaching", "funded"],
   "500": ["1000", "5000", "capital", "budget", "mentor"],
   "1000": ["500", "5000", "capital", "forex", "mentor"],
+  lvn: ["volume", "profile", "fvg", "liquidity", "absorption", "cvd"],
+  fvg: ["lvn", "volume", "profile", "ict", "liquidity"],
+  orb: ["opening", "range", "retest", "fibonacci", "15"],
+  cvd: ["delta", "volume", "absorption", "footprint", "divergence"],
+  fib: ["fibonacci", "61.8", "70.5", "78.6", "orb", "retracement"],
+  fibonacci: ["fib", "61.8", "70.5", "78.6", "orb", "retracement"],
+  footprint: ["order", "flow", "cvd", "volume", "gamma", "absorption"],
+  liquidity: ["sweep", "lvn", "fvg", "patterns", "swing"],
+  ict: ["2027", "fvg", "lvn", "liquidity", "smc", "order"],
+  spread: ["bid", "ask", "forex", "basics", "pips"],
+  bid: ["ask", "spread", "buy", "sell", "forex"],
+  ask: ["bid", "spread", "buy", "sell", "forex"],
+  leverage: ["1:300", "100", "gold", "risk", "margin"],
+  psychology: ["discipline", "risk", "rules", "paralysis"],
+  mallu: ["kerala", "malayalam", "gcc", "dubai", "community"],
 };
 
 const STOP_WORDS = new Set([

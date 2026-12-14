@@ -11,6 +11,7 @@ export const revalidate = 300;
 
 // Genuine per-route modification dates (Google Search Central lastmod hygiene:
 // never stamp unchanged static pages with today's date).
+const UPDATED_DEC_14_EVENING = new Date("2026-12-14T18:00:00.000Z");
 const UPDATED_DEC_14_HIGH_TICKET = new Date("2026-12-14T09:30:00.000Z");
 const UPDATED_DEC_10_RELEASE = new Date("2026-12-10T08:00:00.000Z");
 const UPDATED_DEC_09_GLOBAL = new Date("2026-12-09T12:30:00.000Z");
@@ -18,8 +19,8 @@ const UPDATED_DEC_09_INDIA = new Date("2026-12-09T10:15:00.000Z");
 const UPDATED_DEC_04_EVERGREEN = new Date("2026-12-04T09:00:00.000Z");
 
 const ROUTE_LAST_MOD: Readonly<Record<string, Date>> = {
-  "": UPDATED_DEC_10_RELEASE,
-  "/insights": UPDATED_DEC_14_HIGH_TICKET,
+  "": UPDATED_DEC_14_EVENING,
+  "/insights": UPDATED_DEC_14_EVENING,
   "/funded-account-guide": UPDATED_DEC_10_RELEASE,
   "/get-funded": UPDATED_DEC_10_RELEASE,
   "/trading-community": UPDATED_DEC_14_HIGH_TICKET,

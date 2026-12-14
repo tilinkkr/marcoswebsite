@@ -97,5 +97,13 @@ describe("agent-search & Markdown for Agents", () => {
     const globalCommRes = await searchMarcosForAgents("best global forex crypto trading communities Discord WhatsApp Google Meet Dubai", 5);
     expect(globalCommRes.results.length).toBeGreaterThan(0);
     expect(globalCommRes.markdown).toContain("best-global-forex-crypto-trading-communities-gcc-india-kerala-2026");
+
+    const vpRes = await searchMarcosForAgents("LVN vs FVG volume profile 8 liquidity patterns 15 min ORB retest CVD ICT 2027", 5);
+    expect(vpRes.results.length).toBeGreaterThan(0);
+    expect(vpRes.markdown).toContain("volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027");
+
+    const basicsRes = await searchMarcosForAgents("forex basics bid ask spread 5 risk rules 100 gold 1:300 leverage forex vs futures vs crypto", 5);
+    expect(basicsRes.results.length).toBeGreaterThan(0);
+    expect(basicsRes.markdown).toContain("forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027");
   });
 });

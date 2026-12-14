@@ -8,8 +8,12 @@ import { HIGH_TICKET_PASSING_COACHING_POST } from "@/content/high-ticket-passing
 import { INDIA_FOREX_COMMUNITY_SIGNALS_MENTOR_POST } from "@/content/india-forex-community-signals-mentor-post";
 import { KERALA_MALAYALAM_FLAGSHIP_POST } from "@/content/kerala-malayalam-flagship-post";
 import { PROP_MASTERY_FLAGSHIP_POST } from "@/content/prop-mastery-flagship-post";
+import { RAHUL_FOREX_BASICS_PSYCHOLOGY_POST } from "@/content/rahul-forex-basics-psychology-post";
+import { RAHUL_VOLUME_PROFILE_LIQUIDITY_POST } from "@/content/rahul-volume-profile-liquidity-post";
 
 export const PROP_MASTERY_KERALA_POSTS: readonly BlogPost[] = [
+  RAHUL_VOLUME_PROFILE_LIQUIDITY_POST,
+  RAHUL_FOREX_BASICS_PSYCHOLOGY_POST,
   HIGH_TICKET_PASSING_COACHING_POST,
   HIGH_TICKET_MENTOR_CAPITAL_POST,
   HIGH_TICKET_GLOBAL_COMMUNITY_POST,

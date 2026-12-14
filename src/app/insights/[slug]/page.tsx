@@ -10,10 +10,12 @@ import {
   EditorialEndBriefCard,
 } from "@/components/insights/EditorialDeskCard";
 import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
+import { GoldLeverageRiskLab } from "@/components/insights/GoldLeverageRiskLab";
 import {
   extractArticleSections,
   MarkdownArticle,
 } from "@/components/insights/MarkdownArticle";
+import { VolumeProfileFibLab } from "@/components/insights/VolumeProfileFibLab";
 import {
   AUTHOR_REGISTRATION_DISCLOSURE,
   authorPath,
@@ -410,9 +412,29 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                  "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026" ||
-                post.slug ===
-                  "forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026" ? (
+                "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027" ? (
+                  <>
+                    <VolumeProfileFibLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027" ? (
+                  <>
+                    <GoldLeverageRiskLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                    "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026" ||
+                  post.slug ===
+                    "forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026" ? (
                   <>
                     <BuyerBudgetTool slug={post.slug} />
                     <FundedRiskCalculator

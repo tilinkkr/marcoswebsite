@@ -24,6 +24,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027": {
+    id: "rahul-volume-profile-lvn-ict-2027",
+    kicker: "ORDER-FLOW DESK · RAHUL RAJA",
+    headline: "Confirm LVNs, CVD & Footprint Live With Rahul",
+    proof:
+      "Believe in numbers, not just patterns: live Volume Profile, CVD absorption & 15-min ORB desk Mon-Fri.",
+    chips: [
+      {
+        label: "Get Rahul's Volume Profile, CVD & Footprint Tools",
+        intentTag: "vp-orderflow-tools",
+        draftPreview: "Requesting live Volume Profile, Footprint & CVD confirmation tool setup",
+        message:
+          "Hi MARKOS & Rahul Raja desk, I read your LVNs Are the Real FVGs (2027) guide. Please share the Volume Profile, Footprint & CVD tools you use to confirm heavy buyers/sellers.",
+      },
+      {
+        label: "Learn 15-Min ORB Retest + 61.8%/70.5% Fib Live",
+        intentTag: "vp-orb-fib-desk",
+        draftPreview: "Joining weekday Google Meet desk for live ORB retest & LVN breakdowns",
+        message:
+          "Hi MARKOS desk, I want to watch Rahul Raja mark 15-min ORB retests, 61.8%/70.5% Fibonacci zones, and LVN reactions live on Google Meet. Please share timings.",
+      },
+      {
+        label: "Apply Order Flow to Pass a $50K-$100K Account",
+        intentTag: "vp-funded-apply",
+        draftPreview: "Pairing LVN/CVD confirmation with 0.5% funded-account risk rules",
+        message:
+          "Hi MARKOS desk, I want to combine LVN + CVD confirmation with strict 0.5% risk sizing to pass my funded account cleanly. Please share desk details.",
+      },
+    ],
+    primaryCtaLabel: "Get Order-Flow Tools & Live Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS & Rahul Raja desk, I read your Volume Profile (LVN vs FVG), 8 Liquidity Patterns & ICT 2027 playbook and want your order-flow confirmation tools & live Google Meet schedule.",
+    placeholder: "Ask about LVNs, CVD divergence, Footprint, ORB or live desk...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027": {
+    id: "rahul-forex-basics-psychology-2027",
+    kicker: "FOREX FOUNDATIONS · INDIA, KERALA & GCC",
+    headline: "Master Forex Basics & 5 Risk Rules Live",
+    proof:
+      "1-hour/day evening London-NY community (5 PM Dubai GST / 6:30 PM IST) in English & Malayalam.",
+    chips: [
+      {
+        label: "Get 5 Risk Rules & $100 Gold Sizing Sheet",
+        intentTag: "fx-basics-risk-sheet",
+        draftPreview: "Requesting Rahul Raja's 5 risk rules & 0.01 lot survival sizing sheet",
+        message:
+          "Hi MARKOS & Rahul Raja desk, I read your Forex Basics & $100 Gold 1:300 Leverage guide. Please send your 5 Risk Management Rules sheet and 3-pair beginner checklist.",
+      },
+      {
+        label: "Join 1-Hr/Day Mallu & GCC Evening Community",
+        intentTag: "fx-basics-gcc-mallu",
+        draftPreview: "Checking after-work 5 PM GST / 6:30 PM IST English & Malayalam live room",
+        message:
+          "Hi MARKOS desk, I am a working professional in India/Kerala/GCC looking to build a disciplined 1-hour/day trading skill with a genuine community. Share evening Google Meet details.",
+      },
+      {
+        label: "Clarify Legal India Forex vs Futures & Crypto",
+        intentTag: "fx-basics-legal-check",
+        draftPreview: "Checking SEBI/RBI compliant paths vs offshore broker traps for 2026-27",
+        message:
+          "Hi MARKOS desk, before I deposit funds into forex, futures, or crypto, help me understand the legal India/GCC routes and avoid unregulated apps.",
+      },
+    ],
+    primaryCtaLabel: "Message Rahul Raja's Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS desk, I read Rahul Raja's 2026-2027 Forex Basics, Spread, 5 Risk Rules & Psychology guide and want your beginner risk checklist and 1-hour/day live desk schedule.",
+    placeholder: "Ask about forex basics, $100 Gold risk, India legality or GCC desk...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "how-to-pass-100k-funded-account-coaching-kerala-india-2026": {
     id: "high-ticket-passing-coaching-2026",
     kicker: "FUNDED PASSING COACHING · $10K-$100K",

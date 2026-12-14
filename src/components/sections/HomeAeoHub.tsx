@@ -100,24 +100,24 @@ const FEATURED_ARTICLES = [
     href: "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
   },
   {
-    tag: "TIER LIST A-F · 31 PLANS AUDIT",
-    title: "Instant Funding Tier List (31 Plans Ranked A-F) & Complete Funded Account Mastery Guide 2026",
-    href: "/insights/instant-funding-tier-list-funded-account-guide-2026",
+    tag: "VOLUME PROFILE · RAHUL RAJA 2027",
+    title: "LVNs Are the Real FVGs [2027]: Volume Profile, 8 Liquidity Patterns, Fib, 15-Min ORB & CVD",
+    href: "/insights/volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027",
   },
   {
-    tag: "COMMUNITY & SIGNALS · 2026 AUDIT",
-    title: "Forex Trading Community, Groups, Signals & Mentor in India (2026): Legal & Scam Audit",
-    href: "/insights/forex-trading-community-groups-signals-mentor-india-2026",
+    tag: "FOREX BASICS & RISK · RAHUL RAJA",
+    title: "Forex Trading for Beginners [2027]: 10 Basics, Bid-Ask Spread, 5 Risk Rules & $100 Gold Math",
+    href: "/insights/forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027",
+  },
+  {
+    tag: "PASSING COACHING · $10K-$100K",
+    title: "Why 93% Fail Funded Accounts (And How Live Coaching Fixes It Across India, Kerala & GCC)",
+    href: "/insights/how-to-pass-100k-funded-account-coaching-kerala-india-2026",
   },
   {
     tag: "FTMO AUDIT · GLOBAL & INDIA",
     title: "FTMO Rules & Terms Guide (2026): Drawdown, Swing Account, Payouts & Country Eligibility",
     href: "/insights/ftmo-terms-guide-indian-traders-2026",
-  },
-  {
-    tag: "WALL STREET 23/5 · BREAKING DEC 6",
-    title: "Wall Street Goes 23/5 (Dec 6): Nasdaq & NYSE Arca FAQ, NVDA, TSLA, AAPL, QQQ ETF & Reddit Truth",
-    href: "/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026",
   },
   {
     tag: "KERALA & MALAYALAM · RAHUL RAJA",
