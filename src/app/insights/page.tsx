@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "@/app/public-pages.module.css";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { InsightsExplorer } from "@/components/insights/InsightsExplorer";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { FEATURED_PARTNER } from "@/config/funded-partners";
 import { blogHeroImage, getBlogSummaries } from "@/lib/blogs";
+import type { SearchableBlogItem } from "@/lib/blog-search";
 import { isConsolidatedBlogSlug } from "@/lib/blog-sitemap";
 import { absoluteUrl, safeJsonLd } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -175,7 +177,23 @@ export default async function InsightsPage() {
     posts.find((x) => x.slug === "top-10-prop-firms-funded-accounts-compared") ??
     posts.find((x) => x.featured) ??
     posts[0];
-  const remaining = posts.filter((post) => post.id !== featured?.id);
+  const searchablePosts: SearchableBlogItem[] = posts.map((post, index) => ({
+    id: post.id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    category: post.category,
+    tags: Array.isArray(post.tags)
+      ? post.tags.filter((tag) => !/^campaign-day-\d{2}$/i.test(tag))
+      : [],
+    authorName:
+      post.publication_mode === "automated" ? "MARKOS" : post.author_name,
+    readingTime: post.reading_time,
+    updatedAt: post.updated_at,
+    heroImage: blogHeroImage(post),
+    featured: post.featured,
+    rankIndex: index,
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -229,148 +247,107 @@ export default async function InsightsPage() {
         <section
           className={`${styles.section} ${posts.length === 0 ? local.noPosts : ""}`}
         >
-          {featured ? (
-            <Link
-              className={local.featured}
-              href={`/insights/${featured.slug}`}
-            >
-              <div className={local.featuredCopy}>
-                <span className={local.kicker}>
-                  {featured.category} / FEATURED GUIDE
-                </span>
-                <h2>{featured.title}</h2>
-                <p>{featured.excerpt}</p>
-                <div className={local.metaRow}>
-                  <small>
-                    BY{" "}
-                    {(featured.publication_mode === "automated"
-                      ? "MARKOS"
-                      : featured.author_name
-                    ).toUpperCase()}{" "}
-                    · {featured.reading_time} MIN READ ·{" "}
-                    {new Date(featured.updated_at).toLocaleDateString("en-IN")}
-                  </small>
-                  <span className={local.readCue}>READ FULL GUIDE ↗</span>
-                </div>
-              </div>
-              {blogHeroImage(featured) && (
-                <div className={local.featuredMedia}>
-                  <Image
-                    src={blogHeroImage(featured) as string}
-                    alt={featured.title}
-                    width={1600}
-                    height={900}
-                    preload
-                    sizes="(max-width: 767px) 100vw, 48vw"
-                  />
-                </div>
-              )}
-            </Link>
-          ) : null}
-
-          {FEATURED_PARTNER ? (
-            <aside
-              className={local.partnerStrip}
-              aria-label="Start your funded account via MARKOS partner link"
-            >
-              <div>
-                <span className={local.partnerEyebrow}>
-                  VERIFIED FUNDED ACCOUNT PARTNER · INDIA · KERALA · GCC · UK ·
-                  USA
-                </span>
-                <h2>
-                  Ready to take your funded account? Use the official MARKOS
-                  partner link + live mentor desk.
-                </h2>
-                <p>
-                  Start your {FEATURED_PARTNER.name} challenge through our
-                  verified link, then message our mentors on WhatsApp (+91 91875
-                  87488) to build your 0.5% risk plan before placing your first
-                  trade.
-                </p>
-                <small>
-                  Partner disclosure: MARKOS may earn a commission on partner
-                  links at zero extra cost to you. Always read the prop
-                  firm&apos;s written rules first.
-                </small>
-              </div>
-              <div className={local.partnerButtons}>
-                <a
-                  className={local.partnerPrimary}
-                  href={FEATURED_PARTNER.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                >
-                  START FUNDED ACCOUNT ({FEATURED_PARTNER.name.toUpperCase()}) ↗
-                </a>
-                <WhatsAppLink
-                  className={local.partnerWhatsapp}
-                  href={getWhatsAppUrl(
-                    "Hi MARKOS, I'm on your Insights page and want your live strategy checklist and funded-account mentor desk details.",
-                  )}
-                  placement="insights-hub-strip"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <WhatsAppIcon size={16} />
-                  <span>GET STRATEGY ON WHATSAPP</span>
-                </WhatsAppLink>
-              </div>
-            </aside>
-          ) : null}
-
-          {remaining.length > 0 && (
-            <div className={local.grid}>
-              {remaining.map((post, idx) => {
-                const hero = blogHeroImage(post);
-                const authorLabel =
-                  post.publication_mode === "automated"
-                    ? "MARKOS"
-                    : post.author_name;
-                return (
+          {posts.length > 0 ? (
+            <InsightsExplorer
+              posts={searchablePosts}
+              featuredSlug={featured?.slug ?? null}
+              featuredSlot={
+                featured ? (
                   <Link
-                    className={local.card}
-                    href={`/insights/${post.slug}`}
-                    key={post.id}
+                    className={local.featured}
+                    href={`/insights/${featured.slug}`}
                   >
-                    {hero ? (
-                      <div className={local.cardMedia}>
-                        <Image
-                          src={hero}
-                          alt={post.title}
-                          width={960}
-                          height={540}
-                          loading="lazy"
-                          decoding="async"
-                          sizes="(max-width: 767px) 100vw, 33vw"
-                        />
-                      </div>
-                    ) : (
-                      <div className={local.cardTypoHeader} aria-hidden="true">
-                        <span>{String(idx + 2).padStart(2, "0")}</span>
-                        <strong>{post.category}</strong>
-                      </div>
-                    )}
-                    <div className={local.cardBody}>
-                      {hero ? (
-                        <span className={local.cardTag}>{post.category}</span>
-                      ) : null}
-                      <h3>{post.title}</h3>
-                      <p>{post.excerpt}</p>
-                      <div className={local.cardFooter}>
+                    <div className={local.featuredCopy}>
+                      <span className={local.kicker}>
+                        {featured.category} / FEATURED GUIDE
+                      </span>
+                      <h2>{featured.title}</h2>
+                      <p>{featured.excerpt}</p>
+                      <div className={local.metaRow}>
                         <small>
-                          {authorLabel.toUpperCase()} · {post.reading_time} MIN
+                          BY{" "}
+                          {(featured.publication_mode === "automated"
+                            ? "MARKOS"
+                            : featured.author_name
+                          ).toUpperCase()}{" "}
+                          · {featured.reading_time} MIN READ ·{" "}
+                          {new Date(featured.updated_at).toLocaleDateString(
+                            "en-IN",
+                          )}
                         </small>
-                        <span className={local.cardArrow} aria-hidden="true">
-                          READ ↗
-                        </span>
+                        <span className={local.readCue}>READ FULL GUIDE ↗</span>
                       </div>
                     </div>
+                    {blogHeroImage(featured) && (
+                      <div className={local.featuredMedia}>
+                        <Image
+                          src={blogHeroImage(featured) as string}
+                          alt={featured.title}
+                          width={1600}
+                          height={900}
+                          preload
+                          sizes="(max-width: 767px) 100vw, 48vw"
+                        />
+                      </div>
+                    )}
                   </Link>
-                );
-              })}
-            </div>
-          )}
+                ) : null
+              }
+              partnerSlot={
+                FEATURED_PARTNER ? (
+                  <aside
+                    className={local.partnerStrip}
+                    aria-label="Start your funded account via MARKOS partner link"
+                  >
+                    <div>
+                      <span className={local.partnerEyebrow}>
+                        VERIFIED FUNDED ACCOUNT PARTNER · INDIA · KERALA · GCC ·
+                        UK · USA
+                      </span>
+                      <h2>
+                        Ready to take your funded account? Use the official
+                        MARKOS partner link + live mentor desk.
+                      </h2>
+                      <p>
+                        Start your {FEATURED_PARTNER.name} challenge through our
+                        verified link, then message our mentors on WhatsApp (+91
+                        91875 87488) to build your 0.5% risk plan before placing
+                        your first trade.
+                      </p>
+                      <small>
+                        Partner disclosure: MARKOS may earn a commission on
+                        partner links at zero extra cost to you. Always read the
+                        prop firm&apos;s written rules first.
+                      </small>
+                    </div>
+                    <div className={local.partnerButtons}>
+                      <a
+                        className={local.partnerPrimary}
+                        href={FEATURED_PARTNER.url}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        START FUNDED ACCOUNT (
+                        {FEATURED_PARTNER.name.toUpperCase()}) ↗
+                      </a>
+                      <WhatsAppLink
+                        className={local.partnerWhatsapp}
+                        href={getWhatsAppUrl(
+                          "Hi MARKOS, I'm on your Insights page and want your live strategy checklist and funded-account mentor desk details.",
+                        )}
+                        placement="insights-hub-strip"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <WhatsAppIcon size={16} />
+                        <span>GET STRATEGY ON WHATSAPP</span>
+                      </WhatsAppLink>
+                    </div>
+                  </aside>
+                ) : null
+              }
+            />
+          ) : null}
 
           <section className={local.guideHub} aria-labelledby="guide-title">
             <header>

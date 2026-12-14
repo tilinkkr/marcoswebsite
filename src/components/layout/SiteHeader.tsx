@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -156,6 +156,15 @@ export function SiteHeader() {
       </nav>
 
       <div className={styles.actions}>
+        <Link
+          className={styles.searchBtn}
+          href="/insights#blog-search"
+          aria-label="Search MARKOS blogs and guides"
+          title="Search MARKOS guides"
+          onClick={() => setOpen(false)}
+        >
+          <Search size={15} aria-hidden="true" />
+        </Link>
         <WhatsAppLink
           className={styles.whatsapp}
           href={whatsappUrl}

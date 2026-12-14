@@ -1,0 +1,396 @@
+export type SearchableBlogItem = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: readonly string[];
+  authorName: string;
+  readingTime: number;
+  updatedAt: string;
+  heroImage: string | null;
+  featured: boolean;
+  rankIndex: number;
+};
+
+export type BlogTopicId =
+  | "all"
+  | "funded"
+  | "passing"
+  | "forex-gold"
+  | "india-tax"
+  | "kerala-gcc"
+  | "nasdaq"
+  | "mentors"
+  | "ai";
+
+export type BlogSortMode = "recommended" | "newest" | "quick";
+
+export const BLOG_TOPICS: ReadonlyArray<{
+  id: BlogTopicId;
+  label: string;
+}> = [
+  { id: "all", label: "All Guides" },
+  { id: "funded", label: "Funded Accounts" },
+  { id: "passing", label: "Passing & Risk" },
+  { id: "forex-gold", label: "Forex & Gold" },
+  { id: "india-tax", label: "India, Tax & Legal" },
+  { id: "kerala-gcc", label: "Kerala & GCC" },
+  { id: "nasdaq", label: "Nasdaq & Futures" },
+  { id: "mentors", label: "Mentors & Community" },
+  { id: "ai", label: "AI & Tools" },
+];
+
+export const POPULAR_BLOG_QUERIES: readonly string[] = [
+  "FundingPips",
+  "XAUUSD Gold",
+  "India Tax",
+  "Pass 100K",
+  "Kerala Malayalam",
+  "Nasdaq 23/5",
+  "FTMO",
+  "Mentor & $1K",
+  "Riseworks",
+];
+
+const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
+  gold: ["xauusd", "mcx"],
+  xauusd: ["gold", "mcx"],
+  prop: ["funded", "propfirm", "evaluation", "challenge"],
+  funded: ["prop", "evaluation", "challenge"],
+  pass: ["passing", "coaching", "recovery", "100k", "50k"],
+  passing: ["pass", "coaching", "service", "recovery"],
+  tax: ["itr", "firc", "efira", "gst", "niyamangal", "vda", "rebate"],
+  itr: ["tax", "itr-3", "firc", "efira", "riseworks"],
+  rise: ["riseworks", "payout", "withdrawal", "firc"],
+  riseworks: ["rise", "payout", "firc", "efira", "wire"],
+  payout: ["withdrawal", "riseworks", "reward", "rejected"],
+  india: ["indian", "sebi", "rbi", "fema", "upi", "inr"],
+  legal: ["sebi", "rbi", "fema", "india", "compliance"],
+  kerala: ["malayalam", "kochi", "calicut", "kozhikode", "thrissur", "malappuram", "trivandrum"],
+  malayalam: ["kerala", "kochi", "calicut", "niyamangal", "mt5"],
+  gcc: ["dubai", "uae", "saudi", "qatar", "oman", "kuwait", "bahrain", "halal"],
+  dubai: ["uae", "gcc", "gst"],
+  uae: ["dubai", "gcc"],
+  nasdaq: ["mnq", "nq", "23/5", "qqq", "futures", "us100"],
+  mnq: ["nasdaq", "nq", "futures", "cme"],
+  futures: ["mnq", "nq", "topstep", "tradeify", "apex", "chronos"],
+  ai: ["claude", "chatgpt", "gemini", "bot", "tradingview"],
+  claude: ["ai", "bot", "tradingview"],
+  mentor: ["mentorship", "course", "coaching", "youtube", "community"],
+  course: ["mentor", "mentorship", "education", "classes", "youtube"],
+  community: ["group", "discord", "telegram", "whatsapp", "google", "meet"],
+  crypto: ["usdt", "p2p", "freeze", "btc", "eth", "vda"],
+  broker: ["axi", "oanda", "blueberry", "mt5", "ctrader"],
+  free: ["competition", "trial", "giveaway", "cheapest"],
+  "100k": ["50k", "passing", "coaching", "funded"],
+  "500": ["1000", "5000", "capital", "budget", "mentor"],
+  "1000": ["500", "5000", "capital", "forex", "mentor"],
+};
+
+const STOP_WORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "by",
+  "can",
+  "do",
+  "for",
+  "from",
+  "how",
+  "i",
+  "in",
+  "is",
+  "it",
+  "me",
+  "my",
+  "of",
+  "on",
+  "or",
+  "that",
+  "the",
+  "this",
+  "to",
+  "vs",
+  "what",
+  "when",
+  "where",
+  "which",
+  "who",
+  "why",
+  "with",
+]);
+
+function normalizeText(value: string): string {
+  return value.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+export function tokenizeSearchQuery(query: string): string[] {
+  return normalizeText(query)
+    .replace(/[^\p{L}\p{N}/$+-]+/gu, " ")
+    .split(/\s+/)
+    .map((token) => token.replace(/^[-/+]+|[-/+]+$/g, ""))
+    .filter((token) => token.length >= 2 && !STOP_WORDS.has(token));
+}
+
+function expandSearchTokens(tokens: readonly string[]): string[] {
+  const expanded = new Set<string>(tokens);
+  for (const token of tokens) {
+    const clean = token.replace(/^\$/, "");
+    if (clean !== token && clean.length >= 2) expanded.add(clean);
+    const syns = SEARCH_SYNONYMS[token] ?? SEARCH_SYNONYMS[clean];
+    if (syns) {
+      for (const syn of syns) expanded.add(syn);
+    }
+  }
+  return [...expanded];
+}
+
+export function classifyBlogTopics(
+  post: Pick<SearchableBlogItem, "slug" | "title" | "category" | "tags">,
+): BlogTopicId[] {
+  const haystack = normalizeText(
+    `${post.slug} ${post.title} ${post.category} ${post.tags.join(" ")}`,
+  );
+  const topics = new Set<BlogTopicId>();
+
+  if (
+    /\b(funded|prop|ftmo|fundingpips|fundednext|alpha|blueberry|axi|the5ers|brightfunded|shark|fundedfirm|instant|broker)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("funded");
+  }
+  if (
+    /\b(pass|passing|consistency|drawdown|fail|failing|payout|recovery|coaching|100k|3-days|1-month|budget|buy)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("passing");
+  }
+  if (
+    /\b(xauusd|gold|eurusd|gbpusd|usdjpy|gbpjpy|forex-pairs|smc|strategy|strategies)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("forex-gold");
+  }
+  if (
+    /\b(india|indian|sebi|rbi|fema|tax|itr|firc|efira|upi|p2p|freeze|legal|kaise|niyamangal)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("india-tax");
+  }
+  if (
+    /\b(kerala|malayalam|kochi|calicut|kozhikode|gcc|dubai|uae|saudi|qatar|oman|kuwait|bahrain)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("kerala-gcc");
+  }
+  if (
+    /\b(nasdaq|mnq|nq|futures|topstep|chronos|tradeify|apex|23\/5|23-hour|qqq|arca|tradovate)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("nasdaq");
+  }
+  if (
+    /\b(mentor|mentorship|community|communities|group|groups|course|youtube|discord|signals|google-meet)\b/.test(
+      haystack,
+    )
+  ) {
+    topics.add("mentors");
+  }
+  if (/\b(claude|chatgpt|gemini|ai|bot|tradingview|mt5|ctrader)\b/.test(haystack)) {
+    topics.add("ai");
+  }
+
+  if (topics.size === 0) topics.add("funded");
+  return [...topics];
+}
+
+export function countPostsByTopic(
+  posts: readonly SearchableBlogItem[],
+): Record<BlogTopicId, number> {
+  const counts: Record<BlogTopicId, number> = {
+    all: posts.length,
+    funded: 0,
+    passing: 0,
+    "forex-gold": 0,
+    "india-tax": 0,
+    "kerala-gcc": 0,
+    nasdaq: 0,
+    mentors: 0,
+    ai: 0,
+  };
+
+  for (const post of posts) {
+    for (const topic of classifyBlogTopics(post)) {
+      counts[topic] += 1;
+    }
+  }
+  return counts;
+}
+
+function scoreBlogPost(
+  post: SearchableBlogItem,
+  normalizedQuery: string,
+  rawTokens: readonly string[],
+  expandedTokens: readonly string[],
+): number {
+  const title = normalizeText(post.title);
+  const excerpt = normalizeText(post.excerpt);
+  const category = normalizeText(post.category);
+  const slug = normalizeText(post.slug.replace(/-/g, " "));
+  const tags = normalizeText(post.tags.join(" "));
+  const author = normalizeText(post.authorName);
+
+  let score = 0;
+
+  if (normalizedQuery.length >= 2) {
+    if (title.includes(normalizedQuery)) score += 28;
+    if (tags.includes(normalizedQuery)) score += 16;
+    if (slug.includes(normalizedQuery)) score += 14;
+    if (category.includes(normalizedQuery)) score += 12;
+    if (excerpt.includes(normalizedQuery)) score += 9;
+    if (author.includes(normalizedQuery)) score += 10;
+  }
+
+  let matchedRawTokens = 0;
+  for (const token of rawTokens) {
+    let tokenHit = false;
+    if (title.includes(token)) {
+      score += 14;
+      tokenHit = true;
+    }
+    if (tags.includes(token)) {
+      score += 9;
+      tokenHit = true;
+    }
+    if (category.includes(token)) {
+      score += 7;
+      tokenHit = true;
+    }
+    if (slug.includes(token)) {
+      score += 6;
+      tokenHit = true;
+    }
+    if (author.includes(token)) {
+      score += 5;
+      tokenHit = true;
+    }
+    if (excerpt.includes(token)) {
+      score += 4;
+      tokenHit = true;
+    }
+    if (tokenHit) matchedRawTokens += 1;
+  }
+
+  // Bonus when every typed word matches the article directly.
+  if (rawTokens.length > 1 && matchedRawTokens === rawTokens.length) {
+    score += 18;
+  }
+
+  for (const syn of expandedTokens) {
+    if (rawTokens.includes(syn)) continue;
+    if (title.includes(syn)) score += 4.5;
+    if (tags.includes(syn)) score += 3;
+    if (slug.includes(syn)) score += 2.5;
+    if (excerpt.includes(syn)) score += 1.5;
+  }
+
+  return score;
+}
+
+export function filterAndSortBlogs(
+  posts: readonly SearchableBlogItem[],
+  options: {
+    query: string;
+    topic: BlogTopicId;
+    sort: BlogSortMode;
+  },
+): SearchableBlogItem[] {
+  const { query, topic, sort } = options;
+  const scoped =
+    topic === "all"
+      ? posts
+      : posts.filter((post) => classifyBlogTopics(post).includes(topic));
+
+  const normalizedQuery = normalizeText(query);
+  const rawTokens = tokenizeSearchQuery(normalizedQuery);
+
+  if (normalizedQuery.length > 0) {
+    const tokensToUse = rawTokens.length > 0 ? rawTokens : [normalizedQuery];
+    const expanded = expandSearchTokens(tokensToUse);
+
+    const scored = scoped
+      .map((post) => ({
+        post,
+        score: scoreBlogPost(post, normalizedQuery, tokensToUse, expanded),
+      }))
+      .filter((entry) => entry.score > 0);
+
+    scored.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.post.rankIndex - b.post.rankIndex;
+    });
+
+    return scored.map((entry) => entry.post);
+  }
+
+  const copy = [...scoped];
+  if (sort === "newest") {
+    copy.sort(
+      (a, b) =>
+        new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+    );
+  } else if (sort === "quick") {
+    copy.sort((a, b) => {
+      if (a.readingTime !== b.readingTime) {
+        return a.readingTime - b.readingTime;
+      }
+      return a.rankIndex - b.rankIndex;
+    });
+  } else {
+    copy.sort((a, b) => a.rankIndex - b.rankIndex);
+  }
+
+  return copy;
+}
+
+export type HighlightSegment = {
+  text: string;
+  highlighted: boolean;
+};
+
+export function splitHighlightSegments(
+  text: string,
+  query: string,
+): HighlightSegment[] {
+  const terms = tokenizeSearchQuery(query)
+    .filter((t) => t.length >= 2)
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 6);
+
+  if (terms.length === 0) {
+    return [{ text, highlighted: false }];
+  }
+
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const regex = new RegExp(`(${escaped.join("|")})`, "gi");
+  const parts = text.split(regex);
+  const termSet = new Set(terms.map((t) => t.toLowerCase()));
+
+  return parts
+    .filter((part) => part.length > 0)
+    .map((part) => ({
+      text: part,
+      highlighted: termSet.has(part.toLowerCase()),
+    }));
+}

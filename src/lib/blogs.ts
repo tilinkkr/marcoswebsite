@@ -68,7 +68,9 @@ export type BlogSummary = Pick<
   | "featured"
   | "category"
   | "reading_time"
->;
+> & {
+  tags?: string[] | null;
+};
 
 const BLOG_SUMMARY_COLUMNS = [
   "id",
@@ -85,6 +87,7 @@ const BLOG_SUMMARY_COLUMNS = [
   "canonical_url",
   "featured",
   "category",
+  "tags",
   "reading_time",
 ].join(",");
 
