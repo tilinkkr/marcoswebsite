@@ -5,12 +5,21 @@ import { getAdminForUser } from "@/lib/auth/admin";
 import { guardPublicMutation } from "@/lib/security/route-guards";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+const ALLOWED_ADMIN_USERNAMES = [
+  "admin1",
+  "admin2",
+  "admin3",
+  "tilinbijoy",
+] as const;
+
+type AdminUsername = (typeof ALLOWED_ADMIN_USERNAMES)[number];
+
 const credentialsSchema = z.object({
-  username: z.enum(["admin1", "admin2", "admin3"]),
+  username: z.string().trim().toLowerCase().pipe(z.enum(ALLOWED_ADMIN_USERNAMES)),
   password: z.string().min(6).max(128),
 });
 
-function loginEmail(username: "admin1" | "admin2" | "admin3") {
+function loginEmail(username: AdminUsername) {
   const domain = process.env.MARCOS_ADMIN_LOGIN_DOMAIN ?? "admin.markos.in";
   return `${username}@${domain}`;
 }

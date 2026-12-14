@@ -17,7 +17,8 @@ function allowedAdminEmails() {
     .split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
-  return new Set(emails).size === 3 ? emails : [];
+  const unique = [...new Set(emails)];
+  return unique.length >= 1 && unique.length <= 5 ? unique : [];
 }
 
 export async function getAdminForUser(

@@ -43,7 +43,7 @@ export function AdminLogin() {
         <LockKeyhole aria-hidden />
         <p className={styles.eyebrow}>MARKOS / RESTRICTED OPERATIONS</p>
         <h1>ADMIN ACCESS</h1>
-        <p>Only the three approved MARKOS administrators can continue.</p>
+        <p>Only approved MARKOS administrators can continue.</p>
         <label>
           Username
           <input
