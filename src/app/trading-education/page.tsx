@@ -442,6 +442,22 @@ export default function TradingEducationPage() {
               </Link>
             </article>
             <article className={styles.path}>
+              <p className={styles.label}>CAPITAL &amp; MENTOR ROI MATH</p>
+              <h3>$500, $1K OR $5K IN FOREX? MENTOR &amp; YOUTUBE AUDIT.</h3>
+              <p>
+                Compare realistic monthly personal-capital returns vs. $100K
+                funded accounts, 2026 India course fees, and the 7-point IB
+                red-flag scorecard.
+              </p>
+              <Link
+                className={styles.action}
+                href="/insights/forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026"
+              >
+                READ CAPITAL &amp; MENTOR AUDIT{" "}
+                <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </article>
+            <article className={styles.path}>
               <p className={styles.label}>KERALA &amp; MALAYALAM HUB</p>
               <h3>CONNECT WITH KERALA &amp; GCC TRADERS.</h3>
               <p>

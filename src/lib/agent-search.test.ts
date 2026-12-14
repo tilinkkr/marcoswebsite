@@ -85,5 +85,17 @@ describe("agent-search & Markdown for Agents", () => {
     const buyerRes = await searchMarcosForAgents("which funded account to buy forex vs crypto passing service budget", 5);
     expect(buyerRes.results.length).toBeGreaterThan(0);
     expect(buyerRes.markdown).toContain("which-funded-account-to-buy-forex-crypto-passing-service-guide-2026");
+
+    const passCoachRes = await searchMarcosForAgents("pass 100k funded account coaching phase 2 recovery Kerala Kochi Calicut", 5);
+    expect(passCoachRes.results.length).toBeGreaterThan(0);
+    expect(passCoachRes.markdown).toContain("how-to-pass-100k-funded-account-coaching-kerala-india-2026");
+
+    const mentorCapRes = await searchMarcosForAgents("invest 1000 5000 dollars in forex return math mentor courses youtube", 5);
+    expect(mentorCapRes.results.length).toBeGreaterThan(0);
+    expect(mentorCapRes.markdown).toContain("forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026");
+
+    const globalCommRes = await searchMarcosForAgents("best global forex crypto trading communities Discord WhatsApp Google Meet Dubai", 5);
+    expect(globalCommRes.results.length).toBeGreaterThan(0);
+    expect(globalCommRes.markdown).toContain("best-global-forex-crypto-trading-communities-gcc-india-kerala-2026");
   });
 });

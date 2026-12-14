@@ -410,7 +410,9 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026" ? (
+                  "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026" ||
+                post.slug ===
+                  "forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026" ? (
                   <>
                     <BuyerBudgetTool slug={post.slug} />
                     <FundedRiskCalculator

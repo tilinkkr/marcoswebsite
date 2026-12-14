@@ -498,6 +498,12 @@ export default function KeralaPage() {
             <Link className={styles.action} href="/join">
               EXPLORE $100 FOUNDING PASS →
             </Link>
+            <Link
+              className={styles.action}
+              href="/insights/how-to-pass-100k-funded-account-coaching-kerala-india-2026"
+            >
+              $10K-$100K PASSING COACHING GUIDE (KERALA &amp; GCC) →
+            </Link>
           </div>
           <p className={styles.legal}>
             Education and community only, not financial, legal or tax advice.

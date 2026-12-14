@@ -271,6 +271,13 @@ export default function TradingCommunityPage() {
                 READ 2026 INDIA LEGAL &amp; SCAM AUDIT{" "}
                 <ArrowUpRight size={17} aria-hidden />
               </Link>
+              <Link
+                className={styles.action}
+                href="/insights/best-global-forex-crypto-trading-communities-gcc-india-kerala-2026"
+              >
+                2026 GLOBAL FOREX &amp; CRYPTO COMMUNITIES AUDIT{" "}
+                <ArrowUpRight size={17} aria-hidden />
+              </Link>
             </div>
           </div>
         </section>

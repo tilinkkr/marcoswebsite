@@ -24,6 +24,117 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "how-to-pass-100k-funded-account-coaching-kerala-india-2026": {
+    id: "high-ticket-passing-coaching-2026",
+    kicker: "FUNDED PASSING COACHING · $10K-$100K",
+    headline: "Pass Your $10K-$100K Evaluation With Live Accountability",
+    proof:
+      "Compliant 0.5% live Google Meet passing coaching across India, Kerala's 9 districts & GCC (zero login passing).",
+    chips: [
+      {
+        label: "Audit My Failed Phase 1/2 Journal (Free)",
+        intentTag: "ht-pass-phase2-recovery",
+        draftPreview: "Applying for a 20-trade Phase 1/2 drawdown failure audit before next reset",
+        message:
+          "Hi MARKOS desk, I failed a Phase 1/2 funded challenge (or am preparing for a $10K-$100K evaluation) and want a quick journal audit before paying another fee.",
+      },
+      {
+        label: "Apply for Live Passing Coaching (India/Kerala/GCC)",
+        intentTag: "ht-pass-live-coaching",
+        draftPreview: "Checking live evening Google Meet passing coaching in EN/Malayalam",
+        message:
+          "Hi MARKOS desk, I want compliant 1-on-1 live accountability (zero login sharing) to pass my funded account cleanly. Please share weekday desk timings & $100 access.",
+      },
+      {
+        label: "Get $10K-$100K Phase 1 & Phase 2 Lot Sheet",
+        intentTag: "ht-pass-100k-sheet",
+        draftPreview: "Requesting 0.5% Phase 1 & 0.25% Phase 2 survival sizing blueprint",
+        message:
+          "Hi MARKOS desk, please send your $10K-$100K Controlled Sprinter (0.5%) & Phase 2 Sniper (0.25%) survival lot sheet on WhatsApp.",
+      },
+    ],
+    primaryCtaLabel: "Apply for Passing Coaching on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS desk, I read your 93% Funded Failure & Coaching Guide and want live 0.5% accountability to pass my $10K-$100K evaluation cleanly.",
+    placeholder: "Share account size ($10K-$100K), city/country & biggest blocker...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 50000, instrument: "xauusd" },
+  },
+
+  "forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026": {
+    id: "high-ticket-mentor-capital-2026",
+    kicker: "VERIFIED MENTOR & CAPITAL DESK · 2026",
+    headline: "Plan Your $500-$5,000 Forex Capital & Mentor First",
+    proof:
+      "Zero offshore IB links & zero hype: $100 Founding Pass live weekday Google Meet desk & 6-module syllabus.",
+    chips: [
+      {
+        label: "Audit My $500-$5,000 Forex vs Funded Split",
+        intentTag: "ht-mentor-capital-split",
+        draftPreview: "Comparing personal forex vs Hybrid Buffer funded split for my capital",
+        message:
+          "Hi MARKOS desk, I have $500-$5,000+ ready to deploy in trading and want an honest Hybrid Buffer split check vs personal broker vs static funded account.",
+      },
+      {
+        label: "Verify MARKOS Mentors & 6-Module Syllabus",
+        intentTag: "ht-mentor-syllabus-check",
+        draftPreview: "Requesting named mentor verification, live desk schedule & $100 Pass",
+        message:
+          "Hi MARKOS desk, I am done with YouTube strategy-hopping and want to verify your named mentors (Rahul Raja & Linu Babu), 6-module syllabus & $100 Founding Pass.",
+      },
+      {
+        label: "Vet a Paid Forex Course or Broker IB Link",
+        intentTag: "ht-mentor-scam-vet",
+        draftPreview: "Running the 7-point IB conflict audit before paying for a course",
+        message:
+          "Hi MARKOS desk, before I pay for a forex mentorship or deposit into a recommended broker link, can you run a quick 7-point red-flag audit?",
+      },
+    ],
+    primaryCtaLabel: "Verify Live Mentorship on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS desk, I read your $500/$1K/$5K Forex Return Math & Mentor Audit and want to verify your weekday live Google Meet mentorship and syllabus.",
+    placeholder: "Share capital ready ($500-$5K+), YouTube/live level & location...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "eurusd" },
+  },
+
+  "best-global-forex-crypto-trading-communities-gcc-india-kerala-2026": {
+    id: "high-ticket-global-community-2026",
+    kicker: "GLOBAL LIVE TRADING ROOM · ANY COUNTRY",
+    headline: "Join a Zero-Signal Global Forex & Crypto Live Desk",
+    proof:
+      "Weekday London-NY Google Meet sessions aligned for UK/EU, USA/CA, Dubai/GCC, India/Kerala & AU/SG.",
+    chips: [
+      {
+        label: "Check Live Room Hours for My Country",
+        intentTag: "ht-comm-timezone-match",
+        draftPreview: "Checking GMT/EST/GST/AST/IST/AEDT weekday live desk windows",
+        message:
+          "Hi MARKOS desk, I am looking for a disciplined global forex/gold/crypto trading community (zero signals). Please share live Google Meet hours for my country.",
+      },
+      {
+        label: "GCC / Dubai / Kerala Bilingual Desk Info",
+        intentTag: "ht-comm-gcc-kerala",
+        draftPreview: "Checking after-work 5 PM GST / 6:30 PM IST English & Malayalam room",
+        message:
+          "Hi MARKOS desk, I am based in the GCC / India / Kerala and want to join an after-work live forex & funded-account trading community (EN/Malayalam).",
+      },
+      {
+        label: "Audit a Paid Discord or Telegram Group",
+        intentTag: "ht-comm-group-audit",
+        draftPreview: "Applying the 10-point pre-payment audit to a trading group",
+        message:
+          "Hi MARKOS desk, before I pay for a monthly Discord or Telegram forex/crypto group, can you help me verify whether it passes your 10-point audit?",
+      },
+    ],
+    primaryCtaLabel: "Check Live Room Access on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS desk, I read your 2026 Global Forex & Crypto Trading Communities Audit and want weekday live Google Meet schedule & Founding Pass details for my timezone.",
+    placeholder: "Share your country/city, markets (Forex/Gold/Crypto) & timezone...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 25000, instrument: "xauusd" },
+  },
+
   "which-funded-account-to-buy-forex-crypto-passing-service-guide-2026": {
     id: "buyer-budget-funded-forex-crypto-2026",
     kicker: "BUYER CAPITAL AUDIT · STATIC RULES 2026",
