@@ -42,15 +42,15 @@ export const BLOG_TOPICS: ReadonlyArray<{
 ];
 
 export const POPULAR_BLOG_QUERIES: readonly string[] = [
-  "LVN vs FVG",
-  "Forex Basics",
+  "Pass Funded 5K",
+  "FundedNext Rules",
+  "Forex Insights Live",
   "FundingPips",
-  "XAUUSD Gold",
+  "MT5 TradingView",
+  "Kannada & Tamil",
+  "LVN vs FVG",
+  "Passing Bots & CPI",
   "India Tax",
-  "Pass 100K",
-  "Kerala Malayalam",
-  "Nasdaq 23/5",
-  "Fibonacci & ORB",
 ];
 
 const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
@@ -101,6 +101,20 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   leverage: ["1:300", "100", "gold", "risk", "margin"],
   psychology: ["discipline", "risk", "rules", "paralysis"],
   mallu: ["kerala", "malayalam", "gcc", "dubai", "community"],
+  kannada: ["karnataka", "bengaluru", "beginners", "multilingual", "funded"],
+  tamil: ["chennai", "passing", "strategy", "multilingual", "funded"],
+  telugu: ["hyderabad", "passing", "strategy", "multilingual", "funded"],
+  hindi: ["kaise", "kya", "buy", "len", "india", "funded"],
+  kaise: ["hindi", "buy", "len", "upi", "funded"],
+  cpi: ["news", "one", "trade", "slippage", "passing", "consistency"],
+  bot: ["ea", "passing", "service", "ban", "hft", "ai"],
+  ea: ["bot", "passing", "service", "automation", "ban"],
+  umar: ["punjabi", "passing", "strategy", "cpi", "funded"],
+  fundednext: ["stellar", "fundingpips", "prop", "funded", "5k"],
+  "5k": ["5000", "passing", "fundingpips", "fundednext", "risk"],
+  mt5: ["tradingview", "link", "connect", "ctrader", "setup"],
+  tradingview: ["mt5", "link", "connect", "ctrader", "setup"],
+  insights: ["live", "sessions", "ist", "gst", "forex"],
 };
 
 const STOP_WORDS = new Set([

@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/lib/blogs";
 import { BUYER_BUDGET_DECISION_POST } from "@/content/buyer-budget-decision-post";
+import { FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST } from "@/content/forex-insights-live-multilingual-funded-guide-post";
 import { GLOBAL_FOREX_PAIRS_POST } from "@/content/global-forex-pairs-post";
 import { GLOBAL_FUNDED_BROKERS_POST } from "@/content/global-funded-brokers-post";
 import { HIGH_TICKET_GLOBAL_COMMUNITY_POST } from "@/content/high-ticket-global-community-post";
@@ -7,11 +8,14 @@ import { HIGH_TICKET_MENTOR_CAPITAL_POST } from "@/content/high-ticket-mentor-ca
 import { HIGH_TICKET_PASSING_COACHING_POST } from "@/content/high-ticket-passing-coaching-post";
 import { INDIA_FOREX_COMMUNITY_SIGNALS_MENTOR_POST } from "@/content/india-forex-community-signals-mentor-post";
 import { KERALA_MALAYALAM_FLAGSHIP_POST } from "@/content/kerala-malayalam-flagship-post";
+import { PROP_FIRM_PASSING_CPI_EA_BOT_FUNDEDNEXT_POST } from "@/content/prop-firm-passing-cpi-ea-bot-fundednext-post";
 import { PROP_MASTERY_FLAGSHIP_POST } from "@/content/prop-mastery-flagship-post";
 import { RAHUL_FOREX_BASICS_PSYCHOLOGY_POST } from "@/content/rahul-forex-basics-psychology-post";
 import { RAHUL_VOLUME_PROFILE_LIQUIDITY_POST } from "@/content/rahul-volume-profile-liquidity-post";
 
 export const PROP_MASTERY_KERALA_POSTS: readonly BlogPost[] = [
+  FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST,
+  PROP_FIRM_PASSING_CPI_EA_BOT_FUNDEDNEXT_POST,
   RAHUL_VOLUME_PROFILE_LIQUIDITY_POST,
   RAHUL_FOREX_BASICS_PSYCHOLOGY_POST,
   HIGH_TICKET_PASSING_COACHING_POST,

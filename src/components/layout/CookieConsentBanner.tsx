@@ -61,12 +61,14 @@ export function CookieConsentBanner() {
     window.addEventListener("markos:open-whatsapp-concierge", hideBanner);
     window.addEventListener("markos:toggle-whatsapp-concierge", hideBanner);
     window.addEventListener("markos:desk-card-open", hideBanner);
+    window.addEventListener("markos:course-brief-open", hideBanner);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("markos:open-whatsapp-concierge", hideBanner);
       window.removeEventListener("markos:toggle-whatsapp-concierge", hideBanner);
       window.removeEventListener("markos:desk-card-open", hideBanner);
+      window.removeEventListener("markos:course-brief-open", hideBanner);
     };
   }, [excluded, pathname]);
 

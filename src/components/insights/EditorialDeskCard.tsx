@@ -41,6 +41,21 @@ function getCookieBannerSnapshot(): boolean {
   return document.documentElement.dataset.cookieBannerOpen === "true";
 }
 
+function subscribeCourseBrief(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("markos:course-brief-open", onStoreChange);
+  window.addEventListener("markos:course-brief-close", onStoreChange);
+  return () => {
+    window.removeEventListener("markos:course-brief-open", onStoreChange);
+    window.removeEventListener("markos:course-brief-close", onStoreChange);
+  };
+}
+
+function getCourseBriefSnapshot(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.dataset.courseBriefOpen === "true";
+}
+
 /**
  * First-party, ad-blocker-safe editorial desk card driven by the O(1) DSA
  * ReadingIntentEngine (ScrollVelocityRingBuffer + 6-state FSM).
@@ -67,6 +82,12 @@ export function EditorialDeskCard({
   const cookieOpen = useSyncExternalStore(
     subscribeCookieBanner,
     getCookieBannerSnapshot,
+    () => false,
+  );
+
+  const courseBriefOpen = useSyncExternalStore(
+    subscribeCourseBrief,
+    getCourseBriefSnapshot,
     () => false,
   );
 
@@ -252,7 +273,7 @@ export function EditorialDeskCard({
 
   const activeChip = brief.chips[selectedIndex] ?? brief.chips[0];
   const targetMessage = activeChip?.message ?? brief.defaultMessage;
-  const isTucked = endBriefInView || cookieOpen;
+  const isTucked = endBriefInView || cookieOpen || courseBriefOpen;
 
   return (
     <aside

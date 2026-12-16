@@ -115,6 +115,8 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026",
+  "prop-firm-passing-strategy-cpi-one-trade-ea-bot-umar-punjabi-fundednext-2026",
   "funded-account-in-india-meaning-price-free-challenge-2026",
   "prop-firms-india-rules-2026-ftmo-fundingpips-alpha-goat-blueberry-fundednext",
   "how-to-trade-xauusd-for-beginners",

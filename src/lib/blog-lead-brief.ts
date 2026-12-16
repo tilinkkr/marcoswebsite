@@ -24,6 +24,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026": {
+    id: "forex-insights-live-multilingual-2026",
+    kicker: "FREE 12-VIDEO COURSE · INDIA & GCC",
+    headline: "Claim Your Free 12-Video Funded Account Course Now",
+    proof:
+      "Live IST/GST session desk, MT5 & TradingView workflow, plus Kannada, Tamil, Telugu, Malayalam & Hindi support.",
+    chips: [
+      {
+        label: "Get Free 12-Video Funded Account Course",
+        intentTag: "free-12-video-course",
+        draftPreview: "Requesting free 12-video step-by-step funded passing curriculum",
+        message:
+          "Hi MARKOS desk, I read your Forex Insights Live & How Funded Accounts Work (2026) guide. Please send me the Free 12-Video Funded Account Course on WhatsApp.",
+      },
+      {
+        label: "Help Setup MT5 / TradingView & Buy Safely",
+        intentTag: "mt5-tv-buy-setup",
+        draftPreview: "Need help choosing a safe plan, buying from India/GCC & linking MT5",
+        message:
+          "Hi MARKOS desk, I want help choosing my first funded account, avoiding UPI/P2P bank freeze traps, and setting up MT5 & TradingView cleanly.",
+      },
+      {
+        label: "Join Regional Language Desk (KN/ML/TA/TE/HI)",
+        intentTag: "multilingual-geo-desk",
+        draftPreview: "Asking for Kannada, Tamil, Telugu, Malayalam or Hindi mentor desk timings",
+        message:
+          "Hi MARKOS desk, I want live weekday Google Meet & WhatsApp guidance in my preferred language (Kannada/Tamil/Telugu/Malayalam/Hindi/English). Please share timings.",
+      },
+    ],
+    primaryCtaLabel: "Get 12 Free Videos on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS desk, I read your Forex Insights Live & Multilingual Funded Account Guide (2026). Please share the Free 12-Video Course and live IST/GST desk timings.",
+    placeholder: "Ask about MT5, TradingView, buying from India/GCC, or free 12 videos...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 5000, instrument: "xauusd" },
+  },
+
+  "prop-firm-passing-strategy-cpi-one-trade-ea-bot-umar-punjabi-fundednext-2026": {
+    id: "prop-passing-cpi-ea-fundednext-2026",
+    kicker: "PASSING DESK · 0.5% RISK BLUEPRINT",
+    headline: "Pass Your $5K-$100K Funded Account Without Risking Bans",
+    proof:
+      "Skip banned passing bots & CPI gambles: get our free 12-video passing roadmap and live Google Meet execution reviews.",
+    chips: [
+      {
+        label: "Get Free 12-Video Passing Course + $5K Plan",
+        intentTag: "passing-12-video-5k",
+        draftPreview: "Requesting the 12-video passing course and $5K 0.5% lot-sizing sheet",
+        message:
+          "Hi MARKOS desk, I read your 2026 Prop Firm Passing Strategy (CPI, Bots & FundedNext) guide. Please send the Free 12-Video Passing Course and $5K 0.5% risk sheet.",
+      },
+      {
+        label: "Audit My FundedNext / FundingPips Account Rules",
+        intentTag: "passing-firm-audit",
+        draftPreview: "Checking Stellar / FundingPips Zero consistency & news limits before trading",
+        message:
+          "Hi MARKOS desk, I am preparing for a FundedNext / FundingPips evaluation (or instant account) and want a 2-minute consistency, drawdown & news-rule sanity check.",
+      },
+      {
+        label: "Join Live Weekday Passing Desk (Tamil/Telugu/ML/EN)",
+        intentTag: "passing-regional-desk",
+        draftPreview: "Joining live weekday execution reviews to pass cleanly on my own IP",
+        message:
+          "Hi MARKOS desk, instead of risking banned passing bots/services, I want to pass my funded challenge cleanly with live Google Meet mentorship. Share details.",
+      },
+    ],
+    primaryCtaLabel: "Get Free 12-Video Passing Course",
+    defaultMessage:
+      "Hi MARKOS desk, I read your 2026 Prop Firm Passing Strategy, CPI/1-Trade Math & Passing Bot Audit and want the Free 12-Video Course & $5K passing checklist.",
+    placeholder: "Ask about $5K risk math, FundedNext, FundingPips Zero, or passing coaching...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 5000, instrument: "xauusd" },
+  },
+
   "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027": {
     id: "rahul-volume-profile-lvn-ict-2027",
     kicker: "ORDER-FLOW DESK · RAHUL RAJA",

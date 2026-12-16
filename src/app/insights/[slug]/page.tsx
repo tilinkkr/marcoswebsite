@@ -63,7 +63,7 @@ function isIndiaTargetedPost(post: {
   ) {
     return true;
   }
-  return /\b(india|indian|kerala|malayalam|kaise|sebi|rbi|inr|upi|itr|firc|mcx|nifty)\b/i.test(
+  return /\b(india|indian|kerala|malayalam|kannada|tamil|telugu|hindi|kaise|sebi|rbi|inr|upi|itr|firc|mcx|nifty)\b/i.test(
     `${post.slug} ${post.seo_title}`,
   );
 }
@@ -532,6 +532,15 @@ export default async function ArticlePage({ params }: Props) {
           </Link>
           <Link href="/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist">
             FundingPips Rules &amp; 2-Step 5K Checklist
+          </Link>
+          <Link href="/insights/forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026">
+            Forex Insights Live &amp; How Funded Accounts Work (5 Languages)
+          </Link>
+          <Link href="/insights/prop-firm-passing-strategy-cpi-one-trade-ea-bot-umar-punjabi-fundednext-2026">
+            Prop Firm Passing Strategy: 5K Math, CPI, Bots &amp; FundedNext
+          </Link>
+          <Link href="/insights/how-to-link-funded-account-tradingview-mt5-tradovate">
+            Link Funded Account to MT5 &amp; TradingView (Login Fixes)
           </Link>
           <Link href="/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026">
             Prop Firm Payout Tax India (ITR-3 &amp; e-FIRA)

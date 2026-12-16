@@ -123,11 +123,11 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   usdt: ["inr", "freeze", "p2p", "riseworks", "bank"],
   freeze: ["bank", "p2p", "usdt", "riseworks", "cyber"],
   smc: ["ict", "fvg", "liquidity", "xauusd", "strategy"],
-  tamil: ["chennai", "south", "india", "smc", "funded"],
-  telugu: ["hyderabad", "south", "india", "smc", "funded"],
-  kannada: ["bangalore", "bengaluru", "south", "india", "smc"],
+  tamil: ["chennai", "south", "india", "smc", "passing", "strategy", "funded", "multilingual"],
+  telugu: ["hyderabad", "south", "india", "smc", "passing", "strategy", "funded", "multilingual"],
+  kannada: ["bangalore", "bengaluru", "karnataka", "beginners", "forex", "funded", "multilingual"],
   fundedfirm: ["funded", "firm", "instant", "rules", "review"],
-  ea: ["bot", "claude", "ai", "mql5", "pass"],
+  ea: ["bot", "passing", "service", "ban", "hft", "claude", "ai", "mql5", "pass"],
   group: ["community", "kerala", "whatsapp", "trading", "live"],
   community: ["group", "kerala", "whatsapp", "trading", "mentorship"],
   best: ["top", "safest", "kerala", "community", "course"],
@@ -237,6 +237,12 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   flatten: ["topstep", "apex", "mffu", "tradeify", "overnight", "mnq", "cme"],
   "നാസ്ഡാക്ക്": ["nasdaq", "23/5", "mnq", "malayalam", "hours"],
   "ناسداك": ["nasdaq", "23/5", "uae", "saudi", "gcc", "hours"],
+  hindi: ["kaise", "kya", "buy", "len", "india", "funded"],
+  kaise: ["hindi", "buy", "len", "upi", "funded", "india"],
+  cpi: ["news", "one", "trade", "slippage", "passing", "consistency"],
+  umar: ["punjabi", "passing", "strategy", "cpi", "funded", "prop"],
+  punjabi: ["umar", "passing", "strategy", "cpi", "funded"],
+  "5k": ["5000", "passing", "fundingpips", "fundednext", "risk", "lot"],
 };
 
 const STOP_WORDS = new Set([

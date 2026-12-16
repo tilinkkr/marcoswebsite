@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteTelemetryBridge } from "@/components/analytics/SiteTelemetryBridge";
 import { LenisProvider } from "@/components/animations/lenis-provider";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
+import { CourseAccessSheet } from "@/components/layout/CourseAccessSheet";
 import { MobileThumbNav } from "@/components/layout/MobileThumbNav";
 import { RouteBackButton } from "@/components/layout/RouteBackButton";
 import { RouteProgressBar } from "@/components/layout/RouteProgressBar";
@@ -301,6 +302,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteTelemetryBridge />
           <CookieConsentBanner />
+          <CourseAccessSheet />
           <WhatsAppConcierge />
           <MobileThumbNav />
         </LenisProvider>

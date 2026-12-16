@@ -90,6 +90,16 @@ const FEATURED_ARTICLES = [
     href: "/insights/how-to-trade-xauusd-for-beginners",
   },
   {
+    tag: "FOREX INSIGHTS & 5 LANGUAGES · 2026",
+    title: "Forex Insights Live & How Funded Accounts Work: Kannada, Tamil, Telugu, Malayalam & Hindi",
+    href: "/insights/forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026",
+  },
+  {
+    tag: "PASSING STRATEGY · CPI, BOTS & FUNDEDNEXT",
+    title: "Prop Firm Passing Strategy (2026): 1-Trade CPI Myth, Umar Punjabi, Passing Bots & FundedNext",
+    href: "/insights/prop-firm-passing-strategy-cpi-one-trade-ea-bot-umar-punjabi-fundednext-2026",
+  },
+  {
     tag: "FUNDINGPIPS · 2026 CHECKLIST",
     title: "FundingPips Rules (2026): 2-Step 5K Dollar Math, Payouts & Printable Checklist",
     href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",

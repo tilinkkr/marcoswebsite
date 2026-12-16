@@ -173,11 +173,19 @@ export function WhatsAppConcierge() {
         return next;
       });
     };
+    const handleCourseBriefOpen = () => {
+      setMode((prev) => (prev === "pop" ? "closed" : prev));
+    };
     window.addEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
     window.addEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
+    window.addEventListener("markos:course-brief-open", handleCourseBriefOpen);
     return () => {
       window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
       window.removeEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
+      window.removeEventListener(
+        "markos:course-brief-open",
+        handleCourseBriefOpen,
+      );
     };
   }, []);
 
@@ -197,6 +205,7 @@ export function WhatsAppConcierge() {
     let fired = false;
     const triggerPop = (source: string) => {
       if (fired) return;
+      if (document.documentElement.dataset.courseBriefOpen === "true") return;
       if (
         getCookie(COOKIE_KEYS.waDismissed) ||
         getCookie(COOKIE_KEYS.waConverted)
@@ -329,6 +338,7 @@ export function WhatsAppConcierge() {
       ref={panelRef}
       className={styles.root}
       data-open={mode !== "closed" || undefined}
+      data-concierge-mode={mode}
       data-article-route={isArticleRoute || undefined}
     >
       {mode === "pop" ? (
