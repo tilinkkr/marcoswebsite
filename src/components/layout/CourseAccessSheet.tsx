@@ -1,11 +1,18 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, ChevronUp, PlayCircle, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Maximize2,
+  Minimize2,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
+import { resolvePagePopupContext } from "@/lib/page-popup-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "./course-access-sheet.module.css";
@@ -20,29 +27,6 @@ const SESSION_SEEN_KEY = "markos_course_brief_seen_v1";
 const PREF_STORAGE_KEY = "markos_course_brief_pref_v1";
 const DISMISS_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000;
 const CONVERT_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
-
-const COURSE_MODULES = [
-  {
-    code: "MOD 01-03",
-    title: "Broker, MT5 & TradingView",
-    detail: "India/GCC rules, clean checkout & login setup",
-  },
-  {
-    code: "MOD 04-06",
-    title: "Liquidity, LVN & Entries",
-    detail: "XAUUSD & major pairs high-probability setups",
-  },
-  {
-    code: "MOD 07-09",
-    title: "$5K-$100K Drawdown Math",
-    detail: "0.5% risk sizing & 2-loss daily shield",
-  },
-  {
-    code: "MOD 10-12",
-    title: "Passing & First Payout",
-    detail: "Consistency safety, Riseworks & tax checklist",
-  },
-] as const;
 
 type StoredPref = {
   dismissedAt?: number;
@@ -71,44 +55,35 @@ function writePref(update: StoredPref) {
 
 function isOnCooldown(nowMs: number): boolean {
   const pref = readPref();
-  if (
-    pref.convertedAt &&
-    nowMs - pref.convertedAt < CONVERT_COOLDOWN_MS
-  ) {
+  if (pref.convertedAt && nowMs - pref.convertedAt < CONVERT_COOLDOWN_MS) {
     return true;
   }
-  if (
-    pref.dismissedAt &&
-    nowMs - pref.dismissedAt < DISMISS_COOLDOWN_MS
-  ) {
+  if (pref.dismissedAt && nowMs - pref.dismissedAt < DISMISS_COOLDOWN_MS) {
     return true;
   }
   return false;
 }
 
-function buildCourseWhatsAppMessage(pathname: string): string {
-  const topicHint =
-    pathname.startsWith("/insights/")
-      ? ` (reading ${pathname.replace("/insights/", "").slice(0, 60)})`
-      : "";
-  return `Hi MARKOS Desk, please send me the Free 12-Video Module Course to pass a funded account step by step${topicHint}. Preferred language (English/Malayalam/Tamil/Telugu/Kannada/Hindi): ___`;
-}
-
 /**
- * First-party, ad-blocker-safe 30-second active-dwell editorial card offering
- * the Free 12-Video Module Funded Account Passing Course via WhatsApp.
- * - Lazy-mounted strictly after 30s active visible dwell (0ms LCP / 0 CLS).
- * - Non-modal, zero backdrop lock, <=22% viewport height on mobile above
- *   MobileThumbNav (compliant with Google's intrusive interstitial rules).
+ * Context-aware, ad-blocker-safe 30-second active-dwell popup card system.
+ * - Tailors headline, tiles, quick-select chips & WhatsApp message to the exact page
+ *   (Trading Bots, Services Hub, Funded Passing, Order Flow, Regional Mentor/Community, Payouts).
+ * - Opens as a crisp, Google-compliant "Very Short Card" (non-modal, <=22% mobile height,
+ *   zero backdrop lock, 0ms LCP / 0 CLS).
+ * - Lets visitors expand on tap into a rich "Very Big Showcase Card" with 2x2 detail tiles
+ *   and 3 interactive intent chips (100% Google-compliant user-initiated modal).
  */
 export function CourseAccessSheet() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
-  const [syllabusExpanded, setSyllabusExpanded] = useState(false);
+  const [cardSize, setCardSize] = useState<"short" | "big">("short");
+  const [selectedChipIdx, setSelectedChipIdx] = useState(0);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
+
+  const context = useMemo(() => resolvePagePopupContext(pathname), [pathname]);
 
   // Publish visibility to CookieConsentBanner, WhatsAppConcierge & EditorialDeskCard
   useEffect(() => {
@@ -162,7 +137,6 @@ export function CourseAccessSheet() {
 
       if (accumulatedMs < DWELL_TRIGGER_MS) return;
 
-      // Avoid clashing if user actively opened the WhatsApp drawer right now.
       const conciergeDrawerOpen = Boolean(
         document.querySelector('[data-concierge-mode="drawer"]'),
       );
@@ -174,40 +148,165 @@ export function CourseAccessSheet() {
       } catch {
         // Ignore storage write failures.
       }
+      setCardSize("short");
+      setSelectedChipIdx(0);
       setOpen(true);
     }, 1000);
 
     return () => window.clearInterval(timer);
   }, [excluded, open, pathname]);
 
+  // Allow explicit user-triggered open into the Very Big Showcase Card from page buttons.
+  useEffect(() => {
+    if (excluded) return;
+    const onOpenBig = () => {
+      setSelectedChipIdx(0);
+      setCardSize("big");
+      setOpen(true);
+    };
+    window.addEventListener("markos:open-context-big-card", onOpenBig);
+    return () => {
+      window.removeEventListener("markos:open-context-big-card", onOpenBig);
+    };
+  }, [excluded]);
+
   const dismiss = useCallback(() => {
     writePref({ dismissedAt: Date.now() });
+    setCardSize("short");
     setOpen(false);
   }, []);
 
   const handleConvert = useCallback(() => {
     writePref({ convertedAt: Date.now() });
+    setCardSize("short");
     setOpen(false);
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") {
+        if (cardSize === "big") setCardSize("short");
+        else dismiss();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, dismiss]);
+  }, [open, cardSize, dismiss]);
 
   if (excluded || !open) return null;
 
-  const waHref = getWhatsAppUrl(buildCourseWhatsAppMessage(pathname));
+  const activeChip =
+    context.quickChips[selectedChipIdx] ?? context.quickChips[0];
+  const messageWithRoute = `${activeChip.message} [Page: ${pathname.slice(0, 64)}]`;
+  const waHref = getWhatsAppUrl(
+    cardSize === "big"
+      ? messageWithRoute
+      : `${context.defaultMessage} [Page: ${pathname.slice(0, 64)}]`,
+  );
 
+  // USER-INITIATED VERY BIG SHOWCASE CARD
+  if (cardSize === "big") {
+    return (
+      <div
+        className={styles.bigBackdrop}
+        role="dialog"
+        aria-modal="true"
+        aria-label={context.bigHeadline}
+        data-nosnippet
+        data-lenis-prevent
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setCardSize("short");
+        }}
+      >
+        <article className={styles.bigCard}>
+          <div className={styles.accentBar} aria-hidden="true" />
+
+          <div className={styles.bigTopBar}>
+            <span className={styles.pill}>
+              <span className={styles.liveDot} aria-hidden="true" />
+              <Sparkles size={13} aria-hidden="true" />
+              {context.eyebrow}
+            </span>
+            <div className={styles.topControls}>
+              <button
+                type="button"
+                className={styles.sizeToggleBtn}
+                onClick={() => setCardSize("short")}
+                aria-label="Switch to compact short card"
+              >
+                <Minimize2 size={13} aria-hidden="true" />
+                <span>Short card</span>
+              </button>
+              <button
+                type="button"
+                className={styles.closeBtn}
+                onClick={dismiss}
+                aria-label="Close details card"
+              >
+                <X size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
+          <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
+
+          <div className={styles.bigTileGrid}>
+            {context.tiles.map((tile) => (
+              <div key={tile.code} className={styles.bigTile}>
+                <span className={styles.moduleCode}>{tile.code}</span>
+                <strong className={styles.bigTileTitle}>{tile.title}</strong>
+                <span className={styles.bigTileDetail}>{tile.detail}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.chipSection}>
+            <span className={styles.chipHeading}>
+              CHOOSE YOUR EXACT TOPIC (PRE-FILLS WHATSAPP):
+            </span>
+            <div className={styles.chipRow}>
+              {context.quickChips.map((chip, idx) => (
+                <button
+                  key={chip.intentTag}
+                  type="button"
+                  onClick={() => setSelectedChipIdx(idx)}
+                  className={
+                    selectedChipIdx === idx ? styles.chipActive : styles.chipBtn
+                  }
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <WhatsAppLink
+            href={waHref}
+            placement={`page-popup:${context.vertical}`}
+            intentTag={activeChip.intentTag}
+            captionVariant="big-card-v2"
+            onClick={handleConvert}
+            className={styles.bigCtaButton}
+          >
+            <WhatsAppIcon size={19} aria-hidden />
+            <span>{context.ctaLabel}</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </WhatsAppLink>
+
+          <p className={styles.bigMetaNote}>{context.trustNote}</p>
+        </article>
+      </div>
+    );
+  }
+
+  // DEFAULT 30-SECOND GOOGLE-COMPLIANT VERY SHORT CARD
   return (
     <aside
       className={styles.sheet}
       role="complementary"
-      aria-label="Free 12-Video Funded Account Course"
+      aria-label={context.shortTitle}
       data-nosnippet
     >
       <div className={styles.accentBar} aria-hidden="true" />
@@ -215,74 +314,46 @@ export function CourseAccessSheet() {
       <div className={styles.headerRow}>
         <span className={styles.pill}>
           <span className={styles.liveDot} aria-hidden="true" />
-          <PlayCircle size={13} aria-hidden="true" />
-          FREE · 12 VIDEO MODULES
+          {context.eyebrow}
         </span>
         <button
           type="button"
           className={styles.closeBtn}
           onClick={dismiss}
-          aria-label="Dismiss free course card"
+          aria-label="Dismiss quick desk card"
         >
           <X size={16} aria-hidden="true" />
         </button>
       </div>
 
-      <h2 className={styles.title}>
-        Pass Your Funded Account Step-by-Step in Days
-      </h2>
-      <p className={styles.subtitle}>
-        Get our free 12-video desk syllabus on WhatsApp: MT5/TradingView setup,
-        0.5% risk sizing, LVN entries &amp; payout rules.
-      </p>
+      <h2 className={styles.title}>{context.shortTitle}</h2>
+      <p className={styles.subtitle}>{context.shortSubtitle}</p>
 
-      {/* Mobile-only compact expand button so mobile card stays <=22% viewport height by default */}
-      <button
-        type="button"
-        className={styles.mobileSyllabusToggle}
-        aria-expanded={syllabusExpanded}
-        onClick={() => setSyllabusExpanded((prev) => !prev)}
-      >
-        <span>
-          {syllabusExpanded ? "Hide 12-module outline" : "Preview 12 video modules"}
-        </span>
-        {syllabusExpanded ? (
-          <ChevronUp size={14} aria-hidden="true" />
-        ) : (
-          <ChevronDown size={14} aria-hidden="true" />
-        )}
-      </button>
+      <div className={styles.shortActionRow}>
+        <WhatsAppLink
+          href={waHref}
+          placement={`page-popup:${context.vertical}`}
+          intentTag={`short-${context.vertical}`}
+          captionVariant="short-card-v2"
+          onClick={handleConvert}
+          className={styles.ctaButton}
+        >
+          <WhatsAppIcon size={17} aria-hidden />
+          <span>{context.ctaLabel}</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </WhatsAppLink>
 
-      <div
-        className={`${styles.moduleGrid} ${
-          syllabusExpanded ? styles.moduleGridOpen : ""
-        }`}
-      >
-        {COURSE_MODULES.map((mod) => (
-          <div key={mod.code} className={styles.moduleItem}>
-            <span className={styles.moduleCode}>{mod.code}</span>
-            <strong className={styles.moduleTitle}>{mod.title}</strong>
-            <span className={styles.moduleDetail}>{mod.detail}</span>
-          </div>
-        ))}
+        <button
+          type="button"
+          className={styles.expandBigBtn}
+          onClick={() => setCardSize("big")}
+        >
+          <Maximize2 size={13} aria-hidden="true" />
+          <span>{context.expandLabel}</span>
+        </button>
       </div>
 
-      <WhatsAppLink
-        href={waHref}
-        placement="course-dwell-30s"
-        intentTag="free-12-video-course"
-        captionVariant="course-12-mod-v1"
-        onClick={handleConvert}
-        className={styles.ctaButton}
-      >
-        <WhatsAppIcon size={17} aria-hidden />
-        <span>Get Free 12-Video Course on WhatsApp</span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </WhatsAppLink>
-
-      <p className={styles.metaNote}>
-        Instant WhatsApp access · EN / ML / TA / TE / KN / HI desk support
-      </p>
+      <p className={styles.metaNote}>{context.trustNote}</p>
     </aside>
   );
 }
