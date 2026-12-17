@@ -14,6 +14,7 @@ import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./site-header.module.css";
 
 const primaryLinks = [
+  ["SERVICES", "/services"],
   ["FUNDED ACCOUNT", "/funded-account-guide"],
   ["INSIGHTS", "/insights"],
   ["LIVE DESK", "/join"],

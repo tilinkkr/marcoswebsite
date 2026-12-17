@@ -115,6 +115,16 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   mt5: ["tradingview", "link", "connect", "ctrader", "setup"],
   tradingview: ["mt5", "link", "connect", "ctrader", "setup"],
   insights: ["live", "sessions", "ist", "gst", "forex"],
+  grok: ["ai", "bot", "claude", "algo", "prop", "audit"],
+  openbb: ["bloomberg", "github", "repos", "terminal", "laptop", "ai"],
+  bloomberg: ["openbb", "130000", "terminal", "laptop", "github", "repos"],
+  github: ["repos", "open", "source", "openbb", "freqtrade", "nautilus", "ai"],
+  repos: ["github", "open", "source", "13", "bot", "ai"],
+  hft: ["latency", "claude", "bot", "algo", "prop", "ban"],
+  fable: ["claude", "bot", "ai", "3000", "1411", "audit"],
+  astra: ["chatgpt", "bot", "ai", "self", "improving"],
+  algo: ["bot", "prop", "free", "automated", "manual", "ai"],
+  regime: ["hmm", "switching", "desk", "ai", "bot"],
 };
 
 const STOP_WORDS = new Set([

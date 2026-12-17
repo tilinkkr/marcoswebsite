@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ABROAD_COUNTRIES, GCC_COUNTRIES } from "@/config/gcc";
 import { INDIA_CITIES } from "@/config/india-cities";
+import { MARCOS_SERVICES } from "@/data/services";
 import { authorPath, MARCOS_AUTHORS } from "@/lib/authors";
 import { getBlogSummaries } from "@/lib/blogs";
 import { blogSitemapEntries } from "@/lib/blog-sitemap";
@@ -11,7 +12,7 @@ export const revalidate = 300;
 
 // Genuine per-route modification dates (Google Search Central lastmod hygiene:
 // never stamp unchanged static pages with today's date).
-const UPDATED_DEC_17_MULTILINGUAL = new Date("2026-12-16T21:30:00.000Z");
+const UPDATED_DEC_18_SERVICES_AI = new Date("2026-12-17T19:30:00.000Z");
 const UPDATED_DEC_14_HIGH_TICKET = new Date("2026-12-14T09:30:00.000Z");
 const UPDATED_DEC_10_RELEASE = new Date("2026-12-10T08:00:00.000Z");
 const UPDATED_DEC_09_GLOBAL = new Date("2026-12-09T12:30:00.000Z");
@@ -19,8 +20,9 @@ const UPDATED_DEC_09_INDIA = new Date("2026-12-09T10:15:00.000Z");
 const UPDATED_DEC_04_EVERGREEN = new Date("2026-12-04T09:00:00.000Z");
 
 const ROUTE_LAST_MOD: Readonly<Record<string, Date>> = {
-  "": UPDATED_DEC_17_MULTILINGUAL,
-  "/insights": UPDATED_DEC_17_MULTILINGUAL,
+  "": UPDATED_DEC_18_SERVICES_AI,
+  "/services": UPDATED_DEC_18_SERVICES_AI,
+  "/insights": UPDATED_DEC_18_SERVICES_AI,
   "/funded-account-guide": UPDATED_DEC_10_RELEASE,
   "/get-funded": UPDATED_DEC_10_RELEASE,
   "/trading-community": UPDATED_DEC_14_HIGH_TICKET,
@@ -45,6 +47,8 @@ function lastModForRoute(route: string): Date {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
+    "/services",
+    ...MARCOS_SERVICES.map((service) => `/services/${service.slug}`),
     "/join",
     "/indicators",
     "/team",
@@ -67,15 +71,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/funded-account-guide",
   ].map((route) => ({
     url: absoluteUrl(route || "/"),
-    lastModified: lastModForRoute(route),
+    lastModified: route.startsWith("/services")
+      ? UPDATED_DEC_18_SERVICES_AI
+      : lastModForRoute(route),
     changeFrequency:
-      route === "" || route === "/insights"
+      route === "" || route === "/insights" || route === "/services"
         ? ("weekly" as const)
         : ("monthly" as const),
     priority:
       route === ""
         ? 1
-        : route === "/insights" ||
+        : route === "/services" ||
+            route === "/insights" ||
             route === "/trading-community" ||
             route === "/trading-education" ||
             route === "/funded-account-guide" ||
@@ -86,7 +93,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             route === "/get-funded" ||
             route === "/join"
           ? 0.9
-          : route.startsWith("/gcc/") ||
+          : route.startsWith("/services/") ||
+              route.startsWith("/gcc/") ||
               route.startsWith("/abroad/") ||
               route.startsWith("/india/")
             ? 0.85

@@ -90,6 +90,21 @@ const FEATURED_ARTICLES = [
     href: "/insights/how-to-trade-xauusd-for-beginners",
   },
   {
+    tag: "AI TRADING DESK · $0 & 13 REPOS",
+    title: "Run a $130K AI Trading Desk on Your Laptop (2027): 13 GitHub Repos & Self-Improving Bot",
+    href: "/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",
+  },
+  {
+    tag: "PROP ALGO AUDIT · GROK & CLAUDE",
+    title: "Algo Trading for Prop Firms Free (2027): 9,000+ Strategies, Grok Bots & Manual vs AI",
+    href: "/insights/algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027",
+  },
+  {
+    tag: "GLOBAL SERVICES · INDIA, GCC, UK, AU, CA, SG",
+    title: "MARKOS Services: Funded Passing Coaching, Custom AI/MT5/India Bots & Live Mentors",
+    href: "/services",
+  },
+  {
     tag: "FOREX INSIGHTS & 5 LANGUAGES · 2026",
     title: "Forex Insights Live & How Funded Accounts Work: Kannada, Tamil, Telugu, Malayalam & Hindi",
     href: "/insights/forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026",

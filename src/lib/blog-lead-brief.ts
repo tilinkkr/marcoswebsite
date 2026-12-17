@@ -24,6 +24,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027": {
+    id: "ai-trading-desk-13-repos-2027",
+    kicker: "AI QUANT & BOT ENGINEERING · $0 STACK",
+    headline: "Build Your Own White-Box AI Trading Bot Safely",
+    proof:
+      "100% client-owned source code across Python, MT5, TradingView & OpenBB, plus our Free 12-Video Course.",
+    chips: [
+      {
+        label: "Request Custom AI / MT5 / Python Bot Quote",
+        intentTag: "custom-ai-bot-quote",
+        draftPreview: "Scoping a white-box trading bot with 100% GitHub IP ownership",
+        message:
+          "Hi MARKOS Engineering Desk, I read your $130K AI Trading Desk & 13 GitHub Repos (2027) guide and want a transparent quote to build my custom white-box trading bot.",
+      },
+      {
+        label: "Get 8-Step Zero-to-AI Roadmap + Free 12 Videos",
+        intentTag: "ai-8step-free-course",
+        draftPreview: "Claiming the 8-step quant roadmap and Free 12-Video Funded Course",
+        message:
+          "Hi MARKOS desk, please send me the 8-Step AI Trading Systems Roadmap and the Free 12-Video Funded Account Course on WhatsApp.",
+      },
+      {
+        label: "Build a SEBI-2026 Indian Stock or Crypto Bot",
+        intentTag: "india-crypto-bot-build",
+        draftPreview: "Checking SEBI static-IP <=10 OPS India bot or non-custodial crypto/DEX bot",
+        message:
+          "Hi MARKOS Engineering Desk, I want to build a SEBI-compliant Indian stock market bot or non-custodial crypto/Telegram bot. Share pricing and timeline.",
+      },
+    ],
+    primaryCtaLabel: "Message MARKOS Bot & AI Desk",
+    defaultMessage:
+      "Hi MARKOS Systems Desk, I read your $130K AI Trading Desk & 13 Open-Source GitHub Repos (2027) guide and want help building my AI trading bot or claiming the Free 12-Video Course.",
+    placeholder: "Ask about OpenBB, Nautilus, MT5/Python bot cost, or 8-step course...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027": {
+    id: "prop-algo-free-grok-audit-2027",
+    kicker: "PROP ALGO COMPLIANCE · FREE AUDIT",
+    headline: "Pass Prop Firms With Compliant Personal-Device Risk Tools",
+    proof:
+      "Avoid HFT, shared-EA & overfit backtest bans: build clean personal risk guards + claim the Free 12-Video Course.",
+    chips: [
+      {
+        label: "Audit My Free Prop Algo Before Starting Eval",
+        intentTag: "prop-algo-tos-audit",
+        draftPreview: "Verifying FTMO, FundedNext, Topstep & Apex EA/API compliance",
+        message:
+          "Hi MARKOS Desk, I read your Free Prop-Firm Algo & 9,000 Strategies Audit (2027). Please check if my personal EA/webhook setup is safe for FTMO / FundedNext / Topstep.",
+      },
+      {
+        label: "Build a Custom Prop Daily Kill-Switch EA",
+        intentTag: "prop-killswitch-ea",
+        draftPreview: "Requesting a personal MT5/Python equity kill-switch & lot calculator",
+        message:
+          "Hi MARKOS Engineering Desk, I want a custom personal-device MT5 Risk Guard EA (daily equity kill-switch + news filter) so I never breach daily drawdown.",
+      },
+      {
+        label: "Get Free 12-Video Passing Course + Hybrid Desk",
+        intentTag: "hybrid-free-12-videos",
+        draftPreview: "Joining the Hybrid Human + AI live Google Meet desk & claiming 12 free videos",
+        message:
+          "Hi MARKOS Desk, I want to combine manual execution with disciplined risk automation and claim the Free 12-Video Funded Account Passing Course.",
+      },
+    ],
+    primaryCtaLabel: "Audit Prop Algo & Get Free 12 Videos",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your Free Prop-Firm Algo, Grok/Claude Bot Audit & Manual vs AI guide (2027) and want to audit my setup or claim the Free 12-Video Course.",
+    placeholder: "Ask about FTMO/Topstep EA rules, Grok/Claude audits, or risk guards...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 50000, instrument: "xauusd" },
+  },
+
   "forex-insights-live-funded-account-how-it-works-kannada-tamil-telugu-hindi-2026": {
     id: "forex-insights-live-multilingual-2026",
     kicker: "FREE 12-VIDEO COURSE · INDIA & GCC",

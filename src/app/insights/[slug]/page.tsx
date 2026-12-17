@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AiTradingStackBuilder } from "@/components/insights/AiTradingStackBuilder";
 import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
 import {
   EditorialDeskCard,
@@ -15,6 +16,7 @@ import {
   extractArticleSections,
   MarkdownArticle,
 } from "@/components/insights/MarkdownArticle";
+import { PropAlgoForensicLab } from "@/components/insights/PropAlgoForensicLab";
 import { VolumeProfileFibLab } from "@/components/insights/VolumeProfileFibLab";
 import {
   AUTHOR_REGISTRATION_DISCLOSURE,
@@ -412,7 +414,27 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027" ? (
+                "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027" ? (
+                  <>
+                    <AiTradingStackBuilder slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027" ? (
+                  <>
+                    <PropAlgoForensicLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027" ? (
                   <>
                     <VolumeProfileFibLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -515,6 +537,15 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/services">
+            MARKOS Services (Funded Passing, AI Bots &amp; Global Mentors)
+          </Link>
+          <Link href="/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027">
+            $130K AI Trading Desk on a Laptop (13 Open-Source GitHub Repos)
+          </Link>
+          <Link href="/insights/algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027">
+            Algo Trading for Prop Firms Free (Grok &amp; Claude Bot Audit)
+          </Link>
           <Link href="/funded-account-guide">
             Funded Account Guide (Rules &amp; Calculator)
           </Link>

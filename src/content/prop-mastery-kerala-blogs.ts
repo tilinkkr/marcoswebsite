@@ -1,4 +1,6 @@
 import type { BlogPost } from "@/lib/blogs";
+import { AI_TRADING_DESK_LAPTOP_13_REPOS_POST } from "@/content/ai-trading-desk-laptop-13-github-repos-post";
+import { ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST } from "@/content/algo-trading-prop-firms-free-grok-claude-audit-post";
 import { BUYER_BUDGET_DECISION_POST } from "@/content/buyer-budget-decision-post";
 import { FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST } from "@/content/forex-insights-live-multilingual-funded-guide-post";
 import { GLOBAL_FOREX_PAIRS_POST } from "@/content/global-forex-pairs-post";
@@ -14,6 +16,8 @@ import { RAHUL_FOREX_BASICS_PSYCHOLOGY_POST } from "@/content/rahul-forex-basics
 import { RAHUL_VOLUME_PROFILE_LIQUIDITY_POST } from "@/content/rahul-volume-profile-liquidity-post";
 
 export const PROP_MASTERY_KERALA_POSTS: readonly BlogPost[] = [
+  AI_TRADING_DESK_LAPTOP_13_REPOS_POST,
+  ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST,
   FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST,
   PROP_FIRM_PASSING_CPI_EA_BOT_FUNDEDNEXT_POST,
   RAHUL_VOLUME_PROFILE_LIQUIDITY_POST,

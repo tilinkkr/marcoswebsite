@@ -14,6 +14,7 @@ const groups = [
     label: "EXPLORE",
     links: [
       ["HOME", "/"],
+      ["SERVICES DIRECTORY", "/services"],
       ["JOIN MARKOS", "/join"],
       ["INDICATORS", "/indicators"],
       ["TEAM", "/team"],
@@ -26,6 +27,8 @@ const groups = [
       ["OUR METHOD", "/method"],
       ["SOCIAL & VIDEOS", "/social"],
       ["INSIGHTS", "/insights"],
+      ["AI BOT DEVELOPMENT", "/services/ai-trading-bot-development"],
+      ["FUNDED PASSING COACHING", "/services/funded-account-passing-coaching"],
       ["TRADING EDUCATION", "/trading-education"],
       ["TRADING COMMUNITY", "/trading-community"],
       ["FUNDED ACCOUNT GUIDE", "/funded-account-guide"],

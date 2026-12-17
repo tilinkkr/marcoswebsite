@@ -243,6 +243,16 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   umar: ["punjabi", "passing", "strategy", "cpi", "funded", "prop"],
   punjabi: ["umar", "passing", "strategy", "cpi", "funded"],
   "5k": ["5000", "passing", "fundingpips", "fundednext", "risk", "lot"],
+  grok: ["ai", "bot", "claude", "algo", "prop", "audit"],
+  openbb: ["bloomberg", "github", "repos", "terminal", "laptop", "ai"],
+  bloomberg: ["openbb", "130000", "terminal", "laptop", "github", "repos"],
+  github: ["repos", "open", "source", "openbb", "freqtrade", "nautilus", "ai"],
+  hft: ["latency", "claude", "bot", "algo", "prop", "ban", "rust"],
+  fable: ["claude", "bot", "ai", "3000", "1411", "audit"],
+  astra: ["chatgpt", "bot", "ai", "self", "improving"],
+  deriv: ["mt5", "bot", "development", "services", "mql5"],
+  dex: ["crypto", "telegram", "bot", "development", "services"],
+  services: ["bot", "development", "passing", "mentor", "community"],
 };
 
 const STOP_WORDS = new Set([
