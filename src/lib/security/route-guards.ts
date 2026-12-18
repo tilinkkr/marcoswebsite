@@ -14,9 +14,11 @@ import {
   hasAcceptableBodySize,
   hashIp,
   isSameOrigin,
+  isSameOriginBeacon,
 } from "@/lib/security/request";
 
 const FORM_LOCKDOWN_KEYS = new Set(["contact", "team", "checkout", "payment"]);
+const TELEMETRY_KEYS = new Set(["desk-pulse", "desk-handoff", "desk-health"]);
 
 export async function guardPublicMutation(
   request: NextRequest,
@@ -40,14 +42,23 @@ export async function guardPublicMutation(
   }
 
   // 2. Enforce strict same-origin CSRF check.
-  if (!isSameOrigin(request)) {
-    void recordSecurityEvent(request, {
-      severity: options.key === "admin-login" ? "high" : "medium",
-      category: "origin_violation",
-      signature: `csrf-origin:${options.key}`,
-      payloadSnippet: request.headers.get("origin") ?? "missing-origin",
-      blocked: true,
-    });
+  // Stateless telemetry beacons accept Sec-Fetch-Site: same-origin or same-origin Referer
+  // when in-app WebViews / sendBeacon omit Origin; blind bots without Origin are quietly dropped.
+  const isTelemetry = TELEMETRY_KEYS.has(options.key);
+  const originOk = isTelemetry
+    ? isSameOriginBeacon(request)
+    : isSameOrigin(request);
+  if (!originOk) {
+    const rawOrigin = request.headers.get("origin");
+    if (!isTelemetry || Boolean(rawOrigin)) {
+      void recordSecurityEvent(request, {
+        severity: options.key === "admin-login" ? "high" : "medium",
+        category: "origin_violation",
+        signature: `csrf-origin:${options.key}`,
+        payloadSnippet: rawOrigin ?? "missing-origin",
+        blocked: true,
+      });
+    }
     return NextResponse.json(
       { error: "Invalid request origin" },
       { status: 403, headers: { "Cache-Control": "no-store" } },

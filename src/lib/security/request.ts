@@ -80,6 +80,43 @@ export function isSameOrigin(request: NextRequest) {
   }
 }
 
+/**
+ * Same-origin check for stateless first-party telemetry beacons (sendBeacon /
+ * in-app WebViews like WhatsApp, Instagram, Facebook that sometimes omit Origin
+ * while still sending Sec-Fetch-Site: same-origin or a same-origin Referer).
+ * If an explicit Origin header is present, strict isSameOrigin() is enforced.
+ */
+export function isSameOriginBeacon(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin) return isSameOrigin(request);
+
+  const fetchSite = request.headers.get("sec-fetch-site")?.trim().toLowerCase();
+  if (fetchSite === "same-origin") return true;
+
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      const refUrl = new URL(referer);
+      if (
+        process.env.NODE_ENV === "production" &&
+        refUrl.protocol !== "https:"
+      ) {
+        return false;
+      }
+      const allowed = buildAllowedOrigins();
+      if (allowed.includes(refUrl.origin)) return true;
+      if (process.env.NODE_ENV !== "production") {
+        const host = request.headers.get("host");
+        if (host && refUrl.host === host) return true;
+      }
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
+}
+
 export function hasAcceptableBodySize(request: NextRequest, maxBytes: number) {
   const raw = request.headers.get("content-length");
   if (!raw) return true;

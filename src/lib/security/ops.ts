@@ -131,6 +131,8 @@ export async function recordSecurityEvent(
     signature: string;
     payloadSnippet?: string | null;
     blocked?: boolean;
+    status?: "unsolved" | "investigating" | "solved";
+    resolutionNote?: string | null;
     routePath?: string;
     metadata?: Record<string, unknown>;
   },
@@ -149,10 +151,14 @@ export async function recordSecurityEvent(
       ? sanitizeSnippet(event.payloadSnippet, 260)
       : null;
 
+    const resolvedStatus =
+      event.status ??
+      (event.category === "admin_action" ? "solved" : "unsolved");
+
     const { error } = await client.from("security_events").insert({
       severity: event.severity,
       category: event.category,
-      status: event.category === "admin_action" ? "solved" : "unsolved",
+      status: resolvedStatus,
       route_path: routePath,
       http_method: request.method.slice(0, 12),
       ip_hash: ipHash,
@@ -162,6 +168,8 @@ export async function recordSecurityEvent(
       signature: event.signature.slice(0, 120),
       payload_snippet: snippet,
       blocked: event.blocked ?? true,
+      resolution_note: event.resolutionNote ?? null,
+      resolved_at: resolvedStatus === "solved" ? new Date().toISOString() : null,
       metadata: event.metadata ?? {},
     });
 

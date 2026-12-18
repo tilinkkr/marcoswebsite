@@ -3,6 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+const BOT_UA_PATTERN =
+  /bot|crawler|spider|facebookexternalhit|meta-externalagent|whatsapp|slurp|bingpreview|ahrefs|semrush|headless|playwright|puppeteer/i;
+
+function isAutomatedCrawler(): boolean {
+  if (typeof navigator === "undefined") return true;
+  if (navigator.webdriver) return true;
+  return BOT_UA_PATTERN.test(navigator.userAgent || "");
+}
+
 function detectDevice(): "mobile" | "tablet" | "desktop" {
   if (typeof window === "undefined") return "desktop";
   const width = window.innerWidth;
@@ -63,7 +72,7 @@ export function SiteTelemetryBridge() {
 
   // Page view + active dwell time + max scroll depth tracker.
   useEffect(() => {
-    if (pathname.startsWith("/admin")) return;
+    if (pathname.startsWith("/admin") || isAutomatedCrawler()) return;
 
     const sessionId = getOrCreateSessionId();
     const device = detectDevice();
@@ -175,7 +184,7 @@ export function SiteTelemetryBridge() {
 
   // Lightweight client runtime error & unhandled rejection collector.
   useEffect(() => {
-    if (pathname.startsWith("/admin")) return;
+    if (pathname.startsWith("/admin") || isAutomatedCrawler()) return;
 
     const reportError = (
       source: "client_error" | "unhandled_rejection",

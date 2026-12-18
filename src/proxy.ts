@@ -31,12 +31,17 @@ export async function proxy(request: NextRequest) {
   // scanner probes without adding any latency or headers to normal SEO pages.
   const threat = detectThreatInUrl(pathname, search);
   if (threat) {
+    const isRoutineCmsNoise = threat.signature === "probe:cms-scanner";
     void recordSecurityEvent(request, {
-      severity: threat.severity,
+      severity: isRoutineCmsNoise ? "low" : threat.severity,
       category: threat.category,
       signature: threat.signature,
       payloadSnippet: threat.snippet,
       blocked: true,
+      status: isRoutineCmsNoise ? "solved" : "unsolved",
+      resolutionNote: isRoutineCmsNoise
+        ? "Auto-blocked (403) by Edge WAF. MARKOS runs Next.js (no WordPress/PHP endpoint exists)."
+        : null,
     });
     return new NextResponse("Forbidden", {
       status: 403,
