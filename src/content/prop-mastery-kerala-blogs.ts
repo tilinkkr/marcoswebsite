@@ -2,6 +2,7 @@ import type { BlogPost } from "@/lib/blogs";
 import { AI_TRADING_DESK_LAPTOP_13_REPOS_POST } from "@/content/ai-trading-desk-laptop-13-github-repos-post";
 import { ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST } from "@/content/algo-trading-prop-firms-free-grok-claude-audit-post";
 import { BUYER_BUDGET_DECISION_POST } from "@/content/buyer-budget-decision-post";
+import { CRT_5AM_MSNR_LIQUIDITY_DAILY_BIAS_POST } from "@/content/crt-5am-msnr-liquidity-map-daily-bias-xauusd-post";
 import { FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST } from "@/content/forex-insights-live-multilingual-funded-guide-post";
 import { GLOBAL_FOREX_PAIRS_POST } from "@/content/global-forex-pairs-post";
 import { GLOBAL_FUNDED_BROKERS_POST } from "@/content/global-funded-brokers-post";
@@ -14,8 +15,11 @@ import { PROP_FIRM_PASSING_CPI_EA_BOT_FUNDEDNEXT_POST } from "@/content/prop-fir
 import { PROP_MASTERY_FLAGSHIP_POST } from "@/content/prop-mastery-flagship-post";
 import { RAHUL_FOREX_BASICS_PSYCHOLOGY_POST } from "@/content/rahul-forex-basics-psychology-post";
 import { RAHUL_VOLUME_PROFILE_LIQUIDITY_POST } from "@/content/rahul-volume-profile-liquidity-post";
+import { TRADING_TERMS_SESSIONS_KILLZONES_POST } from "@/content/trading-terms-sessions-killzones-free-tools-post";
 
 export const PROP_MASTERY_KERALA_POSTS: readonly BlogPost[] = [
+  CRT_5AM_MSNR_LIQUIDITY_DAILY_BIAS_POST,
+  TRADING_TERMS_SESSIONS_KILLZONES_POST,
   AI_TRADING_DESK_LAPTOP_13_REPOS_POST,
   ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST,
   FOREX_INSIGHTS_LIVE_MULTILINGUAL_FUNDED_POST,

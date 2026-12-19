@@ -90,6 +90,16 @@ const FEATURED_ARTICLES = [
     href: "/insights/how-to-trade-xauusd-for-beginners",
   },
   {
+    tag: "5AM CRT & MSNR · 6-LEVEL LIQUIDITY 2027",
+    title: "5AM CRT, MSNR & 6-Level Liquidity Map (2027): FVG+OB, Daily Bias, Fakeouts & Monday XAUUSD",
+    href: "/insights/5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027",
+  },
+  {
+    tag: "TRADING TERMS & KILLZONES · FREE TOOLS 2027",
+    title: "Forex Sessions, Killzones, Trading Terms & Free Tools (2027): Gold News & TV Hex Palettes",
+    href: "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
+  },
+  {
     tag: "AI TRADING DESK · $0 & 13 REPOS",
     title: "Run a $130K AI Trading Desk on Your Laptop (2027): 13 GitHub Repos & Self-Improving Bot",
     href: "/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",

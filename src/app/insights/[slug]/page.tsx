@@ -6,12 +6,14 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AiTradingStackBuilder } from "@/components/insights/AiTradingStackBuilder";
 import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
+import { CrtLiquidityLab } from "@/components/insights/CrtLiquidityLab";
 import {
   EditorialDeskCard,
   EditorialEndBriefCard,
 } from "@/components/insights/EditorialDeskCard";
 import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import { GoldLeverageRiskLab } from "@/components/insights/GoldLeverageRiskLab";
+import { KillzonePaletteLab } from "@/components/insights/KillzonePaletteLab";
 import {
   extractArticleSections,
   MarkdownArticle,
@@ -414,7 +416,27 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027" ? (
+                "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027" ? (
+                  <>
+                    <KillzonePaletteLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027" ? (
+                  <>
+                    <CrtLiquidityLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027" ? (
                   <>
                     <AiTradingStackBuilder slug={post.slug} />
                     <FundedRiskCalculator
@@ -539,6 +561,12 @@ export default async function ArticlePage({ params }: Props) {
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
           <Link href="/services">
             MARKOS Services (Funded Passing, AI Bots &amp; Global Mentors)
+          </Link>
+          <Link href="/insights/5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027">
+            5AM CRT, MSNR &amp; 6-Level Liquidity Map (FVG+OB, Bias &amp; Fakeouts)
+          </Link>
+          <Link href="/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027">
+            Forex Sessions, Killzones, Trading Terms &amp; Free Tools (2027)
           </Link>
           <Link href="/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027">
             $130K AI Trading Desk on a Laptop (13 Open-Source GitHub Repos)

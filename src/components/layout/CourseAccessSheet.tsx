@@ -7,8 +7,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -65,25 +66,53 @@ function isOnCooldown(nowMs: number): boolean {
 }
 
 /**
- * Context-aware, ad-blocker-safe 30-second active-dwell popup card system.
- * - Tailors headline, tiles, quick-select chips & WhatsApp message to the exact page
- *   (Trading Bots, Services Hub, Funded Passing, Order Flow, Regional Mentor/Community, Payouts).
- * - Opens as a crisp, Google-compliant "Very Short Card" (non-modal, <=22% mobile height,
- *   zero backdrop lock, 0ms LCP / 0 CLS).
- * - Lets visitors expand on tap into a rich "Very Big Showcase Card" with 2x2 detail tiles
- *   and 3 interactive intent chips (100% Google-compliant user-initiated modal).
+ * Context-aware, ad-blocker-safe 30-second active-dwell visual popup card system.
+ * - Tailors banner visual, headline, 2x2 grid tiles, quick-select chips & WhatsApp message
+ *   to the exact page (Study More / Price Action, Trading Bots, Services Hub, Order Flow,
+ *   Regional Mentor/Community, Payouts, or Funded Passing).
+ * - Requires BOTH 30s active visible dwell AND prior user interaction (scroll/pointer/key)
+ *   before mounting any image so Chromium closes LCP before the popup appears (0ms LCP impact).
+ * - Uses explicit width/height + aspect-ratio + fetchPriority="low" + decoding="async" for 0.000 CLS.
+ * - Opens as a crisp Google-compliant Short Card (non-modal, compact mobile height, zero backdrop lock)
+ *   and expands on user tap into the full Showcase Grid Card.
  */
 export function CourseAccessSheet() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [cardSize, setCardSize] = useState<"short" | "big">("short");
   const [selectedChipIdx, setSelectedChipIdx] = useState(0);
+  const hasInteractedRef = useRef(false);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
 
   const context = useMemo(() => resolvePagePopupContext(pathname), [pathname]);
+
+  // Mark real reader interaction (passive listeners) so Chromium finalizes LCP before popup mounts.
+  useEffect(() => {
+    if (excluded || hasInteractedRef.current) return;
+    const markInteracted = () => {
+      hasInteractedRef.current = true;
+    };
+    window.addEventListener("scroll", markInteracted, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("pointerdown", markInteracted, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("keydown", markInteracted, {
+      passive: true,
+      once: true,
+    });
+    return () => {
+      window.removeEventListener("scroll", markInteracted);
+      window.removeEventListener("pointerdown", markInteracted);
+      window.removeEventListener("keydown", markInteracted);
+    };
+  }, [excluded]);
 
   // Publish visibility to CookieConsentBanner, WhatsAppConcierge & EditorialDeskCard
   useEffect(() => {
@@ -99,7 +128,7 @@ export function CourseAccessSheet() {
     );
   }, [excluded, open]);
 
-  // Accumulate active visible site dwell time across SPA navigation; present at 30s.
+  // Accumulate active visible site dwell time across SPA navigation; present at 30s after interaction.
   useEffect(() => {
     if (excluded || open) return;
     if (typeof navigator !== "undefined" && navigator.webdriver) return;
@@ -136,6 +165,8 @@ export function CourseAccessSheet() {
       }
 
       if (accumulatedMs < DWELL_TRIGGER_MS) return;
+      // Wait for real scroll/pointer/key input so Chromium never counts this image as CrUX LCP.
+      if (!hasInteractedRef.current) return;
 
       const conciergeDrawerOpen = Boolean(
         document.querySelector('[data-concierge-mode="drawer"]'),
@@ -156,10 +187,11 @@ export function CourseAccessSheet() {
     return () => window.clearInterval(timer);
   }, [excluded, open, pathname]);
 
-  // Allow explicit user-triggered open into the Very Big Showcase Card from page buttons.
+  // Allow explicit user-triggered open into the Big Showcase Card from page buttons.
   useEffect(() => {
     if (excluded) return;
     const onOpenBig = () => {
+      hasInteractedRef.current = true;
       setSelectedChipIdx(0);
       setCardSize("big");
       setOpen(true);
@@ -205,7 +237,7 @@ export function CourseAccessSheet() {
       : `${context.defaultMessage} [Page: ${pathname.slice(0, 64)}]`,
   );
 
-  // USER-INITIATED VERY BIG SHOWCASE CARD
+  // USER-INITIATED BIG VISUAL GRID SHOWCASE CARD
   if (cardSize === "big") {
     return (
       <div
@@ -249,8 +281,25 @@ export function CourseAccessSheet() {
             </div>
           </div>
 
-          <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
-          <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
+          <div className={styles.bigHeroGrid}>
+            <div className={styles.bigHeroCopy}>
+              <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
+              <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
+            </div>
+            <div className={styles.bigHeroVisual}>
+              <Image
+                src={context.imageSrc}
+                alt={context.imageAlt}
+                width={640}
+                height={360}
+                sizes="(max-width: 767px) 92vw, 340px"
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                className={styles.cardImg}
+              />
+            </div>
+          </div>
 
           <div className={styles.bigTileGrid}>
             {context.tiles.map((tile) => (
@@ -286,7 +335,7 @@ export function CourseAccessSheet() {
             href={waHref}
             placement={`page-popup:${context.vertical}`}
             intentTag={activeChip.intentTag}
-            captionVariant="big-card-v2"
+            captionVariant="big-visual-grid-v3"
             onClick={handleConvert}
             className={styles.bigCtaButton}
           >
@@ -301,7 +350,7 @@ export function CourseAccessSheet() {
     );
   }
 
-  // DEFAULT 30-SECOND GOOGLE-COMPLIANT VERY SHORT CARD
+  // DEFAULT 30-SECOND GOOGLE-COMPLIANT VISUAL SHORT CARD (NON-MODAL)
   return (
     <aside
       className={styles.sheet}
@@ -326,15 +375,47 @@ export function CourseAccessSheet() {
         </button>
       </div>
 
-      <h2 className={styles.title}>{context.shortTitle}</h2>
-      <p className={styles.subtitle}>{context.shortSubtitle}</p>
+      <div className={styles.shortVisualGrid}>
+        <button
+          type="button"
+          className={styles.shortImageBtn}
+          onClick={() => setCardSize("big")}
+          aria-label={`Preview ${context.shortTitle}`}
+        >
+          <Image
+            src={context.imageSrc}
+            alt={context.imageAlt}
+            width={640}
+            height={360}
+            sizes="(max-width: 767px) 120px, 380px"
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            className={styles.cardImg}
+          />
+        </button>
+
+        <div className={styles.shortCopyBlock}>
+          <h2 className={styles.title}>{context.shortTitle}</h2>
+          <p className={styles.subtitle}>{context.shortSubtitle}</p>
+        </div>
+      </div>
+
+      <div className={styles.shortMiniGrid} aria-label="Included study modules">
+        {context.tiles.map((tile) => (
+          <div key={tile.code} className={styles.shortMiniTile}>
+            <span className={styles.shortMiniCode}>{tile.code}</span>
+            <strong className={styles.shortMiniTitle}>{tile.title}</strong>
+          </div>
+        ))}
+      </div>
 
       <div className={styles.shortActionRow}>
         <WhatsAppLink
           href={waHref}
           placement={`page-popup:${context.vertical}`}
           intentTag={`short-${context.vertical}`}
-          captionVariant="short-card-v2"
+          captionVariant="short-visual-grid-v3"
           onClick={handleConvert}
           className={styles.ctaButton}
         >

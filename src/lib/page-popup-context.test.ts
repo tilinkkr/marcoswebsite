@@ -22,6 +22,21 @@ describe("resolvePagePopupContext", () => {
     }
   });
 
+  it("routes study-more trading terms, killzones, 5AM CRT, MSNR & liquidity guides cleanly", () => {
+    const studyPaths = [
+      "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
+      "/insights/5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027",
+    ];
+    for (const p of studyPaths) {
+      const ctx = resolvePagePopupContext(p);
+      expect(ctx.vertical).toBe("study-more");
+      expect(ctx.shortTitle.toLowerCase()).toContain("want to study more");
+      expect(ctx.imageSrc).toBe("/images/popups/study-more-trading-desk-card.jpg");
+      expect(ctx.tiles).toHaveLength(4);
+      expect(ctx.quickChips).toHaveLength(3);
+    }
+  });
+
   it("routes services hub, order-flow, regional mentor/community, payout, and funded routes cleanly", () => {
     expect(resolvePagePopupContext("/services").vertical).toBe("services-hub");
     expect(

@@ -42,14 +42,14 @@ export const BLOG_TOPICS: ReadonlyArray<{
 ];
 
 export const POPULAR_BLOG_QUERIES: readonly string[] = [
+  "5AM CRT & MSNR",
+  "Forex Killzones",
+  "6-Level Liquidity",
   "Pass Funded 5K",
+  "TradingView Colors",
   "FundedNext Rules",
-  "Forex Insights Live",
-  "FundingPips",
-  "MT5 TradingView",
-  "Kannada & Tamil",
   "LVN vs FVG",
-  "Passing Bots & CPI",
+  "AI Trading Bots",
   "India Tax",
 ];
 
@@ -125,6 +125,31 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   astra: ["chatgpt", "bot", "ai", "self", "improving"],
   algo: ["bot", "prop", "free", "automated", "manual", "ai"],
   regime: ["hmm", "switching", "desk", "ai", "bot"],
+  crt: ["5am", "candle", "range", "theory", "msnr", "liquidity", "manipulation"],
+  "5am": ["crt", "candle", "range", "ist", "dubai", "killzone", "liquidity"],
+  msnr: ["malaysian", "snr", "support", "resistance", "ocl", "crt", "entry"],
+  killzone: ["killzones", "sessions", "london", "ny", "ist", "dubai", "clock"],
+  killzones: ["killzone", "sessions", "london", "ny", "ist", "dubai", "clock"],
+  session: ["sessions", "killzones", "sydney", "tokyo", "london", "ny", "forex"],
+  sessions: ["session", "killzones", "sydney", "tokyo", "london", "ny", "forex"],
+  candlestick: ["terms", "beginners", "pin", "engulfing", "inside", "bar"],
+  fakeout: ["fakeouts", "liquidity", "sweep", "stop", "hunt", "crt", "avoid"],
+  fakeouts: ["fakeout", "liquidity", "sweep", "stop", "hunt", "crt", "avoid"],
+  bias: ["daily", "htf", "monday", "crt", "liquidity", "xauusd"],
+  monday: ["xauusd", "gold", "bias", "range", "liquidity", "92"],
+  pdh: ["pdl", "pwh", "pwl", "pmh", "pml", "liquidity", "levels"],
+  pwh: ["pwl", "pdh", "pdl", "pmh", "liquidity", "levels"],
+  pmh: ["pml", "pwh", "pdh", "liquidity", "levels"],
+  eqh: ["eql", "equal", "highs", "lows", "liquidity", "sweep"],
+  palette: ["palettes", "hex", "color", "colors", "tradingview", "chart"],
+  palettes: ["palette", "hex", "color", "colors", "tradingview", "chart"],
+  hex: ["palette", "palettes", "color", "tradingview", "chart", "theme"],
+  gocharting: ["tradingview", "alternative", "free", "ctrader", "trendspider"],
+  nfp: ["news", "cpi", "fomc", "pce", "gold", "xauusd"],
+  fomc: ["news", "cpi", "nfp", "pce", "gold", "xauusd"],
+  pce: ["news", "cpi", "nfp", "fomc", "gold", "xauusd"],
+  mtf: ["timeframe", "timeframes", "htf", "ltf", "daily", "bias"],
+  timeframe: ["mtf", "timeframes", "htf", "ltf", "daily", "bias"],
 };
 
 const STOP_WORDS = new Set([

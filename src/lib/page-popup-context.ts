@@ -1,5 +1,6 @@
 export type PopupVertical =
   | "trading-bots"
+  | "study-more"
   | "services-hub"
   | "funded-passing"
   | "order-flow"
@@ -29,9 +30,73 @@ export type PagePopupContext = {
   expandLabel: string;
   ctaLabel: string;
   trustNote: string;
+  imageSrc: string;
+  imageAlt: string;
   tiles: readonly [PopupCardTile, PopupCardTile, PopupCardTile, PopupCardTile];
   quickChips: readonly [PopupQuickChip, PopupQuickChip, PopupQuickChip];
   defaultMessage: string;
+};
+
+const STUDY_MORE_CONTEXT: PagePopupContext = {
+  vertical: "study-more",
+  eyebrow: "FREE 12-VIDEO SYLLABUS · LIVE DESK",
+  shortTitle: "Want to Study More? Contact Us",
+  shortSubtitle:
+    "Learn candlesticks, 6-level liquidity, 5AM CRT, MSNR & Gold killzones live with our mentors.",
+  bigHeadline: "Want to Study More? Learn Live With the MARKOS Desk",
+  bigSubcopy:
+    "Stop getting trapped by fakeouts and conflicting YouTube clips. Message our desk on WhatsApp to claim our Free 12-Video Study Syllabus and see real-time London-New York XAUUSD & Forex sessions.",
+  expandLabel: "Open full study grid",
+  ctaLabel: "Want to Study More? Contact Us",
+  trustNote:
+    "Free 12-Video Syllabus on WhatsApp · Weekday London-NY Live Desk · EN / ML / TA / TE / KN / HI",
+  imageSrc: "/images/popups/study-more-trading-desk-card.jpg",
+  imageAlt:
+    "Study with the MARKOS live trading desk: free 12-video syllabus covering liquidity, entries and 0.5% risk",
+  tiles: [
+    {
+      code: "BASICS",
+      title: "Terms, Charts & Free Tools",
+      detail: "Candlesticks, S&R, R:R math, TradingView hex palettes & free charts",
+    },
+    {
+      code: "LIQUIDITY",
+      title: "6-Level Map & Fakeouts",
+      detail: "PMH/PWH/PDH, Session H/L, Equal H/L & the 4-rule anti-fakeout test",
+    },
+    {
+      code: "EXECUTION",
+      title: "5AM CRT, MSNR & FVG+OB",
+      detail: "Exact IST/Dubai 5AM CRT clock, Malaysian SNR levels & daily bias",
+    },
+    {
+      code: "FREE BONUS",
+      title: "12-Video Study Syllabus",
+      detail: "Step-by-step video pack sent straight on WhatsApp at zero cost",
+    },
+  ],
+  quickChips: [
+    {
+      label: "Want to Study More (Free 12 Videos)",
+      intentTag: "study-more-12-videos",
+      message:
+        "Hi MARKOS Desk, I want to study trading in depth. Please send me the Free 12-Video Study Syllabus and live weekday desk timings on WhatsApp.",
+    },
+    {
+      label: "Learn 5AM CRT, MSNR & Liquidity Live",
+      intentTag: "study-more-crt-msnr",
+      message:
+        "Hi MARKOS Desk, I want to study 6-level liquidity, 5AM CRT, MSNR entry models, FVG+OB, and daily bias live with your mentors. Please share details.",
+    },
+    {
+      label: "Get Killzones Clock & Free Chart Tools",
+      intentTag: "study-more-killzones-tools",
+      message:
+        "Hi MARKOS Desk, please share your IST/Dubai Forex Killzones sheet, top TradingView color hex setup, and beginner study roadmap.",
+    },
+  ],
+  defaultMessage:
+    "Hi MARKOS Desk, I was reading your trading guide and want to study more. Please send me the Free 12-Video Study Syllabus and live weekday desk schedule.",
 };
 
 const TRADING_BOT_CONTEXT: PagePopupContext = {
@@ -47,6 +112,10 @@ const TRADING_BOT_CONTEXT: PagePopupContext = {
   ctaLabel: "Contact Us for Trading Bot Details",
   trustNote:
     "100% client-owned code · NDA protected · Transparent INR / AED / GBP / AUD / CAD / SGD quotes",
+  imageSrc:
+    "/images/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027.jpg",
+  imageAlt:
+    "MARKOS custom white-box AI and algo trading bot development desk",
   tiles: [
     {
       code: "MT5 / DERIV",
@@ -106,6 +175,9 @@ const SERVICES_HUB_CONTEXT: PagePopupContext = {
   ctaLabel: "Contact MARKOS Services Desk",
   trustNote:
     "Direct team response · Local INR / AED / GBP / AUD / CAD / SGD pricing · Zero sales spam",
+  imageSrc: "/images/popups/study-more-trading-desk-card.jpg",
+  imageAlt:
+    "MARKOS global trading services desk for funded coaching, custom bots and live mentors",
   tiles: [
     {
       code: "TRACK 01",
@@ -165,6 +237,10 @@ const ORDER_FLOW_CONTEXT: PagePopupContext = {
   ctaLabel: "Join Live Order-Flow Desk on WhatsApp",
   trustNote:
     "Mon-Fri 6:30 PM IST / 5:00 PM Dubai GST · Free 12-Video Course included · Zero paid signals",
+  imageSrc:
+    "/images/insights/volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027.jpg",
+  imageAlt:
+    "Rahul Raja live order-flow, Volume Profile LVN and liquidity trading desk",
   tiles: [
     {
       code: "ORDER FLOW",
@@ -224,6 +300,9 @@ const MENTOR_COMMUNITY_CONTEXT: PagePopupContext = {
   ctaLabel: "Message Your Regional Desk on WhatsApp",
   trustNote:
     "IST · GST · GMT · AEST · EST · SGT coverage · Free 12-Video Starter Course included",
+  imageSrc: "/images/popups/study-more-trading-desk-card.jpg",
+  imageAlt:
+    "MARKOS live weekday regional trading desk across India, Kerala, GCC, UK, Australia and Canada",
   tiles: [
     {
       code: "INDIA & KERALA",
@@ -283,6 +362,9 @@ const PAYOUT_LEGAL_CONTEXT: PagePopupContext = {
   ctaLabel: "Get Safe Payout Checklist on WhatsApp",
   trustNote:
     "Educational checklist · Riseworks & e-FIRA clarity · Resident India vs GCC NRI",
+  imageSrc: "/images/popups/study-more-trading-desk-card.jpg",
+  imageAlt:
+    "MARKOS 2026 funded account payout safety and compliance checklist",
   tiles: [
     {
       code: "NO FREEZE",
@@ -342,6 +424,9 @@ const FUNDED_COURSE_CONTEXT: PagePopupContext = {
   ctaLabel: "Get Free 12-Video Course on WhatsApp",
   trustNote:
     "Instant WhatsApp access · EN / ML / TA / TE / KN / HI desk support · Zero cost",
+  imageSrc: "/images/popups/study-more-trading-desk-card.jpg",
+  imageAlt:
+    "Study with the MARKOS live desk: free 12-video funded account syllabus",
   tiles: [
     {
       code: "MOD 01-03",
@@ -406,7 +491,16 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
     return TRADING_BOT_CONTEXT;
   }
 
-  // 2. Services Master Hub
+  // 2. Price Action, Trading Terms, 4 Sessions/Killzones, 5AM CRT, MSNR, Liquidity & Study Guides
+  if (
+    /(?:trading-terms|killzones|5am-crt|msnr|6-level-liquidity|daily-bias|fakeouts|candlestick)/.test(
+      path,
+    )
+  ) {
+    return STUDY_MORE_CONTEXT;
+  }
+
+  // 3. Services Master Hub
   if (path === "/services") {
     return SERVICES_HUB_CONTEXT;
   }

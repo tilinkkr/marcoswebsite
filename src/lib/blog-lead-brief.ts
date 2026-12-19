@@ -24,6 +24,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027": {
+    id: "trading-terms-killzones-free-tools-2027",
+    kicker: "WANT TO STUDY MORE? · FREE 12-VIDEO SYLLABUS",
+    headline: "Master Forex Sessions, Killzones & Free Tools Live",
+    proof:
+      "Learn candlesticks, S&R, liquidity, IST/Dubai killzones, Gold news & clean chart setup live on weekday Google Meet.",
+    chips: [
+      {
+        label: "Want to Study More (Free 12-Video Syllabus)",
+        intentTag: "study-terms-12-videos",
+        draftPreview: "Claiming the free 12-video beginner-to-funded study syllabus",
+        message:
+          "Hi MARKOS Desk, I read your Trading Terms, 4 Forex Sessions, Killzones & Free Tools (2027) guide and want to study more. Please send the Free 12-Video Study Syllabus on WhatsApp.",
+      },
+      {
+        label: "Get IST/Dubai Killzone Clock & TV Hex Palettes",
+        intentTag: "study-killzone-hex-pack",
+        draftPreview: "Requesting printable IST/Dubai killzone schedule & TradingView hex sheet",
+        message:
+          "Hi MARKOS Desk, please send your printable IST & Dubai Forex Killzones schedule, 4 Major Gold News checklist, and Top 5 TradingView hex color presets.",
+      },
+      {
+        label: "Join Live Weekday Beginner Study Room",
+        intentTag: "study-beginner-live-desk",
+        draftPreview: "Checking Mon-Fri London-NY Google Meet study desk timings",
+        message:
+          "Hi MARKOS Desk, I want to study trading terms, multi-timeframe analysis, and disciplined 0.5% risk live with your mentors. Share weekday Google Meet timings.",
+      },
+    ],
+    primaryCtaLabel: "Want to Study More? Contact Us",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your Trading Terms, 4 Forex Sessions, Killzones, Gold News & Free TradingView Tools (2027) guide and want to study more. Please share the Free 12-Video Syllabus.",
+    placeholder: "Ask about killzones, TradingView hex colors, gold news or free 12 videos...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 5000, instrument: "xauusd" },
+  },
+
+  "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027": {
+    id: "5am-crt-msnr-liquidity-bias-2027",
+    kicker: "PRICE ACTION & LIQUIDITY DESK · STUDY MORE",
+    headline: "Master 5AM CRT, MSNR & 6-Level Liquidity Live",
+    proof:
+      "Stop being exit liquidity: watch live 6-level sweeps, 5AM CRT IST/Dubai triggers, MSNR levels & anti-fakeout checks.",
+    chips: [
+      {
+        label: "Learn 5AM CRT, MSNR & 6-Level Liquidity Live",
+        intentTag: "study-crt-msnr-live",
+        draftPreview: "Joining live London-NY walkthroughs of 5AM CRT, MSNR & FVG+OB",
+        message:
+          "Hi MARKOS Desk, I read your 5AM CRT, MSNR, 6-Level Liquidity & Anti-Fakeout (2027) guide and want to study these models live with your mentors. Share desk details.",
+      },
+      {
+        label: "Get 4-Rule Anti-Fakeout & Daily Bias Checklist",
+        intentTag: "study-fakeout-bias-pdf",
+        draftPreview: "Claiming the anti-fakeout, daily bias & Free 12-Video study pack",
+        message:
+          "Hi MARKOS Desk, please send your 6-Level Liquidity Map, 4-Rule Anti-Fakeout Checklist, Monday Gold routine, and the Free 12-Video Study Syllabus on WhatsApp.",
+      },
+      {
+        label: "Fix My Stop-Hunt & XAUUSD Entry Timing",
+        intentTag: "study-xauusd-stop-hunt-fix",
+        draftPreview: "Auditing premature breakout entries & stop-hunt errors on XAUUSD",
+        message:
+          "Hi MARKOS Desk, I keep getting wicked out by fakeouts on XAUUSD and Forex. Can I share my recent setups for a quick liquidity & daily-bias review?",
+      },
+    ],
+    primaryCtaLabel: "Want to Study More? Contact Us",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your 5AM CRT, MSNR, 6-Level Liquidity Map, FVG+OB & Daily Bias (2027) guide and want to study more with your live desk.",
+    placeholder: "Ask about 5AM CRT IST/Dubai clock, MSNR, fakeouts, or daily bias...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
   "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027": {
     id: "ai-trading-desk-13-repos-2027",
     kicker: "AI QUANT & BOT ENGINEERING · $0 STACK",
