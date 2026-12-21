@@ -585,7 +585,7 @@
     gap: 1.5rem;
     height: auto;
     min-height: 100svh;
-    padding: calc(env(safe-area-inset-top) + 4.85rem) 1.05rem
+    padding: calc(env(safe-area-inset-top) + 6.35rem) 1.05rem
       calc(env(safe-area-inset-bottom) + 5.25rem);
   }
 

@@ -724,6 +724,10 @@
 }
 
 @media (max-width: 960px) {
+  .page {
+    padding-top: 6.45rem;
+  }
+
   .hero,
   .directorySplit,
   .detailColumns {

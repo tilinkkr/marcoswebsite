@@ -1008,9 +1008,15 @@
   }
 }
 
+@media (max-width: 960px) {
+  .breadcrumbs {
+    padding-top: 6.45rem;
+  }
+}
+
 @media (max-width: 767px) {
   .breadcrumbs {
-    padding-top: 4.85rem;
+    padding-top: 6.45rem;
   }
   .header {
     padding-top: 1rem;

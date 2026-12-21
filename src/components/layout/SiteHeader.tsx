@@ -4,11 +4,12 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { getConciergeContext } from "@/lib/whatsapp-context";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { getConciergeContext } from "@/lib/whatsapp-context";
 
 import { WhatsAppLink } from "./WhatsAppLink";
 import styles from "./site-header.module.css";
@@ -19,6 +20,18 @@ const primaryLinks = [
   ["INSIGHTS", "/insights"],
   ["LIVE DESK", "/join"],
   ["COURSE", "/trading-education"],
+] as const;
+
+const mobileQuickLinks = [
+  ["Home", "/"],
+  ["Services", "/services"],
+  ["Funded", "/funded-account-guide"],
+  ["Insights", "/insights"],
+  ["Live Desk", "/join"],
+  ["Course", "/trading-education"],
+  ["Kerala", "/kerala"],
+  ["GCC", "/gcc"],
+  ["Contact", "/contact"],
 ] as const;
 
 const hubLinks = [
@@ -42,10 +55,17 @@ const moreLinks = [
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "/";
-  const [open, setOpen] = useState(false);
+  // Store the route where the drawer was opened so any navigation automatically closes it cleanly.
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  const open = openedPath === pathname;
+  const closeMenu = useCallback(() => setOpenedPath(null), []);
+  const toggleMenu = useCallback(() => {
+    setOpenedPath((prev) => (prev === pathname ? null : pathname));
+  }, [pathname]);
 
   const isArticle =
     pathname.startsWith("/insights/") && pathname !== "/insights";
@@ -65,7 +85,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isArticle]);
 
-  // Close desktop hubs dropdown on outside click or route change.
+  // Close desktop hubs dropdown on route change.
   useEffect(() => {
     if (detailsRef.current) detailsRef.current.open = false;
   }, [pathname]);
@@ -83,171 +103,281 @@ export function SiteHeader() {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
+  // Support external open/toggle triggers and Escape key + body scroll lock when drawer is open.
+  useEffect(() => {
+    const onToggleEvent = () => {
+      setOpenedPath((prev) => (prev === pathname ? null : pathname));
+    };
+    const onOpenEvent = () => setOpenedPath(pathname);
+    window.addEventListener("markos:toggle-mobile-menu", onToggleEvent);
+    window.addEventListener("markos:open-mobile-menu", onOpenEvent);
+    return () => {
+      window.removeEventListener("markos:toggle-mobile-menu", onToggleEvent);
+      window.removeEventListener("markos:open-mobile-menu", onOpenEvent);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenedPath(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const context = getConciergeContext(pathname);
   const whatsappUrl = getWhatsAppUrl(context.defaultMessage);
 
-  return (
-    <header
-      className={`${styles.header} ${scrolled || pathname !== "/" ? styles.headerScrolled : ""}`}
-    >
-      <Link className={styles.brand} href="/" aria-label="MARKOS home">
-        <Image
-          src="/images/brand/markos-logo.webp"
-          alt="MARKOS"
-          width={132}
-          height={44}
-          priority
-          className={styles.brandLogo}
-        />
-      </Link>
-
-      <nav className={styles.desktopNav} aria-label="Primary navigation">
-        {primaryLinks.map(([label, href]) => {
-          const active =
-            pathname === href || pathname.startsWith(`${href}/`);
-          return (
-            <Link
-              key={label}
-              href={href}
-              data-active={active || undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          );
-        })}
-        <details ref={detailsRef} className={styles.moreMenu}>
-          <summary>
-            <span>EXPLORE</span>
-            <ChevronDown size={12} aria-hidden />
-          </summary>
-          <div className={styles.dropdownPanel}>
-            <div className={styles.dropdownCol}>
-              <span className={styles.dropdownHeading}>REGIONAL HUBS</span>
-              {hubLinks.map(([label, href]) => (
-                <Link
-                  key={label}
-                  href={href}
-                  prefetch={false}
-                  onClick={() => {
-                    if (detailsRef.current) detailsRef.current.open = false;
-                  }}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-            <div className={styles.dropdownCol}>
-              <span className={styles.dropdownHeading}>MARKOS DESK</span>
-              {moreLinks.map(([label, href]) => (
-                <Link
-                  key={label}
-                  href={href}
-                  prefetch={false}
-                  onClick={() => {
-                    if (detailsRef.current) detailsRef.current.open = false;
-                  }}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </details>
-      </nav>
-
-      <div className={styles.actions}>
-        <Link
-          className={styles.searchBtn}
-          href="/insights#blog-search"
-          aria-label="Search MARKOS blogs and guides"
-          title="Search MARKOS guides"
-          onClick={() => setOpen(false)}
-        >
-          <Search size={15} aria-hidden="true" />
-        </Link>
-        <WhatsAppLink
-          className={styles.whatsapp}
-          href={whatsappUrl}
-          placement={`header:${pathname}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Ask MARKOS on WhatsApp"
-        >
-          <span className={styles.liveDot} aria-hidden />
-          <WhatsAppIcon size={15} />
-          <span>DESK WHATSAPP</span>
-        </WhatsAppLink>
-        <button
-          className={styles.menuButton}
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      {isArticle ? (
-        <span
-          className={styles.progressTrack}
-          aria-hidden="true"
-        >
-          <span
-            className={styles.progressFill}
-            style={{ width: `${readProgress}%` }}
-          />
-        </span>
-      ) : null}
-
-      <nav
-        id="mobile-menu"
-        className={`${styles.mobilePanel} ${open ? styles.mobilePanelOpen : ""}`}
-        aria-label="Mobile navigation"
-      >
-        <WhatsAppLink
-          className={styles.mobileWhatsAppTop}
-          href={whatsappUrl}
-          placement={`header-mobile-menu:${pathname}`}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => setOpen(false)}
-        >
-          <WhatsAppIcon size={18} />
-          <span>$10K+ Funded &amp; Course Desk</span>
-        </WhatsAppLink>
-
-        <p>START HERE</p>
-        <Link href="/" prefetch={false} onClick={() => setOpen(false)}>
-          HOME
-        </Link>
-        {primaryLinks.map(([label, href]) => (
-          <Link
-            key={label}
-            href={href}
-            prefetch={false}
-            onClick={() => setOpen(false)}
+  const mobileDrawer =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            className={styles.mobileDrawer}
+            data-lenis-prevent
           >
-            {label}
-          </Link>
-        ))}
+            <div className={styles.mobileDrawerBar}>
+              <Link
+                className={styles.brand}
+                href="/"
+                aria-label="MARKOS home"
+                onClick={closeMenu}
+              >
+                <Image
+                  src="/images/brand/markos-logo.webp"
+                  alt="MARKOS"
+                  width={132}
+                  height={44}
+                  className={styles.brandLogo}
+                />
+              </Link>
+              <button
+                type="button"
+                className={styles.mobileCloseBtn}
+                onClick={closeMenu}
+                aria-label="Close navigation menu"
+              >
+                <X size={18} aria-hidden="true" />
+                <span>CLOSE</span>
+              </button>
+            </div>
 
-        <div className={styles.mobileSubnav}>
-          <span>REGIONAL HUBS &amp; MORE</span>
-          {[...hubLinks, ...moreLinks].map(([label, href]) => (
-            <Link
-              key={label}
-              href={href}
-              prefetch={false}
-              onClick={() => setOpen(false)}
+            <nav
+              className={styles.mobileDrawerBody}
+              aria-label="Mobile navigation"
             >
-              {label}
+              <WhatsAppLink
+                className={styles.mobileWhatsAppTop}
+                href={whatsappUrl}
+                placement={`header-mobile-menu:${pathname}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeMenu}
+              >
+                <WhatsAppIcon size={18} />
+                <span>Choose Funded Account · WhatsApp</span>
+              </WhatsAppLink>
+
+              <p className={styles.mobileSectionLabel}>START HERE</p>
+              <Link
+                href="/"
+                prefetch={false}
+                className={styles.mobilePrimaryLink}
+                data-active={pathname === "/" || undefined}
+                onClick={closeMenu}
+              >
+                HOME
+              </Link>
+              {primaryLinks.map(([label, href]) => {
+                const active =
+                  pathname === href || pathname.startsWith(`${href}/`);
+                return (
+                  <Link
+                    key={label}
+                    href={href}
+                    prefetch={false}
+                    className={styles.mobilePrimaryLink}
+                    data-active={active || undefined}
+                    onClick={closeMenu}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+
+              <div className={styles.mobileSubnav}>
+                <span className={styles.mobileSectionLabel}>
+                  REGIONAL HUBS &amp; MORE
+                </span>
+                {[...hubLinks, ...moreLinks].map(([label, href]) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    prefetch={false}
+                    onClick={closeMenu}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          </div>,
+          document.body,
+        )
+      : null;
+
+  return (
+    <>
+      <header
+        className={`${styles.header} ${scrolled || pathname !== "/" ? styles.headerScrolled : ""}`}
+      >
+        <div className={styles.topBar}>
+          <Link className={styles.brand} href="/" aria-label="MARKOS home">
+            <Image
+              src="/images/brand/markos-logo.webp"
+              alt="MARKOS"
+              width={132}
+              height={44}
+              priority
+              className={styles.brandLogo}
+            />
+          </Link>
+
+          <nav className={styles.desktopNav} aria-label="Primary navigation">
+            {primaryLinks.map(([label, href]) => {
+              const active =
+                pathname === href || pathname.startsWith(`${href}/`);
+              return (
+                <Link
+                  key={label}
+                  href={href}
+                  data-active={active || undefined}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+            <details ref={detailsRef} className={styles.moreMenu}>
+              <summary>
+                <span>EXPLORE</span>
+                <ChevronDown size={12} aria-hidden />
+              </summary>
+              <div className={styles.dropdownPanel}>
+                <div className={styles.dropdownCol}>
+                  <span className={styles.dropdownHeading}>REGIONAL HUBS</span>
+                  {hubLinks.map(([label, href]) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      prefetch={false}
+                      onClick={() => {
+                        if (detailsRef.current) detailsRef.current.open = false;
+                      }}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className={styles.dropdownCol}>
+                  <span className={styles.dropdownHeading}>MARKOS DESK</span>
+                  {moreLinks.map(([label, href]) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      prefetch={false}
+                      onClick={() => {
+                        if (detailsRef.current) detailsRef.current.open = false;
+                      }}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </details>
+          </nav>
+
+          <div className={styles.actions}>
+            <Link
+              className={styles.searchBtn}
+              href="/insights#blog-search"
+              aria-label="Search MARKOS blogs and guides"
+              title="Search MARKOS guides"
+              onClick={closeMenu}
+            >
+              <Search size={16} aria-hidden="true" />
             </Link>
-          ))}
+            <WhatsAppLink
+              className={styles.whatsapp}
+              href={whatsappUrl}
+              placement={`header:${pathname}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Ask MARKOS on WhatsApp"
+            >
+              <span className={styles.liveDot} aria-hidden />
+              <WhatsAppIcon size={15} />
+              <span>DESK WHATSAPP</span>
+            </WhatsAppLink>
+            <button
+              className={styles.menuButton}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={toggleMenu}
+            >
+              {open ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+              <span>{open ? "CLOSE" : "MENU"}</span>
+            </button>
+          </div>
         </div>
-      </nav>
-    </header>
+
+        {/* Always-visible scrollable mobile navbar strip on <=960px */}
+        <nav className={styles.mobileStrip} aria-label="Mobile quick links">
+          {mobileQuickLinks.map(([label, href]) => {
+            const active =
+              href === "/"
+                ? pathname === "/"
+                : pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={label}
+                href={href}
+                prefetch={false}
+                className={styles.mobileStripLink}
+                data-active={active || undefined}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {isArticle ? (
+          <span className={styles.progressTrack} aria-hidden="true">
+            <span
+              className={styles.progressFill}
+              style={{ width: `${readProgress}%` }}
+            />
+          </span>
+        ) : null}
+      </header>
+      {mobileDrawer}
+    </>
   );
 }
