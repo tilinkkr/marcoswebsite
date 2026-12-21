@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Maximize2,
   Minimize2,
-  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
@@ -23,23 +22,21 @@ export const COURSE_BRIEF_OPEN_EVENT = "markos:course-brief-open";
 export const COURSE_BRIEF_CLOSE_EVENT = "markos:course-brief-close";
 
 const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
-// Sub-15s behavioral capture right before NN/g's 10-15s bounce cliff:
+// Sub-15s behavioral spotlight card:
 // 10.5s active visible dwell OR 18% scroll depth after 5s OR desktop exit intent after 4.5s.
 const DWELL_TRIGGER_MS = 10_500;
 const SCROLL_FALLBACK_MS = 5_000;
 const SCROLL_FALLBACK_PCT = 0.18;
 const EXIT_INTENT_MIN_MS = 4_500;
-const DWELL_STORAGE_KEY = "markos_site_dwell_ms_v2";
-const SESSION_SEEN_KEY = "markos_course_brief_seen_v2";
+const DWELL_STORAGE_KEY = "markos_site_dwell_ms_v3";
+const SESSION_SEEN_KEY = "markos_course_brief_seen_v3";
 const DISMISS_TS_SESSION_KEY = "markos_course_brief_dismissed_at";
-const PREF_STORAGE_KEY = "markos_course_brief_pref_v2";
+const PREF_STORAGE_KEY = "markos_course_brief_pref_v3";
 const DISMISS_COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000;
-const BLEED_COOLDOWN_MS = 10 * 24 * 60 * 60 * 1000;
 const CONVERT_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
 
 type StoredPref = {
   dismissedAt?: number;
-  bleedAt?: number;
   convertedAt?: number;
 };
 
@@ -68,9 +65,6 @@ function isOnCooldown(nowMs: number): boolean {
   if (pref.convertedAt && nowMs - pref.convertedAt < CONVERT_COOLDOWN_MS) {
     return true;
   }
-  if (pref.bleedAt && nowMs - pref.bleedAt < BLEED_COOLDOWN_MS) {
-    return true;
-  }
   if (pref.dismissedAt && nowMs - pref.dismissedAt < DISMISS_COOLDOWN_MS) {
     return true;
   }
@@ -78,15 +72,13 @@ function isOnCooldown(nowMs: number): boolean {
 }
 
 /**
- * Context-aware, ad-blocker-safe <15s behavioral visual popup & buyer-qualification card.
- * - Captures attention BEFORE the 15s bounce cliff (10.5s active dwell OR 18% scroll after 5s
- *   OR desktop exit-intent after 4.5s).
- * - Strictly requires a trusted user interaction (e.isTrusted) before mounting the poster image
- *   so Chromium closes CrUX LCP before the popup renders (0ms LCP / 0.000 CLS).
- * - Root element wrapped in <div data-nosnippet> per Google Search Central spec.
- * - Uses INR/USD $10K-$100K price anchoring, explicit "NO FREE FUNDED ACCOUNTS" velvet rope,
- *   1-tap tier micro-commitment selector, and a "just browsing" bleed valve so low-intent
- *   freebie hunters self-filter out while qualified $10K+ & course buyers convert cleanly.
+ * High-contrast Yellow & White <15s spotlight popup card with blurred background focus.
+ * - Renders a crisp HD 1280x720 poster so every word is effortlessly readable on mobile & desktop.
+ * - Blurs the page backdrop cleanly when visible so the viewer locks focus onto the card,
+ *   while allowing instant 1-tap dismissal via backdrop click, X button, or Escape key.
+ * - Strictly requires a trusted user interaction (e.isTrusted) before mounting so Chromium
+ *   finalizes CrUX LCP before the popup appears (0ms LCP / 0.000 CLS).
+ * - Wrapped in <div data-nosnippet> per Google Search Central specification.
  */
 export function CourseAccessSheet() {
   const pathname = usePathname() ?? "/";
@@ -136,7 +128,7 @@ export function CourseAccessSheet() {
     return true;
   }, [excluded]);
 
-  // Mark real trusted user interaction so Chromium finalizes LCP before any popup image mounts.
+  // Mark trusted user interaction so Chromium finalizes LCP before the popup mounts.
   useEffect(() => {
     if (excluded || open) return;
     const onTrustedInput = (event: Event) => {
@@ -219,7 +211,6 @@ export function CourseAccessSheet() {
       if (hasInteractedRef.current) {
         tryOpenShortCard();
       } else {
-        // Hold armed until first trusted gesture so CrUX LCP stays 100% locked on Hero.
         pendingRevealRef.current = true;
       }
     };
@@ -275,8 +266,7 @@ export function CourseAccessSheet() {
     };
   }, [excluded, open, pathname, tryOpenShortCard]);
 
-  // Allow explicit user-triggered open into the Big Showcase Card from page buttons,
-  // and immediately yield if the visitor taps the MobileThumbNav WhatsApp concierge drawer.
+  // Allow explicit open from page buttons, and yield if visitor opens WhatsAppConcierge drawer.
   useEffect(() => {
     if (excluded) return;
     const onOpenBig = () => {
@@ -327,13 +317,6 @@ export function CourseAccessSheet() {
     setOpen(false);
   }, [stampDismissSession]);
 
-  const handleBleedValve = useCallback(() => {
-    writePref({ bleedAt: Date.now() });
-    stampDismissSession();
-    setCardSize("short");
-    setOpen(false);
-  }, [stampDismissSession]);
-
   const handleConvert = useCallback(() => {
     writePref({ convertedAt: Date.now() });
     stampDismissSession();
@@ -360,18 +343,18 @@ export function CourseAccessSheet() {
   const messageWithRoute = `${activeChip.message} [Page: ${pathname.slice(0, 64)}]`;
   const waHref = getWhatsAppUrl(messageWithRoute);
 
-  // USER-INITIATED BIG VISUAL GRID SHOWCASE CARD
+  // EXPANDED YELLOW & WHITE SHOWCASE CARD
   if (cardSize === "big") {
     return (
       <div
-        className={styles.bigBackdrop}
+        className={styles.backdrop}
         role="dialog"
         aria-modal="true"
         aria-label={context.bigHeadline}
         data-nosnippet
         data-lenis-prevent
         onClick={(event) => {
-          if (event.target === event.currentTarget) setCardSize("short");
+          if (event.target === event.currentTarget) dismiss();
         }}
       >
         <article className={styles.bigCard}>
@@ -388,7 +371,7 @@ export function CourseAccessSheet() {
                 type="button"
                 className={styles.sizeToggleBtn}
                 onClick={() => setCardSize("short")}
-                aria-label="Switch to compact short card"
+                aria-label="Switch to compact card"
               >
                 <Minimize2 size={13} aria-hidden="true" />
                 <span>Compact</span>
@@ -397,19 +380,15 @@ export function CourseAccessSheet() {
                 type="button"
                 className={styles.closeBtn}
                 onClick={dismiss}
-                aria-label="Close details card"
+                aria-label="Close popup"
               >
-                <X size={17} aria-hidden="true" />
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
 
           <div className={styles.bigHeroGrid}>
             <div className={styles.bigHeroCopy}>
-              <p className={styles.velvetRope}>
-                <ShieldCheck size={13} aria-hidden="true" />
-                <span>{context.velvetRopeNote}</span>
-              </p>
               <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
               <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
             </div>
@@ -417,9 +396,9 @@ export function CourseAccessSheet() {
               <Image
                 src={context.imageSrc}
                 alt={context.imageAlt}
-                width={640}
-                height={360}
-                sizes="(max-width: 767px) 92vw, 340px"
+                width={1280}
+                height={720}
+                sizes="(max-width: 767px) 92vw, 440px"
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"
@@ -439,9 +418,7 @@ export function CourseAccessSheet() {
           </div>
 
           <div className={styles.chipSection}>
-            <span className={styles.chipHeading}>
-              STEP 1 · SELECT YOUR CAPITAL TIER OR COURSE TRACK (PRE-QUALIFIES WHATSAPP):
-            </span>
+            <span className={styles.chipHeading}>TAP YOUR GOAL BELOW:</span>
             <div className={styles.chipRow}>
               {context.quickChips.map((chip, idx) => (
                 <button
@@ -465,7 +442,7 @@ export function CourseAccessSheet() {
             href={waHref}
             placement={`page-popup:${context.vertical}`}
             intentTag={activeChip.intentTag}
-            captionVariant="big-qualified-v4"
+            captionVariant="big-yellow-hd-v5"
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleConvert}
@@ -476,29 +453,26 @@ export function CourseAccessSheet() {
             <ArrowUpRight size={17} aria-hidden="true" />
           </WhatsAppLink>
 
-          <button
-            type="button"
-            className={styles.bleedValveBtn}
-            onClick={handleBleedValve}
-          >
-            {context.bleedValveLabel}
-          </button>
-
           <p className={styles.bigMetaNote}>{context.trustNote}</p>
         </article>
       </div>
     );
   }
 
-  // DEFAULT <15s GOOGLE-COMPLIANT VISUAL QUALIFICATION SHORT CARD (NON-MODAL)
-  // Wrapped strictly in <div data-nosnippet> per Google Search Central documentation.
+  // DEFAULT <15s YELLOW & WHITE HD SPOTLIGHT CARD WITH BLURRED BACKGROUND
   return (
-    <div data-nosnippet>
-      <aside
-        className={styles.sheet}
-        role="complementary"
-        aria-label={context.shortTitle}
-      >
+    <div
+      className={styles.backdrop}
+      role="dialog"
+      aria-modal="true"
+      aria-label={context.shortTitle}
+      data-nosnippet
+      data-lenis-prevent
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dismiss();
+      }}
+    >
+      <article className={styles.sheet}>
         <div className={styles.accentBar} aria-hidden="true" />
 
         <div className={styles.headerRow}>
@@ -510,44 +484,40 @@ export function CourseAccessSheet() {
             type="button"
             className={styles.closeBtn}
             onClick={dismiss}
-            aria-label="Dismiss quick desk card"
+            aria-label="Close popup"
           >
-            <X size={16} aria-hidden="true" />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
-        <div className={styles.shortVisualGrid}>
-          <button
-            type="button"
-            className={styles.shortImageBtn}
-            onClick={() => setCardSize("big")}
-            aria-label={`Preview ${context.shortTitle}`}
-          >
-            <Image
-              src={context.imageSrc}
-              alt={context.imageAlt}
-              width={640}
-              height={360}
-              sizes="(max-width: 767px) 118px, 344px"
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              className={styles.cardImg}
-            />
-          </button>
+        <button
+          type="button"
+          className={styles.shortImageBtn}
+          onClick={() => setCardSize("big")}
+          aria-label={`Preview ${context.shortTitle}`}
+        >
+          <Image
+            src={context.imageSrc}
+            alt={context.imageAlt}
+            width={1280}
+            height={720}
+            sizes="(max-width: 767px) 92vw, 460px"
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            className={styles.cardImg}
+          />
+        </button>
 
-          <div className={styles.shortCopyBlock}>
-            <p className={styles.shortVelvet}>{context.velvetRopeNote}</p>
-            <h2 className={styles.title}>{context.shortTitle}</h2>
-            <p className={styles.subtitle}>{context.shortSubtitle}</p>
-          </div>
+        <div className={styles.shortCopyBlock}>
+          <h2 className={styles.title}>{context.shortTitle}</h2>
+          <p className={styles.subtitle}>{context.shortSubtitle}</p>
         </div>
 
-        {/* 1-Tap Qualification Tier Pills directly inside Short Card */}
         <div
           className={styles.shortTierStrip}
           role="group"
-          aria-label="Select your funded target or course track"
+          aria-label="Choose your goal"
         >
           {context.quickChips.map((chip, idx) => (
             <button
@@ -571,15 +541,15 @@ export function CourseAccessSheet() {
             href={waHref}
             placement={`page-popup:${context.vertical}`}
             intentTag={activeChip.intentTag}
-            captionVariant="short-qualified-v4"
+            captionVariant="short-yellow-hd-v5"
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleConvert}
             className={styles.ctaButton}
           >
-            <WhatsAppIcon size={17} aria-hidden />
+            <WhatsAppIcon size={18} aria-hidden />
             <span>{context.ctaLabel}</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
+            <ArrowUpRight size={16} aria-hidden="true" />
           </WhatsAppLink>
 
           <button
@@ -592,15 +562,7 @@ export function CourseAccessSheet() {
             <span>{context.expandLabel}</span>
           </button>
         </div>
-
-        <button
-          type="button"
-          className={styles.bleedValveBtn}
-          onClick={handleBleedValve}
-        >
-          {context.bleedValveLabel}
-        </button>
-      </aside>
+      </article>
     </div>
   );
 }

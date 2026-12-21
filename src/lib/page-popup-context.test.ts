@@ -22,7 +22,7 @@ describe("resolvePagePopupContext", () => {
     }
   });
 
-  it("routes forex course & 60-day roadmap pages to the qualified forex-courses vertical", () => {
+  it("routes forex course & 60-day roadmap pages to the clean yellow/white forex-courses vertical", () => {
     const coursePaths = [
       "/trading-education",
       "/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026",
@@ -32,9 +32,9 @@ describe("resolvePagePopupContext", () => {
       const ctx = resolvePagePopupContext(p);
       expect(ctx.vertical).toBe("forex-courses");
       expect(ctx.imageSrc).toBe(
-        "/images/popups/prefunded-12-module-shield-poster.jpg",
+        "/images/popups/choose-funded-account-yellow-hd.jpg",
       );
-      expect(ctx.velvetRopeNote.toLowerCase()).toContain("no free funded");
+      expect(ctx.shortTitle).not.toMatch(/[$₹]/);
       expect(ctx.tiles).toHaveLength(4);
       expect(ctx.quickChips).toHaveLength(3);
     }
@@ -50,7 +50,7 @@ describe("resolvePagePopupContext", () => {
       expect(ctx.vertical).toBe("study-more");
       expect(ctx.shortTitle.toLowerCase()).toContain("want to study more");
       expect(ctx.imageSrc).toBe(
-        "/images/popups/prefunded-12-module-shield-poster.jpg",
+        "/images/popups/choose-funded-account-yellow-hd.jpg",
       );
       expect(ctx.tiles).toHaveLength(4);
       expect(ctx.quickChips).toHaveLength(3);
@@ -87,6 +87,43 @@ describe("resolvePagePopupContext", () => {
         "/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
       ).vertical,
     ).toBe("funded-passing");
-    expect(resolvePagePopupContext("/").vertical).toBe("funded-passing");
+    const homeCtx = resolvePagePopupContext("/");
+    expect(homeCtx.vertical).toBe("funded-passing");
+    expect(homeCtx.shortTitle.toLowerCase()).toContain("funded account");
+    expect(homeCtx.shortTitle).not.toMatch(/[$₹]/);
+  });
+
+  it("keeps every popup vertical free of currency symbols and heavy jargon on visible card copy", () => {
+    const samplePaths = [
+      "/",
+      "/trading-education",
+      "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
+      "/services",
+      "/services/ai-trading-bot-development",
+      "/insights/volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027",
+      "/kerala",
+      "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
+    ];
+    for (const p of samplePaths) {
+      const ctx = resolvePagePopupContext(p);
+      const visibleText = [
+        ctx.eyebrow,
+        ctx.shortTitle,
+        ctx.shortSubtitle,
+        ctx.bigHeadline,
+        ctx.bigSubcopy,
+        ctx.ctaLabel,
+        ctx.expandLabel,
+        ctx.trustNote,
+        ...ctx.quickChips.flatMap((c) => [c.label, c.sublabel ?? ""]),
+      ].join(" ");
+      expect(ctx.imageSrc).toBe(
+        "/images/popups/choose-funded-account-yellow-hd.jpg",
+      );
+      expect(visibleText).not.toMatch(/[$₹]/);
+      expect(visibleText.toLowerCase()).not.toMatch(
+        /\b(?:drawdown|e-fira|fema|firc|evaluation|self-funded)\b/,
+      );
+    }
   });
 });

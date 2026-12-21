@@ -25,14 +25,12 @@ export type PopupQuickChip = {
 export type PagePopupContext = {
   vertical: PopupVertical;
   eyebrow: string;
-  velvetRopeNote: string;
   shortTitle: string;
   shortSubtitle: string;
   bigHeadline: string;
   bigSubcopy: string;
   expandLabel: string;
   ctaLabel: string;
-  bleedValveLabel: string;
   trustNote: string;
   imageSrc: string;
   imageAlt: string;
@@ -41,544 +39,510 @@ export type PagePopupContext = {
   defaultMessage: string;
 };
 
-const PREFUNDED_POSTER_IMG = "/images/popups/prefunded-12-module-shield-poster.jpg";
+const YELLOW_HD_POSTER_IMG = "/images/popups/choose-funded-account-yellow-hd.jpg";
 
 const FOREX_COURSES_CONTEXT: PagePopupContext = {
   vertical: "forex-courses",
-  eyebrow: "PRE-FUNDED 12-MODULE COURSE · 60-DAY ROADMAP",
-  velvetRopeNote: "NO FREE FUNDED ACCOUNTS · FOR SERIOUS COURSE & $10K+ BUYERS",
-  shortTitle: "Finish 12 Free Modules Before Paying ₹50K+ for a Course",
+  eyebrow: "CHOOSE YOUR PATH · GET FUNDED",
+  shortTitle: "Start Your Trading Course & Get Funded Faster",
   shortSubtitle:
-    "Get our Free 12-Module Pre-Funded Course + 60-Day Forex Roadmap & $100 (~₹8,500) Live Desk details.",
-  bigHeadline: "Don't Pay ₹25K-₹80K for Theory Before Trying Our 12-Module Syllabus",
+    "Unlock our 12-Module Starter Course & step-by-step live guidance on WhatsApp today.",
+  bigHeadline: "Learn Simply, Pick the Right Funded Account & Get Funded",
   bigSubcopy:
-    "Built for self-funded beginners, Bangalore IT professionals, and Kerala/GCC Malayalis preparing for $10K-$100K funded accounts. Start with our Free 12-Module Pre-Funded Course, then join weekday 6:30 PM IST Google Meet live reviews.",
-  expandLabel: "Open 12-module & course comparison",
-  ctaLabel: "Unlock 12 Free Modules + Course Plan",
-  bleedValveLabel: "Just researching / not enrolling yet? Keep reading",
-  trustNote:
-    "Zero buy/sell signals · Self-funded learners only · English, Malayalam, Tamil, Telugu, Kannada & Hindi",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "Stop wasting weeks jumping between confusing videos. Pick your goal below to get our 12-Module Starter Course and live mentor guidance in English or Malayalam.",
+  expandLabel: "See what is included",
+  ctaLabel: "Start Course & Get Funded Now",
+  trustNote: "Instant WhatsApp access · Live mentor support · English & Malayalam",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "FREE 12 MODULES",
-      title: "Pre-Funded Starter Pack",
-      detail: "Candlesticks, MT5/TV setup, 0.5% risk math & prop rules before paying a firm",
+      code: "STEP 01",
+      title: "12 Free Starter Modules",
+      detail: "Clear step-by-step video lessons sent straight to your WhatsApp",
     },
     {
-      code: "60-DAY ROADMAP",
-      title: "Day 1 to $10K+ Ready",
-      detail: "4-phase mechanical drills with 50-trade backtest & 15-day drawdown gates",
+      code: "STEP 02",
+      title: "Choose Funded Account",
+      detail: "Simple side-by-side help picking the safest funded account for you",
     },
     {
-      code: "LIVE DESK",
-      title: "Mon-Fri 6:30 PM IST",
-      detail: "$100 (~₹8,500) Founding Pass vs ₹20K-₹80K classroom/recorded courses",
+      code: "STEP 03",
+      title: "Live Daily Mentorship",
+      detail: "Watch real charts & ask questions live every weekday evening",
     },
     {
-      code: "INDIA & GCC GEO",
-      title: "Bangalore, Kerala & UAE",
-      detail: "After-office London-NY overlap in clear English & bilingual Malayalam",
+      code: "STEP 04",
+      title: "Get Funded Confidently",
+      detail: "Follow a clear 60-day plan so you know every move before clicking buy",
     },
   ],
   quickChips: [
     {
-      label: "Forex Course + 60-Day",
-      sublabel: "$100 Pass / ₹8.5K",
-      intentTag: "qual-course-60day",
+      label: "Choose Funded Account",
+      sublabel: "Best firm for me",
+      intentTag: "qual-course-choose-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TRACK: FOREX COURSE + 60-DAY ROADMAP] Confirmed: I am a serious learner (not requesting free accounts or signals). Please send the Free 12-Module Pre-Funded Course + $100 live weekday class schedule.",
+        "Hi MARKOS Desk, I want help choosing the best funded account and getting your 12-Module Starter Course before I start.",
     },
     {
-      label: "$10K-$25K Funded Prep",
-      sublabel: "₹8.5K-₹17K eval",
-      intentTag: "qual-course-10k-25k",
+      label: "Join Live Course",
+      sublabel: "Step-by-step live",
+      intentTag: "qual-course-live-track",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K-$25K FUNDED PREP] Confirmed: I am funding my own $10K-$25K evaluation and want to complete the Free 12-Module Pre-Funded Course first.",
+        "Hi MARKOS Desk, I want to join your structured trading course & 60-Day Roadmap. Please share the 12-Module Starter Course and live class timings.",
     },
     {
-      label: "Bangalore / Malayalam Desk",
-      sublabel: "6:30 PM IST live",
-      intentTag: "qual-course-geo",
+      label: "Get Funded Faster",
+      sublabel: "Passing guidance",
+      intentTag: "qual-course-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | GEO: BANGALORE / KERALA / GCC COURSE] Please share the Free 12-Module Pre-Funded Syllabus and live weekday Google Meet timings in English / Malayalam.",
+        "Hi MARKOS Desk, I am ready to get funded cleanly. Please share your 12-Module Starter Course and step-by-step funded guidance.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 12 FREE PRE-FUNDED MODULES] Confirmed: I am preparing to enroll or fund my own $10K+ evaluation (not asking for a free funded account). Please share the syllabus.",
+    "Hi MARKOS Desk, I want to choose the right funded account, get your 12-Module Starter Course, and learn how to get funded cleanly.",
 };
 
 const STUDY_MORE_CONTEXT: PagePopupContext = {
   vertical: "study-more",
-  eyebrow: "FREE 12-MODULE PRE-FUNDED COURSE · $10K+ PREP",
-  velvetRopeNote: "NO FREE FUNDED ACCOUNTS · SELF-FUNDED $10K-$100K TRADERS",
-  shortTitle: "Want to Study More? Finish 12 Free Modules First",
+  eyebrow: "CHOOSE FUNDED ACCOUNT · STUDY MORE",
+  shortTitle: "Want to Study More? Choose Funded Account & Get Funded",
   shortSubtitle:
-    "Don't burn ₹8,500-₹45,000+ on a $10K-$100K evaluation before mastering 6-level liquidity, 5AM CRT & 0.5% risk.",
-  bigHeadline: "Want to Study More? Complete Our 12 Free Modules Before Buying $10K+",
+    "Get our 12-Module Starter Course & direct mentor help on WhatsApp right now.",
+  bigHeadline: "Want to Study More? Master the Charts & Get Funded Cleanly",
   bigSubcopy:
-    "78% of traders blow their $10K-$100K funded account on daily drawdown in Week 1. Unlock our Free 12-Module Pre-Funded Course and verify your broker rules with our weekday live London-NY desk first.",
-  expandLabel: "Open 12-module study grid",
-  ctaLabel: "Want to Study More? Contact Us",
-  bleedValveLabel: "Just researching / not buying an eval yet? Keep reading",
-  trustNote:
-    "Self-funded evaluation buyers & serious students only · Zero signals · EN / ML / TA / TE / KN / HI",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "Turn what you just read into a clear daily routine. Tap your focus below to receive our 12-Module Starter Course and live evening walkthroughs on WhatsApp.",
+  expandLabel: "See all 12 free modules",
+  ctaLabel: "Want to Study More? Get Funded Now",
+  trustNote: "Instant WhatsApp reply · Step-by-step live sessions · EN / Malayalam",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "MOD 01-03",
-      title: "Terms, Charts & Killzones",
-      detail: "Candlesticks, S&R, R:R math, IST/Dubai killzones & clean MT5/TV setup",
+      code: "PART 01",
+      title: "Simple Chart Mastery",
+      detail: "Read candlesticks, key levels & clean daily bias without confusion",
     },
     {
-      code: "MOD 04-06",
-      title: "6-Level Liquidity & 5AM CRT",
-      detail: "PMH/PWH/PDH sweeps, MSNR models, FVG+OB & the 4-rule anti-fakeout filter",
+      code: "PART 02",
+      title: "Best Entry Timing",
+      detail: "Know the exact active market hours so you stop getting trapped",
     },
     {
-      code: "MOD 07-09",
-      title: "$10K-$100K Drawdown Shield",
-      detail: "0.5% lot-size math, CPI/NFP news locks & hidden consistency rule checks",
+      code: "PART 03",
+      title: "Choose Funded Account",
+      detail: "Pick the cleanest funded account with simple, fair rules",
     },
     {
-      code: "MOD 10-12",
-      title: "Broker Prices & e-FIRA Payouts",
-      detail: "Verified India/GCC $10K-$100K fees, Riseworks wires & bank-freeze defense",
+      code: "PART 04",
+      title: "12 Free Study Modules",
+      detail: "Complete step-by-step starter pack sent directly on WhatsApp",
     },
   ],
   quickChips: [
     {
-      label: "$10K Funded Prep",
-      sublabel: "~₹8.5K / $100 fee",
-      intentTag: "study-qual-10k",
+      label: "Choose Funded Account",
+      sublabel: "Pick the best fit",
+      intentTag: "study-choose-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K FUNDED (~₹8.5K Fee)] Confirmed: I am funding my own $10K account and want the Free 12-Module Pre-Funded Course + 5AM CRT / liquidity study guide first.",
+        "Hi MARKOS Desk, I want to study more and choose the right funded account. Please send the 12-Module Starter Course on WhatsApp.",
     },
     {
-      label: "$25K-$100K+ Prep",
-      sublabel: "₹14K-₹45K+ fee",
-      intentTag: "study-qual-25k-100k",
+      label: "Get Funded Faster",
+      sublabel: "12 free modules",
+      intentTag: "study-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $25K-$100K FUNDED] Confirmed: I am preparing for a $25K-$100K funded account. Send the Free 12-Module Pre-Funded Course + live desk timings.",
+        "Hi MARKOS Desk, I want to study your live strategy and get funded cleanly. Please share the 12-Module Starter Course & live session timings.",
     },
     {
-      label: "Forex Course + 60-Day",
-      sublabel: "Structured study",
-      intentTag: "study-qual-course",
+      label: "Join Live Study Desk",
+      sublabel: "Ask mentors live",
+      intentTag: "study-live-desk",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TRACK: FOREX COURSE + 60-DAY ROADMAP] I want to study more seriously. Please share the Free 12-Module Pre-Funded Course and $100 Founding Pass details.",
+        "Hi MARKOS Desk, I want to study trading step-by-step with your live weekday mentors. Please share details and the 12-Module Starter Course.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED REQUEST | STUDY MORE + 12 FREE MODULES] Confirmed: I am preparing to fund my own $10K+ evaluation or enroll in structured training. Please send the Free 12-Module Pre-Funded Course.",
+    "Hi MARKOS Desk, I want to study more, choose the right funded account, and claim the 12-Module Starter Course.",
 };
 
 const TRADING_BOT_CONTEXT: PagePopupContext = {
   vertical: "trading-bots",
-  eyebrow: "CUSTOM TRADING BOT DESK · 100% SOURCE CODE",
-  velvetRopeNote: "WHITE-BOX CLIENT ENGINEERING · NO FREE / SCAM PASSING BOTS",
-  shortTitle: "Need a Custom Trading Bot Built Cleanly?",
+  eyebrow: "CUSTOM TRADING BOT · FULL SOURCE CODE",
+  shortTitle: "Want a Custom Trading Bot Built for Your Strategy?",
   shortSubtitle:
-    "Contact us for MT5, TradingView, Python, NSE (SEBI 2026), Crypto & AI bot specs and transparent quotes.",
-  bigHeadline: "Build Your White-Box Trading Bot With MARKOS Engineering",
+    "Get clean source code, simple setup & direct developer support on WhatsApp.",
+  bigHeadline: "Build Your Own Custom Trading Bot With MARKOS Engineering",
   bigSubcopy:
-    "Skip black-box scams and banned HFT passers. Get full GitHub source-code ownership, deterministic daily drawdown kill-switches for $10K-$100K accounts, and slippage-tested execution across India, GCC, UK, AU, CA & Singapore.",
-  expandLabel: "Open full bot specs & pricing",
+    "Skip fake bots and black-box traps. Get a clean, reliable bot built for your exact trading rules with full ownership and direct WhatsApp support.",
+  expandLabel: "See custom bot options",
   ctaLabel: "Contact Us for Trading Bot Details",
-  bleedValveLabel: "Just researching / not commissioning a bot yet? Keep reading",
-  trustNote:
-    "100% client-owned code · NDA protected · Transparent INR / AED / GBP / AUD / CAD / SGD quotes",
-  imageSrc:
-    "/images/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027.jpg",
-  imageAlt:
-    "MARKOS custom white-box AI and algo trading bot development desk",
+  trustNote: "Full source-code ownership · Private NDA build · Direct developer chat",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with MARKOS desk",
   tiles: [
     {
-      code: "MT5 / DERIV",
-      title: "Prop-Safe EAs & Risk Guards",
-      detail: "Native MQL5 (.mq5 source), daily equity kill-switch & news lock",
+      code: "OPTION 01",
+      title: "MT5 & Prop Risk Bots",
+      detail: "Automated risk guards & custom strategy scripts built cleanly",
     },
     {
-      code: "INDIA NSE / MCX",
-      title: "SEBI Apr-2026 Static-IP Bots",
-      detail: "Zerodha, Fyers, Upstox & Angel API with <=10 OPS throttle",
+      code: "OPTION 02",
+      title: "TradingView Alerts Bot",
+      detail: "Connect your exact chart signals directly to clean execution",
     },
     {
-      code: "CRYPTO & DEX",
-      title: "CCXT, Freqtrade & Telegram",
-      detail: "Non-custodial 24/7 CEX/DEX routers & instant Telegram control",
+      code: "OPTION 03",
+      title: "Indian Market & Crypto",
+      detail: "Compliant automation for stocks, commodities & crypto markets",
     },
     {
-      code: "AI & PINE v6",
-      title: "TradingView, n8n & OpenBB",
-      detail: "Claude/LLM regime filters + webhook brackets + 100-fill soak",
+      code: "OPTION 04",
+      title: "Choose Funded Account",
+      detail: "Pair your system with a clean funded account & 12 starter modules",
     },
   ],
   quickChips: [
     {
-      label: "MT5 / Prop Risk Guard EA",
-      sublabel: "Custom build",
+      label: "Custom MT5 / Prop Bot",
+      sublabel: "Full source code",
       intentTag: "bot-mt5-prop",
       message:
-        "Hi MARKOS Engineering Desk, [BOT QUOTE | MT5 / PROP RISK GUARD EA] Please share transparent pricing & timeline for a custom personal-device MT5 Risk Guard EA.",
+        "Hi MARKOS Engineering Desk, please share details & timeline for building a custom MT5 or Prop-Safe Trading Bot.",
     },
     {
-      label: "India Stock Bot (SEBI 2026)",
-      sublabel: "Static-IP <=10 OPS",
-      intentTag: "bot-india-sebi",
+      label: "TradingView / AI Bot",
+      sublabel: "Clean automation",
+      intentTag: "bot-tv-ai",
       message:
-        "Hi MARKOS Engineering Desk, [BOT QUOTE | INDIA NSE/MCX SEBI 2026] Please share details & pricing for a SEBI April-2026 compliant Zerodha/Fyers/Upstox trading bot.",
+        "Hi MARKOS Engineering Desk, please share details for building a custom TradingView / AI / Crypto Trading Bot.",
     },
     {
-      label: "Crypto / DEX / AI Webhook",
-      sublabel: "Full source IP",
-      intentTag: "bot-crypto-ai",
+      label: "Choose Funded Account",
+      sublabel: "Get funded cleanly",
+      intentTag: "bot-choose-funded",
       message:
-        "Hi MARKOS Engineering Desk, [BOT QUOTE | CRYPTO / AI WEBHOOK BOT] Please share specs, timeline & pricing for a custom white-box TradingView / Crypto / Telegram bot.",
+        "Hi MARKOS Desk, help me choose the best funded account and share your 12-Module Starter Course.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Engineering Desk, [QUALIFIED BOT INQUIRY] I am interested in your Custom White-Box Trading Bot Development service (100% source-code ownership). Please share scope & pricing.",
+    "Hi MARKOS Engineering Desk, I want details on building a custom trading bot with full source-code ownership.",
 };
 
 const SERVICES_HUB_CONTEXT: PagePopupContext = {
   vertical: "services-hub",
-  eyebrow: "MARKOS GLOBAL SERVICES · $10K-$100K BUYERS",
-  velvetRopeNote: "NO FREE FUNDED ACCOUNTS · DIRECT PAID COACHING & BOT DESK",
-  shortTitle: "Pick the Right Plan for Your $10K+ Account or Bot",
+  eyebrow: "CHOOSE FUNDED ACCOUNT · LIVE DESK",
+  shortTitle: "Choose Your Funded Account & Get Funded Faster",
   shortSubtitle:
-    "Get transparent pricing for funded coaching, custom white-box bots, or live mentorship + Free 12-Module prep.",
-  bigHeadline: "Tell Our Desk Your Capital Tier or Project for an Exact Plan",
+    "Tap your goal below for our 12-Module Starter Course, live mentorship, or custom bot help.",
+  bigHeadline: "Pick Your Exact Trading Goal & Get Guided Step-by-Step",
   bigSubcopy:
-    "Whether you are preparing to buy a $10K-$100K funded account (and want our Free 12-Module Pre-Funded Course first), commissioning a custom trading bot, or enrolling in weekday mentorship across India, GCC, UK, AU, CA, or SG, our team replies directly.",
-  expandLabel: "Compare all 4 service tracks",
-  ctaLabel: "Contact MARKOS Services Desk",
-  bleedValveLabel: "Just browsing services? Keep reading",
-  trustNote:
-    "Direct desk response · Local INR / AED / GBP / AUD / CAD / SGD pricing · Zero sales spam",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "Whether you want help choosing the best funded account, learning live with mentors, or building a custom bot, message our team directly on WhatsApp.",
+  expandLabel: "Explore all services",
+  ctaLabel: "Choose Funded Account & Get Funded",
+  trustNote: "Direct mentor response · 12 Free Starter Modules · Zero spam",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
       code: "TRACK 01",
-      title: "$10K-$100K Passing Coaching",
-      detail: "FTMO, BrightFunded, FundingPips & Topstep personal-device coaching",
+      title: "Choose Funded Account",
+      detail: "Unbiased guidance to pick the safest account & clearest rules",
     },
     {
       code: "TRACK 02",
-      title: "Custom AI & Algo Bots",
-      detail: "MT5, TradingView, NSE SEBI 2026, Crypto, DEX & Telegram source code",
+      title: "Get Funded Coaching",
+      detail: "Step-by-step live weekday coaching to pass with confidence",
     },
     {
       code: "TRACK 03",
-      title: "Live Forex Course & Mentors",
-      detail: "$100 Founding Pass weekday Google Meet rooms & 60-day roadmap",
+      title: "Live Trading Course",
+      detail: "12 free starter modules + interactive weekday live sessions",
     },
     {
       code: "TRACK 04",
-      title: "Free 12-Module Prep Pack",
-      detail: "Pre-funded risk & broker checklist before paying an evaluation fee",
+      title: "Custom Trading Bots",
+      detail: "White-box automation built to your exact trading rules",
     },
   ],
   quickChips: [
     {
-      label: "$10K-$100K Passing Plan",
-      sublabel: "+ 12 Free Modules",
-      intentTag: "services-funded-pass",
+      label: "Choose Funded Account",
+      sublabel: "Best firm & rules",
+      intentTag: "services-choose-funded",
       message:
-        "Hi MARKOS Services Desk, [QUALIFIED REQUEST | $10K-$100K FUNDED COACHING] Confirmed: I am funding my own evaluation. Send the Free 12-Module Pre-Funded Course & personal-device coaching details.",
+        "Hi MARKOS Desk, I want help choosing the right funded account and getting your 12-Module Starter Course.",
     },
     {
-      label: "Custom Trading Bot Quote",
-      sublabel: "100% source code",
+      label: "Get Funded Coaching",
+      sublabel: "Live mentorship",
+      intentTag: "services-get-funded",
+      message:
+        "Hi MARKOS Desk, I want to get funded cleanly with your live weekday mentorship and 12-Module Starter Course.",
+    },
+    {
+      label: "Custom Trading Bot",
+      sublabel: "Request details",
       intentTag: "services-bot-quote",
       message:
-        "Hi MARKOS Services Desk, [BOT QUOTE] Please send details & pricing for custom white-box trading bot development.",
-    },
-    {
-      label: "Live Forex Course ($100)",
-      sublabel: "60-Day Roadmap",
-      intentTag: "services-mentor-comm",
-      message:
-        "Hi MARKOS Services Desk, [COURSE INQUIRY] I want weekday Live Forex Mentorship ($100 Founding Pass) & the 60-Day Roadmap for my timezone.",
+        "Hi MARKOS Services Desk, please share details & pricing for custom trading bot development.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Services Desk, [QUALIFIED SERVICES INQUIRY] I am exploring markos.in/services for funded coaching, live course enrollment, or custom bot pricing.",
+    "Hi MARKOS Desk, I want help choosing the right funded account and getting started with your 12-Module Starter Course.",
 };
 
 const ORDER_FLOW_CONTEXT: PagePopupContext = {
   vertical: "order-flow",
-  eyebrow: "LIVE ORDER-FLOW DESK · RAHUL RAJA",
-  velvetRopeNote: "NO FREE FUNDED ACCOUNTS · BUILT FOR $10K-$100K TRADERS",
-  shortTitle: "Trade XAUUSD, NASDAQ & LVNs Live Before Buying $10K+",
+  eyebrow: "CHOOSE FUNDED ACCOUNT · LIVE CHARTS",
+  shortTitle: "See Live Entries & Get Funded With Confidence",
   shortSubtitle:
-    "Complete our Free 12-Module Pre-Funded Course and watch weekday LVN, 15m ORB & 0.5% risk execution live.",
-  bigHeadline: "Stop Guessing Patterns: Confirm Heavy Volume & Liquidity Live",
+    "Get our 12-Module Starter Course & watch live weekday chart sessions on WhatsApp.",
+  bigHeadline: "Stop Guessing Entries: Choose Your Funded Account & Get Funded",
   bigSubcopy:
-    "Before risking ₹8,500-₹45,000+ on a $10K-$100K funded account, finish MARKOS's Free 12-Module Pre-Funded Course and watch Rahul Raja map live Low-Volume Nodes (LVNs), CVD absorption, and 0.5% Gold/MNQ lot sizing on weekday Google Meet.",
-  expandLabel: "Preview live order-flow desk",
-  ctaLabel: "Unlock 12 Free Modules + Live Desk",
-  bleedValveLabel: "Just reading the strategy? Keep scrolling",
-  trustNote:
-    "Mon-Fri 6:30 PM IST / 5:00 PM Dubai GST · Self-funded traders only · Zero paid signals",
-  imageSrc:
-    "/images/insights/volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027.jpg",
-  imageAlt:
-    "Rahul Raja live order-flow, Volume Profile LVN and liquidity trading desk",
+    "Join our weekday live desk to see real-time chart setups clearly, choose the cleanest funded account, and start with our 12-Module Starter Course.",
+  expandLabel: "Preview live sessions",
+  ctaLabel: "Get Funded Now on WhatsApp",
+  trustNote: "Live weekday sessions · 12 Free Starter Modules · English & Malayalam",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "ORDER FLOW",
-      title: "LVNs, CVD & Footprint",
-      detail: "Separate real low-volume valleys from trapped retail FVG zones",
+      code: "LIVE 01",
+      title: "Real-Time Chart Setups",
+      detail: "Watch live Gold, Forex & index setups marked clearly every day",
     },
     {
-      code: "SETUP MATH",
-      title: "15m ORB + Exact Fibs",
-      detail: "50%, 61.8%, 70.5% & 78.6% confluence on Gold & NASDAQ",
+      code: "LIVE 02",
+      title: "Simple Entry Checklist",
+      detail: "Know exactly when to enter and when to stay patient",
     },
     {
-      code: "RISK SHIELD",
-      title: "$10K-$100K 0.5% Sizing",
-      detail: "2-loss daily cutoff built to pass static drawdown evaluations",
+      code: "LIVE 03",
+      title: "Choose Funded Account",
+      detail: "Get honest help picking a clean funded account before starting",
     },
     {
-      code: "PRE-FUNDED",
-      title: "12 Free Prep Modules",
-      detail: "Complete Modules 01-12 before paying your next challenge fee",
+      code: "LIVE 04",
+      title: "12 Free Starter Modules",
+      detail: "Complete beginner-to-funded video pack sent on WhatsApp",
     },
   ],
   quickChips: [
     {
-      label: "$10K-$25K Order-Flow Prep",
-      sublabel: "₹8.5K-₹17K eval",
-      intentTag: "orderflow-qual-10k",
+      label: "Choose Funded Account",
+      sublabel: "Best firm & setup",
+      intentTag: "orderflow-choose-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | ORDER FLOW + $10K-$25K PREP] Confirmed: funding my own evaluation. Send the Free 12-Module Pre-Funded Course & Rahul Raja's LVN checklist.",
+        "Hi MARKOS Desk, I want help choosing the best funded account and claiming the 12-Module Starter Course.",
     },
     {
-      label: "$50K-$100K MNQ / Gold",
-      sublabel: "₹22K-₹45K+ eval",
-      intentTag: "orderflow-qual-50k",
+      label: "Get Funded Live",
+      sublabel: "Watch weekday desk",
+      intentTag: "orderflow-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | ORDER FLOW + $50K-$100K] I am preparing for a $50K-$100K XAUUSD/MNQ account and want live weekday Google Meet order-flow details.",
+        "Hi MARKOS Desk, I want to watch your weekday live chart sessions and learn how to get funded cleanly.",
     },
     {
-      label: "Forex Course + Live Room",
-      sublabel: "$100 Founding Pass",
-      intentTag: "orderflow-qual-course",
+      label: "Get 12 Free Modules",
+      sublabel: "Step-by-step pack",
+      intentTag: "orderflow-12-modules",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | LIVE MENTORSHIP COURSE] Share your $100 Founding Pass weekday Google Meet timings & Free 12-Module Pre-Funded Syllabus.",
+        "Hi MARKOS Desk, please share your 12-Module Starter Course and live chart session timings on WhatsApp.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED ORDER-FLOW REQUEST] Confirmed: preparing my own funded account / training. Please send the Free 12-Module Pre-Funded Course & live Google Meet schedule.",
+    "Hi MARKOS Desk, I want to choose the right funded account, get the 12-Module Starter Course, and see your live weekday chart sessions.",
 };
 
 const MENTOR_COMMUNITY_CONTEXT: PagePopupContext = {
   vertical: "mentor-community",
-  eyebrow: "LIVE REGIONAL COURSE & DESK · INDIA, BANGALORE, KERALA & GCC",
-  velvetRopeNote: "NO SIGNALS · NO FREE ACCOUNTS · FOR SERIOUS LEARNERS & $10K+ BUYERS",
-  shortTitle: "Join Your Regional Live Forex Course & Mentor Desk",
+  eyebrow: "CHOOSE FUNDED ACCOUNT · LIVE MENTORS",
+  shortTitle: "Trade With Real Mentors & Get Funded Faster",
   shortSubtitle:
-    "Start with our Free 12-Module Pre-Funded Course, then attend 6:30 PM IST / 5:00 PM Dubai live weekday sessions.",
-  bigHeadline: "Trade Alongside Disciplined Peers in Your Exact Timezone",
+    "Get our 12-Module Starter Course & join our weekday live desk in your language.",
+  bigHeadline: "Choose Your Funded Account & Get Funded With a Real Team",
   bigSubcopy:
-    "Skip ₹25K-₹80K classroom theory and anonymous Telegram signal rooms. Claim the Free 12-Module Pre-Funded Course before taking a $10K-$100K account, and verify our $100 Founding Pass weekday Google Meet desk across India, Bangalore, Kerala, GCC & global hubs.",
-  expandLabel: "View regional desk & schedule",
-  ctaLabel: "Unlock 12 Free Modules + Regional Desk",
-  bleedValveLabel: "Just exploring our regional hub? Keep reading",
-  trustNote:
-    "IST · GST · GMT · AEST · EST · SGT coverage · English, Malayalam, Tamil, Telugu, Kannada & Hindi",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "No fake signal groups. Learn directly from real mentors every weekday evening, pick the safest funded account, and start with 12 free starter modules.",
+  expandLabel: "See live desk timings",
+  ctaLabel: "Join Live Desk & Get Funded",
+  trustNote: "India, Kerala, Dubai & Global timings · English & Malayalam support",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "BANGALORE & INDIA",
-      title: "6:30 PM - 9:30 PM IST",
-      detail: "After-work London-NY desk for Bengaluru, Mumbai, Delhi, Hyd & Chennai",
+      code: "DESK 01",
+      title: "Weekday Live Sessions",
+      detail: "Convenient evening timings built for working professionals & students",
     },
     {
-      code: "KERALA & MALAYALAM",
-      title: "Bilingual EN / Malayalam",
-      detail: "Kochi, Calicut, Malappuram, Thrissur, Trivandrum & Gulf Malayalis",
+      code: "DESK 02",
+      title: "English & Malayalam",
+      detail: "Clear personal explanations with direct WhatsApp Q&A support",
     },
     {
-      code: "UAE & GLOBAL",
-      title: "5 PM Dubai / UK / AU / CA",
-      detail: "Swap-free GCC checks & FCA/ASIC/CIRO/MAS transparent risk audits",
+      code: "DESK 03",
+      title: "Choose Funded Account",
+      detail: "Avoid tricky rules and pick the cleanest funded account first",
     },
     {
-      code: "PRE-FUNDED",
-      title: "Free 12-Module Course",
-      detail: "Complete all 12 prep modules before paying ₹8.5K-₹45K for a challenge",
+      code: "DESK 04",
+      title: "12 Free Starter Modules",
+      detail: "Finish your 12-module prep course before taking your funded account",
     },
   ],
   quickChips: [
     {
-      label: "Bangalore / India Course",
-      sublabel: "6:30 PM IST live",
-      intentTag: "geo-qual-india",
+      label: "Choose Funded Account",
+      sublabel: "Safest firm first",
+      intentTag: "geo-choose-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | INDIA / BANGALORE LIVE COURSE] Confirmed: serious learner (not looking for free accounts/signals). Send the Free 12-Module Pre-Funded Course + $100 Founding Pass schedule.",
+        "Hi MARKOS Desk, help me choose the right funded account and send me the 12-Module Starter Course on WhatsApp.",
     },
     {
-      label: "Kerala / Malayalam / GCC",
-      sublabel: "EN & Malayalam",
-      intentTag: "geo-qual-kerala-gcc",
+      label: "Get Funded Faster",
+      sublabel: "With live mentors",
+      intentTag: "geo-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA MALAYALAM / GCC DESK] Send the Free 12-Module Pre-Funded Course + evening IST/Dubai Malayalam live class details.",
+        "Hi MARKOS Desk, I want to join your live evening mentorship to get funded cleanly. Share timings & the 12-Module Starter Course.",
     },
     {
-      label: "$10K-$100K Funded Prep",
-      sublabel: "Self-funded buyer",
-      intentTag: "geo-qual-funded",
+      label: "Join Live Course",
+      sublabel: "EN / Malayalam",
+      intentTag: "geo-live-course",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K FUNDED PREP] I am preparing to fund my own $10K-$100K account and want your Free 12-Module Course + broker/rule sanity check first.",
+        "Hi MARKOS Desk, please share your live evening course timings (English / Malayalam) and the 12-Module Starter Course.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED REGIONAL INQUIRY] Confirmed: I am preparing for structured training or a self-funded $10K+ evaluation. Share the Free 12-Module Course & regional timings.",
+    "Hi MARKOS Desk, I want to choose the right funded account, get the 12-Module Starter Course, and check your live mentor desk timings.",
 };
 
 const PAYOUT_LEGAL_CONTEXT: PagePopupContext = {
   vertical: "payout-legal",
-  eyebrow: "INDIA & GCC $10K-$100K PAYOUT & BROKER DOUBTS",
-  velvetRopeNote: "NO FREE ACCOUNTS · FOR SELF-FUNDED $10K-$100K BUYERS",
-  shortTitle: "Clear Every $10K+ Broker, Tax & Payout Doubt First",
+  eyebrow: "CHOOSE SAFE FUNDED ACCOUNT · GET PAID",
+  shortTitle: "Choose a Safe Funded Account & Withdraw Smoothly",
   shortSubtitle:
-    "Avoid P2P bank freezes & hidden rules: get our India Riseworks/e-FIRA checklist + Free 12-Module Pre-Funded Course.",
-  bigHeadline: "Protect Your ₹8,500-₹45,000+ Fee & Bank Account Before Checkout",
+    "Clear every broker & payout doubt on WhatsApp + get our 12-Module Starter Course.",
+  bigHeadline: "Pick a Trusted Funded Account & Get Funded Without Traps",
   bigSubcopy:
-    "Most payout rejections and Indian bank freezes happen from preventable KYC/consistency mistakes or risky USDT P2P transfers. Verify $10K-$100K broker prices, Riseworks e-FIRA rails, and finish our Free 12-Module Pre-Funded Course before paying any firm.",
-  expandLabel: "Open full payout & price checklist",
-  ctaLabel: "Verify $10K+ Broker & Payout Rules",
-  bleedValveLabel: "Just checking legal/tax rules? Keep reading",
-  trustNote:
-    "Self-funded evaluation buyers only · Riseworks & e-FIRA clarity · Resident India vs GCC NRI",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "Don't guess which firm pays smoothly or which rules trip traders up. Tap below for a quick honest check and our 12-Module Starter Course on WhatsApp.",
+  expandLabel: "See safe payout checklist",
+  ctaLabel: "Choose Safe Funded Account Now",
+  trustNote: "Honest broker & payout checklist · 12 Free Starter Modules · Direct WhatsApp",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "NO FREEZE",
-      title: "Riseworks & e-FIRA Rails",
-      detail: "Why AD bank wires beat BNSS Sec 106 USDT P2P account freezes",
+      code: "CHECK 01",
+      title: "Trusted Funded Firms",
+      detail: "Compare clean, proven funded accounts with transparent rules",
     },
     {
-      code: "TRUE COST",
-      title: "$10K-$100K INR Prices",
-      detail: "Real checkout totals incl. 1.5%-3.5% Indian card FX markup",
+      code: "CHECK 02",
+      title: "Smooth Bank Withdrawals",
+      detail: "Follow clean banking steps so your payouts arrive safely",
     },
     {
-      code: "KYC & TAX",
-      title: "ITR-3 vs 30% VDA Trap",
-      detail: "Clean CA documentation, ₹12L New Regime rebate & static rules",
+      code: "CHECK 03",
+      title: "Simple Rule Check",
+      detail: "Spot hidden traps before paying a single fee anywhere",
     },
     {
-      code: "PRE-FUNDED",
-      title: "12 Free Prep Modules",
-      detail: "Modules 01-12 covering broker vetting, 0.5% risk & first payout",
+      code: "CHECK 04",
+      title: "12 Free Starter Modules",
+      detail: "Step-by-step video prep sent straight to your WhatsApp",
     },
   ],
   quickChips: [
     {
-      label: "Verify $10K-$25K Broker",
-      sublabel: "₹8.5K-₹17K budget",
-      intentTag: "payout-qual-10k",
+      label: "Choose Safe Firm",
+      sublabel: "Best broker check",
+      intentTag: "payout-choose-firm",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$25K BROKER & PAYOUT CHECK] Confirmed: I am funding my own $10K-$25K account. Please verify safe India payout rails & send the Free 12-Module Pre-Funded Course.",
+        "Hi MARKOS Desk, I want help choosing a safe, trusted funded account with smooth payouts + your 12-Module Starter Course.",
     },
     {
-      label: "Verify $50K-$100K Setup",
-      sublabel: "₹22K-₹45K+ budget",
-      intentTag: "payout-qual-100k",
+      label: "Clear My Doubts",
+      sublabel: "Payout & rule check",
+      intentTag: "payout-clear-doubts",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | $50K-$100K PAYOUT & TAX CHECK] Before I purchase a $50K-$100K funded account, please share your Riseworks/e-FIRA checklist & Free 12-Module Course.",
+        "Hi MARKOS Desk, I have a quick doubt about choosing a funded account & withdrawing payouts cleanly. Please guide me + send the 12 Free Modules.",
     },
     {
-      label: "UAE / GCC NRI Setup",
-      sublabel: "AED/USD clean rail",
-      intentTag: "payout-qual-gcc",
+      label: "Get Funded Faster",
+      sublabel: "12 free modules",
+      intentTag: "payout-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | GCC NRI $10K+ SETUP] I am based in UAE/GCC looking for verified swap-free $10K-$100K funded broker checks & the Free 12-Module Course.",
+        "Hi MARKOS Desk, please share your 12-Module Starter Course and step-by-step guidance to get funded cleanly.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED BROKER/PAYOUT INQUIRY] Confirmed: preparing to buy my own $10K-$100K funded account. Please share your safe India/GCC payout checklist + Free 12-Module Pre-Funded Course.",
+    "Hi MARKOS Desk, help me choose a safe funded account with smooth withdrawals and send me the 12-Module Starter Course.",
 };
 
 const FUNDED_COURSE_CONTEXT: PagePopupContext = {
   vertical: "funded-passing",
-  eyebrow: "PRE-EVALUATION SHIELD · FOR $10K-$100K BUYERS",
-  velvetRopeNote: "NO FREE FUNDED ACCOUNTS · NO SIGNALS · SELF-FUNDED BUYERS ONLY",
-  shortTitle: "Don't Burn ₹8,500-₹45,000+ on a $10K+ Evaluation",
+  eyebrow: "CHOOSE FUNDED ACCOUNT · GET FUNDED",
+  shortTitle: "Choose Your Funded Account & Get Funded Today",
   shortSubtitle:
-    "78% blow daily drawdown in Week 1. Finish MARKOS's 12 Free Pre-Funded Modules BEFORE paying a prop-firm fee.",
-  bigHeadline: "Before Buying a $10K-$100K Funded Account: Finish These 12 Free Modules",
+    "Pick the right funded account, get 12 Free Modules & start on WhatsApp in 1 tap.",
+  bigHeadline: "Choose the Right Funded Account & Get Funded With Confidence",
   bigSubcopy:
-    "Built ONLY for serious traders investing ₹8,500-₹45,000+ ($100-$540) in a $10K-$100K evaluation or structured forex course. Master 0.5% risk sizing, hidden CPI/consistency rules, and clean Riseworks e-FIRA payouts before risking your evaluation fee.",
-  expandLabel: "Preview all 12 pre-funded modules",
-  ctaLabel: "Unlock 12 Free Pre-Funded Modules",
-  bleedValveLabel: "Not funding an account yet? Keep reading on page",
-  trustNote:
-    "Self-funded $10K-$100K challenge buyers & course students only · Zero free accounts or signals",
-  imageSrc: PREFUNDED_POSTER_IMG,
-  imageAlt:
-    "Before your $10K+ funded account: stop burning challenge fees, finish MARKOS 12 free modules first",
+    "Don't guess alone. Pick your goal below to unlock our 12-Module Starter Course and get clear, honest help choosing and passing your funded account on WhatsApp.",
+  expandLabel: "See what is inside",
+  ctaLabel: "Choose Funded Account & Get Funded",
+  trustNote: "Instant WhatsApp access · 12 Free Starter Modules · Direct mentor help",
+  imageSrc: YELLOW_HD_POSTER_IMG,
+  imageAlt: "Choose your funded account and get funded with 12 free modules",
   tiles: [
     {
-      code: "MOD 01-03",
-      title: "Broker Audit, MT5 & TV",
-      detail: "India/GCC broker comparison, USD/INR fee check & clean setup",
+      code: "STEP 01",
+      title: "Choose Funded Account",
+      detail: "Pick the cleanest funded account with simple, fair rules",
     },
     {
-      code: "MOD 04-06",
-      title: "1-Setup Liquidity Strategy",
-      detail: "EURUSD, XAUUSD & MNQ high-probability London-NY structure",
+      code: "STEP 02",
+      title: "12 Free Starter Modules",
+      detail: "Watch clear step-by-step lessons before placing trade one",
     },
     {
-      code: "MOD 07-09",
-      title: "$10K-$100K Drawdown Math",
-      detail: "0.5% lot calculator, 2-loss cutoff & hidden consistency rules",
+      code: "STEP 03",
+      title: "Simple Passing Plan",
+      detail: "Follow calm, repeatable rules designed to get you funded",
     },
     {
-      code: "MOD 10-12",
-      title: "Passing & e-FIRA Payout",
-      detail: "Phase 1 -> Phase 2 -> Riseworks wire & ITR-3 compliance",
+      code: "STEP 04",
+      title: "Live Mentor Support",
+      detail: "Ask questions directly on WhatsApp & weekday live sessions",
     },
   ],
   quickChips: [
     {
-      label: "$10K Funded",
-      sublabel: "~₹8.5K / $100 fee",
-      intentTag: "qual-funded-10k",
+      label: "Choose Funded Account",
+      sublabel: "Pick the best fit",
+      intentTag: "qual-choose-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K FUNDED EVAL (~₹8.5K / $100 Fee)] Confirmed: I am funding my own evaluation (not requesting a free funded account or signals). Please send the Free 12-Module Pre-Funded Course + 0.5% Risk Sheet.",
+        "Hi MARKOS Desk, I want help choosing the best funded account for me and getting your 12-Module Starter Course before I start.",
     },
     {
-      label: "$25K-$100K+",
-      sublabel: "₹14K-₹45K+ fee",
-      intentTag: "qual-funded-25k-100k",
+      label: "Get Funded Faster",
+      sublabel: "Step-by-step plan",
+      intentTag: "qual-get-funded",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $25K-$100K FUNDED EVAL (₹14K-₹45K+ Fee)] Confirmed: I am funding my own evaluation (not requesting a free funded account). Please send the Free 12-Module Pre-Funded Course + static-drawdown broker audit.",
+        "Hi MARKOS Desk, I want to get funded cleanly. Please send me the 12-Module Starter Course and step-by-step funded guidance.",
     },
     {
-      label: "Course + 60-Day",
-      sublabel: "Structured track",
-      intentTag: "qual-course-roadmap",
+      label: "Join Live Course",
+      sublabel: "12 modules + live",
+      intentTag: "qual-join-course",
       message:
-        "Hi MARKOS Desk, [QUALIFIED REQUEST | TRACK: FOREX COURSE + 60-DAY ROADMAP] Confirmed: I am a serious learner ready for structured training. Please send the Free 12-Module Pre-Funded Course + $100 Founding Pass live desk timings.",
+        "Hi MARKOS Desk, I want to join your structured trading course and claim the 12-Module Starter Course on WhatsApp.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PRE-FUNDED 12 MODULES] Confirmed: I am preparing to fund my own $10K-$100K evaluation or join structured training (not requesting a free funded account). Please share the 12 Free Modules.",
+    "Hi MARKOS Desk, I want to choose the right funded account, get the 12-Module Starter Course, and get funded cleanly.",
 };
 
 export function resolvePagePopupContext(pathname: string): PagePopupContext {
