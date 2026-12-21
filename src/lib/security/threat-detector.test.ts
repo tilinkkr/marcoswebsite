@@ -31,6 +31,18 @@ describe("threat-detector", () => {
     expect(detectThreatInUrl("/.env.production", "")?.category).toBe(
       "path_traversal",
     );
+    expect(detectThreatInUrl("/.env.bak", "")?.signature).toBe(
+      "probe:env-or-git",
+    );
+    expect(detectThreatInUrl("/.git/config", "")?.signature).toBe(
+      "probe:env-or-git",
+    );
+    expect(detectThreatInUrl("/.svn/entries", "")?.signature).toBe(
+      "probe:env-or-git",
+    );
+    expect(detectThreatInUrl("/backup.sql", "")?.signature).toBe(
+      "probe:env-or-git",
+    );
     expect(detectThreatInUrl("/wp-login.php", "")?.category).toBe(
       "path_traversal",
     );
@@ -64,6 +76,7 @@ describe("threat-detector", () => {
       ["/funded-account-guide", ""],
       ["/sitemap.xml", ""],
       ["/robots.txt", ""],
+      ["/.well-known/search", "?q=funded+account"],
     ];
 
     for (const [pathname, search] of legitimate) {

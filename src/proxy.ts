@@ -32,16 +32,21 @@ export async function proxy(request: NextRequest) {
   const threat = detectThreatInUrl(pathname, search);
   if (threat) {
     const isRoutineCmsNoise = threat.signature === "probe:cms-scanner";
+    const isRoutineDotfileNoise = threat.signature === "probe:env-or-git";
+    const isAutoTriagedScanner = isRoutineCmsNoise || isRoutineDotfileNoise;
+    const autoResolutionNote = isRoutineCmsNoise
+      ? "Auto-blocked (403) by Edge WAF. MARKOS runs Next.js (no WordPress/PHP endpoint exists)."
+      : isRoutineDotfileNoise
+        ? "Auto-blocked (403) by Edge WAF. Automated dotfile/repo scanner probe; Next.js/Vercel never serves .env, .git, or hidden config files."
+        : null;
     void recordSecurityEvent(request, {
-      severity: isRoutineCmsNoise ? "low" : threat.severity,
+      severity: isAutoTriagedScanner ? "low" : threat.severity,
       category: threat.category,
       signature: threat.signature,
       payloadSnippet: threat.snippet,
       blocked: true,
-      status: isRoutineCmsNoise ? "solved" : "unsolved",
-      resolutionNote: isRoutineCmsNoise
-        ? "Auto-blocked (403) by Edge WAF. MARKOS runs Next.js (no WordPress/PHP endpoint exists)."
-        : null,
+      status: isAutoTriagedScanner ? "solved" : "unsolved",
+      resolutionNote: autoResolutionNote,
     });
     return new NextResponse("Forbidden", {
       status: 403,

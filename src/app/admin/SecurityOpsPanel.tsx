@@ -170,7 +170,34 @@ export function SecurityOpsPanel({
     if (res.ok) router.refresh();
   }
 
+  async function resolveBlockedScanners() {
+    setBusyId("bulk-scanners");
+    const res = await fetch("/api/admin/security/events/resolve-scanners", {
+      method: "POST",
+    });
+    const body = await res.json().catch(() => null);
+    setBusyId(null);
+    if (res.ok) {
+      const n = Number(body?.resolvedCount ?? 0);
+      onNotice(
+        n > 0
+          ? `Resolved ${n} already-blocked .env/.git/CMS scanner probe(s) as LOW / SOLVED.`
+          : "No unsolved blocked scanner probes remaining.",
+      );
+      router.refresh();
+    } else {
+      onNotice(body?.error ?? "Could not bulk-resolve blocked scanner probes.");
+    }
+  }
+
   const unsolvedEvents = events.filter((e) => e.status !== "solved").length;
+  const unsolvedScannerProbes = events.filter(
+    (e) =>
+      e.blocked &&
+      e.status !== "solved" &&
+      (e.signature === "probe:env-or-git" ||
+        e.signature === "probe:cms-scanner"),
+  ).length;
   const criticalEvents = events.filter(
     (e) => e.severity === "critical" && e.status !== "solved",
   ).length;
@@ -416,24 +443,37 @@ export function SecurityOpsPanel({
             ))}
           </div>
 
-          <select
-            className={styles.compactSelect}
-            aria-label="Filter attack category"
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-          >
-            <option value="all">All attack categories</option>
-            <option value="sqli">SQL Injection (sqli)</option>
-            <option value="xss">XSS Attempt (xss)</option>
-            <option value="path_traversal">Path Traversal / Scanner</option>
-            <option value="command_injection">Command Injection</option>
-            <option value="ssrf_probe">SSRF Cloud Probe</option>
-            <option value="brute_force">Brute Force Login</option>
-            <option value="origin_violation">Origin / CSRF Violation</option>
-            <option value="rate_limit_abuse">Rate Limit Burst</option>
-            <option value="blocked_ip_attempt">Blocked IP Hit</option>
-            <option value="auth_anomaly">Auth Anomaly</option>
-          </select>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
+            {unsolvedScannerProbes > 0 && (
+              <button
+                type="button"
+                disabled={busyId === "bulk-scanners"}
+                className={styles.miniActionSuccess}
+                onClick={resolveBlockedScanners}
+              >
+                <CheckCircle2 size={14} /> Clear {unsolvedScannerProbes} Blocked Scanner Probe
+                {unsolvedScannerProbes === 1 ? "" : "s"}
+              </button>
+            )}
+            <select
+              className={styles.compactSelect}
+              aria-label="Filter attack category"
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+            >
+              <option value="all">All attack categories</option>
+              <option value="sqli">SQL Injection (sqli)</option>
+              <option value="xss">XSS Attempt (xss)</option>
+              <option value="path_traversal">Path Traversal / Scanner</option>
+              <option value="command_injection">Command Injection</option>
+              <option value="ssrf_probe">SSRF Cloud Probe</option>
+              <option value="brute_force">Brute Force Login</option>
+              <option value="origin_violation">Origin / CSRF Violation</option>
+              <option value="rate_limit_abuse">Rate Limit Burst</option>
+              <option value="blocked_ip_attempt">Blocked IP Hit</option>
+              <option value="auth_anomaly">Auth Anomaly</option>
+            </select>
+          </div>
         </div>
 
         <div className={styles.tableWrap}>

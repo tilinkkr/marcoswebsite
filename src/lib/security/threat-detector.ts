@@ -120,7 +120,8 @@ const SCANNER_PATH_RULES: readonly SignatureRule[] = [
     category: "path_traversal",
     severity: "high",
     signature: "probe:env-or-git",
-    pattern: /^\/(?:\.env(?:\.[a-z0-9_-]+)?|\.git(?:\/|$)|\.aws(?:\/|$)|\.ssh(?:\/|$)|\.htaccess|\.htpasswd)/i,
+    pattern:
+      /^\/(?:\.env(?:\.[a-z0-9_-]+)?(?:\/|$)|\.(?:git|svn|hg|aws|ssh|vscode|idea)(?:\/|$)|\.(?:ds_store|dockerenv|htaccess|htpasswd)$|(?:docker-compose\.ya?ml|backup\.sql|dump\.sql|config\.(?:php|ya?ml))$)/i,
   },
   {
     category: "path_traversal",
