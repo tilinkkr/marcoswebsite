@@ -176,7 +176,7 @@ export function SiteHeader() {
         >
           <span className={styles.liveDot} aria-hidden />
           <WhatsAppIcon size={15} />
-          <span>WHATSAPP</span>
+          <span>DESK WHATSAPP</span>
         </WhatsAppLink>
         <button
           className={styles.menuButton}
@@ -216,7 +216,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <WhatsAppIcon size={18} />
-          <span>Ask Our Desk Free on WhatsApp</span>
+          <span>$10K+ Funded &amp; Course Desk</span>
         </WhatsAppLink>
 
         <p>START HERE</p>

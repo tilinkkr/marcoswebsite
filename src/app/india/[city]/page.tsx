@@ -21,7 +21,7 @@ export function generateStaticParams() {
 }
 
 function cityTitle(city: IndiaCity) {
-  return `Forex Trading Community & Mentor in ${city.name}`;
+  return `Forex Trading Course & Mentor in ${city.name} (2026)`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const path = `/india/${city.slug}`;
   const title = cityTitle(city);
-  const description = `Join MARKOS's forex trading community & mentor desk in ${city.name}, ${city.state} (${city.neighborhoods.slice(0, 2).join(", ")}): 6:30 PM IST Google Meet, zero signals & 0.5% risk math.`;
+  const description = `Live forex trading course & $10K+ funded account coaching in ${city.name}: 6:30 PM IST Google Meet, 60-day roadmap, zero signals & $100 Founding Pass.`;
   return {
     title,
     description,
@@ -49,7 +49,7 @@ export default async function IndiaCityPage({ params }: Props) {
 
   const path = `/india/${city.slug}`;
   const whatsapp = getWhatsAppUrl(
-    `Hi MARKOS, I'm a trader in ${city.name} looking for a funded account community and your daily live Google Meet stream. How do I join?`,
+    `Hi MARKOS Desk, [QUALIFIED REQUEST | ${city.name.toUpperCase()} FOREX COURSE & $10K+ DESK] Confirmed: serious learner preparing for structured training or a self-funded $10K+ evaluation. Share the Free 12-Module Pre-Funded Course & 6:30 PM IST Google Meet schedule.`,
   );
 
   const faqs = [
@@ -245,8 +245,13 @@ export default async function IndiaCityPage({ params }: Props) {
               </Link>
             </li>
             <li>
+              <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
+                Best forex trading course in India, {city.name} &amp; 60-day beginner roadmap (2026)
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
-                Funded account kya hota hai? Meaning, price, free challenges &amp; India rules
+                Funded account prices in India (2026): $10K-$100K USD/INR table, RBI/SEBI doubts &amp; payouts
               </Link>
             </li>
             <li>

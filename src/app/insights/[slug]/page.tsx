@@ -6,11 +6,13 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AiTradingStackBuilder } from "@/components/insights/AiTradingStackBuilder";
 import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
+import { CourseRoadmapBuilderLab } from "@/components/insights/CourseRoadmapBuilderLab";
 import { CrtLiquidityLab } from "@/components/insights/CrtLiquidityLab";
 import {
   EditorialDeskCard,
   EditorialEndBriefCard,
 } from "@/components/insights/EditorialDeskCard";
+import { FirstScreenBuyerBar } from "@/components/insights/FirstScreenBuyerBar";
 import { FundedRiskCalculator } from "@/components/insights/FundedRiskCalculator";
 import { GoldLeverageRiskLab } from "@/components/insights/GoldLeverageRiskLab";
 import { KillzonePaletteLab } from "@/components/insights/KillzonePaletteLab";
@@ -301,6 +303,126 @@ export default async function ArticlePage({ params }: Props) {
             },
           ]
         : []),
+      ...(post.slug ===
+      "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026"
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${articleUrl}#course-list`,
+              name: "Best Forex Trading Courses in India, Bangalore & Malayalam (2026)",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  item: {
+                    "@type": "Course",
+                    name: "MARKOS 60-Day Forex Trading & Funded Execution Desk",
+                    description:
+                      "Weekday live London-New York Google Meet trading mentorship (6:30 PM to 9:30 PM IST) in English and Malayalam covering market structure, 0.5% drawdown risk math, and prop-firm evaluation prep.",
+                    url: absoluteUrl("/trading-education"),
+                    provider: {
+                      "@type": "Organization",
+                      "@id": `${SITE_URL}/#organization`,
+                      name: "MARKOS",
+                      sameAs: SITE_URL,
+                    },
+                    offers: {
+                      "@type": "Offer",
+                      category: "Paid",
+                      price: "100",
+                      priceCurrency: "USD",
+                      availability: "https://schema.org/InStock",
+                      url: absoluteUrl("/join"),
+                    },
+                  },
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  item: {
+                    "@type": "Course",
+                    name: "MARKOS 12-Module Pre-Funded Preparation Syllabus",
+                    description:
+                      "Structured 12-module preparation curriculum covering MT5/TradingView setup, liquidity structure, 0.5% risk calculators, prop drawdown rules, and Riseworks e-FIRA payout readiness before purchasing a $10K-$100K funded account.",
+                    url: absoluteUrl("/funded-account-guide"),
+                    provider: {
+                      "@type": "Organization",
+                      "@id": `${SITE_URL}/#organization`,
+                      name: "MARKOS",
+                      sameAs: SITE_URL,
+                    },
+                    offers: {
+                      "@type": "Offer",
+                      category: "Free",
+                      price: "0",
+                      priceCurrency: "USD",
+                      availability: "https://schema.org/InStock",
+                      url: absoluteUrl("/trading-education"),
+                    },
+                  },
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  item: {
+                    "@type": "Course",
+                    name: "Bangalore Evening IST Live Forex Mentorship Track",
+                    description:
+                      "After-office live forex and XAUUSD execution coaching designed for Bengaluru IT engineers and working professionals without classroom commutes.",
+                    url: absoluteUrl("/india/bangalore"),
+                    provider: {
+                      "@type": "Organization",
+                      "@id": `${SITE_URL}/#organization`,
+                      name: "MARKOS",
+                      sameAs: SITE_URL,
+                    },
+                  },
+                },
+                {
+                  "@type": "ListItem",
+                  position: 4,
+                  item: {
+                    "@type": "Course",
+                    name: "Kerala & GCC Bilingual Malayalam Forex Live Desk",
+                    description:
+                      "Malayalam and English live trading education and risk management desk aligned to 6:30 PM IST and 5:00 PM Dubai GST.",
+                    url: absoluteUrl("/kerala"),
+                    provider: {
+                      "@type": "Organization",
+                      "@id": `${SITE_URL}/#organization`,
+                      name: "MARKOS",
+                      sameAs: SITE_URL,
+                    },
+                  },
+                },
+              ],
+            },
+          ]
+        : []),
+      ...(post.slug ===
+      "simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026"
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${articleUrl}#funded-prices-10k-100k`,
+              name: "2026 Verified $10K-$100K Funded Account Providers Compared for India",
+              itemListOrder: "https://schema.org/ItemListOrderAscending",
+              itemListElement: [
+                { position: 1, name: "BrightFunded", url: "https://brightfunded.com/" },
+                { position: 2, name: "FundingPips", url: "https://www.fundingpips.com/" },
+                { position: 3, name: "The5ers", url: "https://the5ers.com/" },
+                { position: 4, name: "FundedNext", url: "https://fundednext.com/" },
+                { position: 5, name: "FTMO", url: "https://ftmo.com/" },
+                { position: 6, name: "Blueberry Funded", url: "https://blueberryfunded.com/" },
+              ].map((item) => ({
+                "@type": "ListItem",
+                position: item.position,
+                name: item.name,
+                url: item.url,
+              })),
+            },
+          ]
+        : []),
       ...faqPage,
     ],
   };
@@ -361,19 +483,22 @@ export default async function ArticlePage({ params }: Props) {
         </header>
         <div
           className={local.quickLeadBar}
-          aria-label="Quick article navigation"
+          data-nosnippet
+          aria-label="Quick article navigation and pre-funded access"
         >
-          <a className={local.quickLeadCalc} href="#risk-calculator">
-            Free Calculator ↓
+          <FirstScreenBuyerBar
+            slug={post.slug}
+            calcClassName={local.quickLeadCalc}
+            courseClassName={local.quickLeadCourse}
+          />
+          <a className={local.quickLeadCourse} href="#risk-calculator">
+            $10K+ Lot Calc ↓
           </a>
           {faqSection ? (
             <a className={local.quickLeadCourse} href={`#${faqSection.id}`}>
               FAQs ↓
             </a>
           ) : null}
-          <a className={local.quickLeadCourse} href="#desk-end-brief">
-            Desk Audit ↓
-          </a>
         </div>
         {sections.length >= 2 ? (
           <details className={local.mobileToc}>
@@ -416,7 +541,27 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027" ? (
+                "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ? (
+                  <>
+                    <CourseRoadmapBuilderLab slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026" ? (
+                  <>
+                    <BuyerBudgetTool slug={post.slug} />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027" ? (
                   <>
                     <KillzonePaletteLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -559,6 +704,12 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
+            Best Forex Trading Course India, Bangalore &amp; Malayalam (60-Day Roadmap)
+          </Link>
+          <Link href="/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026">
+            Simple Forex Strategy &amp; Wealth Math ($10K-$100K Scaling &amp; India Prices)
+          </Link>
           <Link href="/services">
             MARKOS Services (Funded Passing, AI Bots &amp; Global Mentors)
           </Link>
@@ -626,7 +777,7 @@ export default async function ArticlePage({ params }: Props) {
             Zero-Signal Forex Trading Community
           </Link>
           <Link href="/trading-education">
-            6-Module Live Mentorship Syllabus
+            12 Free Pre-Funded Modules &amp; Live Course Syllabus
           </Link>
           <Link href="/india">India Hub (All 28 States)</Link>
           <Link href="/kerala">Kerala Hub (Malayalam &amp; English)</Link>

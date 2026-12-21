@@ -25,9 +25,9 @@ export const HIGH_TICKET_MENTOR_CAPITAL_POST: BlogPost = {
     "/images/insights/forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026.jpg",
   title:
     "$500, $1K or $5K in Forex (2026)? Real Return Math, Verified Mentors, Courses & YouTube Audit",
-  seo_title: "$500, $1K or $5K in Forex? Real Return Math vs Mentors",
+  seo_title: "Forex Mentor & Paid Course ROI (2026): $1K-$5K vs $100K",
   seo_description:
-    "Deploying $500, $1,000 or $5,000 in forex? Compare realistic monthly returns vs $100K funded accounts, India mentor fees, YouTube traps & 7-point audit.",
+    "Should you pay for a forex trading course or mentor? Compare India live course fees, $1K-$5K returns vs $10K-$100K funded scaling & 7-point scam audit.",
   excerpt:
     "Ready to deploy $500, $1,000, or $5,000 into forex or pay for a trading mentor? Compare real monthly dollar returns vs $100K funded capital, 2026 India & global mentorship fees, best free YouTube channels vs live execution, and IB scam red flags.",
   author_name: "Rahul Raja",

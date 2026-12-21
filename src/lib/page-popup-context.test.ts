@@ -22,6 +22,24 @@ describe("resolvePagePopupContext", () => {
     }
   });
 
+  it("routes forex course & 60-day roadmap pages to the qualified forex-courses vertical", () => {
+    const coursePaths = [
+      "/trading-education",
+      "/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026",
+      "/insights/forex-trading-mentor-courses-youtube-vs-live-coaching-1000-capital-2026",
+    ];
+    for (const p of coursePaths) {
+      const ctx = resolvePagePopupContext(p);
+      expect(ctx.vertical).toBe("forex-courses");
+      expect(ctx.imageSrc).toBe(
+        "/images/popups/prefunded-12-module-shield-poster.jpg",
+      );
+      expect(ctx.velvetRopeNote.toLowerCase()).toContain("no free funded");
+      expect(ctx.tiles).toHaveLength(4);
+      expect(ctx.quickChips).toHaveLength(3);
+    }
+  });
+
   it("routes study-more trading terms, killzones, 5AM CRT, MSNR & liquidity guides cleanly", () => {
     const studyPaths = [
       "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
@@ -31,13 +49,15 @@ describe("resolvePagePopupContext", () => {
       const ctx = resolvePagePopupContext(p);
       expect(ctx.vertical).toBe("study-more");
       expect(ctx.shortTitle.toLowerCase()).toContain("want to study more");
-      expect(ctx.imageSrc).toBe("/images/popups/study-more-trading-desk-card.jpg");
+      expect(ctx.imageSrc).toBe(
+        "/images/popups/prefunded-12-module-shield-poster.jpg",
+      );
       expect(ctx.tiles).toHaveLength(4);
       expect(ctx.quickChips).toHaveLength(3);
     }
   });
 
-  it("routes services hub, order-flow, regional mentor/community, payout, and funded routes cleanly", () => {
+  it("routes services hub, order-flow, regional mentor/community, payout/brokers, and funded routes cleanly", () => {
     expect(resolvePagePopupContext("/services").vertical).toBe("services-hub");
     expect(
       resolvePagePopupContext(
@@ -45,17 +65,28 @@ describe("resolvePagePopupContext", () => {
       ).vertical,
     ).toBe("order-flow");
     expect(resolvePagePopupContext("/kerala").vertical).toBe("mentor-community");
-    expect(resolvePagePopupContext("/services/trading-community-india-bangalore").vertical).toBe(
-      "mentor-community",
-    );
+    expect(
+      resolvePagePopupContext("/services/trading-community-india-bangalore")
+        .vertical,
+    ).toBe("mentor-community");
     expect(
       resolvePagePopupContext(
         "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
       ).vertical,
     ).toBe("payout-legal");
+    expect(
+      resolvePagePopupContext(
+        "/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026",
+      ).vertical,
+    ).toBe("payout-legal");
     expect(resolvePagePopupContext("/funded-account-guide").vertical).toBe(
       "funded-passing",
     );
+    expect(
+      resolvePagePopupContext(
+        "/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
+      ).vertical,
+    ).toBe("funded-passing");
     expect(resolvePagePopupContext("/").vertical).toBe("funded-passing");
   });
 });

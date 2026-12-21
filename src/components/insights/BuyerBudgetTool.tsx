@@ -10,79 +10,79 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "./buyer-budget-tool.module.css";
 
-type BudgetTier = "50" | "150" | "500";
+type BudgetTier = "10k" | "25k_50k" | "100k_course";
 type BuyerGoal = "which_firm" | "forex_crypto" | "passing_service" | "blew_phase1";
 
 const BUDGETS: { id: BudgetTier; label: string; short: string }[] = [
-  { id: "50", label: "$30-$60 (₹2.5K-₹5K)", short: "$50" },
-  { id: "150", label: "$100-$250 (₹8.5K-₹21K)", short: "$150" },
-  { id: "500", label: "$500-$1,000+ (₹42K-₹85K+)", short: "$500+" },
+  { id: "10k", label: "$10K Eval (~₹8.5K / $100)", short: "$10K" },
+  { id: "25k_50k", label: "$25K-$50K Eval (₹14K-₹30K)", short: "$25K-$50K" },
+  { id: "100k_course", label: "$100K+ / Course + Eval (₹42K+)", short: "$100K+" },
 ];
 
 const GOALS: { id: BuyerGoal; label: string; code: string }[] = [
-  { id: "which_firm", label: "Confused Which Funded Firm to Buy", code: "FIRM" },
-  { id: "forex_crypto", label: "Forex vs Crypto vs Funded Account", code: "FXCR" },
-  { id: "passing_service", label: "Tempted by Passing Service (9-to-5)", code: "PASS" },
+  { id: "which_firm", label: "Comparing Funded Brokers & Prices (India)", code: "FIRM" },
+  { id: "forex_crypto", label: "Funded Scaling vs Personal Forex / Crypto", code: "FXCR" },
+  { id: "passing_service", label: "Working Full-Time (Need Clean Self-Pass)", code: "PASS" },
   { id: "blew_phase1", label: "Blew Phase 1 on Daily Drawdown", code: "DD" },
 ];
 
 function getPlan(budget: BudgetTier, goal: BuyerGoal) {
-  if (budget === "50") {
+  if (budget === "10k") {
     return {
-      verdict: "SURVIVAL & PROOF-OF-SKILL SPLIT ($30-$60)",
+      verdict: "CLEAN $10K STATIC LADDER (~₹8,500 / $95-$110)",
       steps: [
-        "First 14 days ($0 spent): Log 20 rule-clean demo trades at 0.5% risk (zero trailing rules) before paying any fee.",
-        "Capital vehicle ($29-$39 / ₹2,500-₹3,300): Pick ONE clean $5K 2-Step Static account (never buy a $45 trailing/instant tier).",
-        "Why skip a $50 personal forex/crypto margin account: Safe 4%-5%/mo yields ~$2/mo, pushing beginners into 1:500 or 100x leverage wipeouts.",
+        "Step 1 (Before paying a rupee): Complete MARKOS's Free 12-Module Pre-Funded Course and log 20 rule-clean demo trades at 0.5% risk ($50/trade on $10K).",
+        "Step 2 (Static 2-Step $10K): Pick ONE vetted static 2-step $10K account (~₹5.2K-₹8.7K landed incl. 3% card FX markup), avoiding trailing instant traps & ₹800 promo activation fees.",
+        "Step 3 (Break-Even Payout #1): A single +4% funded payout ($320 at 80% split = ~₹27,200) pays back your $10K fee 3x+ and funds your next $25K upgrade from house money.",
       ],
       warning:
         goal === "passing_service"
-          ? "Never pay $30-$50 upfront to a 'pay-after-pass' Telegram admin: firms flag shared IP/CID logins at payout #1 and forfeit everything."
-          : "78% of $5K accounts fail on Day 2 daily drawdown. Keep risk strictly at $25/trade (0.5%) so you survive 20 consecutive losses.",
-      ctaLabel: "GET FREE $50 STATIC-FIRM CHECK ON WHATSAPP",
+          ? "Never pay Telegram 'passing services' ($100-$300): prop firms flag shared IP/CID hardware logins at withdrawal #1 and forfeit both your fee and profits."
+          : "78% of $10K challenges fail on daily drawdown in Week 1. Keep risk locked at $50/trade (0.5%) so you survive 10 consecutive losses before daily breach.",
+      ctaLabel: "VERIFY $10K BROKER + GET 12 FREE MODULES",
       waMessage:
         goal === "passing_service"
-          ? "Hi MARKOS desk, I have ~$30-$60 ready and work busy hours. I want to pass a $5K static account cleanly on my own IP without passing scams. [Ref: BDGT-50-PASS]"
-          : `Hi MARKOS desk, I have ~$30-$60 (₹2.5K-₹5K) ready and am deciding between a $5K static funded account vs forex/crypto. Can you do a free 2-min sanity check? [Ref: BDGT-50-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
+          ? "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K SELF-PASS (~₹8.5K Fee)] Confirmed: funding my own $10K evaluation (no free accounts/passing scams). Send the 12 Free Pre-Funded Modules & evening IST coaching details. [Ref: BDGT-10K-PASS]"
+          : `Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K FUNDED (~₹8.5K / $100 Fee)] Confirmed: funding my own $10K evaluation. Send the 12 Free Pre-Funded Modules & India static-broker check. [Ref: BDGT-10K-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
     };
   }
 
-  if (budget === "150") {
+  if (budget === "25k_50k") {
     return {
-      verdict: "CLEAN STATIC + BUFFER SPLIT ($100-$250)",
+      verdict: "SCALED $25K-$50K STATIC + BUFFER SPLIT (₹14K-₹30K)",
       steps: [
-        "Avoid the #1 trap: Never drop $150-$250 on a single oversized challenge, an HFT passing service, or 50x-100x leveraged crypto futures.",
-        "Evaluation bucket ($39-$99 / ₹3.3K-₹8.4K): Buy ONE clean $5K-$10K 2-Step Static account from an established firm (verify live country list first).",
-        "Edge & Reserve bucket ($100-$150 / ₹8.4K-₹12.6K): Keep half untouched as your 2nd-attempt buffer OR invest in structured weekday 0.5% live risk mentorship so you pass on your own IP.",
+        "Avoid all-in tilt: Keep 30% as a dry-powder reserve (or $100 live weekday coaching) and allocate 70% to ONE clean $25K (~₹12K-₹17K) or $50K (~₹21K-₹26K) Static 2-Step evaluation.",
+        "Sizing discipline: Risk 0.5% ($125 on $25K / $250 on $50K) in Phase 1, then drop defensively to 0.25%-0.35% during Phase 2 and Funded Week 1.",
+        "Clean India payout rail: Set up Riseworks direct AD bank SWIFT wire + e-FIRA from day one (zero USDT P2P freeze risk or 30% Sec 115BBH crypto tax).",
       ],
       warning:
-        goal === "passing_service"
-          ? "WARNING: $150-$250 Telegram/HFT passing services have a honeypot ban rate at withdrawal #1 (IP, MAC, and Client Hardware ID fingerprinting)."
-          : "Going all-in on one $25K-$50K challenge creates 'scared money' tilt and Day-2 daily drawdown breach. Always keep 50% dry powder.",
-      ctaLabel: "VERIFY MY $100-$250 SPLIT ON WHATSAPP",
+        goal === "blew_phase1"
+          ? "Buying another $50K reset immediately after a drawdown breach repeats the exact same error. Finish Modules 07-12 and audit your last 20 trades first."
+          : "Verify live +/-2 min CPI/NFP news locks and consistency caps BEFORE checkout so Payout #1 ($800-$1,600) clears smoothly.",
+      ctaLabel: "AUDIT $25K-$50K BROKER + 12 FREE MODULES",
       waMessage:
         goal === "blew_phase1"
-          ? "Hi MARKOS desk, I have ~$100-$250 left after blowing Phase 1 on daily drawdown. Before buying another reset, help me audit my firm & 0.5% survival math. [Ref: BDGT-150-DD]"
-          : `Hi MARKOS desk, I have ~$100-$250 (₹8.5K-₹21K) ready to deploy and want an honest static-firm + risk-split check before spending anything. [Ref: BDGT-150-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
+          ? "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $25K-$50K RECOVERY] Confirmed: funding my own evaluation after a Phase 1 drawdown breach. Share the 12 Free Pre-Funded Modules & 0.5% audit before my next purchase. [Ref: BDGT-50K-DD]"
+          : `Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $25K-$50K FUNDED (₹14K-₹30K)] Confirmed: preparing to buy my own $25K-$50K evaluation. Share your static broker audit & 12 Free Pre-Funded Modules. [Ref: BDGT-50K-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
     };
   }
 
   return {
-    verdict: "ANTI-FRAGILE 3-BUCKET SPLIT ($500-$1,000+)",
+    verdict: "ANTI-FRAGILE $100K+ PORTFOLIO SPLIT (₹42K-₹85K+)",
     steps: [
-      "Bucket 1 (25%-30% = $150-$300): Split across 1-2 Tier-1 Static 2-Step accounts at TWO different firms (eliminating single-firm shutdown risk).",
-      "Bucket 2 (40%-50% = $200-$500): Owned personal capital (regulated personal broker / Axi Select $500 live deposit outside US/UK/EU/AU, or unleveraged spot BTC/ETH/ETFs with zero drawdown rules).",
-      "Bucket 3 (20%-30% = $100-$250): Untouched cash reserve + weekday live risk-management desk so you never trade scared money.",
+      "Bucket 1 (50% = $295-$495): Split across TWO Tier-1 Static 2-Step firms (e.g., two $50K accounts or one $100K static evaluation) to eliminate single-firm operational risk.",
+      "Bucket 2 (30%): Structured skill moat: complete the Free 12-Module Pre-Funded Course + $100 MARKOS Founding Pass live weekday desk so you protect a ₹43K+ fee.",
+      "Bucket 3 (20%): Untouched cash buffer + clean CA ITR-3 & GST LUT preparation for +4% ($3,200 / ~₹2.72L) monthly payout cycles.",
     ],
     warning:
-      "NEVER spend $500-$1,000 on a single $100K-$200K challenge or unvetted instant account: 80-100+ prop firms shut down in 2024-2026 and 1 bad week wipes 100% of an unsplit fee.",
-    ctaLabel: "AUDIT MY $500+ ALLOCATION ON WHATSAPP",
-    waMessage: `Hi MARKOS desk, I have $500-$1,000+ ready to deploy across funded accounts, forex, or crypto. Can you help me verify a clean static-firm split before I commit capital? [Ref: BDGT-500-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
+      "Never buy a single unvetted $100K instant-funding trailing account: one 4% intraday floating pullback wipes ₹45,000+ overnight. Stick strictly to balance-based static drawdown.",
+    ctaLabel: "VERIFY $100K+ SPLIT + 12 FREE MODULES",
+    waMessage: `Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $100K+ FUNDED & COURSE (₹42K+)] Confirmed: self-funded buyer preparing a $100K+ portfolio. Share your multi-firm static audit, Riseworks e-FIRA checklist & 12 Free Pre-Funded Modules. [Ref: BDGT-100K-${GOALS.find((g) => g.id === goal)?.code ?? "FIRM"}]`,
   };
 }
 
 export function BuyerBudgetTool({ slug = "buyer-decision" }: { slug?: string }) {
-  const [budget, setBudget] = useState<BudgetTier>("150");
+  const [budget, setBudget] = useState<BudgetTier>("10k");
   const [goal, setGoal] = useState<BuyerGoal>("which_firm");
 
   const plan = getPlan(budget, goal);
@@ -97,22 +97,22 @@ export function BuyerBudgetTool({ slug = "buyer-decision" }: { slug?: string }) 
       <div className={styles.topBar}>
         <span className={styles.badge}>
           <span className={styles.dot} aria-hidden />
-          INTERACTIVE 2026 CAPITAL ALLOCATION CHECK
+          2026 $10K-$100K CAPITAL ALLOCATION &amp; BROKER CHECK
         </span>
-        <span className={styles.meta}>ZERO HYPE · SINGLE-IP SAFE MATH</span>
+        <span className={styles.meta}>SELF-FUNDED BUYERS · SINGLE-IP SAFE MATH</span>
       </div>
 
       <h3 id="buyer-budget-heading" className={styles.heading}>
-        Have cash ready? Map your safest split before clicking buy.
+        Planning a $10K-$100K Funded Account? Map your exact fee &amp; risk split first.
       </h3>
       <p className={styles.sub}>
-        Select the exact capital you can afford to risk today and your biggest
-        hesitation to see the mathematically cleanest 2026 allocation.
+        Select your target funded tier and biggest hesitation below to get a realistic
+        INR/USD cost breakdown, drawdown shield, and pre-funded preparation plan.
       </p>
 
       <div className={styles.grid}>
         <div>
-          <span className={styles.groupLabel}>1. Ready Capital Budget</span>
+          <span className={styles.groupLabel}>1. Target Funded Capital Tier</span>
           <div className={styles.pills}>
             {BUDGETS.map((item) => (
               <button
@@ -133,7 +133,7 @@ export function BuyerBudgetTool({ slug = "buyer-decision" }: { slug?: string }) 
         </div>
 
         <div>
-          <span className={styles.groupLabel}>2. Biggest Doubt Right Now</span>
+          <span className={styles.groupLabel}>2. Biggest Doubt Before Checkout</span>
           <div className={styles.pills}>
             {GOALS.map((item) => (
               <button
@@ -180,7 +180,7 @@ export function BuyerBudgetTool({ slug = "buyer-decision" }: { slug?: string }) 
             <ArrowUpRight size={15} aria-hidden />
           </WhatsAppLink>
           <span className={styles.note}>
-            Free 2-min human check · Zero passing scams · EN / ML
+            No free funded accounts · 12 Pre-Funded Modules + human broker check · EN / ML
           </span>
         </div>
       </div>

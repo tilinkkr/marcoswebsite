@@ -12,9 +12,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "../gcc/gcc.module.css";
 import styles from "../marketing.module.css";
 
-const title = "Forex Trading Community, Groups & Mentor in India (All States)";
+const title = "Forex Trading Course, Mentor & Community India";
 const description =
-  "2026 pan-India forex trading community & mentor hub across Kerala & all 28 states: RBI FEMA/SEBI legality table, 6-region IST schedule & 0.5% calculator.";
+  "Pan-India paid live forex trading course, $10K+ funded coaching & mentor hub across all 28 states: 6:30 PM IST Google Meet, RBI/SEBI clarity & 0.5% risk.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -139,7 +139,7 @@ export default function IndiaHubPage() {
         name: title,
         description,
         inLanguage: "en-IN",
-        dateModified: "2026-12-09",
+        dateModified: "2026-12-21",
         about: [
           {
             "@type": "Country",
@@ -503,7 +503,19 @@ export default function IndiaHubPage() {
               KERALA / MALAYALAM HUB →
             </Link>
             <Link className={styles.action} href="/trading-education">
-              MENTORSHIP SYLLABUS →
+              12 FREE MODULES &amp; LIVE COURSE →
+            </Link>
+            <Link
+              className={styles.action}
+              href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026"
+            >
+              60-DAY ROADMAP &amp; COURSE FEES →
+            </Link>
+            <Link
+              className={styles.action}
+              href="/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026"
+            >
+              $10K-$100K PRICES &amp; STRATEGIES →
             </Link>
             <Link className={styles.action} href="/gcc">
               UAE &amp; GCC HUB →

@@ -27,9 +27,9 @@ export const TRADING_TERMS_SESSIONS_KILLZONES_POST: BlogPost = {
     "/images/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027.jpg",
   title:
     "Trading Terms, 4 Forex Sessions & Killzones (2027): Multi-Timeframe Alignment, 4 Gold News Events, Free TradingView Alternatives & 5 Chart Colors",
-  seo_title: "Forex Sessions, Killzones, Trading Terms & Free Tools 2027",
+  seo_title: "Forex Sessions, Killzones & Gold News Times (IST/Dubai 2027)",
   seo_description:
-    "Master trading terms, 4 forex sessions & Killzones (IST/Dubai), multi-timeframe rules, 4 Gold news events, 3 free TradingView alternatives & 5 colors.",
+    "Master 4 forex sessions & Killzones (IST/Dubai), core trading terms, multi-timeframe alignment, 4 Gold news triggers & pro TradingView chart setups.",
   excerpt:
     "Complete 2027 visual trading foundation: 5 core trading terms (candlestick, S&R, liquidity, trend, R:R), exact 4 forex sessions & ICT Killzones in Winter/Summer IST/Dubai/London/NY, multi-timeframe alignment, 4 major Gold (XAUUSD) news events, top 3 free TradingView alternatives, 5 copyable chart hex palettes & 5 free tools.",
   author_name: "Rahul Raja",

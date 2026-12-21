@@ -168,11 +168,12 @@ Oversized XAUUSD lots, trading during high-impact USD news (CPI/NFP), entering c
     hero_image:
       "/images/insights/30-things-before-buying-prop-firm-1-dollar-5k.jpg",
     title:
-      "30 Important Things to Check Before Buying a Prop Firm Challenge (+ $1 $5K Funded Account Reality) [2026]",
+      "30 Prop Firm Doubts to Check Before Buying a $10K-$100K Funded Account (Plus $1 Promo Trap Truth) [2026]",
     excerpt:
-      "Complete 30-point checklist before paying any prop firm in 2026: forex funded account details & reality, the truth about '$5K funded account for $1' links, hidden traps prop firms hide, and highest-rated firms for Indians & GCC.",
-    seo_title: "30 Prop Firm Checks Before Buying + $1 $5K Truth [2026]",
-    seo_description: "30 essential prop firm checks before paying: $5K for $1 challenge reality, hidden drawdown & consistency traps, and top-rated firms for India & GCC.",
+      "Complete 30-point buyer checklist before paying any prop firm in 2026: funded account doubts solved, why '$1 promo' challenges fail payout, hidden consistency rules, and top firms for India & GCC.",
+    seo_title: "30 Prop Firm Doubts to Check Before Buying ($10K-$100K)",
+    seo_description:
+      "Check these 30 funded account doubts before paying: why $1 promo challenges fail payout, hidden drawdown & consistency traps & safest $10K+ India firms.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",

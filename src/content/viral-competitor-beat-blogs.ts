@@ -553,9 +553,9 @@ Cap yourself at 1 to 2 A+ setups per day with a hard 1% daily stop loss. Taking 
       "Why You Keep Failing Funded Accounts (2026 Fix): I Got Funded: What Next & Consistent Single-Account Payouts",
     excerpt:
       "The honest funded-account journey nobody posts on Instagram: why 90% keep failing challenges, what happens right after you get funded, how to make consistent payouts from a single funded account, best account size, and treating a funded account like your own.",
-    seo_title: "Why You Keep Failing Funded Accounts + Payout Fix [2026]",
+    seo_title: "Why 90% Fail Funded Accounts (2026 Fix): $10K+ Payout Plan",
     seo_description:
-      "Why 90% fail Phase 1 funded accounts (2026 fix): real drawdown capital math, free 0.5% risk calculator, Week-1 trap & consistent single payouts.",
+      "Stop blowing $10K-$100K funded challenges: fix the 78% daily-drawdown breach rate, Week-1 payout traps & build consistent withdrawals with live coaching.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "PAYOUT PSYCHOLOGY",
@@ -658,9 +658,9 @@ Request payout #1 as soon as you meet the minimum trading days, clear the minimu
       "Forex Trading for Beginners Full Course [2026]: Malayalam & India Roadmap, Funded Accounts vs Brokers & Reality at 21",
     excerpt:
       "Structured 2026 forex trading full course roadmap for beginners in India and Kerala (Malayalam & English): pips/lots, TradingView setup, funded accounts vs retail brokers math, prop trading reality in India, and the honest truth behind 'millionaire at 21' videos.",
-    seo_title: "Forex Beginners Full Course [2026]: Funded vs Brokers",
+    seo_title: "Forex Trading Course India & Malayalam (2026): Funded Math",
     seo_description:
-      "Complete 2026 forex trading roadmap for beginners in India & Malayalam: step-by-step course syllabus, funded accounts vs brokers math & realistic path.",
+      "Structured 2026 forex beginners course for India & Kerala (Malayalam/EN): live 6-module syllabus, $10K funded vs broker math & weekday IST mentor desk.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "BEGINNER COURSE",

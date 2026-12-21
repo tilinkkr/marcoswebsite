@@ -65,18 +65,28 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
-    tag: "FUNDED ACCOUNT GUIDE · 2026",
-    title: "Funded Account Guide (2026): Rules, Costs, Drawdown & Free Calculator",
+    tag: "FOREX COURSES & 60-DAY ROADMAP · 2026",
+    title: "Best Forex Trading Course in India, Bangalore & Malayalam (2026): Fees & 60-Day Roadmap",
+    href: "/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026",
+  },
+  {
+    tag: "STRATEGIES & $10K-$100K WEALTH MATH · 2026",
+    title: "Simple Forex Strategy & Wealth Math (2026): Market Analysis, Currency Tips & India Prices",
+    href: "/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
+  },
+  {
+    tag: "FUNDED ACCOUNT BUYER GUIDE · $10K-$100K",
+    title: "Funded Account Guide 2026: $10K-$100K Prices, Static Drawdown Rules & Doubts Solved",
     href: "/funded-account-guide",
   },
   {
-    tag: "INDIA HEAD GUIDE · ₹2,500+",
-    title: "Funded Account in India (2026): Meaning (Kya Hota Hai), ₹2,500+ Price & RBI Rules",
+    tag: "INDIA BUYER GUIDE · $10K-$100K",
+    title: "Funded Account Price in India (2026): $10K-$100K USD/INR Fees, RBI Rules & Top 10",
     href: "/insights/funded-account-in-india-meaning-price-free-challenge-2026",
   },
   {
-    tag: "BEST FUNDED ACCOUNTS · DEC 2026",
-    title: "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Scored",
+    tag: "BEST FUNDED ACCOUNTS · $10K-$100K",
+    title: "Best Funded Accounts 2026: Top 10 Forex, Gold & Futures Prop Firms ($10K-$100K Prices)",
     href: "/insights/top-10-prop-firms-funded-accounts-compared",
   },
   {
@@ -95,18 +105,18 @@ const FEATURED_ARTICLES = [
     href: "/insights/5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027",
   },
   {
-    tag: "TRADING TERMS & KILLZONES · FREE TOOLS 2027",
-    title: "Forex Sessions, Killzones, Trading Terms & Free Tools (2027): Gold News & TV Hex Palettes",
+    tag: "TRADING TERMS & KILLZONES · 2027",
+    title: "Forex Sessions, Killzones & Gold News Times (IST/Dubai 2027): Chart Colors & Terms",
     href: "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
   },
   {
-    tag: "AI TRADING DESK · $0 & 13 REPOS",
+    tag: "AI TRADING DESK · 13 GITHUB REPOS",
     title: "Run a $130K AI Trading Desk on Your Laptop (2027): 13 GitHub Repos & Self-Improving Bot",
     href: "/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",
   },
   {
     tag: "PROP ALGO AUDIT · GROK & CLAUDE",
-    title: "Algo Trading for Prop Firms Free (2027): 9,000+ Strategies, Grok Bots & Manual vs AI",
+    title: "Prop Firm Algo Trading & EA Ban Rules (2027): 9,000+ Strategies, Grok Bots & Manual vs AI",
     href: "/insights/algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027",
   },
   {
@@ -156,7 +166,7 @@ const FEATURED_ARTICLES = [
   },
   {
     tag: "KERALA & MALAYALAM · RAHUL RAJA",
-    title: "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community",
+    title: "Kerala Forex Trading in Malayalam (2026): Live Course, Tax Niyamangal, SEBI Apps & MT5",
     href: "/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026",
   },
 ] as const;
@@ -201,24 +211,24 @@ const STUDIO_GALLERY = [
 
 const QUICK_WHATSAPP_TOPICS = [
   {
-    label: "Forex Community & Mentor Guidance (India / Zero Signals)",
-    msg: "Hi MARKOS, I am looking for a genuine forex trading community and mentor in India (not a signal group). Please share your weekday IST Google Meet schedule.",
+    label: "Buying $10K-$25K Funded Account + 12 Free Modules",
+    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K-$25K FUNDED (~₹8.5K-₹17K Fee)] Confirmed: funding my own evaluation (no free accounts/signals). Send the Free 12-Module Pre-Funded Course & India broker check.",
   },
   {
-    label: "Start Funded Account (Our Link + Mentor)",
-    msg: "Hi MARKOS, I want to start a funded account using your verified partner link and get mentor support on your daily Google Meet stream.",
+    label: "Verify $50K-$100K Broker, Static Rules & e-FIRA",
+    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $50K-$100K FUNDED] Before buying a $50K-$100K funded account, please verify static drawdown rules, Riseworks e-FIRA rails & send the 12 Free Pre-Funded Modules.",
   },
   {
-    label: "Best Forex Broker & XAUUSD Legal Check (India)",
-    msg: "Hi MARKOS, I want to check the safest legal way to trade XAUUSD / Forex from India (SEBI apps vs prop firms) before depositing.",
+    label: "Paid Forex Course & 60-Day Roadmap ($100 Pass)",
+    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 60-DAY ROADMAP] Confirmed: serious learner. Share your 60-Day Forex Roadmap, Free 12-Module Pre-Funded Course & 6:30 PM IST Google Meet schedule.",
   },
   {
-    label: "Trading Course & Daily Google Meet (Kerala / India)",
-    msg: "Hi MARKOS, I am looking for a genuine forex & funded-account trading course and daily Google Meet community in Kerala / India.",
+    label: "Bangalore / Kerala / GCC Evening Live Desk (EN/ML)",
+    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | BANGALORE / KERALA / GCC DESK] Share timings for your after-work 6:30 PM IST / 5:00 PM Dubai live mentorship ($100 Pass) & 12 Free Pre-Funded Modules.",
   },
   {
-    label: "Futures Prop Firms (Chronos / Topstep / MNQ)",
-    msg: "Hi MARKOS, I am comparing futures prop firms (Chronos Funding, Topstep, MNQ) vs forex/gold funded accounts. Please guide me.",
+    label: "Futures Prop ($50K MNQ) vs Forex/Gold $10K+ Audit",
+    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | FUTURES VS FOREX $10K-$50K] Help me compare Topstep/Tradeify $50K MNQ futures vs BrightFunded/FTMO $10K-$100K forex/gold static rules.",
   },
 ] as const;
 
@@ -479,7 +489,7 @@ export function HomeAeoHub() {
               Compare Community vs Signals <ArrowUpRight size={14} aria-hidden />
             </Link>
             <Link className={styles.cardLink} href="/trading-education">
-              Forex Mentor &amp; 6-Module Syllabus <ArrowUpRight size={14} aria-hidden />
+              12 Free Pre-Funded Modules &amp; Live Course <ArrowUpRight size={14} aria-hidden />
             </Link>
             <Link className={styles.cardLink} href="/india">
               All 28 Indian States Hub <ArrowUpRight size={14} aria-hidden />

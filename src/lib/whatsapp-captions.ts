@@ -1,6 +1,7 @@
 import type { DeskCaptionBucket } from "@/lib/desk-handoff";
 
 export type CaptionCluster =
+  | "forex_course"
   | "buyer_budget"
   | "funded_compare"
   | "passing_safe"
@@ -27,72 +28,92 @@ type CaptionPair = {
 };
 
 const PAIRS: Record<CaptionCluster, CaptionPair> = {
+  forex_course: {
+    cluster: "forex_course",
+    code: "CRS",
+    variantA: "12 Pre-Funded Modules + 60-Day Course",
+    variantB: "Paid Live Forex Course ($100 Pass)",
+    messageA:
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 12 FREE MODULES] Confirmed: serious learner (no free accounts/signals). Share your 60-Day Forex Roadmap & $100 live weekday desk schedule.",
+    messageB:
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | LIVE FOREX COURSE] Send details on your $100 Founding Pass live 6:30 PM IST classes & Free 12-Module Pre-Funded Syllabus.",
+  },
   buyer_budget: {
     cluster: "buyer_budget",
     code: "CAP",
-    variantA: "Have $50-$500 ready? Check cleanest route",
-    variantB: "$50-$500 budget? Map best account first",
+    variantA: "Buying $10K-$100K Eval? Check 12 Modules",
+    variantB: "Verify $10K-$100K Price & Static Rules",
     messageA:
-      "Hi MARKOS desk, I have around $50-$500 ready and want to compare a static funded account vs forex or crypto before spending.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K EVAL BUYER] Confirmed: funding my own evaluation. Send the 12 Free Pre-Funded Modules & static broker comparison first.",
     messageB:
-      "Hi MARKOS desk, help me map the cleanest account split for my $50-$500 trading budget before I buy.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ CAPITAL SPLIT] Help me map the cleanest $10K-$100K static evaluation & payout rail before checkout.",
   },
   funded_compare: {
     cluster: "funded_compare",
     code: "CMP",
-    variantA: "Unsure which funded firm fits? Ask free",
-    variantB: "Compare safest funded firms on WhatsApp",
+    variantA: "Compare $10K-$100K Funded Brokers",
+    variantB: "Verify Static Rules Before Paying Fee",
     messageA:
-      "Hi MARKOS desk, I am comparing funded firms before buying and want the cleanest static-drawdown option for my country.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ BROKER AUDIT] Confirmed: preparing to buy my own $10K-$100K funded account. Help me compare static rules & India/GCC payouts.",
     messageB:
-      "Hi MARKOS desk, help me compare the safest funded accounts and broker-backed prop firms before I pay.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | PRE-BUY RULE CHECK] Before I pay ₹8.5K-₹45K for a funded challenge, share the 12 Free Pre-Funded Modules & rule checklist.",
   },
   passing_safe: {
     cluster: "passing_safe",
     code: "PASS",
-    variantA: "Skip passing scams - see safe route",
-    variantB: "Avoid eval bans - ask safe pass plan",
+    variantA: "Pass $10K-$100K Cleanly (No Scams)",
+    variantB: "12 Pre-Funded Modules Before Eval #1",
     messageA:
-      "Hi MARKOS desk, I want to pass a funded evaluation cleanly on my own IP without risking a passing-service ban.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PASSING PREP] Confirmed: funding my own evaluation on my own IP. Send the 12 Free Pre-Funded Modules & weekday live coaching details.",
     messageB:
-      "Hi MARKOS desk, I work full-time and want to see how your live weekday study desk helps pass evaluations safely.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | SAFE PASSING DESK] I want to pass my $10K-$100K account cleanly using 0.5% risk discipline on your weekday Google Meet desk.",
   },
   pairs_gold: {
     cluster: "pairs_gold",
     code: "FX",
-    variantA: "Need exact 0.5% lot size? Ask free",
-    variantB: "Verify your Gold / FX lot size",
+    variantA: "$10K-$100K Gold & FX 0.5% Risk Sheet",
+    variantB: "Verify XAUUSD / FX Lot Sizing First",
     messageA:
-      "Hi MARKOS desk, can you share your 0.5% prop-safe lot sizing sheet for XAUUSD and major forex pairs?",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ LOT SHEET] Send your $10K-$100K 0.5% risk sheet for XAUUSD/major pairs & Free 12-Module Pre-Funded Course.",
     messageB:
-      "Hi MARKOS desk, I am trading major forex pairs and Gold and want to verify my 0.5% risk setup and overlap schedule.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | LIVE FX/GOLD DESK] I trade XAUUSD & major pairs on self-funded/prop capital and want weekday London-NY live desk details.",
   },
   india_kerala: {
     cluster: "india_kerala",
     code: "IND",
-    variantA: "Confused on India / Kerala rules? Ask",
-    variantB: "Free 2-min India prop & mentor check",
+    variantA: "Bangalore / Kerala Live Course & $10K+ Desk",
+    variantB: "India $10K+ Broker & e-FIRA Rule Check",
     messageA:
-      "Hi MARKOS desk, I am in India/Kerala and want a quick 2-minute check on safe funded accounts, RBI/SEBI clarity & weekday IST sessions.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | INDIA / BANGALORE / KERALA DESK] Confirmed: serious learner (no free accounts/signals). Share your 6:30 PM IST live course & 12 Pre-Funded Modules.",
     messageB:
-      "Hi MARKOS desk, I want to join a zero-signal forex & funded trading community in India/Kerala (English or Malayalam).",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | INDIA $10K+ PAYOUT CHECK] Help me verify $10K-$100K India prop rules, Riseworks e-FIRA rails & weekday live coaching.",
   },
   global_desk: {
     cluster: "global_desk",
     code: "BUY",
-    variantA: "Confused which funded account to buy? Ask",
-    variantB: "Free 2-min budget & prop rule check",
+    variantA: "Buying a $10K+ Account? 12 Modules First",
+    variantB: "$10K-$100K Rule Check & Live Course",
     messageA:
-      "Hi MARKOS desk, I am ready to start a funded account or trade forex and want a free 2-minute rule and budget check first.",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PRE-FUNDED PREP] Confirmed: funding my own $10K+ evaluation or course (no free account requests). Share the 12 Free Pre-Funded Modules.",
     messageB:
-      "Hi MARKOS desk, before I pay for a funded account or deposit with a broker, can you do a quick 2-minute sanity check?",
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ AUDIT & COURSE] Before I pay for a funded challenge or course, share your 12-module prep syllabus & live desk schedule.",
   },
 };
 
 export function inferCaptionCluster(pathname: string): CaptionCluster {
   const p = pathname.toLowerCase();
   if (
+    p.startsWith("/trading-education") ||
+    p.includes("forex-trading-course") ||
+    p.includes("60-day-roadmap") ||
+    p.includes("beginners-full-course") ||
+    p.includes("mentor-courses")
+  ) {
+    return "forex_course";
+  }
+  if (
     p.includes("which-funded-account-to-buy") ||
+    p.includes("simple-forex-trading-strategy") ||
     p.includes("crypto") ||
     p.includes("budget") ||
     p.includes("get-funded")
@@ -126,7 +147,11 @@ export function inferCaptionCluster(pathname: string): CaptionCluster {
   ) {
     return "funded_compare";
   }
-  if (p.startsWith("/india") || p.startsWith("/kerala") || p.includes("malayalam")) {
+  if (
+    p.startsWith("/india") ||
+    p.startsWith("/kerala") ||
+    p.includes("malayalam")
+  ) {
     return "india_kerala";
   }
   return "global_desk";

@@ -16,10 +16,10 @@ export const KERALA_MALAYALAM_FLAGSHIP_POST: BlogPost = {
   og_image:
     "/images/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026.jpg",
   title:
-    "Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps, MT5 & Free Community Guide",
-  seo_title: "Kerala Forex Trading in Malayalam: Tax, MT5 & Community",
+    "Kerala Forex Trading in Malayalam (2026): Live Course, Tax Niyamangal, SEBI Apps & MT5 Guide",
+  seo_title: "Kerala Forex Trading Malayalam (2026): Course, Tax & MT5",
   seo_description:
-    "Kerala forex trading in Malayalam (2026): tax niyamangal (ITR-3, RBI FEMA), SEBI trading apps, MT5 setup, Calicut/Kochi & scam-free WhatsApp groups.",
+    "Kerala forex trading in Malayalam (2026): paid live course, $10K+ funded account rules, ITR-3 tax niyamangal, SEBI apps & Kochi/Calicut mentor desk.",
   excerpt:
     "2026 Kerala forex trading guide in Malayalam & English: tax niyamangal (ITR-3, Income-tax Act 2025, RBI FEMA, Riseworks e-FIRA), SEBI trading apps, safe MT5 setup, Calicut/Kochi sessions, and legitimate free trading communities.",
   author_name: "Rahul Raja",

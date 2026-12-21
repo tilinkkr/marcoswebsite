@@ -13,22 +13,22 @@ import local from "./funded-account-guide.module.css";
 const PAGE_URL = absoluteUrl("/funded-account-guide");
 const HERO_IMAGE = "/images/insights/funded-account-meaning-india-2026.jpg";
 const PUBLISHED_AT = "2026-11-17T09:00:00.000Z";
-const MODIFIED_AT = "2026-12-10T08:00:00.000Z";
+const MODIFIED_AT = "2026-12-21T08:30:00.000Z";
 
 const DEFINED_TERM_TEXT =
   "A funded account is a proprietary trading firm account stage unlocked after passing a written risk-and-profit evaluation (or buying an instant tier). Most retail funded stages remain simulated accounts that pay verified contractual 80% to 90% profit-split rewards when traders obey daily drawdown, max loss, and consistency rules.";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
+    absolute: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
   },
   description:
-    "What is a funded trading account in 2026? Compare 2-step vs 1-step vs instant rules, static vs trailing drawdown tables, payout rails & lot-size tool.",
+    "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant rules, static vs trailing drawdown math, payouts & doubts solved.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
-    title: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
+    title: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
     description:
-      "Complete 2026 funded account rulebook: 2-step vs 1-step vs instant models, static vs trailing drawdown math, USD/INR costs, payout rails & free lot-size calculator.",
+      "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant models, static vs trailing drawdown math & payout doubts solved.",
     url: "/funded-account-guide",
     type: "article",
     locale: "en_US",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Funded Account Guide (2026): Rules, Costs & Free Calculator",
+    title: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
     description:
-      "What is a funded trading account in 2026? Compare 2-step vs 1-step vs instant rules, static vs trailing drawdown tables, payout rails & lot-size tool.",
+      "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant rules, static vs trailing drawdown math, payouts & doubts solved.",
     images: [
       {
         url: absoluteUrl(HERO_IMAGE),
@@ -378,16 +378,30 @@ export default function FundedAccountGuidePage() {
             Educational research only, not a guarantee of passing or payout.
           </p>
           <p className={local.bylineMeta}>
-            Last reviewed: December 10, 2026 · Written by{" "}
+            Last reviewed: December 21, 2026 · Written by{" "}
             <Link href="/team/authors/linu-babu">Linu Babu (CFO)</Link> ·
             Reviewed by{" "}
             <Link href="/team/authors/rahul-raja">
               Rahul Raja (COO &amp; Lead Trader)
             </Link>
           </p>
-          <a className={styles.cta} href="#risk-calculator">
-            OPEN FREE LOT-SIZE &amp; DRAWDOWN CALCULATOR ↓
-          </a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+            <WhatsAppLink
+              className={styles.cta}
+              href={getWhatsAppUrl(
+                "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K FUNDED GUIDE] Confirmed: funding my own $10K+ evaluation. Share the Free 12-Module Pre-Funded Course & broker rule sanity check.",
+              )}
+              placement="funded-guide-hero"
+              intentTag="guide-qual-10k-check"
+              target="_blank"
+              rel="noreferrer"
+            >
+              VERIFY $10K-$100K RULES + 12 FREE MODULES (WHATSAPP) ↗
+            </WhatsAppLink>
+            <a className={styles.cta} href="#risk-calculator">
+              $10K-$100K DRAWDOWN &amp; LOT CALCULATOR ↓
+            </a>
+          </div>
         </section>
 
         <section className={[styles.section, local.content].join(" ")}>
@@ -706,9 +720,18 @@ export default function FundedAccountGuidePage() {
             </p>
             <ul>
               <li>
+                <Link href="/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026">
+                  Simple Forex Strategy &amp; Realistic Wealth Math (2026): $10K-$100K Scaling, Market Analysis &amp; India Prices
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
+                  Best Forex Trading Course in India, Bangalore &amp; Malayalam (2026): 60-Day Beginner Roadmap
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights/funded-account-in-india-meaning-price-free-challenge-2026">
-                  Funded Account in India (2026): ₹2,500+ Price, RBI/SEBI Rules
-                  &amp; UPI Checkout
+                  Funded Account Price in India (2026): $10K-$100K USD/INR Fees, RBI/SEBI Doubts &amp; Top 10 Firms
                 </Link>
               </li>
               <li>

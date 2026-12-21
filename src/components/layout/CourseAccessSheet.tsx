@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Maximize2,
   Minimize2,
+  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
@@ -22,15 +23,23 @@ export const COURSE_BRIEF_OPEN_EVENT = "markos:course-brief-open";
 export const COURSE_BRIEF_CLOSE_EVENT = "markos:course-brief-close";
 
 const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
-const DWELL_TRIGGER_MS = 30_000;
-const DWELL_STORAGE_KEY = "markos_site_dwell_ms_v1";
-const SESSION_SEEN_KEY = "markos_course_brief_seen_v1";
-const PREF_STORAGE_KEY = "markos_course_brief_pref_v1";
-const DISMISS_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000;
+// Sub-15s behavioral capture right before NN/g's 10-15s bounce cliff:
+// 10.5s active visible dwell OR 18% scroll depth after 5s OR desktop exit intent after 4.5s.
+const DWELL_TRIGGER_MS = 10_500;
+const SCROLL_FALLBACK_MS = 5_000;
+const SCROLL_FALLBACK_PCT = 0.18;
+const EXIT_INTENT_MIN_MS = 4_500;
+const DWELL_STORAGE_KEY = "markos_site_dwell_ms_v2";
+const SESSION_SEEN_KEY = "markos_course_brief_seen_v2";
+const DISMISS_TS_SESSION_KEY = "markos_course_brief_dismissed_at";
+const PREF_STORAGE_KEY = "markos_course_brief_pref_v2";
+const DISMISS_COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000;
+const BLEED_COOLDOWN_MS = 10 * 24 * 60 * 60 * 1000;
 const CONVERT_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
 
 type StoredPref = {
   dismissedAt?: number;
+  bleedAt?: number;
   convertedAt?: number;
 };
 
@@ -59,6 +68,9 @@ function isOnCooldown(nowMs: number): boolean {
   if (pref.convertedAt && nowMs - pref.convertedAt < CONVERT_COOLDOWN_MS) {
     return true;
   }
+  if (pref.bleedAt && nowMs - pref.bleedAt < BLEED_COOLDOWN_MS) {
+    return true;
+  }
   if (pref.dismissedAt && nowMs - pref.dismissedAt < DISMISS_COOLDOWN_MS) {
     return true;
   }
@@ -66,15 +78,15 @@ function isOnCooldown(nowMs: number): boolean {
 }
 
 /**
- * Context-aware, ad-blocker-safe 30-second active-dwell visual popup card system.
- * - Tailors banner visual, headline, 2x2 grid tiles, quick-select chips & WhatsApp message
- *   to the exact page (Study More / Price Action, Trading Bots, Services Hub, Order Flow,
- *   Regional Mentor/Community, Payouts, or Funded Passing).
- * - Requires BOTH 30s active visible dwell AND prior user interaction (scroll/pointer/key)
- *   before mounting any image so Chromium closes LCP before the popup appears (0ms LCP impact).
- * - Uses explicit width/height + aspect-ratio + fetchPriority="low" + decoding="async" for 0.000 CLS.
- * - Opens as a crisp Google-compliant Short Card (non-modal, compact mobile height, zero backdrop lock)
- *   and expands on user tap into the full Showcase Grid Card.
+ * Context-aware, ad-blocker-safe <15s behavioral visual popup & buyer-qualification card.
+ * - Captures attention BEFORE the 15s bounce cliff (10.5s active dwell OR 18% scroll after 5s
+ *   OR desktop exit-intent after 4.5s).
+ * - Strictly requires a trusted user interaction (e.isTrusted) before mounting the poster image
+ *   so Chromium closes CrUX LCP before the popup renders (0ms LCP / 0.000 CLS).
+ * - Root element wrapped in <div data-nosnippet> per Google Search Central spec.
+ * - Uses INR/USD $10K-$100K price anchoring, explicit "NO FREE FUNDED ACCOUNTS" velvet rope,
+ *   1-tap tier micro-commitment selector, and a "just browsing" bleed valve so low-intent
+ *   freebie hunters self-filter out while qualified $10K+ & course buyers convert cleanly.
  */
 export function CourseAccessSheet() {
   const pathname = usePathname() ?? "/";
@@ -82,6 +94,8 @@ export function CourseAccessSheet() {
   const [cardSize, setCardSize] = useState<"short" | "big">("short");
   const [selectedChipIdx, setSelectedChipIdx] = useState(0);
   const hasInteractedRef = useRef(false);
+  const pendingRevealRef = useRef(false);
+  const activeDwellRef = useRef(0);
 
   const excluded = EXCLUDED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
@@ -89,30 +103,78 @@ export function CourseAccessSheet() {
 
   const context = useMemo(() => resolvePagePopupContext(pathname), [pathname]);
 
-  // Mark real reader interaction (passive listeners) so Chromium finalizes LCP before popup mounts.
+  const tryOpenShortCard = useCallback(() => {
+    if (excluded) return false;
+    if (isOnCooldown(Date.now())) return false;
+    try {
+      if (window.sessionStorage.getItem(SESSION_SEEN_KEY) === "1") return false;
+    } catch {
+      // Ignore storage read failures.
+    }
+    const activeTag = document.activeElement?.tagName;
+    if (
+      activeTag === "INPUT" ||
+      activeTag === "TEXTAREA" ||
+      activeTag === "SELECT"
+    ) {
+      return false;
+    }
+    const conciergeDrawerOpen = Boolean(
+      document.querySelector('[data-concierge-mode="drawer"]'),
+    );
+    if (conciergeDrawerOpen) return false;
+
+    try {
+      window.sessionStorage.setItem(SESSION_SEEN_KEY, "1");
+    } catch {
+      // Ignore storage write failures.
+    }
+    pendingRevealRef.current = false;
+    setCardSize("short");
+    setSelectedChipIdx(0);
+    setOpen(true);
+    return true;
+  }, [excluded]);
+
+  // Mark real trusted user interaction so Chromium finalizes LCP before any popup image mounts.
   useEffect(() => {
-    if (excluded || hasInteractedRef.current) return;
-    const markInteracted = () => {
+    if (excluded || open) return;
+    const onTrustedInput = (event: Event) => {
+      if (!event.isTrusted) return;
+      if (event.type === "scroll" && window.scrollY <= 12) return;
       hasInteractedRef.current = true;
+      if (pendingRevealRef.current) {
+        tryOpenShortCard();
+      }
     };
-    window.addEventListener("scroll", markInteracted, {
+    window.addEventListener("pointerdown", onTrustedInput, {
       passive: true,
-      once: true,
+      capture: true,
     });
-    window.addEventListener("pointerdown", markInteracted, {
+    window.addEventListener("touchstart", onTrustedInput, {
       passive: true,
-      once: true,
+      capture: true,
     });
-    window.addEventListener("keydown", markInteracted, {
+    window.addEventListener("keydown", onTrustedInput, {
       passive: true,
-      once: true,
+      capture: true,
+    });
+    window.addEventListener("wheel", onTrustedInput, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("scroll", onTrustedInput, {
+      passive: true,
+      capture: true,
     });
     return () => {
-      window.removeEventListener("scroll", markInteracted);
-      window.removeEventListener("pointerdown", markInteracted);
-      window.removeEventListener("keydown", markInteracted);
+      window.removeEventListener("pointerdown", onTrustedInput, true);
+      window.removeEventListener("touchstart", onTrustedInput, true);
+      window.removeEventListener("keydown", onTrustedInput, true);
+      window.removeEventListener("wheel", onTrustedInput, true);
+      window.removeEventListener("scroll", onTrustedInput, true);
     };
-  }, [excluded]);
+  }, [excluded, open, tryOpenShortCard]);
 
   // Publish visibility to CookieConsentBanner, WhatsAppConcierge & EditorialDeskCard
   useEffect(() => {
@@ -128,7 +190,7 @@ export function CourseAccessSheet() {
     );
   }, [excluded, open]);
 
-  // Accumulate active visible site dwell time across SPA navigation; present at 30s after interaction.
+  // Sub-15s dual trigger race: 10.5s visible dwell OR 18% scroll >=5s OR desktop exit-intent >=4.5s.
   useEffect(() => {
     if (excluded || open) return;
     if (typeof navigator !== "undefined" && navigator.webdriver) return;
@@ -151,10 +213,21 @@ export function CourseAccessSheet() {
     } catch {
       accumulatedMs = 0;
     }
+    activeDwellRef.current = accumulatedMs;
+
+    const triggerOrArm = () => {
+      if (hasInteractedRef.current) {
+        tryOpenShortCard();
+      } else {
+        // Hold armed until first trusted gesture so CrUX LCP stays 100% locked on Hero.
+        pendingRevealRef.current = true;
+      }
+    };
 
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      accumulatedMs += 1000;
+      accumulatedMs += 500;
+      activeDwellRef.current = accumulatedMs;
       try {
         window.sessionStorage.setItem(
           DWELL_STORAGE_KEY,
@@ -164,55 +237,109 @@ export function CourseAccessSheet() {
         // Ignore storage write failures.
       }
 
-      if (accumulatedMs < DWELL_TRIGGER_MS) return;
-      // Wait for real scroll/pointer/key input so Chromium never counts this image as CrUX LCP.
-      if (!hasInteractedRef.current) return;
-
-      const conciergeDrawerOpen = Boolean(
-        document.querySelector('[data-concierge-mode="drawer"]'),
-      );
-      if (conciergeDrawerOpen) return;
-
-      window.clearInterval(timer);
-      try {
-        window.sessionStorage.setItem(SESSION_SEEN_KEY, "1");
-      } catch {
-        // Ignore storage write failures.
+      if (accumulatedMs >= DWELL_TRIGGER_MS) {
+        window.clearInterval(timer);
+        triggerOrArm();
       }
-      setCardSize("short");
-      setSelectedChipIdx(0);
-      setOpen(true);
-    }, 1000);
+    }, 500);
 
-    return () => window.clearInterval(timer);
-  }, [excluded, open, pathname]);
+    const onScrollDepth = (event: Event) => {
+      if (!event.isTrusted) return;
+      if (activeDwellRef.current < SCROLL_FALLBACK_MS) return;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      if (window.scrollY / maxScroll >= SCROLL_FALLBACK_PCT) {
+        hasInteractedRef.current = true;
+        window.clearInterval(timer);
+        tryOpenShortCard();
+      }
+    };
 
-  // Allow explicit user-triggered open into the Big Showcase Card from page buttons.
+    const onMouseLeave = (event: MouseEvent) => {
+      if (event.clientY > 8) return;
+      if (window.innerWidth < 1024) return;
+      if (activeDwellRef.current < EXIT_INTENT_MIN_MS) return;
+      window.clearInterval(timer);
+      triggerOrArm();
+    };
+
+    window.addEventListener("scroll", onScrollDepth, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onMouseLeave);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("scroll", onScrollDepth);
+      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
+    };
+  }, [excluded, open, pathname, tryOpenShortCard]);
+
+  // Allow explicit user-triggered open into the Big Showcase Card from page buttons,
+  // and immediately yield if the visitor taps the MobileThumbNav WhatsApp concierge drawer.
   useEffect(() => {
     if (excluded) return;
     const onOpenBig = () => {
       hasInteractedRef.current = true;
+      pendingRevealRef.current = false;
       setSelectedChipIdx(0);
       setCardSize("big");
       setOpen(true);
     };
+    const onConciergeOpen = () => {
+      setCardSize("short");
+      setOpen(false);
+    };
     window.addEventListener("markos:open-context-big-card", onOpenBig);
+    window.addEventListener("markos:open-whatsapp-concierge", onConciergeOpen);
+    window.addEventListener(
+      "markos:toggle-whatsapp-concierge",
+      onConciergeOpen,
+    );
     return () => {
       window.removeEventListener("markos:open-context-big-card", onOpenBig);
+      window.removeEventListener(
+        "markos:open-whatsapp-concierge",
+        onConciergeOpen,
+      );
+      window.removeEventListener(
+        "markos:toggle-whatsapp-concierge",
+        onConciergeOpen,
+      );
     };
   }, [excluded]);
 
+  const stampDismissSession = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(
+        DISMISS_TS_SESSION_KEY,
+        String(Date.now()),
+      );
+    } catch {
+      // Ignore storage failures.
+    }
+  }, []);
+
   const dismiss = useCallback(() => {
     writePref({ dismissedAt: Date.now() });
+    stampDismissSession();
     setCardSize("short");
     setOpen(false);
-  }, []);
+  }, [stampDismissSession]);
+
+  const handleBleedValve = useCallback(() => {
+    writePref({ bleedAt: Date.now() });
+    stampDismissSession();
+    setCardSize("short");
+    setOpen(false);
+  }, [stampDismissSession]);
 
   const handleConvert = useCallback(() => {
     writePref({ convertedAt: Date.now() });
+    stampDismissSession();
     setCardSize("short");
     setOpen(false);
-  }, []);
+  }, [stampDismissSession]);
 
   useEffect(() => {
     if (!open) return;
@@ -231,11 +358,7 @@ export function CourseAccessSheet() {
   const activeChip =
     context.quickChips[selectedChipIdx] ?? context.quickChips[0];
   const messageWithRoute = `${activeChip.message} [Page: ${pathname.slice(0, 64)}]`;
-  const waHref = getWhatsAppUrl(
-    cardSize === "big"
-      ? messageWithRoute
-      : `${context.defaultMessage} [Page: ${pathname.slice(0, 64)}]`,
-  );
+  const waHref = getWhatsAppUrl(messageWithRoute);
 
   // USER-INITIATED BIG VISUAL GRID SHOWCASE CARD
   if (cardSize === "big") {
@@ -268,7 +391,7 @@ export function CourseAccessSheet() {
                 aria-label="Switch to compact short card"
               >
                 <Minimize2 size={13} aria-hidden="true" />
-                <span>Short card</span>
+                <span>Compact</span>
               </button>
               <button
                 type="button"
@@ -283,6 +406,10 @@ export function CourseAccessSheet() {
 
           <div className={styles.bigHeroGrid}>
             <div className={styles.bigHeroCopy}>
+              <p className={styles.velvetRope}>
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span>{context.velvetRopeNote}</span>
+              </p>
               <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
               <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
             </div>
@@ -313,7 +440,7 @@ export function CourseAccessSheet() {
 
           <div className={styles.chipSection}>
             <span className={styles.chipHeading}>
-              CHOOSE YOUR EXACT TOPIC (PRE-FILLS WHATSAPP):
+              STEP 1 · SELECT YOUR CAPITAL TIER OR COURSE TRACK (PRE-QUALIFIES WHATSAPP):
             </span>
             <div className={styles.chipRow}>
               {context.quickChips.map((chip, idx) => (
@@ -325,7 +452,10 @@ export function CourseAccessSheet() {
                     selectedChipIdx === idx ? styles.chipActive : styles.chipBtn
                   }
                 >
-                  {chip.label}
+                  <span>{chip.label}</span>
+                  {chip.sublabel ? (
+                    <small className={styles.chipSub}>{chip.sublabel}</small>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -335,7 +465,9 @@ export function CourseAccessSheet() {
             href={waHref}
             placement={`page-popup:${context.vertical}`}
             intentTag={activeChip.intentTag}
-            captionVariant="big-visual-grid-v3"
+            captionVariant="big-qualified-v4"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={handleConvert}
             className={styles.bigCtaButton}
           >
@@ -344,97 +476,131 @@ export function CourseAccessSheet() {
             <ArrowUpRight size={17} aria-hidden="true" />
           </WhatsAppLink>
 
+          <button
+            type="button"
+            className={styles.bleedValveBtn}
+            onClick={handleBleedValve}
+          >
+            {context.bleedValveLabel}
+          </button>
+
           <p className={styles.bigMetaNote}>{context.trustNote}</p>
         </article>
       </div>
     );
   }
 
-  // DEFAULT 30-SECOND GOOGLE-COMPLIANT VISUAL SHORT CARD (NON-MODAL)
+  // DEFAULT <15s GOOGLE-COMPLIANT VISUAL QUALIFICATION SHORT CARD (NON-MODAL)
+  // Wrapped strictly in <div data-nosnippet> per Google Search Central documentation.
   return (
-    <aside
-      className={styles.sheet}
-      role="complementary"
-      aria-label={context.shortTitle}
-      data-nosnippet
-    >
-      <div className={styles.accentBar} aria-hidden="true" />
+    <div data-nosnippet>
+      <aside
+        className={styles.sheet}
+        role="complementary"
+        aria-label={context.shortTitle}
+      >
+        <div className={styles.accentBar} aria-hidden="true" />
 
-      <div className={styles.headerRow}>
-        <span className={styles.pill}>
-          <span className={styles.liveDot} aria-hidden="true" />
-          {context.eyebrow}
-        </span>
-        <button
-          type="button"
-          className={styles.closeBtn}
-          onClick={dismiss}
-          aria-label="Dismiss quick desk card"
-        >
-          <X size={16} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className={styles.shortVisualGrid}>
-        <button
-          type="button"
-          className={styles.shortImageBtn}
-          onClick={() => setCardSize("big")}
-          aria-label={`Preview ${context.shortTitle}`}
-        >
-          <Image
-            src={context.imageSrc}
-            alt={context.imageAlt}
-            width={640}
-            height={360}
-            sizes="(max-width: 767px) 120px, 380px"
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            className={styles.cardImg}
-          />
-        </button>
-
-        <div className={styles.shortCopyBlock}>
-          <h2 className={styles.title}>{context.shortTitle}</h2>
-          <p className={styles.subtitle}>{context.shortSubtitle}</p>
+        <div className={styles.headerRow}>
+          <span className={styles.pill}>
+            <span className={styles.liveDot} aria-hidden="true" />
+            {context.eyebrow}
+          </span>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={dismiss}
+            aria-label="Dismiss quick desk card"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
         </div>
-      </div>
 
-      <div className={styles.shortMiniGrid} aria-label="Included study modules">
-        {context.tiles.map((tile) => (
-          <div key={tile.code} className={styles.shortMiniTile}>
-            <span className={styles.shortMiniCode}>{tile.code}</span>
-            <strong className={styles.shortMiniTitle}>{tile.title}</strong>
+        <div className={styles.shortVisualGrid}>
+          <button
+            type="button"
+            className={styles.shortImageBtn}
+            onClick={() => setCardSize("big")}
+            aria-label={`Preview ${context.shortTitle}`}
+          >
+            <Image
+              src={context.imageSrc}
+              alt={context.imageAlt}
+              width={640}
+              height={360}
+              sizes="(max-width: 767px) 118px, 344px"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              className={styles.cardImg}
+            />
+          </button>
+
+          <div className={styles.shortCopyBlock}>
+            <p className={styles.shortVelvet}>{context.velvetRopeNote}</p>
+            <h2 className={styles.title}>{context.shortTitle}</h2>
+            <p className={styles.subtitle}>{context.shortSubtitle}</p>
           </div>
-        ))}
-      </div>
+        </div>
 
-      <div className={styles.shortActionRow}>
-        <WhatsAppLink
-          href={waHref}
-          placement={`page-popup:${context.vertical}`}
-          intentTag={`short-${context.vertical}`}
-          captionVariant="short-visual-grid-v3"
-          onClick={handleConvert}
-          className={styles.ctaButton}
+        {/* 1-Tap Qualification Tier Pills directly inside Short Card */}
+        <div
+          className={styles.shortTierStrip}
+          role="group"
+          aria-label="Select your funded target or course track"
         >
-          <WhatsAppIcon size={17} aria-hidden />
-          <span>{context.ctaLabel}</span>
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </WhatsAppLink>
+          {context.quickChips.map((chip, idx) => (
+            <button
+              key={chip.intentTag}
+              type="button"
+              onClick={() => setSelectedChipIdx(idx)}
+              className={
+                selectedChipIdx === idx
+                  ? styles.shortTierActive
+                  : styles.shortTierBtn
+              }
+            >
+              <strong>{chip.label}</strong>
+              {chip.sublabel ? <span>{chip.sublabel}</span> : null}
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.shortActionRow}>
+          <WhatsAppLink
+            href={waHref}
+            placement={`page-popup:${context.vertical}`}
+            intentTag={activeChip.intentTag}
+            captionVariant="short-qualified-v4"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleConvert}
+            className={styles.ctaButton}
+          >
+            <WhatsAppIcon size={17} aria-hidden />
+            <span>{context.ctaLabel}</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </WhatsAppLink>
+
+          <button
+            type="button"
+            className={styles.expandBigBtn}
+            onClick={() => setCardSize("big")}
+            aria-label={context.expandLabel}
+          >
+            <Maximize2 size={13} aria-hidden="true" />
+            <span>{context.expandLabel}</span>
+          </button>
+        </div>
 
         <button
           type="button"
-          className={styles.expandBigBtn}
-          onClick={() => setCardSize("big")}
+          className={styles.bleedValveBtn}
+          onClick={handleBleedValve}
         >
-          <Maximize2 size={13} aria-hidden="true" />
-          <span>{context.expandLabel}</span>
+          {context.bleedValveLabel}
         </button>
-      </div>
-
-      <p className={styles.metaNote}>{context.trustNote}</p>
-    </aside>
+      </aside>
+    </div>
   );
 }

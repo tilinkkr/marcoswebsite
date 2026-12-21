@@ -49,6 +49,7 @@ export function CookieConsentBanner() {
       return;
     }
     const timer = window.setTimeout(() => {
+      if (document.documentElement.dataset.courseBriefOpen === "true") return;
       setVisible(true);
     }, 1800);
     const hideBanner = () => setVisible(false);

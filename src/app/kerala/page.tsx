@@ -12,9 +12,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title = "Best Forex Community & Trading Group in Kerala (Malayalam)";
+const title = "Forex Trading Course & Community Kerala (Malayalam)";
 const description =
-  "Join MARKOS, Kerala's verified Malayalam & English forex community & trading group for Kochi, Malappuram, Kozhikode, Trivandrum & GCC traders.";
+  "Paid live Malayalam & English forex course, $10K+ funded account coaching & verified Kerala community (Kochi, Calicut, Malappuram, GCC). 6:30 PM IST.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | MARKOS` },
@@ -98,7 +98,7 @@ const faqs = [
 
 export default function KeralaPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, I'm from Kerala and want to join your Malayalam & English forex / funded-account WhatsApp community.",
+    "Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA MALAYALAM COURSE & $10K+ DESK] Confirmed: serious learner (no free accounts/signals). Please share the Free 12-Module Pre-Funded Course & evening Malayalam/English live class timings ($100 Founding Pass).",
   );
   const jsonLd = {
     "@context": "https://schema.org",
@@ -154,7 +154,14 @@ export default function KeralaPage() {
           "United Arab Emirates",
         ],
         availableLanguage: ["English", "Malayalam"],
-        makesOffer: { "@id": `${absoluteUrl("/trading-education")}#course` },
+        makesOffer: {
+          "@type": "Offer",
+          name: "MARKOS Founding Pass Live Forex & Funded Account Mentorship",
+          price: "100",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl("/join"),
+        },
       },
       {
         "@type": "FAQPage",
@@ -215,7 +222,7 @@ export default function KeralaPage() {
                 data-whatsapp-primary
               >
                 <WhatsAppIcon size={17} />
-                <span>Join Kerala WhatsApp Group (Free to Ask)</span>
+                <span>Book Live Malayalam Course &amp; Desk Info (WhatsApp)</span>
               </WhatsAppLink>
               <Link className={styles.action} href="/trading-education">
                 MALAYALAM COURSE &amp; CLASSES →
@@ -354,6 +361,18 @@ export default function KeralaPage() {
             </table>
           </div>
           <ul className={local.links}>
+            <li>
+              <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
+                Best Forex Trading Course in India, Bangalore &amp; Malayalam
+                (2026): Fees &amp; 60-Day Roadmap
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026">
+                Simple Forex Strategy &amp; Wealth Math (2026): Strategies,
+                Market Analysis &amp; $10K-$100K India Prices
+              </Link>
+            </li>
             <li>
               <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
                 Forex Trading Community, Groups, Signals &amp; Mentor in India

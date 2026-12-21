@@ -14,20 +14,20 @@ import { ModernTrader } from "@/components/sections/ModernTrader";
 import { VisionReveal } from "@/components/sections/VisionReveal";
 
 export const metadata: Metadata = {
-  // Brand first + global forex, funded account & live trading community positioning.
+  // Brand first + high-intent $10K-$100K funded accounts, paid forex courses & 12-module prep.
   title: {
-    absolute: "MARKOS | Global Forex, Funded Accounts & Live Trading Desk",
+    absolute: "MARKOS | $10K-$100K Funded Accounts & Live Forex Course Desk",
   },
   description:
-    "Global forex, major pairs & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India): weekday Google Meet sessions, 0.5% risk math & mentor desk.",
+    "MARKOS: $10K-$100K funded account prices & brokers, paid live forex courses (India, Bangalore, Kerala & GCC), 12 free pre-funded modules & 0.5% risk.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MARKOS | Global Forex, Funded Accounts & Live Trading Desk",
+    title: "MARKOS | $10K-$100K Funded Accounts & Live Forex Course Desk",
     description:
-      "Process-first global forex & funded-account trading community across UAE/GCC, UK, USA, EU, Australia, Canada, Singapore & India: weekday Google Meet sessions & 0.5% risk rules.",
+      "MARKOS: $10K-$100K funded account prices & brokers, paid live forex courses (India, Bangalore, Kerala & GCC), 12 free pre-funded modules & 0.5% risk.",
     url: "/",
     locale: "en_US",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Global Forex & Funded Account Trading Community" }]
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Accounts and Live Forex Course Desk" }]
   },
 };
 

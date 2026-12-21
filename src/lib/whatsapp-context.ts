@@ -159,8 +159,8 @@ export function getConciergeContext(
           message: `Hi MARKOS, I'm about to buy a prop-firm challenge. Can you quickly check the rules with me first?${readingNote}`,
         },
         {
-          label: "Best starter size ($5K vs $10K vs $25K)?",
-          message: `Hi MARKOS, should I start with a $5K, $10K, or $25K funded account for my budget?${readingNote}`,
+          label: "Best funded tier ($10K vs $25K vs $50K-$100K)?",
+          message: `Hi MARKOS, [QUALIFIED REQUEST | TIER COMPARISON] I am preparing to fund my own $10K-$100K account and want your honest tier + 12-module prep recommendation.${readingNote}`,
         },
       ],
     };
@@ -201,33 +201,63 @@ export function getConciergeContext(
   }
 
   if (
-    path.includes("kerala") ||
-    path.includes("malayalam") ||
     path.includes("education") ||
-    path.includes("beginner") ||
-    path.includes("course")
+    path.includes("course") ||
+    path.includes("roadmap") ||
+    path.startsWith("/india")
   ) {
     return {
-      eyebrow: "KERALA & MALAYALAM DESK · LIVE",
-      whisper: "Prefer asking in Malayalam? Tap here.",
-      placeholder: "Ask in Malayalam or English about starting...",
-      defaultMessage: `Hi MARKOS, I'd like to ask in Malayalam / English about learning forex and funded-account trading properly.${readingNote}`,
+      eyebrow: "INDIA, BANGALORE & ONLINE COURSE DESK · $100 PASS",
+      whisper: "Comparing Forex Courses or 60-Day Roadmap?",
+      subcopy:
+        "Finish our Free 12-Module Pre-Funded Course before paying ₹25K-₹80K elsewhere or buying a $10K+ eval.",
+      placeholder: "Ask about Bangalore/India IST classes, 60-day roadmap or $10K+ prep...",
+      defaultMessage: `Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 12 FREE MODULES] Confirmed: serious learner (no free accounts/signals). Share your 60-Day Forex Roadmap & $100 live weekday class schedule.${readingNote}`,
       questions: [
         {
-          label: "Malayalam beginner roadmap (step by step)",
-          message: `Hi MARKOS, I'm a beginner looking for your Malayalam / English forex trading roadmap.${readingNote}`,
+          label: "Get Free 12-Module Pre-Funded Course + 60-Day Roadmap",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | 12-MODULE PRE-FUNDED COURSE] Send the Free 12-Module Pre-Funded Course and 60-Day Forex Roadmap before I buy my $10K+ evaluation.${readingNote}`,
         },
         {
-          label: "Live Google Meet class timings & $100 access",
-          message: `Hi MARKOS, please share your weekday Google Meet timings and what is included in the $100 access.${readingNote}`,
+          label: "Bangalore / Pan-India 6:30 PM IST Live Course ($100 Pass)",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | INDIA / BANGALORE LIVE COURSE] Please share your 6:30 PM IST weekday Google Meet syllabus & $100 Founding Pass details.${readingNote}`,
         },
         {
-          label: "Is forex / funded trading legal in India?",
-          message: `Hi MARKOS, can you clarify the legal difference between domestic brokers and prop firms in India?${readingNote}`,
+          label: "Verify $10K-$100K Broker Prices & Payout Doubts (India)",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ INDIA BROKER CHECK] I am preparing to buy a $10K-$100K funded account. Please verify safe India brokers & Riseworks e-FIRA rails.${readingNote}`,
         },
         {
-          label: "Join the verified Kerala & GCC community",
-          message: `Hi MARKOS, I want to join the verified MARKOS Kerala & GCC trading community.${readingNote}`,
+          label: "Speak in Malayalam / English with a Mentor",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | BILINGUAL MENTOR] I'd like to discuss your paid weekday live mentorship & $10K+ prep in English or Malayalam.${readingNote}`,
+        },
+      ],
+    };
+  }
+
+  if (path.includes("kerala") || path.includes("malayalam")) {
+    return {
+      eyebrow: "KERALA & MALAYALAM COURSE DESK · LIVE IST/GST",
+      whisper: "Malayalam Forex Course & $10K+ Funded Desk",
+      subcopy:
+        "No free accounts or Telegram signals: paid weekday Malayalam/EN classes ($100 Pass) + 12 Free Pre-Funded Modules.",
+      placeholder: "Ask in Malayalam or English about live course or $10K+ prep...",
+      defaultMessage: `Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA MALAYALAM COURSE] Confirmed: serious learner preparing for structured training or a self-funded $10K+ account. Share timings & 12 Free Modules.${readingNote}`,
+      questions: [
+        {
+          label: "Malayalam 60-Day Course + 12 Free Pre-Funded Modules",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | MALAYALAM COURSE] Send the Free 12-Module Pre-Funded Course and Malayalam/English 60-Day Roadmap.${readingNote}`,
+        },
+        {
+          label: "Live 6:30 PM IST / 5 PM Dubai Classes ($100 Pass)",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | LIVE MALAYALAM CLASSES] Please share weekday Google Meet timings and full details of the $100 Founding Pass.${readingNote}`,
+        },
+        {
+          label: "$10K-$100K Funded Rules, ITR-3 Tax & Riseworks Check",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA $10K+ RULES] Can you clarify $10K+ funded broker rules, Riseworks e-FIRA & Kerala tax niyamangal?${readingNote}`,
+        },
+        {
+          label: "Join Verified Kerala & GCC Peer Desk",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA / GCC DESK] I want to join your zero-signal Kerala & GCC weekday live execution desk.${readingNote}`,
         },
       ],
     };
@@ -243,52 +273,56 @@ export function getConciergeContext(
     path.includes("futures")
   ) {
     return {
-      eyebrow: "PROP-FIRM AUDIT DESK · FREE CHECK",
-      whisper: "Unsure which prop firm is safe? Ask free.",
-      placeholder: "Ask about FTMO, FundingPips, rules, or fees...",
-      defaultMessage: `Hi MARKOS, I'm comparing prop firms and want a quick unbiased rule check before paying any fee.${readingNote}`,
+      eyebrow: "$10K-$100K PROP-FIRM AUDIT DESK · SELF-FUNDED BUYERS",
+      whisper: "Buying a $10K-$100K Funded Account? Verify Rules First.",
+      subcopy:
+        "No free funded accounts: finish our 12 Free Pre-Funded Modules & audit static drawdown before checkout.",
+      placeholder: "Ask about $10K-$100K prices, FTMO, BrightFunded or payouts...",
+      defaultMessage: `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K RULE AUDIT] Confirmed: funding my own evaluation (not requesting a free account). Please share the 12 Free Pre-Funded Modules & rule audit.${readingNote}`,
       questions: [
         {
-          label: "Which prop firm is safest for India in 2026?",
-          message: `Hi MARKOS, which prop firm do you see working cleanly for Indian traders right now?${readingNote}`,
+          label: "Verify $10K-$100K India Broker Prices & Payout Rails",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K BROKER AUDIT] Which static-drawdown prop firms work cleanest for Indian/GCC buyers right now?${readingNote}`,
         },
         {
-          label: "Audit my challenge rules before I buy",
-          message: `Hi MARKOS, can you help me check hidden drawdown and consistency rules before I buy a challenge?${readingNote}`,
+          label: "Unlock 12 Free Pre-Funded Modules Before Paying Fee",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | 12 FREE MODULES BEFORE $10K+] Before spending ₹8.5K-₹45K on a challenge, send me the Free 12-Module Pre-Funded Course.${readingNote}`,
         },
         {
-          label: "Instant funding vs 2-step: which is better?",
-          message: `Hi MARKOS, should I choose instant funding, 1-step, or a 2-step static funded account?${readingNote}`,
+          label: "Check Hidden Consistency & Drawdown Doubts",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | DRAWDOWN & CONSISTENCY CHECK] Help me verify static vs trailing rules before I pay my evaluation fee.${readingNote}`,
         },
         {
-          label: "How does MARKOS live mentorship help me pass?",
-          message: `Hi MARKOS, how does your daily Google Meet desk help traders pass and keep funded accounts?${readingNote}`,
+          label: "Weekday Live Coaching ($100 Founding Pass)",
+          message: `Hi MARKOS Desk, [QUALIFIED REQUEST | PASSING COACHING] How does your weekday Google Meet desk ($100 Pass) help self-funded traders pass cleanly?${readingNote}`,
         },
       ],
     };
   }
 
   return {
-    eyebrow: "MARKOS LIVE DESK · ENGLISH / MALAYALAM",
-    whisper: "Have a trading doubt? Ask our desk free.",
-    placeholder: "Type any question about forex or funded accounts...",
-    defaultMessage: `Hi MARKOS, I visited markos.in and have a quick question about trading and funded accounts.${readingNote}`,
+    eyebrow: "MARKOS $10K+ FUNDED & COURSE DESK · EN / ML",
+    whisper: "Planning a $10K+ Funded Account or Forex Course?",
+    subcopy:
+      "Self-funded evaluation buyers & serious students only (zero free funded accounts or signals).",
+    placeholder: "Ask about $10K-$100K prices, 12-module prep or live course...",
+    defaultMessage: `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PREP & COURSE] Confirmed: preparing to fund my own $10K+ account or enroll in structured training. Send the 12 Free Pre-Funded Modules & schedule.${readingNote}`,
     questions: [
       {
-        label: "I'm new to trading: where should I start?",
-        message: `Hi MARKOS, I'm new to forex and funded accounts. What is the safest step-by-step way to start?${readingNote}`,
+        label: "Unlock 12 Free Pre-Funded Modules ($10K-$100K Prep)",
+        message: `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ 12 FREE MODULES] Confirmed: funding my own evaluation. Send the Free 12-Module Pre-Funded Course + 0.5% risk sheet.${readingNote}`,
       },
       {
-        label: "Which funded account is safest for India / GCC?",
-        message: `Hi MARKOS, which funded account firms are cleanest for India and GCC traders right now?${readingNote}`,
+        label: "Compare $10K-$100K Funded Brokers & Prices (India/GCC)",
+        message: `Hi MARKOS Desk, [QUALIFIED REQUEST | BROKER & PRICE CHECK] Help me compare clean $10K-$100K static funded brokers and Riseworks payouts.${readingNote}`,
       },
       {
-        label: "Daily Google Meet live desk timings & details",
-        message: `Hi MARKOS, please share details of your weekday Google Meet live trading desk and $100 access.${readingNote}`,
+        label: "Paid Live Forex Course & 60-Day Roadmap ($100 Pass)",
+        message: `Hi MARKOS Desk, [QUALIFIED REQUEST | PAID FOREX COURSE] Share your 60-Day Forex Roadmap, weekday 6:30 PM IST Google Meet schedule & $100 Founding Pass details.${readingNote}`,
       },
       {
-        label: "Chat in Malayalam / English with a mentor",
-        message: `Hi MARKOS, I'd like to ask a few trading questions in Malayalam or English.${readingNote}`,
+        label: "Chat in English or Malayalam With a Mentor",
+        message: `Hi MARKOS Desk, [QUALIFIED REQUEST | MENTOR DESK] I'd like to discuss your paid mentorship or $10K+ funded prep in English or Malayalam.${readingNote}`,
       },
     ],
   };

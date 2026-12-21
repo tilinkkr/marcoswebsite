@@ -39,7 +39,11 @@ export const INDIA_CITIES: IndiaCity[] = [
       },
       {
         q: "What is the best time to trade XAUUSD or funded accounts from Bangalore?",
-        a: "In IST (UTC+5:30), London opens around 1:30 PM IST in winter (12:30 PM in summer) and the high-liquidity London–New York overlap runs roughly 6:30 PM to 9:30 PM IST: fitting smoothly after office hours in Bengaluru.",
+        a: "In IST (UTC+5:30), London opens around 1:30 PM IST in winter (12:30 PM in summer) and the high-liquidity London-New York overlap runs roughly 6:30 PM to 9:30 PM IST: fitting smoothly after office hours in Bengaluru.",
+      },
+      {
+        q: "Which is the best forex trading course in Bangalore for working IT professionals?",
+        a: "Instead of paying ₹20,000-₹50,000 for multi-week classroom traffic commutes around Church Street or Koramangala, Bengaluru professionals join MARKOS's weekday 6:30 PM to 9:30 PM IST live Google Meet desk ($100 Founding Pass) paired with our Free 12-Module Pre-Funded Course and 60-Day Forex Execution Roadmap.",
       },
     ],
   },

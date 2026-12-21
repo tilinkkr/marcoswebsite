@@ -13,29 +13,31 @@ import local from "../gcc/gcc.module.css";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Forex Trading Mentor & Live Course: India & Kerala (2026)",
+  title: {
+    absolute: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
+  },
   description:
-    "Process-first forex trading mentor & Malayalam/English live guidance across India & Kerala ($100 Founding Pass): 6-module syllabus, 7-point audit & IST hours.",
+    "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
   alternates: { canonical: "/trading-education" },
   openGraph: {
-    title: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
+    title: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
     description:
-      "Process-first forex trading mentor & Malayalam/English live guidance across India & Kerala ($100 Founding Pass): 6-module syllabus, 7-point audit & IST hours.",
+      "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
     url: "/trading-education",
     images: [
       {
         url: "/images/brand/markos-og.jpg",
         width: 1200,
         height: 630,
-        alt: "MARKOS Forex Trading Mentor & Live Classes in India and Kerala",
+        alt: "MARKOS Best Forex Trading Course & Live Mentor Desk in India, Bangalore and Kerala",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
+    title: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
     description:
-      "Structured forex, XAUUSD & drawdown risk mentorship across India, Kerala & GCC with weekday IST Google Meet classes and zero signal hype.",
+      "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
     images: ["/images/brand/markos-og.jpg"],
   },
 };
@@ -120,7 +122,7 @@ const courseFaqs = [
 
 export default function TradingEducationPage() {
   const whatsapp = getWhatsAppUrl(
-    "Hi MARKOS, I am looking for a structured forex trading mentor in India/Kerala (English or Malayalam). Please share your weekday live class syllabus and schedule.",
+    "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 12 FREE PRE-FUNDED MODULES] Confirmed: serious learner (no free accounts/signals). Share your 60-Day Forex Roadmap, Free 12-Module Pre-Funded Course & $100 Founding Pass live class schedule.",
   );
 
   const jsonLd = {
@@ -132,7 +134,7 @@ export default function TradingEducationPage() {
         url: absoluteUrl("/trading-education"),
         name: "Forex Trading Mentor & Live Course: India & Kerala (2026) | MARKOS",
         inLanguage: ["en-IN", "ml-IN"],
-        dateModified: "2026-12-09",
+        dateModified: "2026-12-21",
         mainEntity: { "@id": `${absoluteUrl("/trading-education")}#curriculum-list` },
         mentions: [
           {
@@ -159,12 +161,26 @@ export default function TradingEducationPage() {
             item: {
               "@type": "Course",
               "@id": `${absoluteUrl("/trading-education")}#risk-management`,
+              url: `${absoluteUrl("/trading-education")}#risk-management`,
               name: "Position Sizing and Drawdown Risk Management",
               description:
                 "Structured training on fixed 0.25% to 0.50% per-trade risk caps, daily loss limits, and capital preservation math for Indian and GCC traders.",
               educationalLevel: "Beginner to Intermediate",
               inLanguage: ["en-IN", "ml-IN"],
-              provider: { "@id": `${SITE_URL}/#organization` },
+              provider: {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: "MARKOS",
+                sameAs: SITE_URL,
+              },
+              offers: {
+                "@type": "Offer",
+                category: "Paid",
+                price: "100",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+                url: absoluteUrl("/join"),
+              },
               hasCourseInstance: {
                 "@type": "CourseInstance",
                 courseMode: "online",
@@ -183,15 +199,30 @@ export default function TradingEducationPage() {
             item: {
               "@type": "Course",
               "@id": `${absoluteUrl("/trading-education")}#session-structure`,
+              url: `${absoluteUrl("/trading-education")}#session-structure`,
               name: "Market Structure and IST Session Planning Fundamentals",
               description:
                 "Educational breakdown of London and New York overlap liquidity cycles (6:30 PM to 9:30 PM IST), macro catalysts, and post-session journaling.",
               educationalLevel: "Beginner to Intermediate",
               inLanguage: ["en-IN", "ml-IN"],
-              provider: { "@id": `${SITE_URL}/#organization` },
+              provider: {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: "MARKOS",
+                sameAs: SITE_URL,
+              },
+              offers: {
+                "@type": "Offer",
+                category: "Paid",
+                price: "100",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+                url: absoluteUrl("/join"),
+              },
               hasCourseInstance: {
                 "@type": "CourseInstance",
                 courseMode: "online",
+                courseWorkload: "PT15H",
                 instructor: { "@id": `${SITE_URL}/team/authors/rahul-raja#person` },
               },
             },
@@ -202,15 +233,30 @@ export default function TradingEducationPage() {
             item: {
               "@type": "Course",
               "@id": `${absoluteUrl("/trading-education")}#regulatory-literacy`,
+              url: `${absoluteUrl("/trading-education")}#regulatory-literacy`,
               name: "Indian FX Regulatory Literacy and Signal Scam Avoidance",
               description:
                 "Overview of RBI FEMA 1999 boundaries, SEBI IA/RA rules, prop-firm rule audits, and vetting unauthorized Telegram/WhatsApp signal groups.",
               educationalLevel: "Beginner to Intermediate",
               inLanguage: ["en-IN", "ml-IN"],
-              provider: { "@id": `${SITE_URL}/#organization` },
+              provider: {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: "MARKOS",
+                sameAs: SITE_URL,
+              },
+              offers: {
+                "@type": "Offer",
+                category: "Paid",
+                price: "100",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+                url: absoluteUrl("/join"),
+              },
               hasCourseInstance: {
                 "@type": "CourseInstance",
                 courseMode: "online",
+                courseWorkload: "PT10H",
                 instructor: { "@id": `${SITE_URL}/team/authors/linu-babu#person` },
               },
             },
@@ -258,9 +304,9 @@ export default function TradingEducationPage() {
               MALAYALAM
             </p>
             <h1>
-              FOREX TRADING MENTORSHIP &amp; LIVE CLASSES{" "}
+              BEST FOREX TRADING COURSE &amp; LIVE MENTORSHIP{" "}
               <br />
-              <span>INDIA, KERALA &amp; GCC (ENGLISH / MALAYALAM).</span>
+              <span>INDIA, BANGALORE, KERALA &amp; GCC (EN / MALAYALAM).</span>
             </h1>
             <p className={styles.lede}>
               <strong>Direct answer:</strong> MARKOS provides process-first
@@ -291,12 +337,55 @@ export default function TradingEducationPage() {
               </Link>
               <Link
                 className={styles.action}
-                href="/insights/forex-trading-community-groups-signals-mentor-india-2026"
+                href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026"
               >
-                7-POINT MENTOR &amp; SCAM AUDIT{" "}
+                60-DAY ROADMAP &amp; COURSE FEE AUDIT{" "}
                 <ArrowUpRight size={17} aria-hidden />
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="prefunded-12-modules">
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>
+              BEFORE YOU BUY A $10K-$100K FUNDED ACCOUNT · FREE 12-MODULE PREP
+            </p>
+            <h2 id="prefunded-12-modules">
+              Free 12-Module Pre-Funded Course + 60-Day Bangalore &amp; Kerala Roadmap
+            </h2>
+          </div>
+          <div className={styles.paths} style={{ marginTop: "1rem" }}>
+            <article className={styles.path}>
+              <p className={styles.label}>MODULES 01-06 · FREE PREP</p>
+              <h3>MECHANICS, MT5/TV &amp; 1-SETUP STRUCTURE.</h3>
+              <p>
+                Master pips, spreads, London-NY IST killzones (6:30-9:30 PM IST),
+                and clean 1-setup liquidity pullbacks before risking a single rupee
+                on a funded account or ₹25K-₹80K course.
+              </p>
+            </article>
+            <article className={styles.path}>
+              <p className={styles.label}>MODULES 07-12 · DRAWDOWN SHIELD</p>
+              <h3>$10K-$100K RISK MATH, BROKERS &amp; e-FIRA PAYOUTS.</h3>
+              <p>
+                Lock 0.5% lot sizing, CPI/NFP news blackouts, static drawdown rules,
+                and Riseworks e-FIRA / ITR-3 payout readiness for self-funded India,
+                Bangalore, Kerala &amp; GCC buyers.
+              </p>
+            </article>
+            <article className={styles.path}>
+              <p className={styles.label}>60-DAY LIVE DESK · $100 PASS</p>
+              <h3>BANGALORE EVENING IST &amp; KERALA MALAYALAM TRACKS.</h3>
+              <p>
+                After finishing the 12 free modules, join weekday evening Google Meet
+                live trade reviews with zero classroom commutes. Compare all fees in our{" "}
+                <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
+                  2026 India &amp; Bangalore 60-Day Course Audit
+                </Link>
+                .
+              </p>
+            </article>
           </div>
         </section>
 

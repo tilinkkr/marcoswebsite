@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | MARKOS",
   },
   description:
-    "MARKOS is a global forex, major pairs, XAUUSD, NASDAQ & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India) with weekday live Google Meet sessions and 0.5% risk rules.",
+    "MARKOS: $10K-$100K funded account buyer guides, paid live forex courses (India, Bangalore, Kerala & GCC), 12 free pre-funded modules & 0.5% risk desk.",
   applicationName: "MARKOS",
   metadataBase: new URL(SITE_URL),
   category: "finance",

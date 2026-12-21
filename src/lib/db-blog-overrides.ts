@@ -33,10 +33,10 @@ type DbPostOverride = {
 export const DB_POST_SEO_OVERRIDES: Readonly<Record<string, DbPostOverride>> = {
   "top-10-prop-firms-funded-accounts-compared": {
     title:
-      "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Scored",
-    seo_title: "Best Funded Accounts (Dec 2026): Top 10 Prop Firms Scored",
+      "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Scored ($10K-$100K)",
+    seo_title: "Best Funded Accounts 2026: Top 10 Firms ($10K-$100K Prices)",
     seo_description:
-      "Dec 2026 audit of best funded accounts & top 10 prop firms: verified USD/INR fees from $29, static drawdown, consistency caps & Riseworks payout scores.",
+      "Compare top 10 best funded accounts in 2026: verified $10K-$100K USD/INR prices, static drawdown rules, payout doubts solved & Riseworks wire scores.",
     excerpt:
       "Scored December 2026 comparison of the top 10 funded accounts across Forex, Gold (XAUUSD), broker-backed funding, and CME futures with verified USD/INR fees, static drawdown rules, and Riseworks payout audits.",
     hero_image: "/images/insights/top-10-prop-firms-india-2026-compared.jpg",
@@ -300,10 +300,10 @@ Typical raw-spread prop firm feeds quote XAUUSD between $0.10 and $0.35 during L
 
   "free-funded-accounts-india": {
     title:
-      "Free Funded Accounts in India [2026]: Official Competitions, Under-$10 Trials & Scam Check",
-    seo_title: "Free Funded Accounts India [2026]: Competitions & Under $10",
+      "Free Funded Accounts in India Truth [2026]: Hidden Activation Traps vs Clean $10K+ Static Accounts",
+    seo_title: "Free Funded Account India Truth: Why $10K Static Wins [2026]",
     seo_description:
-      "Get a free funded account in India (2026): official monthly prop competitions, 14-day trials, best funded accounts under $10 & UPI release-fee scams.",
+      "Are free or under-$10 funded accounts a trap in India? Compare hidden activation fees vs $10K+ static funded account prices, payout rules & scam flags.",
     hero_image: "/images/insights/free-funded-accounts-india-under-10-2026.jpg",
     updated_at: FRESH_DEC_2026,
     reading_time: 8,

@@ -12,24 +12,23 @@ export const revalidate = 300;
 
 // Genuine per-route modification dates (Google Search Central lastmod hygiene:
 // never stamp unchanged static pages with today's date).
-const UPDATED_DEC_20_PRICE_ACTION = new Date("2026-12-19T19:30:00.000Z");
+const UPDATED_DEC_21_COURSES_BUYERS = new Date("2026-12-21T08:30:00.000Z");
 const UPDATED_DEC_18_SERVICES_AI = new Date("2026-12-17T19:30:00.000Z");
 const UPDATED_DEC_14_HIGH_TICKET = new Date("2026-12-14T09:30:00.000Z");
 const UPDATED_DEC_10_RELEASE = new Date("2026-12-10T08:00:00.000Z");
 const UPDATED_DEC_09_GLOBAL = new Date("2026-12-09T12:30:00.000Z");
-const UPDATED_DEC_09_INDIA = new Date("2026-12-09T10:15:00.000Z");
 const UPDATED_DEC_04_EVERGREEN = new Date("2026-12-04T09:00:00.000Z");
 
 const ROUTE_LAST_MOD: Readonly<Record<string, Date>> = {
-  "": UPDATED_DEC_20_PRICE_ACTION,
+  "": UPDATED_DEC_21_COURSES_BUYERS,
   "/services": UPDATED_DEC_18_SERVICES_AI,
-  "/insights": UPDATED_DEC_20_PRICE_ACTION,
-  "/funded-account-guide": UPDATED_DEC_10_RELEASE,
+  "/insights": UPDATED_DEC_21_COURSES_BUYERS,
+  "/funded-account-guide": UPDATED_DEC_21_COURSES_BUYERS,
   "/get-funded": UPDATED_DEC_10_RELEASE,
   "/trading-community": UPDATED_DEC_14_HIGH_TICKET,
-  "/trading-education": UPDATED_DEC_14_HIGH_TICKET,
-  "/india": UPDATED_DEC_09_INDIA,
-  "/kerala": UPDATED_DEC_14_HIGH_TICKET,
+  "/trading-education": UPDATED_DEC_21_COURSES_BUYERS,
+  "/india": UPDATED_DEC_21_COURSES_BUYERS,
+  "/kerala": UPDATED_DEC_21_COURSES_BUYERS,
   "/gcc": UPDATED_DEC_09_GLOBAL,
   "/abroad": UPDATED_DEC_09_GLOBAL,
   "/faq": UPDATED_DEC_09_GLOBAL,
@@ -38,7 +37,7 @@ const ROUTE_LAST_MOD: Readonly<Record<string, Date>> = {
 
 function lastModForRoute(route: string): Date {
   if (ROUTE_LAST_MOD[route]) return ROUTE_LAST_MOD[route];
-  if (route.startsWith("/india/")) return UPDATED_DEC_09_INDIA;
+  if (route.startsWith("/india/")) return UPDATED_DEC_21_COURSES_BUYERS;
   if (route.startsWith("/gcc/") || route.startsWith("/abroad/")) {
     return UPDATED_DEC_09_GLOBAL;
   }

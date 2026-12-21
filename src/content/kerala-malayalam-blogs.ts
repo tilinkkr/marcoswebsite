@@ -18,8 +18,9 @@ export const KERALA_MALAYALAM_POSTS: readonly BlogPost[] = [
       "Funded Account Malayalam Guide [2026]: Forex Challenge, Safe Passing Rules & Kerala Community",
     excerpt:
       "Complete Malayalam and English guide to funded accounts for Kerala and GCC traders: what a funded account is, how 1-step and 2-step forex challenges work, how to pass safely without scam passing groups, and top funded account company names.",
-    seo_title: "Funded Account Malayalam [2026]: Passing & Futures Guide",
-    seo_description: "Funded account Malayalam guide [2026]: 1-step vs 2-step passing rules, free 0.5% lot calculator, order flow & Kerala/GCC Malayali WhatsApp desk.",
+    seo_title: "Funded Account Malayalam (2026): $10K-$100K Price & Passing",
+    seo_description:
+      "Funded account Malayalam guide (2026): $10K-$100K INR prices, 1-step vs 2-step passing rules, Riseworks payouts & live Kerala/GCC Malayalam coaching.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     author_proof_url: null,

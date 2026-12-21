@@ -42,15 +42,15 @@ export const BLOG_TOPICS: ReadonlyArray<{
 ];
 
 export const POPULAR_BLOG_QUERIES: readonly string[] = [
+  "$10K Funded Price",
+  "Forex Course India",
+  "Bangalore Course",
+  "60-Day Roadmap",
+  "Forex Strategies",
   "5AM CRT & MSNR",
-  "Forex Killzones",
-  "6-Level Liquidity",
-  "Pass Funded 5K",
-  "TradingView Colors",
-  "FundedNext Rules",
-  "LVN vs FVG",
-  "AI Trading Bots",
-  "India Tax",
+  "Funded Brokers India",
+  "Malayalam Course",
+  "India Tax & e-FIRA",
 ];
 
 const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
@@ -150,6 +150,24 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   pce: ["news", "cpi", "nfp", "fomc", "gold", "xauusd"],
   mtf: ["timeframe", "timeframes", "htf", "ltf", "daily", "bias"],
   timeframe: ["mtf", "timeframes", "htf", "ltf", "daily", "bias"],
+  roadmap: ["60", "day", "course", "beginners", "masterclass", "india"],
+  masterclass: ["course", "courses", "roadmap", "bangalore", "malayalam", "india"],
+  courses: ["course", "masterclass", "roadmap", "bangalore", "malayalam", "online"],
+  bangalore: ["bengaluru", "course", "courses", "karnataka", "ist", "mentor"],
+  bengaluru: ["bangalore", "course", "courses", "karnataka", "ist", "mentor"],
+  strategies: ["strategy", "simple", "pullback", "analysis", "tips", "funded"],
+  strategy: ["strategies", "simple", "pullback", "analysis", "tips", "funded"],
+  currency: ["forex", "tips", "pairs", "analysis", "strategies"],
+  tips: ["currency", "forex", "strategies", "analysis", "risk"],
+  analysis: ["market", "dxy", "daily", "forex", "strategies", "tips"],
+  doubts: ["payout", "price", "broker", "legal", "tax", "drawdown", "funded"],
+  price: ["prices", "10k", "25k", "50k", "100k", "inr", "usd", "fees"],
+  prices: ["price", "10k", "25k", "50k", "100k", "inr", "usd", "fees"],
+  rich: ["wealth", "compounding", "simple", "strategy", "scaling", "100k"],
+  dxy: ["market", "analysis", "forex", "dollar", "eurusd", "xauusd"],
+  "10k": ["25k", "50k", "100k", "price", "funded", "scaling"],
+  "25k": ["10k", "50k", "100k", "price", "funded", "scaling"],
+  "50k": ["10k", "25k", "100k", "price", "funded", "scaling"],
 };
 
 const STOP_WORDS = new Set([

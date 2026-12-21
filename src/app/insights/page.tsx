@@ -17,17 +17,19 @@ import local from "./insights.module.css";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Funded Account, Prop Firm & Forex Trading Guides [2026]",
+  title: {
+    absolute: "Funded Account Prices, Forex Courses & Strategies | MARKOS",
+  },
   description:
-    "Global & India trading research library: best funded accounts, funded account brokers, major forex pairs (EURUSD/GBPUSD/XAUUSD), prop-firm rules & risk math.",
+    "2026 India & global trading hub: $10K-$100K funded account prices & brokers, best forex courses (Bangalore & Malayalam), 60-day roadmap & strategies.",
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Funded Account, Prop Firm & Forex Trading Guides [2026] | MARKOS",
+    title: "Funded Account Prices, Forex Courses & Strategies | MARKOS",
     description:
-      "Answer-first research guides on best funded accounts, funded account brokers, major forex pairs, prop-firm drawdown rules, and disciplined risk math.",
+      "Verified $10K-$100K funded account broker prices, forex trading courses in India/Bangalore/Malayalam, 60-day roadmap, daily market analysis & risk math.",
     url: "/insights",
     locale: "en_US",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account, Forex & Prop Firm Research Guides" }]
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account Prices, Forex Courses & Strategy Research Guides" }]
   },
 };
 
@@ -115,6 +117,8 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026",
+  "simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
   "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027",
   "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
   "ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",

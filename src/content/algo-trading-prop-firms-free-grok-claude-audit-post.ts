@@ -27,9 +27,9 @@ export const ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST: BlogPost = {
     "/images/insights/algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027.jpg",
   title:
     "Algo Trading for Prop Firms Free (2027): Testing 9,000+ Strategies, Grok Bots ($89 to $68K & $500K Bust), 1,411% Bot & $220K Claude Audit",
-  seo_title: "Algo Trading for Prop Firms Free: Grok & Claude Bot Audit",
+  seo_title: "Prop Firm Algo Trading (2027): Grok, Claude & EA Ban Rules",
   seo_description:
-    "Free prop-firm algo trading playbook (2027): 9,000+ strategy backtest traps, Grok/Fable/Claude viral bot audits, HFT rules, Manual vs AI & 5 algo myths.",
+    "2027 prop-firm algo & EA compliance audit: Grok/Claude viral bot math, HFT ban triggers, $50K-$100K drawdown kill-switches & custom MT5/Python builds.",
   excerpt:
     "Forensic 2027 guide to free algo trading for prop firms: why testing 9,000+ strategies with Claude Code & TradingView overfits, real Alpha Arena math behind viral Grok ($89 to $68K, $1 to $40K, $500K bust), Fable 5 (1,411% / $3K/mo) & $220K Claude claims, HFT physics, Manual vs AI Trader & 5 automated trading myths.",
   author_name: "Rahul Raja",

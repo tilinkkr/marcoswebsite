@@ -277,6 +277,22 @@ const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   pce: ["news", "cpi", "nfp", "fomc", "gold", "xauusd"],
   tradingview: ["gocharting", "ctrader", "alternative", "free", "palettes", "hex"],
   terms: ["candlestick", "support", "resistance", "liquidity", "trend", "risk", "reward"],
+  roadmap: ["60", "day", "course", "beginners", "masterclass", "india"],
+  masterclass: ["course", "courses", "roadmap", "bangalore", "malayalam", "india"],
+  courses: ["course", "masterclass", "roadmap", "bangalore", "malayalam", "online"],
+  strategies: ["strategy", "simple", "pullback", "analysis", "tips", "funded"],
+  strategy: ["strategies", "simple", "pullback", "analysis", "tips", "funded"],
+  currency: ["forex", "tips", "pairs", "analysis", "strategies"],
+  tips: ["currency", "forex", "strategies", "analysis", "risk"],
+  analysis: ["market", "dxy", "daily", "forex", "strategies", "tips"],
+  doubts: ["payout", "price", "broker", "legal", "tax", "drawdown", "funded"],
+  price: ["prices", "10k", "25k", "50k", "100k", "inr", "usd", "fees"],
+  prices: ["price", "10k", "25k", "50k", "100k", "inr", "usd", "fees"],
+  rich: ["wealth", "compounding", "simple", "strategy", "scaling", "100k"],
+  dxy: ["market", "analysis", "forex", "dollar", "eurusd", "xauusd"],
+  "10k": ["25k", "50k", "100k", "price", "funded", "scaling"],
+  "25k": ["10k", "50k", "100k", "price", "funded", "scaling"],
+  "50k": ["10k", "25k", "100k", "price", "funded", "scaling"],
 };
 
 const STOP_WORDS = new Set([

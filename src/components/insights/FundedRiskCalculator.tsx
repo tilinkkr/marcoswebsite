@@ -144,9 +144,6 @@ function getInitialPreset(slug: string, category: string): {
   if (s.includes("eurusd") || s.includes("forex-pairs")) {
     return { account: 10000, instrument: "eurusd" };
   }
-  if (s.includes("free") || s.includes("malayalam") || s.includes("beginner")) {
-    return { account: 5000, instrument: "xauusd" };
-  }
   return { account: 10000, instrument: "xauusd" };
 }
 
@@ -185,18 +182,18 @@ export function FundedRiskCalculator({
   const isDanger = riskPct >= 1.5;
 
   const waRef = `[Ref: CALC-${spec.shortLabel}-${account / 1000}K]`;
-  const waMessage = `Hi MARKOS, I used the calculator for a ${formatK(account)} funded account (${spec.shortLabel}, ${riskPct}% risk = $${riskUsd}/trade, ${sizeText}). Please send the free 0.5% drawdown PDF sheet & check my prop firm rules. ${waRef}`;
+  const waMessage = `Hi MARKOS Desk, [QUALIFIED REQUEST | SELF-FUNDED ${formatK(account)} PREP] I calculated ${spec.shortLabel} sizing (${riskPct}% risk = $${riskUsd}/trade, ${sizeText}). Confirmed: funding my own evaluation (not requesting a free account). Please share the 12 Free Pre-Funded Modules & 0.5% risk sheet. ${waRef}`;
 
   return (
     <section
       id="risk-calculator"
       className={styles.card}
-      aria-label="Free funded account lot-size and drawdown calculator"
+      aria-label="Funded account lot-size and drawdown calculator"
     >
       <div className={styles.head}>
         <span className={styles.badge}>
           <span className={styles.dot} aria-hidden />
-          FREE PROP-SAFE LOT &amp; DRAWDOWN CALCULATOR
+          $10K-$100K PROP-SAFE LOT &amp; DRAWDOWN CALCULATOR
         </span>
         <span className={styles.subTag}>2026 RULES · INSTANT MATH</span>
       </div>
@@ -206,8 +203,8 @@ export function FundedRiskCalculator({
       </h3>
       <p className={styles.desc}>
         {instrument === "mnq"
-          ? "Most Nasdaq traders blow $50K EOD trailing limits by sizing full NQ ($20/pt) instead of 1-3 MNQ ($2/pt). Tap your size below, then grab your custom sheet free on WhatsApp."
-          : "90% of traders blow Phase 1 by risking 2% on a 5% daily loss limit. Tap your account size to see exact safe sizing, then grab your custom sheet free on WhatsApp."}
+          ? "Most Nasdaq traders blow $50K EOD trailing limits by sizing full NQ ($20/pt) instead of 1-3 MNQ ($2/pt). Calculate your exact size below, then verify your broker rules on WhatsApp."
+          : "78% of funded traders blow Phase 1 by risking 2% on a 5% daily loss limit. Calculate your $10K-$100K sizing below, then unlock our 12 Free Pre-Funded Modules on WhatsApp."}
       </p>
 
       <div className={styles.controls}>
@@ -328,7 +325,7 @@ export function FundedRiskCalculator({
           </span>
         </WhatsAppLink>
         <p className={styles.trustLine}>
-          FREE 0.5% RISK SHEET &amp; RULE CHECK · ZERO PAID SIGNALS · ZERO SPAM
+          SELF-FUNDED $10K-$100K BUYERS · 12 PRE-FUNDED MODULES · ZERO SIGNALS
         </p>
       </div>
     </section>

@@ -24,10 +24,10 @@ export const BUYER_BUDGET_DECISION_POST: BlogPost = {
   og_image:
     "/images/insights/which-funded-account-to-buy-forex-crypto-passing-service-guide-2026.jpg",
   title:
-    "Which Funded Account Should I Buy (2026)? $50-$500 Budget Math, Forex vs. Crypto & Passing Service Reality",
-  seo_title: "Which Funded Account to Buy 2026: $50-$500 Budget & Truth",
+    "Which Funded Account Should I Buy (2026)? $10K-$100K Price Math, Forex vs. Crypto & Passing Service Reality",
+  seo_title: "Which Funded Account to Buy (2026)? $10K-$100K Price Guide",
   seo_description:
-    "Have $50-$500 ready? Compare buying a funded account vs forex vs crypto, why passing services get payouts banned (IP/CID), and static split math.",
+    "Buying a $10K-$100K funded account in 2026? Compare exact $89-$540 fees, static drawdown rules, funded vs forex math & why passing services get banned.",
   excerpt:
     "Holding $30-$1,000+ (₹2,500-₹85,000+) and deciding between a funded account, personal forex, or crypto? Compare static vs trailing split math, why passing services trigger IP/CID payout bans, and how to deploy capital safely in 2026.",
   author_name: "Linu Babu",

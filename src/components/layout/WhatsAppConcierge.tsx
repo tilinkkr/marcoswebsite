@@ -34,8 +34,9 @@ export const OPEN_CONCIERGE_EVENT = "markos:open-whatsapp-concierge";
 export const TOGGLE_CONCIERGE_EVENT = "markos:toggle-whatsapp-concierge";
 
 const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
-const POP_DELAY_MS = 12000;
-const POP_SCROLL_DEPTH = 0.34;
+// Deferred well past CourseAccessSheet's 10.5s visual poster window so two popups never race.
+const POP_DELAY_MS = 60000;
+const POP_SCROLL_DEPTH = 0.65;
 
 function trackConcierge(event: string, props: Record<string, unknown> = {}) {
   if (
@@ -74,6 +75,7 @@ export function WhatsAppConcierge() {
   const [visits, setVisits] = useState(1);
   const [savedTopic, setSavedTopic] = useState<string | null>(null);
   const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
+  const [courseBriefOpen, setCourseBriefOpen] = useState(false);
   const [captionBucket, setCaptionBucket] = useState<DeskCaptionBucket>("A");
   const [hintReady, setHintReady] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
@@ -174,17 +176,29 @@ export function WhatsAppConcierge() {
       });
     };
     const handleCourseBriefOpen = () => {
+      setCourseBriefOpen(true);
       setMode((prev) => (prev === "pop" ? "closed" : prev));
+    };
+    const handleCourseBriefClose = () => {
+      setCourseBriefOpen(false);
     };
     window.addEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
     window.addEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
     window.addEventListener("markos:course-brief-open", handleCourseBriefOpen);
+    window.addEventListener(
+      "markos:course-brief-close",
+      handleCourseBriefClose,
+    );
     return () => {
       window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
       window.removeEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
       window.removeEventListener(
         "markos:course-brief-open",
         handleCourseBriefOpen,
+      );
+      window.removeEventListener(
+        "markos:course-brief-close",
+        handleCourseBriefClose,
       );
     };
   }, []);
@@ -337,6 +351,7 @@ export function WhatsAppConcierge() {
     <div
       ref={panelRef}
       className={styles.root}
+      data-nosnippet
       data-open={mode !== "closed" || undefined}
       data-concierge-mode={mode}
       data-article-route={isArticleRoute || undefined}
@@ -370,7 +385,7 @@ export function WhatsAppConcierge() {
           </h2>
           <p className={styles.popSub}>
             {context.subcopy ??
-              "Free rule check or live desk timing in English or Malayalam."}
+              "$10K-$100K broker/rule check & paid live course desk (no free accounts or signals)."}
           </p>
 
           <div className={styles.popChips}>
@@ -494,7 +509,7 @@ export function WhatsAppConcierge() {
           </form>
 
           <p className={styles.trustFoot}>
-            Free guidance · No spam or paid signal groups · +91 91875 87488
+            $10K+ &amp; Paid Course Desk · No free accounts or signals · +91 91875 87488
           </p>
         </section>
       ) : null}
@@ -502,6 +517,7 @@ export function WhatsAppConcierge() {
       <div className={styles.launcherRow}>
         {mode === "closed" &&
         !cookieBannerOpen &&
+        !courseBriefOpen &&
         hintReady &&
         !hintDismissed &&
         floatingCaption.pillText ? (

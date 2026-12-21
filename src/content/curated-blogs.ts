@@ -91,12 +91,12 @@ export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
     slug: "best-forex-funded-account-india-uk-usa-kerala-reddit-2026",
     hero_image: "/images/insights/best-forex-funded-accounts-india-uk-usa-kerala.jpg",
     title:
-      "Funded Account Company List [2026]: Best Prop Firms for India, GCC, UK & USA",
+      "Best Funded Account Companies in India [2026]: $10K-$100K Prop Firms for India, GCC, UK & USA",
     excerpt:
-      "2026 funded account company list comparing BrightFunded, FundingPips, FTMO, The5ers, Alpha Capital, FundedNext and Topstep on drawdown rules, payout rails, and country eligibility.",
-    seo_title: "Funded Account Company List [2026]: Best Firms for India",
+      "2026 funded account company list comparing BrightFunded, FundingPips, FTMO, The5ers, Alpha Capital, FundedNext and Topstep on $10K-$100K prices, drawdown rules, payout rails, and country eligibility.",
+    seo_title: "Best Funded Account Companies India 2026 ($10K-$100K List)",
     seo_description:
-      "2026 funded account company list: compare BrightFunded, FundingPips, FTMO, The5ers & Alpha Capital Pass/Fail rules + free 0.5% lot-size calculator.",
+      "Verified 2026 funded account company list for India, Kerala & GCC: BrightFunded, FTMO, FundingPips & The5ers $10K-$100K prices, rules & payout audit.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "BEST FUNDED ACCOUNTS",
@@ -272,8 +272,9 @@ Use Riseworks (Rise) to a personal bank account whose legal name matches your PA
       "Funded Account Passed in 1 Month? 3 Ways I Used to Pass a Funded Account in India (With Mentor Support)",
     excerpt:
       "Tired of blowing challenges in week one? See the exact 3 risk & execution habits behind passing a funded account in 1 month in India, why 'passing services' get payouts banned, and how live mentor support works.",
-    seo_title: "Pass a Funded Account in 1 Month: 3 India Rules [2026]",
-    seo_description: "Pass a funded account in 1 month with 0.5% risk math: XAUUSD 0.01 lot formula, midnight DD reset traps, free lot calculator & live mentor reviews.",
+    seo_title: "Pass a $10K-$100K Funded Account in 30 Days: 3 Risk Rules",
+    seo_description:
+      "Pass a $10K-$100K funded account in 30 days with 0.5% risk math: XAUUSD lot sizing, daily equity reset traps & live India/GCC mentor accountability.",
     author_name: "Rahul Raja",
     author_slug: "rahul-raja",
     category: "PASSING STRATEGY",
@@ -997,12 +998,12 @@ XAUUSD and prop-firm trading involve high risk of loss. MARKOS is an educational
     slug: "funded-account-in-india-meaning-price-free-challenge-2026",
     hero_image: "/images/insights/funded-account-meaning-india-2026.jpg",
     title:
-      "Funded Account in India (2026): Meaning (Kya Hota Hai), ₹2,500+ Price, RBI Rules & Top 10 Table",
+      "Funded Account Price in India (2026): $10K-$100K USD/INR Fees, RBI/SEBI Doubts & Top 10 Firms",
     excerpt:
-      "Complete 2026 guide to funded accounts in India (funded account kya hota hai): ₹2,500+ 10-firm USD/INR price table, RBI/SEBI/FEMA matrix, UPI vs card checkout, Riseworks e-FIRA payouts, Zerodha/Groww check & IST reset clock.",
-    seo_title: "Funded Account in India (2026): Price, RBI Rules & Top 10",
+      "Complete 2026 buyer guide to funded accounts in India (funded account kya hota hai): $10K-$100K 10-firm USD/INR price table, RBI/SEBI/FEMA doubts answered, UPI vs card checkout, Riseworks e-FIRA payouts & IST reset clock.",
+    seo_title: "Funded Account Price in India (2026): $10K-$100K & Doubts",
     seo_description:
-      "Funded account in India (2026): ₹2,500+ 10-firm USD/INR fee table, RBI/SEBI/FEMA reality, UPI vs Card checkout, Riseworks e-FIRA & free challenge check.",
+      "2026 India funded account prices ($10K-$100K USD/INR table), RBI/SEBI doubts answered, UPI vs card checkout, Riseworks payouts & top 10 prop firms.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "FUNDED ACCOUNTS",
@@ -1208,9 +1209,9 @@ The cleanest withdrawal path for Indian residents is Riseworks direct SWIFT bank
       "FundingPips Rules Explained (2026): 2-Step 5K Math, Master Payouts & Printable Checklist",
     excerpt:
       "Updated December 2026 FundingPips rules & printable checklist: 4-model comparison, 2-Step $5K to $100K exact dollar limits, 15%/35% consistency dilution math, +/-2m news trap & Riseworks India payouts.",
-    seo_title: "FundingPips Rules (2026): 2-Step 5K, Payouts & Checklist",
+    seo_title: "FundingPips Rules 2026: $10K-$100K Drawdown & Payout Doubts",
     seo_description:
-      "Updated Dec 2026 FundingPips rules & printable checklist: 2-Step 5K exact dollar limits, 15%/35% consistency formula, +/-2m news trap & Riseworks payouts.",
+      "Updated 2026 FundingPips rules: $10K-$100K drawdown limits, 15%/35% consistency cap, +/-2m news trap, Riseworks India payouts & pre-buy checklist.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",

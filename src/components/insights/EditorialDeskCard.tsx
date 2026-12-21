@@ -94,6 +94,42 @@ export function EditorialDeskCard({
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [endBriefInView, setEndBriefInView] = useState(false);
+  const [posterCooldownActive, setPosterCooldownActive] = useState(false);
+
+  // Hold a 60-second quiet window after CourseAccessSheet closes so cards never stack back-to-back.
+  useEffect(() => {
+    let clearTimer: number | undefined;
+    const syncCooldown = () => {
+      try {
+        const closedAt = Number(
+          window.sessionStorage.getItem("markos_course_brief_dismissed_at") ??
+            "0",
+        );
+        const remaining =
+          Number.isFinite(closedAt) && closedAt > 0
+            ? 60_000 - (Date.now() - closedAt)
+            : 0;
+        if (remaining > 0) {
+          setPosterCooldownActive(true);
+          window.clearTimeout(clearTimer);
+          clearTimer = window.setTimeout(
+            () => setPosterCooldownActive(false),
+            remaining,
+          );
+        } else {
+          setPosterCooldownActive(false);
+        }
+      } catch {
+        setPosterCooldownActive(false);
+      }
+    };
+    syncCooldown();
+    window.addEventListener("markos:course-brief-close", syncCooldown);
+    return () => {
+      window.clearTimeout(clearTimer);
+      window.removeEventListener("markos:course-brief-close", syncCooldown);
+    };
+  }, []);
 
   // Auto-tuck floating card when end-of-article decision module enters viewport
   useEffect(() => {
@@ -273,16 +309,18 @@ export function EditorialDeskCard({
 
   const activeChip = brief.chips[selectedIndex] ?? brief.chips[0];
   const targetMessage = activeChip?.message ?? brief.defaultMessage;
-  const isTucked = endBriefInView || cookieOpen || courseBriefOpen;
+  const isTucked =
+    endBriefInView || cookieOpen || courseBriefOpen || posterCooldownActive;
 
   return (
-    <aside
-      className={[
-        styles.deskRegion,
-        isTucked ? styles.deskRegionTucked : styles.deskRegionVisible,
-      ].join(" ")}
-      aria-label="Article consultation desk"
-    >
+    <div data-nosnippet>
+      <aside
+        className={[
+          styles.deskRegion,
+          isTucked ? styles.deskRegionTucked : styles.deskRegionVisible,
+        ].join(" ")}
+        aria-label="Article consultation desk"
+      >
       {/* Mobile <=1024px compact <=64px arrival bar (expands only on user tap) */}
       <div
         className={styles.deskCompactBar}
@@ -394,7 +432,8 @@ export function EditorialDeskCard({
           </button>
         </div>
       </div>
-    </aside>
+      </aside>
+    </div>
   );
 }
 

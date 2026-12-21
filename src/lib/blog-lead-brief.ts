@@ -24,6 +24,80 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026": {
+    id: "best-forex-course-60-day-roadmap-2026",
+    kicker: "FOREX COURSES & 60-DAY ROADMAP · INDIA & GCC",
+    headline: "Finish 12 Free Modules Before Paying ₹50K+ Courses",
+    proof:
+      "Paid weekday live Google Meet desk ($100 Founding Pass) for India, Bangalore & Malayalam learners preparing for $10K-$100K accounts.",
+    chips: [
+      {
+        label: "Unlock 12 Free Modules + 60-Day Roadmap",
+        intentTag: "course-60day-12-modules",
+        draftPreview: "Claiming the Free 12-Module Pre-Funded Course + 60-Day execution plan",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 60-DAY ROADMAP] Confirmed: serious learner (no free accounts/signals). Please send the Free 12-Module Pre-Funded Course & $100 Founding Pass live class schedule.",
+      },
+      {
+        label: "Bangalore / Metro 6:30 PM IST Live Desk",
+        intentTag: "course-bangalore-ist",
+        draftPreview: "Checking after-office 6:30 PM IST live classes for Bengaluru & Indian metros",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | BANGALORE / METRO FOREX COURSE] I want after-office 6:30 PM IST live mentorship instead of ₹25K-₹50K classroom fees. Share the syllabus & 12 Free Pre-Funded Modules.",
+      },
+      {
+        label: "Kerala & GCC Malayalam Live Course",
+        intentTag: "course-malayalam-gcc",
+        draftPreview: "Checking bilingual Malayalam/English evening desk (6:30 PM IST / 5 PM Dubai)",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | KERALA MALAYALAM / GCC COURSE] Send the Free 12-Module Pre-Funded Course and live Malayalam/English weekday class schedule ($100 Pass).",
+      },
+    ],
+    primaryCtaLabel: "Unlock 12 Free Modules + Course Plan",
+    defaultMessage:
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 60-DAY ROADMAP] Confirmed: preparing for structured training or a self-funded $10K+ evaluation. Share the Free 12-Module Pre-Funded Course.",
+    placeholder: "Share city (Bangalore/Kerala/GCC), experience level & $10K+ target...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "eurusd" },
+  },
+
+  "simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026": {
+    id: "simple-forex-strategy-wealth-math-2026",
+    kicker: "$10K-$100K SCALING & BROKER DOUBTS · 2026",
+    headline: "Scale One Simple Strategy Safely Across $10K-$100K",
+    proof:
+      "Verify India $10K-$100K broker prices, Riseworks e-FIRA payouts & finish our Free 12-Module Pre-Funded Course before checkout.",
+    chips: [
+      {
+        label: "Prepare $10K-$25K Account + 12 Free Modules",
+        intentTag: "strategy-qual-10k-25k",
+        draftPreview: "Funding my own $10K-$25K evaluation (~₹8.5K-₹17K) after 12 prep modules",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K-$25K FUNDED (~₹8.5K-₹17K Fee)] Confirmed: funding my own evaluation (not requesting a free funded account). Send the Free 12-Module Pre-Funded Course & broker audit.",
+      },
+      {
+        label: "Verify $50K-$100K Broker & Payout Doubts",
+        intentTag: "strategy-qual-50k-100k",
+        draftPreview: "Verifying $50K-$100K static rules, card FX cost & Riseworks e-FIRA rails",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $50K-$100K FUNDED] Before buying a $50K-$100K account in India/GCC, please verify static drawdown & Riseworks e-FIRA rules + share the Free 12-Module Course.",
+      },
+      {
+        label: "Join Live 15-Min Daily Market Analysis Desk",
+        intentTag: "strategy-qual-live-analysis",
+        draftPreview: "Watching live DXY, EURUSD & XAUUSD 0.5% risk execution on Google Meet",
+        message:
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | LIVE MARKET ANALYSIS + COURSE] I want to master your 1-setup strategy & 15-min daily market analysis routine live ($100 Founding Pass + 12 Free Modules).",
+      },
+    ],
+    primaryCtaLabel: "Verify $10K+ Rules + Get 12 Free Modules",
+    defaultMessage:
+      "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K-$100K STRATEGY & BROKER CHECK] Confirmed: funding my own $10K+ evaluation. Share the Free 12-Module Pre-Funded Course & India broker price check.",
+    placeholder: "Share funded tier ($10K/$25K/$50K/$100K), broker doubt or strategy question...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 25000, instrument: "xauusd" },
+  },
+
   "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027": {
     id: "trading-terms-killzones-free-tools-2027",
     kicker: "WANT TO STUDY MORE? · FREE 12-VIDEO SYLLABUS",
@@ -58,7 +132,7 @@ const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
       "Hi MARKOS Desk, I read your Trading Terms, 4 Forex Sessions, Killzones, Gold News & Free TradingView Tools (2027) guide and want to study more. Please share the Free 12-Video Syllabus.",
     placeholder: "Ask about killzones, TradingView hex colors, gold news or free 12 videos...",
     showBrightFundedPartner: false,
-    calculatorPreset: { account: 5000, instrument: "xauusd" },
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
   },
 
   "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027": {
@@ -206,22 +280,22 @@ const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
       "Hi MARKOS desk, I read your Forex Insights Live & Multilingual Funded Account Guide (2026). Please share the Free 12-Video Course and live IST/GST desk timings.",
     placeholder: "Ask about MT5, TradingView, buying from India/GCC, or free 12 videos...",
     showBrightFundedPartner: true,
-    calculatorPreset: { account: 5000, instrument: "xauusd" },
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
   },
 
   "prop-firm-passing-strategy-cpi-one-trade-ea-bot-umar-punjabi-fundednext-2026": {
     id: "prop-passing-cpi-ea-fundednext-2026",
     kicker: "PASSING DESK · 0.5% RISK BLUEPRINT",
-    headline: "Pass Your $5K-$100K Funded Account Without Risking Bans",
+    headline: "Pass Your $10K-$100K Funded Account Without Risking Bans",
     proof:
-      "Skip banned passing bots & CPI gambles: get our free 12-video passing roadmap and live Google Meet execution reviews.",
+      "Skip banned passing bots & CPI gambles: get our Free 12-Module Pre-Funded Course and live Google Meet execution reviews.",
     chips: [
       {
-        label: "Get Free 12-Video Passing Course + $5K Plan",
-        intentTag: "passing-12-video-5k",
-        draftPreview: "Requesting the 12-video passing course and $5K 0.5% lot-sizing sheet",
+        label: "Get 12 Free Pre-Funded Modules + $10K Plan",
+        intentTag: "passing-12-video-10k",
+        draftPreview: "Requesting the 12-module pre-funded course and $10K 0.5% lot-sizing sheet",
         message:
-          "Hi MARKOS desk, I read your 2026 Prop Firm Passing Strategy (CPI, Bots & FundedNext) guide. Please send the Free 12-Video Passing Course and $5K 0.5% risk sheet.",
+          "Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PASSING PLAN] Confirmed: funding my own evaluation. Send the Free 12-Module Pre-Funded Course and $10K 0.5% risk sheet.",
       },
       {
         label: "Audit My FundedNext / FundingPips Account Rules",
@@ -243,7 +317,7 @@ const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
       "Hi MARKOS desk, I read your 2026 Prop Firm Passing Strategy, CPI/1-Trade Math & Passing Bot Audit and want the Free 12-Video Course & $5K passing checklist.",
     placeholder: "Ask about $5K risk math, FundedNext, FundingPips Zero, or passing coaching...",
     showBrightFundedPartner: true,
-    calculatorPreset: { account: 5000, instrument: "xauusd" },
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
   },
 
   "volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027": {
@@ -874,7 +948,7 @@ const CLUSTER_BRIEFS: Readonly<Record<string, BlogLeadBrief>> = {
       "Hi MARKOS, I'd like to speak in Malayalam or English about starting funded-account trading safely and joining your weekday Google Meet desk.",
     placeholder: "Ask in Malayalam or English about starting...",
     showBrightFundedPartner: true,
-    calculatorPreset: { account: 5000, instrument: "xauusd" },
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
   },
 
   aiWorkflow: {
@@ -1175,7 +1249,7 @@ const CLUSTER_BRIEFS: Readonly<Record<string, BlogLeadBrief>> = {
 
   propFirmAudit: {
     id: "prop-firm-60s-audit",
-    kicker: "FREE 60-SECOND PROP AUDIT · ZERO HYPE",
+    kicker: "$10K-$100K PROP AUDIT · ZERO HYPE",
     headline: "Verify Hidden Prop Rules Before You Pay",
     proof:
       "Unbiased drawdown, consistency-cap & India/GCC payout audit before your challenge fee.",

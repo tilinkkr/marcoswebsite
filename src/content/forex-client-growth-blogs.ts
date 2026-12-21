@@ -65,7 +65,7 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
       "Educational 2026 tax and banking checklist for Indian funded traders: FY 2026-27 ₹12L New Regime rebate, ITR-3 vs 44ADA CA matrix, GST ₹20L LUT, Riseworks e-FIRA RBI purpose codes, NRI rules & BNSS P2P bank-freeze matrix.",
     seo_title: "Prop Firm Tax India (2026): ITR-3, e-FIRA & ₹12L Rebate",
     seo_description:
-      "2026 India prop firm payout tax guide: FY 2026-27 ₹12L New Regime rebate, ITR-3 vs 44ADA, GST ₹20L LUT, Riseworks e-FIRA codes & P2P bank-freeze matrix.",
+      "2026 India prop firm payout tax guide: ₹12L New Regime rebate, ITR-3 vs 44ADA, GST ₹20L LUT, Riseworks e-FIRA codes & bank-freeze defense for traders.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PAYOUTS & TAX AWARENESS",
@@ -221,9 +221,9 @@ No. MARKOS is strictly an educational trading and risk-discipline community; we 
       "Instant Funding vs 1-Step vs 2-Step & MT5 vs cTrader vs TradingView [2026 Buyer Guide]",
     excerpt:
       "Pre-checkout 2026 buyer guide comparing instant funded accounts vs 1-step and 2-step evaluations on true cost-to-first-payout, plus MT5 vs cTrader vs Match-Trader vs TradingView spreads and execution.",
-    seo_title: "Instant Funding vs 2-Step & MT5 vs cTrader [2026 Guide]",
+    seo_title: "Instant vs 1-Step vs 2-Step Funded Accounts: $10K-$100K Cost",
     seo_description:
-      "Instant funding vs 1-step & 2-step funded accounts [2026]: real drawdown cost, MT5 vs cTrader DOM vs TradeLocker, VPS IP bans & free calculator.",
+      "Compare Instant Funding vs 1-Step & 2-Step $10K-$100K funded accounts (2026): real cost-to-payout, trailing DD traps, MT5 vs cTrader & payout doubts.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PRE-CHECKOUT GUIDE",
