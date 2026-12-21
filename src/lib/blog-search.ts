@@ -75,8 +75,13 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   nasdaq: ["mnq", "nq", "23/5", "qqq", "futures", "us100"],
   mnq: ["nasdaq", "nq", "futures", "cme"],
   futures: ["mnq", "nq", "topstep", "tradeify", "apex", "chronos"],
-  ai: ["claude", "chatgpt", "gemini", "bot", "tradingview"],
-  claude: ["ai", "bot", "tradingview"],
+  ai: ["claude", "chatgpt", "gemini", "bot", "tradingview", "agents", "algo"],
+  claude: ["ai", "bot", "tradingview", "code", "fable", "agents"],
+  vps: ["webhook", "cloudflare", "tradingview", "serverless", "bot"],
+  webhook: ["tradingview", "vps", "cloudflare", "bot", "automation"],
+  quant: ["nautilus", "lean", "qlib", "freqtrade", "repos", "algo"],
+  agents: ["claude", "multi", "tradingagents", "ai", "bot", "desk"],
+  "1989": ["overfitting", "sharpe", "ideas", "self", "healing", "bot"],
   mentor: ["mentorship", "course", "coaching", "youtube", "community"],
   course: ["mentor", "mentorship", "education", "classes", "youtube"],
   community: ["group", "discord", "telegram", "whatsapp", "google", "meet"],
@@ -121,9 +126,9 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   github: ["repos", "open", "source", "openbb", "freqtrade", "nautilus", "ai"],
   repos: ["github", "open", "source", "13", "bot", "ai"],
   hft: ["latency", "claude", "bot", "algo", "prop", "ban"],
-  fable: ["claude", "bot", "ai", "3000", "1411", "audit"],
+  fable: ["claude", "bot", "ai", "3k", "3000", "1411", "audit"],
   astra: ["chatgpt", "bot", "ai", "self", "improving"],
-  algo: ["bot", "prop", "free", "automated", "manual", "ai"],
+  algo: ["bot", "quant", "prop", "free", "automated", "nautilus", "freqtrade", "ai"],
   regime: ["hmm", "switching", "desk", "ai", "bot"],
   crt: ["5am", "candle", "range", "theory", "msnr", "liquidity", "manipulation"],
   "5am": ["crt", "candle", "range", "ist", "dubai", "killzone", "liquidity"],
@@ -289,7 +294,11 @@ export function classifyBlogTopics(
   ) {
     topics.add("mentors");
   }
-  if (/\b(claude|chatgpt|gemini|ai|bot|tradingview|mt5|ctrader)\b/.test(haystack)) {
+  if (
+    /\b(claude|chatgpt|gemini|ai|bot|algo|quant|webhook|vps|tradingview|mt5|ctrader)\b/.test(
+      haystack,
+    )
+  ) {
     topics.add("ai");
   }
 

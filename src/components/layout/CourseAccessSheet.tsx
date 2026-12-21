@@ -391,6 +391,22 @@ export function CourseAccessSheet() {
             <div className={styles.bigHeroCopy}>
               <h2 className={styles.bigHeadline}>{context.bigHeadline}</h2>
               <p className={styles.bigSubcopy}>{context.bigSubcopy}</p>
+              {context.priceAnchor ? (
+                <div className={styles.priceOfferBar}>
+                  <span className={styles.priceWas}>
+                    {context.priceAnchor.original}
+                  </span>
+                  <span className={styles.priceArrow} aria-hidden="true">
+                    →
+                  </span>
+                  <strong className={styles.priceNow}>
+                    {context.priceAnchor.discounted}
+                  </strong>
+                  <span className={styles.pricePeriod}>
+                    / {context.priceAnchor.period}
+                  </span>
+                </div>
+              ) : null}
             </div>
             <div className={styles.bigHeroVisual}>
               <Image
@@ -511,6 +527,22 @@ export function CourseAccessSheet() {
 
         <div className={styles.shortCopyBlock}>
           <h2 className={styles.title}>{context.shortTitle}</h2>
+          {context.priceAnchor ? (
+            <div className={styles.priceOfferBar}>
+              <span className={styles.priceWas}>
+                {context.priceAnchor.original}
+              </span>
+              <span className={styles.priceArrow} aria-hidden="true">
+                →
+              </span>
+              <strong className={styles.priceNow}>
+                {context.priceAnchor.discounted}
+              </strong>
+              <span className={styles.pricePeriod}>
+                / {context.priceAnchor.period}
+              </span>
+            </div>
+          ) : null}
           <p className={styles.subtitle}>{context.shortSubtitle}</p>
         </div>
 

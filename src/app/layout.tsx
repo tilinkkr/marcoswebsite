@@ -280,6 +280,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <link
           rel="alternate"
+          type="application/rss+xml"
+          href={`${SITE_URL}/rss.xml`}
+          title="MARKOS Trading & AI Systems RSS"
+        />
+        <link
+          rel="alternate"
           type="text/plain"
           href={`${SITE_URL}/llms.txt`}
           title="MARKOS LLM Index"

@@ -10,6 +10,9 @@ describe("resolvePagePopupContext", () => {
       "/services/indian-stock-market-trading-bot",
       "/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",
       "/insights/algo-trading-prop-firms-free-grok-bots-claude-9000-strategies-audit-2027",
+      "/insights/multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026",
+      "/insights/automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026",
+      "/insights/self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026",
       "/insights/how-to-use-claude-ai-for-xauusd-trading",
       "/indicators",
     ];
@@ -17,6 +20,10 @@ describe("resolvePagePopupContext", () => {
       const ctx = resolvePagePopupContext(p);
       expect(ctx.vertical).toBe("trading-bots");
       expect(ctx.ctaLabel.toLowerCase()).toContain("trading bot");
+      expect(ctx.priceAnchor?.original).toBe("$11,000");
+      expect(ctx.priceAnchor?.discounted).toBe("$100");
+      expect(ctx.priceAnchor?.period).toBe("10 DAYS");
+      expect(ctx.imageSrc).toBe("/images/popups/trading-bot-10day-offer-hd.jpg");
       expect(ctx.tiles).toHaveLength(4);
       expect(ctx.quickChips).toHaveLength(3);
     }
@@ -93,13 +100,12 @@ describe("resolvePagePopupContext", () => {
     expect(homeCtx.shortTitle).not.toMatch(/[$₹]/);
   });
 
-  it("keeps every popup vertical free of currency symbols and heavy jargon on visible card copy", () => {
+  it("keeps every non-bot popup vertical free of currency symbols and heavy jargon on visible card copy", () => {
     const samplePaths = [
       "/",
       "/trading-education",
       "/insights/trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
       "/services",
-      "/services/ai-trading-bot-development",
       "/insights/volume-profile-lvn-vs-fvg-orb-retest-fibonacci-liquidity-ict-2027",
       "/kerala",
       "/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",

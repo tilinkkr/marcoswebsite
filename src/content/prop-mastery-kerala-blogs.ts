@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blogs";
 import { AI_TRADING_DESK_LAPTOP_13_REPOS_POST } from "@/content/ai-trading-desk-laptop-13-github-repos-post";
 import { ALGO_TRADING_PROP_FIRMS_FREE_GROK_CLAUDE_AUDIT_POST } from "@/content/algo-trading-prop-firms-free-grok-claude-audit-post";
+import { AUTOMATE_TRADINGVIEW_NO_VPS_5_QUANT_REPOS_2026_POST } from "@/content/automate-tradingview-no-vps-5-quant-repos-2026-post";
 import { BUYER_BUDGET_DECISION_POST } from "@/content/buyer-budget-decision-post";
 import { CRT_5AM_MSNR_LIQUIDITY_DAILY_BIAS_POST } from "@/content/crt-5am-msnr-liquidity-map-daily-bias-xauusd-post";
 import { FOREX_COURSE_60_DAY_ROADMAP_POST } from "@/content/forex-course-60-day-roadmap-india-bangalore-post";
@@ -12,14 +13,19 @@ import { HIGH_TICKET_MENTOR_CAPITAL_POST } from "@/content/high-ticket-mentor-ca
 import { HIGH_TICKET_PASSING_COACHING_POST } from "@/content/high-ticket-passing-coaching-post";
 import { INDIA_FOREX_COMMUNITY_SIGNALS_MENTOR_POST } from "@/content/india-forex-community-signals-mentor-post";
 import { KERALA_MALAYALAM_FLAGSHIP_POST } from "@/content/kerala-malayalam-flagship-post";
+import { MULTI_AGENT_AI_TRADING_TEAM_AUDIT_2026_POST } from "@/content/multi-agent-ai-trading-team-claude-accuracy-audit-2026-post";
 import { PROP_FIRM_PASSING_CPI_EA_BOT_FUNDEDNEXT_POST } from "@/content/prop-firm-passing-cpi-ea-bot-fundednext-post";
 import { PROP_MASTERY_FLAGSHIP_POST } from "@/content/prop-mastery-flagship-post";
 import { RAHUL_FOREX_BASICS_PSYCHOLOGY_POST } from "@/content/rahul-forex-basics-psychology-post";
 import { RAHUL_VOLUME_PROFILE_LIQUIDITY_POST } from "@/content/rahul-volume-profile-liquidity-post";
+import { SELF_HEALING_AI_BOT_1989_IDEAS_2026_POST } from "@/content/self-healing-ai-trading-bot-1989-ideas-claude-code-2026-post";
 import { SIMPLE_FOREX_STRATEGY_WEALTH_MATH_POST } from "@/content/simple-forex-strategy-wealth-math-market-analysis-post";
 import { TRADING_TERMS_SESSIONS_KILLZONES_POST } from "@/content/trading-terms-sessions-killzones-free-tools-post";
 
 export const PROP_MASTERY_KERALA_POSTS: readonly BlogPost[] = [
+  MULTI_AGENT_AI_TRADING_TEAM_AUDIT_2026_POST,
+  AUTOMATE_TRADINGVIEW_NO_VPS_5_QUANT_REPOS_2026_POST,
+  SELF_HEALING_AI_BOT_1989_IDEAS_2026_POST,
   FOREX_COURSE_60_DAY_ROADMAP_POST,
   SIMPLE_FOREX_STRATEGY_WEALTH_MATH_POST,
   CRT_5AM_MSNR_LIQUIDITY_DAILY_BIAS_POST,

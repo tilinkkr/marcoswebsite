@@ -24,6 +24,117 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026": {
+    id: "multi-agent-ai-trading-team-2026",
+    kicker: "10-DAY TRADING BOT ACCESS · $11,000 -> $100",
+    headline: "Test Our Deterministic AI Trading Bot for 10 Days ($100)",
+    proof:
+      "Full custom multi-agent trading desk build is $11,000. Try our production bot on US (CME Futures, Alpaca, OANDA) or GCC (Dubai/Riyadh Swap-Free MT5) rails for 10 days at $100.",
+    chips: [
+      {
+        label: "Claim 10-Day Trading Bot ($100)",
+        intentTag: "bot-10day-100-multiagent",
+        draftPreview: "Claiming 10-day bot trial ($100 vs $11,000 full custom desk)",
+        message:
+          "Hi MARKOS Engineering Desk, I read your 10-Agent AI Trading Team & 87% Claude Audit and want to claim the 10-Day Trading Bot Starter Trial ($100 instead of $11,000 full build). Region (US/UAE/Saudi/Other): ___.",
+      },
+      {
+        label: "US Futures / Equities Bot Setup",
+        intentTag: "bot-us-cme-alpaca",
+        draftPreview: "Checking US CME Tradovate / Alpaca / CFTC-compliant bot access",
+        message:
+          "Hi MARKOS Engineering Desk, I trade from the US (CME Futures / Alpaca / OANDA) and want to test your 10-Day Trading Bot ($100 offer) with deterministic risk guards.",
+      },
+      {
+        label: "GCC Dubai / Saudi Swap-Free Bot",
+        intentTag: "bot-gcc-swapfree-desk",
+        draftPreview: "Checking GCC DFSA / Swap-Free pre-rollover MT5 & TradingView bot",
+        message:
+          "Hi MARKOS Engineering Desk, I trade from the GCC (UAE/Saudi/Qatar) and want the 10-Day Trading Bot ($100 offer) with Sharia swap-free pre-rollover flattening.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day Trading Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want the 10-Day Trading Bot discounted access ($100 instead of $11,000 full custom build). Region & broker/platform: ___.",
+    placeholder: "Share US/GCC region, broker (Tradovate/MT5/Alpaca) & asset focus...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026": {
+    id: "automate-tradingview-no-vps-2026",
+    kicker: "24/7 NO-VPS BOT ACCESS · $11,000 -> $100",
+    headline: "Get Our No-VPS Trading Bot for 10 Days ($100)",
+    proof:
+      "Skip fragile Windows VPS servers and $11,000 custom upfront builds. Test our hardened TradingView webhook & MT5/Futures bot for 10 days at $100 (US & GCC edge ready).",
+    chips: [
+      {
+        label: "10-Day No-VPS Bot Access ($100)",
+        intentTag: "bot-10day-100-novps",
+        draftPreview: "Claiming 10-day TradingView No-VPS bot access ($100 vs $11,000)",
+        message:
+          "Hi MARKOS Engineering Desk, I read your TradingView 24/7 No-VPS & 5 Quant Repos guide and want the 10-Day Trading Bot trial at $100 (discounted from $11,000 custom build). Platform/broker: ___.",
+      },
+      {
+        label: "Cloudflare Worker + Broker Bridge",
+        intentTag: "bot-cloudflare-webhook",
+        draftPreview: "Checking TradingView IP-allowlisted serverless webhook setup",
+        message:
+          "Hi MARKOS Engineering Desk, I want help wiring a zero-VPS TradingView webhook bot (Cloudflare Worker / PickMyTrade / MetaApi) plus the 10-Day $100 trial.",
+      },
+      {
+        label: "Custom Quant Repo Build (Nautilus / Lean)",
+        intentTag: "bot-quant-repo-custom",
+        draftPreview: "Discussing private source-code NautilusTrader / Freqtrade / MT5 build",
+        message:
+          "Hi MARKOS Engineering Desk, I want to start with the 10-Day $100 bot trial and explore a private source-code build on NautilusTrader / Lean / MT5.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day No-VPS Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want to claim the 10-Day Trading Bot trial ($100 vs $11,000 custom build) for 24/7 TradingView No-VPS execution.",
+    placeholder: "Share TradingView/MT5/Tradovate broker & US or GCC city...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026": {
+    id: "self-healing-ai-bot-1989-2026",
+    kicker: "DETERMINISTIC BOT TRIAL · $11,000 -> $100",
+    headline: "Try Our Risk-Guarded Trading Bot for 10 Days ($100)",
+    proof:
+      "Avoid curve-fit bots and unsafe live self-modification. Test our walk-forward validated bot with hard circuit breakers for 10 days at $100 (regular full custom desk: $11,000).",
+    chips: [
+      {
+        label: "Claim 10-Day Bot Trial ($100)",
+        intentTag: "bot-10day-100-selfhealing",
+        draftPreview: "Testing risk-guarded bot for 10 days at $100 (was $11,000 build)",
+        message:
+          "Hi MARKOS Engineering Desk, I read your Self-Healing Bot & 1,989 Strategy Stress-Test guide and want the 10-Day Trading Bot access at $100 (instead of $11,000 custom desk). Region: ___.",
+      },
+      {
+        label: "Audit My Strategy (DSR / PBO)",
+        intentTag: "bot-dsr-pbo-audit",
+        draftPreview: "Requesting walk-forward, slippage & overfitting review + 10-day bot",
+        message:
+          "Hi MARKOS Engineering Desk, I want to run my strategy through your walk-forward / Deflated Sharpe audit and claim the 10-Day $100 bot trial.",
+      },
+      {
+        label: "US & GCC 24/7 Claude Code Desk",
+        intentTag: "bot-claude-code-desk",
+        draftPreview: "Setting up separated Claude Code research + deterministic execution",
+        message:
+          "Hi MARKOS Engineering Desk, I want details on the 10-Day $100 Trading Bot access and separating Claude Code research from deterministic 24/7 execution.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day Trading Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want to try your deterministic trading bot for 10 days at $100 (discounted from $11,000 full custom desk build).",
+    placeholder: "Share market (CME Futures / Gold / FX), region (US/GCC) & platform...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "xauusd" },
+  },
+
   "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026": {
     id: "best-forex-course-60-day-roadmap-2026",
     kicker: "FOREX COURSES & 60-DAY ROADMAP · INDIA & GCC",

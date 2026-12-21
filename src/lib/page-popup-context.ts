@@ -22,6 +22,13 @@ export type PopupQuickChip = {
   message: string;
 };
 
+export type PopupPriceAnchor = {
+  original: string;
+  discounted: string;
+  period: string;
+  note: string;
+};
+
 export type PagePopupContext = {
   vertical: PopupVertical;
   eyebrow: string;
@@ -34,12 +41,15 @@ export type PagePopupContext = {
   trustNote: string;
   imageSrc: string;
   imageAlt: string;
+  priceAnchor?: PopupPriceAnchor;
   tiles: readonly [PopupCardTile, PopupCardTile, PopupCardTile, PopupCardTile];
   quickChips: readonly [PopupQuickChip, PopupQuickChip, PopupQuickChip];
   defaultMessage: string;
 };
 
 const YELLOW_HD_POSTER_IMG = "/images/popups/choose-funded-account-yellow-hd.jpg";
+const BOT_10DAY_OFFER_POSTER_IMG =
+  "/images/popups/trading-bot-10day-offer-hd.jpg";
 
 const FOREX_COURSES_CONTEXT: PagePopupContext = {
   vertical: "forex-courses",
@@ -169,65 +179,77 @@ const STUDY_MORE_CONTEXT: PagePopupContext = {
 
 const TRADING_BOT_CONTEXT: PagePopupContext = {
   vertical: "trading-bots",
-  eyebrow: "CUSTOM TRADING BOT · FULL SOURCE CODE",
-  shortTitle: "Want a Custom Trading Bot Built for Your Strategy?",
+  eyebrow: "10-DAY TRADING BOT ACCESS · US & GCC",
+  shortTitle: "Get Our AI Trading Bot for 10 Days at $100",
   shortSubtitle:
-    "Get clean source code, simple setup & direct developer support on WhatsApp.",
-  bigHeadline: "Build Your Own Custom Trading Bot With MARKOS Engineering",
+    "Full custom institutional desk build is $11,000. Test our ready-to-run Trading Bot for 10 days at $100 on your demo or personal terminal.",
+  bigHeadline: "Try Our AI Trading Bot for 10 Days ($100 Instead of $11,000)",
   bigSubcopy:
-    "Skip fake bots and black-box traps. Get a clean, reliable bot built for your exact trading rules with full ownership and direct WhatsApp support.",
-  expandLabel: "See custom bot options",
-  ctaLabel: "Contact Us for Trading Bot Details",
-  trustNote: "Full source-code ownership · Private NDA build · Direct developer chat",
-  imageSrc: YELLOW_HD_POSTER_IMG,
-  imageAlt: "Choose your funded account and get funded with MARKOS desk",
+    "Built for US (CME Futures, Alpaca, OANDA) and GCC (Dubai/Riyadh Swap-Free MT5, TradingView No-VPS) traders. Test clean deterministic execution and hard risk guards for 10 days before committing to a full $11,000 custom desk build.",
+  expandLabel: "See what is inside the 10-day bot",
+  ctaLabel: "Claim 10-Day Trading Bot ($100)",
+  trustNote:
+    "10-day software access · Hard daily risk caps · US & GCC compatible · No guaranteed profits",
+  imageSrc: BOT_10DAY_OFFER_POSTER_IMG,
+  imageAlt:
+    "Get our AI trading bot for 10 days discounted from $11,000 to $100 for US and GCC traders",
+  priceAnchor: {
+    original: "$11,000",
+    discounted: "$100",
+    period: "10 DAYS",
+    note: "Full custom desk build: $11,000 · Limited 10-day starter access: $100",
+  },
   tiles: [
     {
-      code: "OPTION 01",
-      title: "MT5 & Prop Risk Bots",
-      detail: "Automated risk guards & custom strategy scripts built cleanly",
+      code: "BOT 01",
+      title: "10-Day Full Bot Access",
+      detail:
+        "Run our deterministic bot on TradingView webhooks, MT5, or CME Futures for 10 full days",
     },
     {
-      code: "OPTION 02",
-      title: "TradingView Alerts Bot",
-      detail: "Connect your exact chart signals directly to clean execution",
+      code: "BOT 02",
+      title: "US & GCC Ready Rails",
+      detail:
+        "Pre-configured for US FIFO / CME Futures & GCC Dubai/Saudi Sharia swap-free pre-rollover rules",
     },
     {
-      code: "OPTION 03",
-      title: "Indian Market & Crypto",
-      detail: "Compliant automation for stocks, commodities & crypto markets",
+      code: "BOT 03",
+      title: "Zero-VPS Cloud Setup",
+      detail:
+        "Serverless webhook routing & 24/7 execution guardrails without managing a slow Windows VPS",
     },
     {
-      code: "OPTION 04",
-      title: "Choose Funded Account",
-      detail: "Pair your system with a clean funded account & 12 starter modules",
+      code: "BOT 04",
+      title: "Upgrade Credit Applied",
+      detail:
+        "Love the 10-day test? Apply your $100 directly toward custom private source-code bot engineering",
     },
   ],
   quickChips: [
     {
-      label: "Custom MT5 / Prop Bot",
+      label: "10-Day Bot ($100)",
+      sublabel: "Was $11,000 build",
+      intentTag: "bot-10day-100-offer",
+      message:
+        "Hi MARKOS Engineering Desk, I want to claim the 10-Day Trading Bot discounted access at $100 (instead of the $11,000 full custom build). My region & broker/platform: ___.",
+    },
+    {
+      label: "TradingView No-VPS",
+      sublabel: "US / GCC 24/7 bot",
+      intentTag: "bot-10day-tv-novps",
+      message:
+        "Hi MARKOS Engineering Desk, I want the 10-Day Trading Bot ($100 offer) configured for TradingView 24/7 No-VPS automation. Region (US/UAE/Saudi/Other): ___.",
+    },
+    {
+      label: "Custom AI / MT5 Bot",
       sublabel: "Full source code",
-      intentTag: "bot-mt5-prop",
+      intentTag: "bot-custom-source-desk",
       message:
-        "Hi MARKOS Engineering Desk, please share details & timeline for building a custom MT5 or Prop-Safe Trading Bot.",
-    },
-    {
-      label: "TradingView / AI Bot",
-      sublabel: "Clean automation",
-      intentTag: "bot-tv-ai",
-      message:
-        "Hi MARKOS Engineering Desk, please share details for building a custom TradingView / AI / Crypto Trading Bot.",
-    },
-    {
-      label: "Choose Funded Account",
-      sublabel: "Get funded cleanly",
-      intentTag: "bot-choose-funded",
-      message:
-        "Hi MARKOS Desk, help me choose the best funded account and share your 12-Module Starter Course.",
+        "Hi MARKOS Engineering Desk, please share details on the 10-Day $100 Bot Trial and custom AI / MT5 / Futures trading bot development.",
     },
   ],
   defaultMessage:
-    "Hi MARKOS Engineering Desk, I want details on building a custom trading bot with full source-code ownership.",
+    "Hi MARKOS Engineering Desk, I want to claim the 10-Day Trading Bot access at $100 (discounted from $11,000 full custom build) for my trading setup.",
 };
 
 const SERVICES_HUB_CONTEXT: PagePopupContext = {
@@ -556,7 +578,7 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
     path.startsWith("/services/mt5-and-deriv-trading-bot") ||
     path.startsWith("/services/crypto-dex-and-telegram-trading-bot") ||
     path.startsWith("/services/hft-and-low-latency") ||
-    /(?:trading-bot|algo-trading|ai-trading-desk|claude|chatgpt|gemini|github-repos|grok-bots|quant-trading)/.test(
+    /(?:trading-bot|algo-trading|ai-trading-desk|ai-trading-team|self-healing-ai|tradingview-24-7|no-vps|quant-repos|claude|chatgpt|gemini|github-repos|grok-bots|quant-trading|1989-ideas)/.test(
       path,
     )
   ) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AiBotArchitectureLab } from "@/components/insights/AiBotArchitectureLab";
 import { AiTradingStackBuilder } from "@/components/insights/AiTradingStackBuilder";
 import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
 import { CourseRoadmapBuilderLab } from "@/components/insights/CourseRoadmapBuilderLab";
@@ -541,7 +542,46 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ? (
+                "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026" ? (
+                  <>
+                    <AiBotArchitectureLab
+                      slug={post.slug}
+                      initialMode="multi-agent-audit"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026" ? (
+                  <>
+                    <AiBotArchitectureLab
+                      slug={post.slug}
+                      initialMode="no-vps-planner"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026" ? (
+                  <>
+                    <AiBotArchitectureLab
+                      slug={post.slug}
+                      initialMode="overfit-survivor-filter"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ? (
                   <>
                     <CourseRoadmapBuilderLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -704,6 +744,15 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/insights/multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026">
+            10-Agent AI Trading Team &amp; 87% Claude / 56-Agent Audit (US &amp; GCC 2026)
+          </Link>
+          <Link href="/insights/automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026">
+            Automate TradingView 24/7 No VPS (6 Steps) &amp; 5 Free Quant Repos
+          </Link>
+          <Link href="/insights/self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026">
+            Self-Healing AI Trading Bot &amp; 1,989 Strategy Stress-Test (Claude Code)
+          </Link>
           <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
             Best Forex Trading Course India, Bangalore &amp; Malayalam (60-Day Roadmap)
           </Link>

@@ -160,6 +160,47 @@
   font-weight: 500;
 }
 
+.priceOfferBar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin: 0.2rem 0 0.15rem;
+  border: 2px solid #0b0d10;
+  border-radius: 10px;
+  padding: 0.3rem 0.68rem;
+  background: #fef08a;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.24);
+}
+
+.priceWas {
+  color: #dc2626;
+  font: 700 0.84rem/1 var(--font-mono-family);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.priceArrow {
+  color: #0b0d10;
+  font: 800 0.86rem/1 var(--font-mono-family);
+}
+
+.priceNow {
+  border-radius: 6px;
+  padding: 0.16rem 0.48rem;
+  color: #ffffff;
+  background: #15803d;
+  font: 800 0.98rem/1 var(--font-display-family);
+  letter-spacing: -0.01em;
+}
+
+.pricePeriod {
+  color: #0b0d10;
+  font: 800 0.66rem/1 var(--font-mono-family);
+  letter-spacing: 0.07em;
+}
+
 .shortTierStrip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

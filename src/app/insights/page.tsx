@@ -117,6 +117,9 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026",
+  "automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026",
+  "self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026",
   "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026",
   "simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
   "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027",
