@@ -6,6 +6,7 @@ describe("resolvePagePopupContext", () => {
   it("routes trading bot & AI pages to the custom trading bot popup", () => {
     const botPaths = [
       "/services/ai-trading-bot-development",
+      "/services/claude-codex-broker-api-bot-setup",
       "/services/mt5-and-deriv-trading-bot-development",
       "/services/indian-stock-market-trading-bot",
       "/insights/ai-trading-desk-laptop-13-github-repos-self-improving-bot-2027",
@@ -13,6 +14,9 @@ describe("resolvePagePopupContext", () => {
       "/insights/multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026",
       "/insights/automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026",
       "/insights/self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026",
+      "/insights/best-forex-broker-claude-codex-api-raw-spreads-2026",
+      "/insights/how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026",
+      "/insights/automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026",
       "/insights/how-to-use-claude-ai-for-xauusd-trading",
       "/indicators",
     ];
@@ -92,6 +96,29 @@ describe("resolvePagePopupContext", () => {
     expect(
       resolvePagePopupContext(
         "/insights/simple-forex-trading-strategy-wealth-math-market-analysis-funded-scaling-2026",
+      ).vertical,
+    ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/insights/how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026",
+      ).vertical,
+    ).toBe("order-flow");
+    expect(
+      resolvePagePopupContext("/services/forex-fundamentals-macro-news-trading-desk")
+        .vertical,
+    ).toBe("order-flow");
+    expect(
+      resolvePagePopupContext("/services/regulated-forex-broker-ecn-audit-and-setup")
+        .vertical,
+    ).toBe("payout-legal");
+    expect(
+      resolvePagePopupContext(
+        "/insights/paid-prop-firms-100k-200k-scaling-funded-passing-community-2026",
+      ).vertical,
+    ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/services/funded-account-100k-200k-scaling-and-payout-desk",
       ).vertical,
     ).toBe("funded-passing");
     const homeCtx = resolvePagePopupContext("/");

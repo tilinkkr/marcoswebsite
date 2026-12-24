@@ -1,14 +1,16 @@
 export type GeoRegionKey =
-  | "india"
+  | "usa"
   | "gcc"
   | "uk"
   | "australia"
   | "canada"
-  | "singapore";
+  | "singapore"
+  | "india";
 
 export type ServiceCategoryId =
   | "funded-passing"
   | "bot-development"
+  | "broker-macro"
   | "mentorship"
   | "community";
 
@@ -32,6 +34,23 @@ export type GeoRegionMeta = {
 };
 
 export const SERVICE_GEO_REGIONS: readonly GeoRegionMeta[] = [
+  {
+    key: "usa",
+    label: "United States (New York, Chicago, Austin, Miami, SF)",
+    shortLabel: "USA (USD)",
+    currency: "USD",
+    wikidata: "https://www.wikidata.org/wiki/Q30",
+    countryName: "United States",
+    sessionWindow: "8:00 AM - 12:00 PM EST/EDT (NY Open & CME Futures)",
+    regulatorBadge: "CFTC / NFA FIFO & CME / SEC PDT Aware",
+    complianceNote:
+      "Non-custodial white-box bots built for FIFO-native US spot FX (OANDA v20, FOREX.com) or CME Futures (Tradovate, Rithmic, TopstepX, NinjaTrader) that bypass retail FX FIFO and the $25K equity PDT cap. Strictly educational coaching (non-CTA/CPO).",
+    paymentNote: "USD card, ACH-via-Wise, or SWIFT wire with clean invoice",
+    botStarterRange: "$100 (10-Day Trial) - $1,500",
+    botCustomRange: "$3,500 - $11,000",
+    mentorGroupRange: "$100 Founding Pass - $997",
+    mentorEliteRange: "$2,000 - $5,500",
+  },
   {
     key: "india",
     label: "India (Bangalore, Kerala, Mumbai, Delhi)",
@@ -57,9 +76,9 @@ export const SERVICE_GEO_REGIONS: readonly GeoRegionMeta[] = [
     wikidata: "https://www.wikidata.org/wiki/Q878",
     countryName: "United Arab Emirates",
     sessionWindow: "5:00 PM - 8:00 PM Dubai GST / 4:00 PM - 7:00 PM KSA AST",
-    regulatorBadge: "SCA Res. 10 / DFSA / VARA Educational Scope",
+    regulatorBadge: "UAE CMA (formerly SCA) / DFSA / VARA Scope",
     complianceNote:
-      "Non-custodial white-box bots built to connect to your own DFSA/SCA/VARA-regulated broker accounts with hard stop-loss controls. Coaching is strictly educational skill training (no unlicensed paid signal calling).",
+      "Non-custodial white-box bots built to connect to your own DFSA/ADGM/UAE CMA/VARA-regulated broker accounts with hard stop-loss controls and Sharia swap-free pre-rollover flattening. Coaching is strictly educational skill training (no unlicensed paid signal calling).",
     paymentNote: "AED / USD international card, SWIFT wire or GCC-friendly invoice",
     botStarterRange: "AED 1,500 - AED 5,500",
     botCustomRange: "AED 14,000 - AED 35,000",
@@ -141,6 +160,18 @@ export type ServiceFaq = {
   answer: string;
 };
 
+export type ServiceMiniBlog = {
+  id: string;
+  categoryIds: readonly ServiceCategoryId[];
+  badge: string;
+  title: string;
+  readTime: string;
+  summary: string;
+  keyTakeaways: readonly string[];
+  fullGuideSlug: string;
+  fullGuideLabel: string;
+};
+
 export type MarcosService = {
   slug: string;
   categoryId: ServiceCategoryId;
@@ -178,7 +209,13 @@ export const SERVICE_CATEGORIES: readonly {
     id: "bot-development",
     label: "AI TRADING BOT & ALGO DEVELOPMENT",
     description:
-      "100% client-owned white-box trading bots for Indian stocks, MT5, Deriv, Crypto, DEX, Telegram & HFT architecture.",
+      "100% client-owned white-box trading bots for Claude/Codex APIs, MT5, Indian stocks, Deriv, Crypto, DEX & HFT architecture.",
+  },
+  {
+    id: "broker-macro",
+    label: "FOREX BROKERS, API & MACRO DESK",
+    description:
+      "Regulated raw-spread ECN broker audits, Claude/Codex MCP broker wiring & institutional forex fundamentals (fundas) coaching.",
   },
   {
     id: "mentorship",
@@ -885,7 +922,396 @@ export const MARCOS_SERVICES: readonly MarcosService[] = [
       },
     ],
   },
+  {
+    slug: "claude-codex-broker-api-bot-setup",
+    categoryId: "bot-development",
+    categoryLabel: "AI TRADING BOT & ALGO DEVELOPMENT",
+    shortTitle: "Claude & OpenAI Codex Broker API Bot",
+    title: "Claude Code & OpenAI Codex Broker API Trading Bot Setup (MCP & REST)",
+    seoTitle: "Claude & OpenAI Codex Trading Bot Broker API Setup [2026]",
+    seoDescription:
+      "Wire Claude Code MCP & OpenAI Codex CLI safely to Interactive Brokers, cTrader (Pepperstone/IC Markets) & OANDA v20 REST with a $100 10-day bot trial.",
+    directAnswer:
+      "Connect Claude Code and OpenAI Codex CLI to regulated forex and futures brokers without exposing live funds to LLM hallucinations. MARKOS engineers a two-plane stack: official Interactive Brokers MCP, Spotware cTrader Remote MCP, or OANDA v20 REST paired with an immutable deterministic Python/Rust execution and drawdown engine. Test our ready bot for 10 days at $100 before commissioning a full $11,000 custom desk.",
+    alsoSearchedAs: [
+      "best broker to trade using claude or codex",
+      "claude code trading bot broker setup",
+      "openai codex cli forex trading bot",
+      "interactive brokers mcp server setup",
+      "ctrader mcp automated trading bot",
+      "10 day trading bot trial",
+    ],
+    widgetKind: "bot-estimator",
+    startingPriceUsd: "$100 (10-Day Trial) · Custom Desk up to $11,000",
+    deliveryTimeline: "24h trial onboarding · 7-21d custom source build",
+    complianceTag: "Two-Plane Deterministic Risk · 100% White-Box Code",
+    highlights: [
+      "Official Interactive Brokers MCP draft-then-approve & Spotware cTrader MCP wiring",
+      "Linux-native OANDA v20 REST & Cloudflare Workers no-VPS webhook deployment",
+      "External hard-coded daily drawdown kill-switch outside every LLM prompt",
+      "10-Day Starter Bot Trial ($100 vs $11,000 full build) to verify live workflow fit",
+    ],
+    deliverables: [
+      "Verified broker API / MCP connector & sandbox paper burn-in suite",
+      "Complete uncompiled Python / Pine / MQL5 source code with unit tests",
+      "US FIFO / CME Futures & GCC Dubai/Saudi Sharia swap-free pre-rollover guards",
+      "Direct WhatsApp engineering support & walk-forward backtest report",
+    ],
+    realityCheck:
+      "Never allow an LLM to place uncapped market orders directly from chat prompts. Our architecture keeps Claude/Codex on structured macro parsing, code verification, and draft review while deterministic code enforces every stop-loss and lot cap.",
+    whatsappPrompt:
+      "Hi MARKOS Engineering Desk, I want to claim the 10-Day Trading Bot Trial ($100 vs $11,000 full custom desk) or wire Claude Code / OpenAI Codex to my broker API. Region & broker: ___",
+    relatedBlogSlugs: [
+      {
+        slug: "best-forex-broker-claude-codex-api-raw-spreads-2026",
+        label: "Best Forex Brokers for Claude & OpenAI Codex Bots (2026)",
+      },
+      {
+        slug: "how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026",
+        label: "How AI Is Used in Trading: Claude Code vs OpenAI Codex CLI",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which regulated forex brokers work best with Claude Code and OpenAI Codex in 2026?",
+        answer:
+          "Interactive Brokers offers an official hosted MCP server with draft-then-approve human oversight, Pepperstone/IC Markets/FP Markets support Spotware's official cTrader Remote MCP, and OANDA provides the cleanest Linux-native v20 REST API for US and Canadian developers.",
+      },
+      {
+        question: "How does the $100 10-Day Trading Bot Trial compare to the $11,000 custom desk?",
+        answer:
+          "The $100 10-Day Starter Trial lets you test our production deterministic bot framework, webhook setup, and risk controls on your own demo or personal terminal for 10 full days before deciding whether to commission a bespoke $11,000 multi-strategy white-box desk.",
+      },
+    ],
+  },
+  {
+    slug: "regulated-forex-broker-ecn-audit-and-setup",
+    categoryId: "broker-macro",
+    categoryLabel: "FOREX BROKERS, API & MACRO DESK",
+    shortTitle: "Regulated ECN Forex Broker Audit & Setup",
+    title: "Regulated ECN Forex Broker Selection, Raw Spread Audit & Swap-Free Setup",
+    seoTitle: "Regulated ECN Forex Broker Audit & Swap-Free Setup [2026]",
+    seoDescription:
+      "Depositing $1,000-$25,000+? Independent raw-spread, all-in lot cost, tax-edge (UK/DE/UAE) & Islamic swap-free broker audit across 9 countries.",
+    directAnswer:
+      "Most traders lose 15%-30% of their annual edge to hidden standard-account spread markups, offshore slippage, or surprise Islamic admin fees. MARKOS conducts independent, conflict-free ECN broker audits across USA (CFTC/NFA), UK (FCA tax-free spread betting), UAE (DFSA & Jan 2026 UAE CMA), Saudi Arabia, Australia (ASIC), Canada (CIRO), Singapore (MAS), Germany (BaFin), and India NRIs so you fund the lowest all-in cost regulated account.",
+    alsoSearchedAs: [
+      "best broker to trade in forex",
+      "regulated ECN raw spread forex broker audit",
+      "lowest spread gold XAUUSD forex broker",
+      "true Islamic swap-free raw ECN broker UAE Saudi",
+      "UK tax free spread betting broker setup",
+      "best forex broker for NRI overseas",
+    ],
+    widgetKind: "geo-session",
+    startingPriceUsd: "Included with $100 Desk Pass or Standalone Audit",
+    deliveryTimeline: "Same-day written broker & spread audit",
+    complianceTag: "Tier-1 Regulated Only · Zero Offshore Bucket Shops",
+    highlights: [
+      "Exact All-In Lot Cost math comparing Pepperstone, IC Markets, FP Markets, OANDA, IBKR, Saxo & CMC",
+      "Tax & regulatory arbitrage: UK 0% CGT spread betting, Germany repealed EUR 20K loss cap, UAE 0% tax",
+      "True Islamic Raw ECN vs Standard swap-free admin-fee trap audit for GCC traders",
+      "Legal India NRI overseas account structure without violating RBI FEMA/LRS rules",
+    ],
+    deliverables: [
+      "Personalized 3-broker comparison matrix matched to your country, deposit size & strategy",
+      "MT5 / cTrader / TradingView execution & Equinix NY4/LD4/SG1 latency checklist",
+      "API & webhook compatibility check (cTrader MCP, OANDA v20, IBKR Gateway)",
+      "Live Q&A walkthrough on our weekday desk before you wire deposit capital",
+    ],
+    realityCheck:
+      "MARKOS is not a broker and never touches client deposit funds. Always verify the exact local regulatory entity license number (FCA FRN, ASIC AFSL, NFA ID, DFSA/UAE CMA register) directly before transferring capital.",
+    whatsappPrompt:
+      "Hi MARKOS Desk, I am ready to fund a regulated forex account and want an independent ECN raw-spread & API broker audit. Country & estimated deposit tier: ___",
+    relatedBlogSlugs: [
+      {
+        slug: "best-forex-broker-claude-codex-api-raw-spreads-2026",
+        label: "Best Forex Brokers for Claude & OpenAI Codex Bots (2026)",
+      },
+      {
+        slug: "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026",
+        label: "Automated Trading Bots in 9 Countries: Laws, Tax & Brokers",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why should a $1,000+ forex trader choose a Raw ECN account over a zero-commission Standard account?",
+        answer:
+          "A Raw ECN account charging 0.1 pip EUR/USD plus $6-$7 round-turn commission costs $7-$8 per standard lot all-in, whereas a zero-commission Standard account averaging 1.2-1.5 pips silently costs $12-$15 per lot, nearly double the friction on active gold or FX strategies.",
+      },
+      {
+        question: "Which regulated brokers offer true Raw ECN Islamic swap-free accounts for UAE and Saudi traders?",
+        answer:
+          "IC Markets and FP Markets offer Raw ECN Islamic structures with transparent flat overnight admin fees on select pairs, whereas Pepperstone's MENA swap-free tier uses Standard-account spreads. Always check the broker's current grace-period and admin-fee schedule before running multi-day bots.",
+      },
+    ],
+  },
+  {
+    slug: "funded-account-100k-200k-scaling-and-payout-desk",
+    categoryId: "funded-passing",
+    categoryLabel: "FUNDED ACCOUNT COACHING & PASSING",
+    shortTitle: "$100K-$200K Paid Funded Scaling Desk",
+    title: "$100K-$200K Paid Funded Account Scaling, Consistency-Rule & Payout Coaching",
+    seoTitle: "$100K-$200K Funded Account Scaling & Payout Desk [2026]",
+    seoDescription:
+      "Built for buyers funding $25K-$200K prop accounts: real drawdown cost math, 35%-55% consistency-rule survival, multi-account allocation & payout coaching.",
+    directAnswer:
+      "Traders buying $25K-$200K paid prop firm evaluations rarely fail for lack of entries; they blow payouts on EOD trailing locks, 35%-55% best-day consistency caps, and over-sizing. MARKOS coaches budget-qualified funded buyers across FTMO (including FTMO x OANDA US), The5ers ($4M scaling), BrightFunded, FundedNext, Topstep, and Tradeify with strict 0.25%-0.50% risk architecture designed to survive payout cycles 1 through 5.",
+    alsoSearchedAs: [
+      "best 100k prop firm challenge 2026",
+      "200k funded trading account coaching",
+      "funded account scaling plan community",
+      "prop firm consistency rule strategy 35% 40%",
+      "how to keep funded account after passing",
+      "cost per 1000 drawdown prop firm",
+    ],
+    widgetKind: "prop-pass",
+    startingPriceUsd: "$100 Founding Pass (Lifetime Desk Access)",
+    deliveryTimeline: "Immediate access + weekday London-NY live rooms",
+    complianceTag: "Zero Passing Scams · Self-Executed Funded Scaling",
+    highlights: [
+      "Cost-per-$1,000-of-real-drawdown audit across FTMO, The5ers, BrightFunded, Topstep & Tradeify",
+      "Post-funding 35%-55% consistency-rule pacing calendar so payouts never get recalculated",
+      "Platform fluency across TopstepX, Tradovate, cTrader, Match-Trader & US FIFO compliance",
+      "12 Free Pre-Funded Prep Modules included before you pay your next evaluation fee",
+    ],
+    deliverables: [
+      "Custom $25K-$200K drawdown-survival & multi-account copy-sizing spreadsheet",
+      "Weekday live London-NY Google Meet execution & trade-review room",
+      "Prop news-blackout checklist (+/-2 to 5 min CPI/NFP/FOMC safeguards)",
+      "Direct mentor accountability & payout documentation checklist (Riseworks/wire/tax)",
+    ],
+    realityCheck:
+      "We do NOT sell free funded accounts, signal alerts, or third-party account logins. This desk is built specifically for disciplined traders ready to self-fund $10K-$200K challenges and trade cleanly for long-term scaling.",
+    whatsappPrompt:
+      "Hi MARKOS Desk, I am planning a paid $25K-$200K funded account (FTMO/The5ers/Topstep/Tradeify/BrightFunded) and want your Scaling Desk + 12 Free Pre-Funded Modules. Country & target size: ___",
+    relatedBlogSlugs: [
+      {
+        slug: "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026",
+        label: "Best Paid Prop Firms ($100K-$200K) & Funded Passing Communities",
+      },
+      {
+        slug: "how-to-pass-100k-funded-account-coaching-kerala-india-2026",
+        label: "Why 93% Fail Funded Accounts & Phase 2 Recovery Blueprint",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why compare paid prop firms by cost per $1,000 of real drawdown instead of headline balance?",
+        answer:
+          "Because drawdown is your true tradable capital. A $150K futures combine with a $4,500 EOD trailing drawdown gives less risk room than a $100K static-drawdown FX account with $10,000 room, completely changing optimal lot sizing and ROI.",
+      },
+      {
+        question: "How does MARKOS help funded traders survive 35%-55% consistency rules?",
+        answer:
+          "We enforce a strict 0.25%-0.50% risk cap per trade and a daily profit lock aligned to your firm's exact consistency formula so no single lucky CPI or gold spike disqualifies your payout cycle.",
+      },
+    ],
+  },
+  {
+    slug: "forex-fundamentals-macro-news-trading-desk",
+    categoryId: "broker-macro",
+    categoryLabel: "FOREX BROKERS, API & MACRO DESK",
+    shortTitle: "Forex Fundamentals & Macro News Desk",
+    title: "Forex Fundamentals ('Fundas'), Sovereign Yield Spreads & AI Macro News Desk",
+    seoTitle: "Forex Fundamentals, Yield Spreads & Macro News Desk [2026]",
+    seoDescription:
+      "Trade forex with fundamentals (fundas): Fed-ECB-BoJ rate divergence, US02Y-DE02Y & US10Y-JP10Y TradingView spreads, CFTC COT & Claude AI macro parsing.",
+    directAnswer:
+      "Technical charts show where liquidity sits, but central bank interest rate differentials, 2-year sovereign yield spreads, inflation revisions, and CFTC COT flows decide which direction institutions actually push price. MARKOS teaches a repeatable daily fundamental ('fundas') workflow combining free TradingView yield spreads, CFTC TFF positioning, and Claude/Codex macro-news parsing with disciplined London-NY execution.",
+    alsoSearchedAs: [
+      "trade forex using fundamentals fundas",
+      "forex fundamental analysis coaching",
+      "central bank interest rate differential strategy",
+      "US02Y DE02Y US10Y JP10Y tradingview yield spread",
+      "how to trade CPI NFP FOMC without whipsaw",
+      "AI macro news trading workflow claude",
+    ],
+    widgetKind: "geo-session",
+    startingPriceUsd: "$100 Founding Pass (Includes Macro Scorecard)",
+    deliveryTimeline: "Immediate template access + daily pre-NY macro brief",
+    complianceTag: "Institutional Macro Framework · Zero Blind News Gambling",
+    highlights: [
+      "Copy-paste TradingView yield-spread dashboard (US02Y-DE02Y, US10Y-JP10Y, US02Y-GB02Y) replacing $150/mo subscriptions",
+      "Fed, ECB, BoE, BoJ, RBA, BoC & Singapore MAS S$NEER policy-divergence scoring",
+      "Post-CPI/NFP/FOMC revision & pullback execution rules that avoid 60-second spread whipsaws",
+      "Optional Claude/Codex MCP macro-news JSON scorer + automated prop news-blackout filter",
+    ],
+    deliverables: [
+      "DIY Institutional Forex Fundamentals Scorecard & CFTC TFF COT weekly routine",
+      "Pre-London & pre-New York macro bias walkthroughs on weekday Google Meet",
+      "Gold (XAUUSD) real-yield + DXY correlation playbook",
+      "Claude/Codex prompt templates for structured FOMC & CPI hawkish-dovish scoring",
+    ],
+    realityCheck:
+      "Clicking market buy/sell 2 seconds after CPI or NFP prints is spread gambling, not fundamental trading. Real macro traders wait for revisions, yield confirmation, and post-release structure shifts.",
+    whatsappPrompt:
+      "Hi MARKOS Desk, I want to learn institutional forex fundamentals (yield spreads, central bank divergence, COT & AI macro parsing) on your weekday live desk. Country & pairs traded: ___",
+    relatedBlogSlugs: [
+      {
+        slug: "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026",
+        label: "How to Trade Forex Fundamentals: Yields, COT & Claude AI (2026)",
+      },
+      {
+        slug: "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027",
+        label: "4 Major Gold News Catalysts, Sessions & Killzones Clock",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why do institutional forex traders watch 2-year sovereign yield spreads more than headlines?",
+        answer:
+          "2-year government bond yields (like US02Y minus DE02Y for EUR/USD) continuously reprice expected central bank rate paths over the next 12 to 24 months, giving an objective real-time compass before retail headlines catch up.",
+      },
+      {
+        question: "Can Claude or OpenAI Codex automate my daily forex fundamental analysis?",
+        answer:
+          "Yes. You can connect Claude Code or Codex CLI to an economic calendar and CFTC COT feed to score hawkish-versus-dovish surprises into clean JSON, automatically feeding a directional bias and prop-firm news-blackout timer without paying $150/month for commercial macro dashboards.",
+      },
+    ],
+  },
 ];
+
+export const SERVICE_MINI_BLOGS: readonly ServiceMiniBlog[] = [
+  {
+    id: "mini-claude-codex-brokers",
+    categoryIds: ["bot-development", "broker-macro"],
+    badge: "MINI-BLOG · BROKER API & MCP",
+    title: "Which Forex Brokers Actually Support Claude Code & OpenAI Codex in 2026?",
+    readTime: "2 min brief",
+    summary:
+      "Most retail brokers force traders onto fragile Windows MT4 terminals. In 2026, three regulated API tiers dominate AI automation: Interactive Brokers' official hosted MCP server (with draft-then-approve safety), Spotware's official cTrader Remote MCP across Pepperstone, IC Markets, and FP Markets ($6-$7 RT Raw ECN), and OANDA's Linux-native v20 REST API for US CFTC/NFA and Canadian CIRO accounts.",
+    keyTakeaways: [
+      "US retail note: IBKR blocks non-ECP (<$10M) retail spot FX; US algo traders use OANDA v20 or CME Futures (Tradovate/Rithmic).",
+      "UK tax edge: Pepperstone MT5/cTrader & IG Spread Betting carry 0% UK CGT vs taxable IBKR CFDs.",
+      "GCC check: IC Markets & FP Markets offer Raw ECN Islamic tiers; verify UAE CMA (formerly SCA) & DFSA entity registration.",
+    ],
+    fullGuideSlug: "best-forex-broker-claude-codex-api-raw-spreads-2026",
+    fullGuideLabel: "Read Full 8-Broker Claude & Codex API Audit",
+  },
+  {
+    id: "mini-10-day-bot-trial",
+    categoryIds: ["bot-development"],
+    badge: "MINI-BLOG · $11K -> $100 BOT TRIAL",
+    title: "Why Serious Traders Test a Deterministic Bot for 10 Days Before Spending $11,000",
+    readTime: "2 min brief",
+    summary:
+      "Commissioning a bespoke institutional multi-agent trading desk typically costs $11,000+ in engineering and testing. Rather than buying blind compiled .ex5 rentals or committing five figures upfront, our $100 10-Day Trading Bot Starter Trial lets US, UK, UAE/GCC, Australian, Canadian, and Singapore traders stress-test execution latency, slippage, and hard daily kill-switches on their own terminal first.",
+    keyTakeaways: [
+      "Zero VPS needed: Cloudflare Workers & async webhook queues beat TradingView's hard 3-second ACK timeout.",
+      "Two-plane safety: AI assists research/macro filtering; deterministic code enforces every stop-loss and lot cap.",
+      "Realistic ROI benchmark: institutional non-martingale bots target 1%-4%/month net with <10%-15% drawdown.",
+    ],
+    fullGuideSlug: "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026",
+    fullGuideLabel: "Read 9-Country Automated Bot Laws, Tax & ROI Guide",
+  },
+  {
+    id: "mini-paid-prop-drawdown",
+    categoryIds: ["funded-passing", "mentorship", "community"],
+    badge: "MINI-BLOG · $100K-$200K PROP MATH",
+    title: "Stop Buying Headline Balances: Compare Cost Per $1,000 of Real Drawdown",
+    readTime: "2 min brief",
+    summary:
+      "A $150,000 futures combine with a $4,500 EOD trailing drawdown gives less risk capital than a $100,000 static-drawdown FX evaluation with $10,000 room. Before paying $250-$1,100 for your next FTMO (including FTMO x OANDA US), The5ers ($4M scaling), BrightFunded, FundedNext, Topstep, or Tradeify account, divide the fee by actual drawdown and cap per-trade risk at 0.25%-0.50%.",
+    keyTakeaways: [
+      "Surviving post-funded 35%-55% best-day consistency rules matters more than passing Phase 1 fast.",
+      "Never use remote login passing services or HFT EAs; IP/device audits trigger automatic payout confiscation.",
+      "Every MARKOS desk member receives our 12 Free Pre-Funded Modules before spending on a fresh challenge.",
+    ],
+    fullGuideSlug: "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026",
+    fullGuideLabel: "Read $100K-$200K Paid Prop & Passing Community Guide",
+  },
+  {
+    id: "mini-forex-fundas",
+    categoryIds: ["broker-macro", "mentorship", "funded-passing"],
+    badge: "MINI-BLOG · FOREX FUNDAMENTALS",
+    title: "How to Build a $0 Institutional Forex Fundamentals ('Fundas') Dashboard",
+    readTime: "2 min brief",
+    summary:
+      "You do not need a $150/month macro terminal to trade central bank divergence. Plot US02Y-DE02Y (EUR/USD) and US10Y-JP10Y (USD/JPY) directly inside TradingView, overlay weekly CFTC TFF Leveraged Funds COT extremes, and use Claude or OpenAI Codex to score CPI/NFP revisions into a daily directional bias before taking technical entries in London or New York.",
+    keyTakeaways: [
+      "2-year sovereign spreads lead central bank rate repricing faster than lagging retail indicators.",
+      "Skip the first 60-second CPI/NFP spread spike; enter only on confirmed post-release structure shifts.",
+      "Works seamlessly with prop-firm +/-2 to 5 minute news-blackout windows across FX and XAUUSD gold.",
+    ],
+    fullGuideSlug: "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026",
+    fullGuideLabel: "Read Full Forex Fundamentals & Yield Spread Playbook",
+  },
+  {
+    id: "mini-ai-claude-vs-codex",
+    categoryIds: ["bot-development", "broker-macro"],
+    badge: "MINI-BLOG · CLAUDE VS CODEX",
+    title: "Claude Code vs. OpenAI Codex CLI: Which AI Builds Cleaner Trading Systems?",
+    readTime: "2 min brief",
+    summary:
+      "Serious quant traders stop arguing over one model and run a dual-model loop: OpenAI Codex CLI rapidly scaffolds Python REST workers, Monte Carlo stress tests, and Pine/MQL5 units inside sandboxes, while Claude Code with official MCP servers audits edge-case FIFO netting, swap-free rollovers, and multi-file risk boundaries before a single strategy ever touches paper execution.",
+    keyTakeaways: [
+      "Never feed raw 1-minute candlesticks to an LLM for live buy/sell clicks (latency & hallucination risk).",
+      "High-ROI AI uses: FOMC/CPI JSON parsing, backtest overfitting audits, and 100-trade journal leak detection.",
+      "Always verify 99.9% real-tick variable spreads and walk-forward OOS decay before deploying live funds.",
+    ],
+    fullGuideSlug: "how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026",
+    fullGuideLabel: "Read Claude Code vs OpenAI Codex Trading Benchmark",
+  },
+  {
+    id: "mini-global-tax-arbitrage",
+    categoryIds: ["broker-macro", "community", "mentorship"],
+    badge: "MINI-BLOG · GLOBAL GEO & TAX",
+    title: "2026 Tax & Regulatory Arbitrage Every Funded & Bot Trader Must Know",
+    readTime: "2 min brief",
+    summary:
+      "Where you reside changes your net trading ROI more than tweaking an indicator. Germany retroactively repealed its EUR 20,000 derivative loss-offset cap via Jahressteuergesetz 2024; UK residents get 0% CGT on FCA spread betting bots (Pepperstone/IG); UAE/Dubai offers 0% personal tax under DFSA/UAE CMA; and US traders bypass FX FIFO and $25K PDT by automating CME Micro Futures.",
+    keyTakeaways: [
+      "Canada (Ontario OSC) & India (RBI FEMA/SEBI Static IP): verify local legal rails before funding offshore accounts.",
+      "Singapore MAS Accredited Investors & Australia ASIC Wholesale clients unlock higher capital efficiency cleanly.",
+      "Always pair regulated personal broker accounts with verified local tax guidance.",
+    ],
+    fullGuideSlug: "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026",
+    fullGuideLabel: "Read Complete 9-Country Legal & Tax Trading Guide",
+  },
+];
+
+export const SERVICES_HUB_FAQS: readonly ServiceFaq[] = [
+  {
+    question: "Which forex broker is best for depositing $1,000+ and connecting Claude Code or OpenAI Codex?",
+    answer:
+      "For non-US global accounts, Interactive Brokers (official hosted MCP) and Pepperstone, IC Markets, or FP Markets (official Spotware cTrader Remote MCP with $6-$7 round-turn Raw ECN pricing) lead in 2026. For US and Canadian residents, OANDA's Linux-native v20 REST API and CME Futures rails (Tradovate/Rithmic) are the cleanest compliant execution paths.",
+  },
+  {
+    question: "How does MARKOS's $100 10-Day Trading Bot Trial work compared to a full $11,000 custom build?",
+    answer:
+      "Full bespoke multi-strategy institutional bot engineering costs up to $11,000. Our discounted $100 10-Day Trading Bot Starter Trial lets US, UK, UAE/GCC, Australian, Canadian, and Singapore traders test our deterministic risk-guarded bot and no-VPS TradingView/MT5 execution on their own terminal for 10 days before scaling to private custom source code.",
+  },
+  {
+    question: "Do you pass funded accounts by logging into client prop firm accounts?",
+    answer:
+      "No. Third-party login passing services and HFT latency bots violate prop-firm terms of service and trigger IP/device payout confiscation. MARKOS delivers 100% personal-device passing coaching, $100K-$200K drawdown-survival math, consistency-rule pacing, and live weekday Google Meet trade reviews.",
+  },
+  {
+    question: "Can I trade forex using fundamentals ('fundas') on the MARKOS desk?",
+    answer:
+      "Yes. Our macro desk pairs central bank interest rate differentials (Fed, ECB, BoE, BoJ, RBA, MAS), copy-paste TradingView sovereign yield spreads (US02Y-DE02Y, US10Y-JP10Y), weekly CFTC TFF COT positioning, and Claude/Codex news parsing with London-NY execution.",
+  },
+  {
+    question: "Are automated trading bots legal in the USA, UK, UAE/Dubai, Saudi Arabia, Germany, Australia, Canada, Singapore, and India?",
+    answer:
+      "Running an automated bot on your own personal regulated brokerage account is legal in all nine jurisdictions, subject to local execution rules such as US CFTC/NFA FIFO, UK FCA leverage/spread betting rules, UAE CMA/DFSA/Sharia swap-free schedules, Germany's BaFin/MiFID II framework, and India's SEBI 2026 Static-IP domestic NSE/BSE/MCX algo rules (offshore FX remains restricted for Indian residents under RBI FEMA).",
+  },
+  {
+    question: "What is included in MARKOS's Free 12-Module Pre-Funded Prep Course?",
+    answer:
+      "Before paying for a $10K-$200K funded account or broker deposit, every serious trader can request our 12-Module Starter Course on WhatsApp covering 0.5% risk sizing, static vs EOD trailing drawdown math, consistency rules, killzone timing, fundamentals basics, and broker/payout compliance.",
+  },
+];
+
+export function getMiniBlogsForService(
+  categoryId: ServiceCategoryId,
+): readonly ServiceMiniBlog[] {
+  const matched = SERVICE_MINI_BLOGS.filter((blog) =>
+    blog.categoryIds.includes(categoryId),
+  );
+  return matched.length > 0 ? matched : SERVICE_MINI_BLOGS.slice(0, 3);
+}
 
 export function getServiceBySlug(slug: string): MarcosService | null {
   return MARCOS_SERVICES.find((item) => item.slug === slug) ?? null;

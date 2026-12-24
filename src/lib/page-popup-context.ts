@@ -570,15 +570,16 @@ const FUNDED_COURSE_CONTEXT: PagePopupContext = {
 export function resolvePagePopupContext(pathname: string): PagePopupContext {
   const path = (pathname || "/").toLowerCase();
 
-  // 1. Trading Bots, Algo, AI, Indicators & Bot Engineering Services
+  // 1. Trading Bots, Algo, AI, Claude/Codex APIs, Indicators & Bot Engineering Services
   if (
     path === "/indicators" ||
     path.startsWith("/services/ai-trading-bot") ||
+    path.startsWith("/services/claude-codex-broker-api-bot") ||
     path.startsWith("/services/indian-stock-market-trading-bot") ||
     path.startsWith("/services/mt5-and-deriv-trading-bot") ||
     path.startsWith("/services/crypto-dex-and-telegram-trading-bot") ||
     path.startsWith("/services/hft-and-low-latency") ||
-    /(?:trading-bot|algo-trading|ai-trading-desk|ai-trading-team|self-healing-ai|tradingview-24-7|no-vps|quant-repos|claude|chatgpt|gemini|github-repos|grok-bots|quant-trading|1989-ideas)/.test(
+    /(?:trading-bot|algo-trading|ai-trading-desk|ai-trading-team|self-healing-ai|tradingview-24-7|no-vps|quant-repos|claude|codex|chatgpt|gemini|github-repos|grok-bots|quant-trading|1989-ideas|automated-trading-bots)/.test(
       path,
     )
   ) {
@@ -609,8 +610,17 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
     return SERVICES_HUB_CONTEXT;
   }
 
+  // 4b. Paid Prop Firms $100K-$200K & Funded Scaling Coaching
+  if (
+    path.startsWith("/services/funded-account-100k-200k") ||
+    path.includes("paid-prop-firms")
+  ) {
+    return FUNDED_COURSE_CONTEXT;
+  }
+
   // 5. Payout, Tax, Legal, Broker Comparison & Bank-Freeze Defense Pages
   if (
+    path.startsWith("/services/regulated-forex-broker-ecn") ||
     /(?:payout|tax|itr-filing|legal-india|safest-prop-firms|kaise-buy-kare|funded-account-brokers)/.test(
       path,
     )
@@ -618,9 +628,10 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
     return PAYOUT_LEGAL_CONTEXT;
   }
 
-  // 6. Order Flow, Volume Profile, Gold (XAUUSD), NASDAQ & Forex Basics Pages
+  // 6. Order Flow, Volume Profile, Forex Fundamentals, Gold (XAUUSD), NASDAQ & Forex Basics Pages
   if (
-    /(?:volume-profile|lvn-vs-fvg|xauusd|nasdaq|forex-basics|best-forex-pairs)/.test(
+    path.startsWith("/services/forex-fundamentals-macro") ||
+    /(?:volume-profile|lvn-vs-fvg|xauusd|nasdaq|forex-basics|best-forex-pairs|forex-fundamentals)/.test(
       path,
     )
   ) {

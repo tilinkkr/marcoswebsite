@@ -76,7 +76,18 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   mnq: ["nasdaq", "nq", "futures", "cme"],
   futures: ["mnq", "nq", "topstep", "tradeify", "apex", "chronos"],
   ai: ["claude", "chatgpt", "gemini", "bot", "tradingview", "agents", "algo"],
-  claude: ["ai", "bot", "tradingview", "code", "fable", "agents"],
+  claude: ["ai", "bot", "tradingview", "code", "codex", "mcp", "fable", "agents"],
+  codex: ["openai", "claude", "ai", "bot", "mcp", "broker", "api", "cli"],
+  mcp: ["claude", "codex", "ibkr", "ctrader", "broker", "api", "bot"],
+  ecn: ["broker", "raw", "spread", "pepperstone", "ic", "markets", "oanda", "ibkr"],
+  pepperstone: ["broker", "ecn", "ctrader", "mcp", "ic", "markets", "uk", "uae"],
+  ibkr: ["interactive", "brokers", "mcp", "api", "ecn", "futures", "bot"],
+  fundas: ["fundamentals", "macro", "central", "bank", "yield", "cot", "cpi", "nfp"],
+  fundamentals: ["fundas", "macro", "central", "bank", "yield", "spread", "cot"],
+  yield: ["us02y", "de02y", "us10y", "jp10y", "fundamentals", "fundas", "macro"],
+  cot: ["cftc", "fundamentals", "fundas", "macro", "positioning"],
+  the5ers: ["ftmo", "brightfunded", "paid", "prop", "100k", "200k", "scaling"],
+  tradeify: ["topstep", "futures", "150k", "paid", "prop", "drawdown"],
   vps: ["webhook", "cloudflare", "tradingview", "serverless", "bot"],
   webhook: ["tradingview", "vps", "cloudflare", "bot", "automation"],
   quant: ["nautilus", "lean", "qlib", "freqtrade", "repos", "algo"],
@@ -295,7 +306,7 @@ export function classifyBlogTopics(
     topics.add("mentors");
   }
   if (
-    /\b(claude|chatgpt|gemini|ai|bot|algo|quant|webhook|vps|tradingview|mt5|ctrader)\b/.test(
+    /\b(claude|codex|mcp|chatgpt|gemini|ai|bot|algo|quant|webhook|vps|tradingview|mt5|ctrader)\b/.test(
       haystack,
     )
   ) {

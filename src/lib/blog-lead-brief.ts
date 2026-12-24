@@ -24,6 +24,191 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "best-forex-broker-claude-codex-api-raw-spreads-2026": {
+    id: "best-forex-broker-claude-codex-api-2026",
+    kicker: "ECN BROKERS & CLAUDE/CODEX API · $11K -> $100",
+    headline: "Test Our Broker-Ready AI Trading Bot for 10 Days",
+    proof:
+      "Funding $1,000+ at a regulated ECN broker? Compare raw spreads + official IBKR/cTrader MCP & test our deterministic bot for 10 days at $100 (full custom desk: $11,000).",
+    chips: [
+      {
+        label: "10-Day Broker Bot Trial ($100)",
+        intentTag: "broker-bot-10day-100",
+        draftPreview: "Claiming 10-day bot trial ($100 vs $11,000 build) + API setup",
+        message:
+          "Hi MARKOS Engineering Desk, I read your Best Forex Brokers for Claude & OpenAI Codex guide and want the 10-Day Trading Bot trial ($100 vs $11,000 custom build). Country & broker: ___.",
+      },
+      {
+        label: "Audit Regulated ECN Broker for Me",
+        intentTag: "broker-ecn-audit-global",
+        draftPreview: "Requesting raw-spread & swap-free broker shortlist for my country",
+        message:
+          "Hi MARKOS Desk, I am ready to deposit $1,000+ into a regulated ECN forex broker and want an independent raw-spread / API / swap-free shortlist. Country: ___.",
+      },
+      {
+        label: "Wire Claude / Codex MCP to Broker",
+        intentTag: "broker-claude-codex-mcp",
+        draftPreview: "Setting up IBKR MCP, cTrader Remote MCP, or OANDA v20 REST",
+        message:
+          "Hi MARKOS Engineering Desk, I want help connecting Claude Code or OpenAI Codex CLI safely to Interactive Brokers, cTrader (Pepperstone/IC Markets), or OANDA v20.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day Trading Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want an ECN broker API shortlist and the 10-Day Trading Bot trial ($100 vs $11,000 full build). Country & broker: ___.",
+    placeholder: "Share country (USA/UK/UAE/AU/CA/SG/DE/NRI) & broker...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "eurusd" },
+  },
+
+  "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026": {
+    id: "paid-prop-100k-200k-community-2026",
+    kicker: "$100K-$200K FUNDED SCALING · TOS-SAFE DESK",
+    headline: "Scale $100K-$200K Paid Funded Accounts With Real Coaching",
+    proof:
+      "Built strictly for budget-qualified funded buyers (no free accounts, no remote-login passing scams). Includes our 12 Free Pre-Funded Modules + weekday live London-NY desk.",
+    chips: [
+      {
+        label: "Choose Best $100K-$200K Paid Firm",
+        intentTag: "prop-paid-100k-200k-select",
+        draftPreview: "Comparing FTMO US, The5ers, BrightFunded, Topstep & Tradeify drawdown cost",
+        message:
+          "Hi MARKOS Desk, I am ready to buy a paid $25K-$200K funded account and want your real-drawdown cost audit + 12 Free Pre-Funded Modules. Country & target size: ___.",
+      },
+      {
+        label: "Join TOS-Safe Passing Community",
+        intentTag: "prop-tos-passing-community",
+        draftPreview: "Joining personal-device live execution desk for consistency survival",
+        message:
+          "Hi MARKOS Desk, I want to join your personal-device funded passing & scaling community ($100 Founding Pass) to survive consistency rules cleanly. Country: ___.",
+      },
+      {
+        label: "Unlock 12 Free Pre-Funded Modules",
+        intentTag: "prop-12-free-modules-paid",
+        draftPreview: "Claiming 12 pre-funded prep modules before paying evaluation fee",
+        message:
+          "Hi MARKOS Desk, please send the 12 Free Pre-Funded Modules before I purchase my next $50K-$200K evaluation.",
+      },
+    ],
+    primaryCtaLabel: "Choose Funded Account & Join Desk",
+    defaultMessage:
+      "Hi MARKOS Desk, I am planning a paid $25K-$200K funded account and want your Scaling Desk details + 12 Free Pre-Funded Modules.",
+    placeholder: "Share country, firm (FTMO/The5ers/Topstep/Tradeify) & account size...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 100000, instrument: "xauusd" },
+  },
+
+  "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026": {
+    id: "forex-fundamentals-macro-ai-2026",
+    kicker: "FOREX FUNDAMENTALS ('FUNDAS') · LIVE MACRO DESK",
+    headline: "Master Forex Fundamentals, Yield Spreads & Macro Execution",
+    proof:
+      "Replace $150/mo terminals with TradingView sovereign yield spreads, CFTC COT & Claude/Codex macro scoring on our weekday London-NY live execution desk.",
+    chips: [
+      {
+        label: "Get DIY Yield-Spread & Macro Pack",
+        intentTag: "fundas-macro-scorecard-pack",
+        draftPreview: "Claiming US02Y-DE02Y / US10Y-JP10Y scorecard + 12 starter modules",
+        message:
+          "Hi MARKOS Desk, I read your Forex Fundamentals guide and want the DIY TradingView Yield-Spread + COT Macro Scorecard & 12 Free Starter Modules.",
+      },
+      {
+        label: "Join Weekday Live Macro Desk",
+        intentTag: "fundas-live-macro-desk",
+        draftPreview: "Joining London-NY live fundamentals & technical execution sessions",
+        message:
+          "Hi MARKOS Desk, I want to trade forex using fundamentals + technicals with your weekday live desk ($100 Founding Pass). Country & pairs traded: ___.",
+      },
+      {
+        label: "Automate News Guard With AI Bot",
+        intentTag: "fundas-ai-news-bot",
+        draftPreview: "Pairing Claude/Codex macro parser with 10-Day $100 bot trial",
+        message:
+          "Hi MARKOS Engineering Desk, I want to pair Claude/Codex macro-news parsing with a deterministic bot (10-Day $100 trial vs $11,000 custom build).",
+      },
+    ],
+    primaryCtaLabel: "Get Macro Scorecard & Live Desk",
+    defaultMessage:
+      "Hi MARKOS Desk, I want to trade forex using fundamentals (yield spreads, central banks & COT) and join your weekday live desk.",
+    placeholder: "Share country, pairs (EURUSD/USDJPY/XAUUSD) & broker or prop firm...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "eurusd" },
+  },
+
+  "how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026": {
+    id: "ai-trading-claude-vs-codex-2026",
+    kicker: "CLAUDE CODE VS CODEX CLI · $11K -> $100 TRIAL",
+    headline: "Try Our Risk-Guarded AI Trading Bot for 10 Days",
+    proof:
+      "Skip risky black-box bots and $11,000 upfront fees. Test our two-plane deterministic bot for 10 days at $100 across US, UK, UAE/GCC, AU, CA & SG rails.",
+    chips: [
+      {
+        label: "Claim 10-Day AI Bot ($100)",
+        intentTag: "codex-claude-10day-100",
+        draftPreview: "Claiming 10-day bot trial ($100 discounted from $11,000 build)",
+        message:
+          "Hi MARKOS Engineering Desk, I read your Claude Code vs OpenAI Codex trading guide and want the 10-Day Trading Bot access at $100 (instead of $11,000 full build). Country & broker: ___.",
+      },
+      {
+        label: "Build Custom Claude/Codex Bot",
+        intentTag: "codex-claude-custom-build",
+        draftPreview: "Scoping private white-box Python / Pine / MQL5 source build",
+        message:
+          "Hi MARKOS Engineering Desk, I want to build a private white-box trading system using Claude Code / OpenAI Codex + deterministic execution guards.",
+      },
+      {
+        label: "Audit My Trade Journal & Strategy",
+        intentTag: "codex-claude-journal-audit",
+        draftPreview: "Running Monte Carlo & OOS audit on an existing strategy",
+        message:
+          "Hi MARKOS Desk, I want a Monte Carlo / walk-forward audit on my strategy plus details on the $100 10-Day Bot Trial.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day Trading Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want to claim the 10-Day Trading Bot trial at $100 (discounted from $11,000 full custom desk build).",
+    placeholder: "Share region (USA/UK/GCC/AU/CA/SG), broker & target market...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "xauusd" },
+  },
+
+  "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026": {
+    id: "automated-bots-9-countries-2026",
+    kicker: "GLOBAL AUTOMATED BOTS · $11,000 -> $100 TRIAL",
+    headline: "Deploy a Compliant Global Trading Bot for $100",
+    proof:
+      "US FIFO/CME, UK 0% CGT Spread Betting, UAE/Saudi Swap-Free, Germany repealed EUR 20K cap, AU/CA/SG ready. Test our bot 10 days for $100 (full custom desk: $11,000).",
+    chips: [
+      {
+        label: "Claim 10-Day Global Bot ($100)",
+        intentTag: "global-bot-10day-100",
+        draftPreview: "Starting 10-day bot trial ($100 vs $11,000 custom desk)",
+        message:
+          "Hi MARKOS Engineering Desk, I read your 9-Country Automated Trading Bots guide and want the 10-Day Trading Bot trial at $100 (discounted from $11,000 custom build). Country & broker: ___.",
+      },
+      {
+        label: "UK / Germany / UAE Tax-Ready Bot",
+        intentTag: "global-bot-uk-de-uae",
+        draftPreview: "Setting up UK Spread Betting, German BaFin, or UAE Swap-Free bot",
+        message:
+          "Hi MARKOS Engineering Desk, I want the $100 10-Day Bot Trial configured for UK Spread Betting / Germany BaFin / UAE-Saudi Swap-Free compliance.",
+      },
+      {
+        label: "US FIFO / CME Futures Bot Setup",
+        intentTag: "global-bot-us-cme-fifo",
+        draftPreview: "Configuring FIFO-native OANDA v20 or CME Tradovate/IBKR bot",
+        message:
+          "Hi MARKOS Engineering Desk, I trade from the USA/Canada and want the $100 10-Day Bot Trial for CME Futures or FIFO-compliant OANDA v20.",
+      },
+    ],
+    primaryCtaLabel: "Claim 10-Day Trading Bot ($100)",
+    defaultMessage:
+      "Hi MARKOS Engineering Desk, I want to test your compliant automated trading bot for 10 days at $100 (instead of $11,000 full custom desk build).",
+    placeholder: "Share country (USA/UK/UAE/Saudi/AU/CA/SG/DE/India) & platform...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
   "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026": {
     id: "multi-agent-ai-trading-team-2026",
     kicker: "10-DAY TRADING BOT ACCESS · $11,000 -> $100",

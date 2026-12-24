@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AiBotArchitectureLab } from "@/components/insights/AiBotArchitectureLab";
 import { AiTradingStackBuilder } from "@/components/insights/AiTradingStackBuilder";
+import { ForexBrokerMacroLab } from "@/components/insights/ForexBrokerMacroLab";
 import { BuyerBudgetTool } from "@/components/insights/BuyerBudgetTool";
 import { CourseRoadmapBuilderLab } from "@/components/insights/CourseRoadmapBuilderLab";
 import { CrtLiquidityLab } from "@/components/insights/CrtLiquidityLab";
@@ -542,7 +543,50 @@ export default async function ArticlePage({ params }: Props) {
               markdown={post.content_markdown}
               midArticleSlot={
                 post.slug ===
-                "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026" ? (
+                  "best-forex-broker-claude-codex-api-raw-spreads-2026" ||
+                post.slug ===
+                  "how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026" ||
+                post.slug ===
+                  "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026" ? (
+                  <>
+                    <ForexBrokerMacroLab
+                      slug={post.slug}
+                      initialMode="broker-cost"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026" ? (
+                  <>
+                    <ForexBrokerMacroLab
+                      slug={post.slug}
+                      initialMode="prop-drawdown"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026" ? (
+                  <>
+                    <ForexBrokerMacroLab
+                      slug={post.slug}
+                      initialMode="macro-scorecard"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026" ? (
                   <>
                     <AiBotArchitectureLab
                       slug={post.slug}
@@ -744,6 +788,21 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/insights/best-forex-broker-claude-codex-api-raw-spreads-2026">
+            Best Forex Brokers for Claude &amp; OpenAI Codex Bots (MCP &amp; Raw Spreads)
+          </Link>
+          <Link href="/insights/paid-prop-firms-100k-200k-scaling-funded-passing-community-2026">
+            Paid Prop Firms ($100K-$200K) &amp; Funded Passing Communities (2026)
+          </Link>
+          <Link href="/insights/how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026">
+            How to Trade Forex Fundamentals (Yield Spreads, COT &amp; Claude AI)
+          </Link>
+          <Link href="/insights/how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026">
+            How AI Is Used in Trading: Claude Code vs. OpenAI Codex CLI (2026)
+          </Link>
+          <Link href="/insights/automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026">
+            Automated Trading Bots in 9 Countries: Laws, Tax Edge &amp; Broker APIs
+          </Link>
           <Link href="/insights/multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026">
             10-Agent AI Trading Team &amp; 87% Claude / 56-Agent Audit (US &amp; GCC 2026)
           </Link>

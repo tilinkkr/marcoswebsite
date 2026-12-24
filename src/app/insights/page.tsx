@@ -117,6 +117,11 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "best-forex-broker-claude-codex-api-raw-spreads-2026",
+  "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026",
+  "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026",
+  "how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026",
+  "automated-trading-bots-by-country-usa-uk-uae-australia-canada-2026",
   "multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026",
   "automate-tradingview-24-7-no-vps-6-steps-5-free-quant-repos-2026",
   "self-healing-ai-trading-bot-1989-ideas-claude-code-day-trader-2026",
