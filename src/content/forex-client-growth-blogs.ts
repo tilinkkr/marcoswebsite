@@ -60,20 +60,20 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
     slug: "prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026",
     hero_image: "/images/insights/prop-firm-payout-tax-india-itr-riseworks-2026.jpg",
     title:
-      "Prop Firm Payout Tax in India (2026): ITR-3, ₹12L Rebate, GST LUT & Riseworks e-FIRA Guide",
+      "How to Take Prop Firm Payouts in India (2026): Riseworks Wire, Tax, ITR-3, ₹12L Rebate & e-FIRA",
     excerpt:
-      "Educational 2026 tax and banking checklist for Indian funded traders: FY 2026-27 ₹12L New Regime rebate, ITR-3 vs 44ADA CA matrix, GST ₹20L LUT, Riseworks e-FIRA RBI purpose codes, NRI rules & BNSS P2P bank-freeze matrix.",
-    seo_title: "Prop Firm Tax India (2026): ITR-3, e-FIRA & ₹12L Rebate",
+      "Step-by-step 2026 guide on how to withdraw money from prop firms in India safely: Riseworks SWIFT bank wire, e-FIRA RBI codes, FY 2026-27 ₹12L rebate, ITR-3 vs 44ADA, GST LUT & zero P2P bank freezes.",
+    seo_title: "How to Take Prop Firm Payouts in India (2026): Tax & e-FIRA",
     seo_description:
-      "2026 India prop firm payout tax guide: ₹12L New Regime rebate, ITR-3 vs 44ADA, GST ₹20L LUT, Riseworks e-FIRA codes & bank-freeze defense for traders.",
+      "How to take & withdraw prop firm payouts in India (2026): Riseworks SWIFT wire, e-FIRA codes, ITR-3, ₹12L New Regime rebate, GST LUT & zero bank freezes.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PAYOUTS & TAX AWARENESS",
     featured: true,
     reading_time: 12,
     published_at: NOW,
-    updated_at: "2026-12-10T08:00:00.000Z",
-    last_reviewed_at: "2026-12-10T08:00:00.000Z",
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "Prop Firm Tax India",
       "Riseworks Payouts",
@@ -87,9 +87,16 @@ export const FOREX_CLIENT_GROWTH_POSTS: readonly BlogPost[] = [
       "https://www.gst.gov.in/",
       "https://www.riseworks.io/",
     ],
-    content_markdown: `## Direct Statutory Answer: Prop Firm Payout Tax in India for FY 2026-27
+    content_markdown: `## Direct Statutory Answer: How to Take Payouts From Prop Firms in India (FY 2026-27)
 
-**Last verified: December 10, 2026.** Under India's **Income-tax Act, 2025** (effective April 1, 2026, governing **Tax Year / FY 2026-27**), simulated proprietary trading payouts received by Resident Indians from overseas firms (such as BrightFunded, FundingPips, FTMO, The5ers, or Alpha Capital) are **taxable global income** that must be declared cleanly in your annual Income Tax Return. Under the **FY 2026-27 New Tax Regime**, resident individuals pay **zero effective income tax up to ₹12 Lakh** of normal slab income via the resident tax rebate (erstwhile **Section 87A** / Income-tax Act, 2025 **Section 156**) when payouts arrive cleanly via **Riseworks direct bank wire** and are classified as normal business or slab income by your Chartered Accountant. By contrast, if a trader mishandles payouts as crypto / Virtual Digital Assets (VDA), flat **30% special-rate VDA tax is excluded from the ₹12 Lakh rebate**, creating an avoidable multi-lakh tax bill plus cyber-cell bank freeze risk.
+**Last verified: December 25, 2026.** To take a payout from a prop firm in India cleanly without bank freezes, withdraw exclusively via **Riseworks (Rise) direct SWIFT / local bank wire** into your matching personal Indian Authorized Dealer (AD) bank account, download the bank-issued **e-FIRA / FIRC** certificate (confirming purpose code **P0802**, **P0807**, or **P1006** with your bank and CA), and report net profits under **ITR-3** (with **GST Form RFD-11 LUT** for 0% IGST once annual export turnover crosses **₹20 Lakh**). Under India's **Income-tax Act, 2025** (effective April 1, 2026, governing **Tax Year / FY 2026-27**), resident individuals pay **zero effective income tax up to ₹12 Lakh** of normal slab income via the resident rebate (erstwhile **Section 87A** / **Section 156**). By contrast, off-ramping USDT payouts via crypto P2P triggers flat **30% special-rate VDA tax (excluded from the ₹12 Lakh rebate)** plus high risk of **BNSS Section 106 / NCRP 1930 cyber-cell bank freezes**.
+
+### 4-Step Withdrawal Sequence for Indian Funded Traders
+
+1. **Close all open positions and pending orders**, then wait 15 minutes before clicking Request Payout in your prop dashboard (minimum $500 on Riseworks for most firms like FundingPips, BrightFunded, FundedNext, and The5ers).
+2. **Match KYC letter-for-letter** across your prop account, PAN/Passport, Riseworks profile, and receiving Indian bank account (HDFC, ICICI, SBI, Axis, Kotak, or Federal Bank).
+3. **Select Riseworks direct fiat wire** (1 to 3 business days) and archive the payout certificate + Riseworks invoice + bank **e-FIRA PDF** in a dedicated tax-year folder.
+4. **Verify payout proof before buying a firm:** Cross-check live on-chain payout volume on **Payout Junction** and India-filtered settlement logs on **PropFirmMatch** (see our [Prop Firm Transparency & Verified Payout Proof Index (2026)](/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026)).
 
 **Mandatory Non-CA Educational Disclaimer:** MARKOS is strictly a trading education community, NOT a Chartered Accountant firm, NOT a law firm, and NOT SEBI-registered. We never sell passing services, paid signals, or guaranteed payouts. Every framework below is an educational preparation checklist to review with a practicing Indian Chartered Accountant based on your signed prop-firm agreement and banking records. If you are still selecting a compliant challenge structure before your first payout, start with our [funded account guide](/funded-account-guide).
 
@@ -207,6 +214,14 @@ Yes, you should verify this carefully with your Chartered Accountant every filin
 ### How can Indian funded traders avoid BNSS Section 106 cyber-cell bank freezes from P2P USDT?
 
 Stop using P2P USDT exchanges or Telegram buyers to cash out prop-firm profits into personal UPI or IMPS accounts. When an unknown buyer pays you using fraud-linked rupees, cyber-police issue Layer-2 and Layer-3 bank freezes under BNSS Section 106. Withdraw strictly through Riseworks direct SWIFT bank wire into your matching personal account and archive every e-FIRA PDF.
+
+### How do I take a payout from a prop firm in India without a bank freeze?
+
+Withdraw strictly through Riseworks (Rise) direct bank wire into your own matching-name Indian Authorized Dealer bank account rather than selling USDT on P2P marketplaces. Keep your prop contractor agreement, Riseworks transfer invoice, and bank-issued e-FIRA certificate (with a CA-verified RBI purpose code such as P0802 or P0807) archived for every withdrawal, and declare net receipts cleanly in ITR-3.
+
+### Which prop firms have verified payout proof for Indian traders in 2026?
+
+Independent payout trackers including Payout Junction (blockchain-verified settlement ledgers) and PropFirmMatch (India-filtered payout verification) consistently show the highest verifiable settlement track records for FundedNext, FundingPips, FTMO (note FTMO appears on the RBI Alert List), The5ers, and BrightFunded. Always verify live India withdrawal rails inside your dashboard before purchasing any evaluation.
 
 ### Does MARKOS provide Chartered Accountant, tax filing, or FEMA legal services?
 

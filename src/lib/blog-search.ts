@@ -184,6 +184,21 @@ const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   "10k": ["25k", "50k", "100k", "price", "funded", "scaling"],
   "25k": ["10k", "50k", "100k", "price", "funded", "scaling"],
   "50k": ["10k", "25k", "100k", "price", "funded", "scaling"],
+  hantec: ["rzr", "funded", "transparency", "rules", "broker", "prop"],
+  rzr: ["hantec", "funded", "transparency", "rules", "broker", "prop"],
+  mffu: ["myfundedfutures", "topstep", "futures", "prop", "payout", "mnq"],
+  myfundedfutures: ["mffu", "topstep", "futures", "prop", "payout", "mnq"],
+  topstep: ["mffu", "myfundedfutures", "futures", "prop", "xfa", "topstepx"],
+  topstepx: ["topstep", "tradovate", "rithmic", "futures", "prop"],
+  delta: ["paxg", "paxgusd", "xaut", "xauusd", "gold", "fiu", "india"],
+  paxg: ["delta", "xauusd", "gold", "xaut", "fiu", "india"],
+  dhan: ["zerodha", "sensibull", "sebi", "risk", "payoff", "mcx", "broker"],
+  zerodha: ["dhan", "sensibull", "sebi", "risk", "payoff", "mcx", "broker"],
+  sensibull: ["zerodha", "dhan", "risk", "payoff", "sebi", "broker"],
+  transparency: ["rules", "hantec", "rzr", "ftmo", "payout", "proof"],
+  instant: ["zero", "scaling", "ftmo", "fundingpips", "the5ers", "fundednext"],
+  scaling: ["4m", "the5ers", "fundednext", "instant", "100k", "200k"],
+  mirror: ["copy", "etoro", "ctrader", "darwinex", "community", "funded"],
 };
 
 const STOP_WORDS = new Set([

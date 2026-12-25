@@ -117,6 +117,11 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026",
+  "prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026",
+  "instant-funding-without-evaluations-fast-scaling-plans-2026",
+  "delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026",
+  "paid-forex-trading-community-funded-account-buyers-guide-2026",
   "best-forex-broker-claude-codex-api-raw-spreads-2026",
   "paid-prop-firms-100k-200k-scaling-funded-passing-community-2026",
   "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026",

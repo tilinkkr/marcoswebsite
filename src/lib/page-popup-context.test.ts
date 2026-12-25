@@ -121,6 +121,31 @@ describe("resolvePagePopupContext", () => {
         "/services/funded-account-100k-200k-scaling-and-payout-desk",
       ).vertical,
     ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026",
+      ).vertical,
+    ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026",
+      ).vertical,
+    ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/insights/instant-funding-without-evaluations-fast-scaling-plans-2026",
+      ).vertical,
+    ).toBe("funded-passing");
+    expect(
+      resolvePagePopupContext(
+        "/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026",
+      ).vertical,
+    ).toBe("payout-legal");
+    expect(
+      resolvePagePopupContext(
+        "/insights/paid-forex-trading-community-funded-account-buyers-guide-2026",
+      ).vertical,
+    ).toBe("mentor-community");
     const homeCtx = resolvePagePopupContext("/");
     expect(homeCtx.vertical).toBe("funded-passing");
     expect(homeCtx.shortTitle.toLowerCase()).toContain("funded account");

@@ -621,7 +621,7 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
   // 5. Payout, Tax, Legal, Broker Comparison & Bank-Freeze Defense Pages
   if (
     path.startsWith("/services/regulated-forex-broker-ecn") ||
-    /(?:payout|tax|itr-filing|legal-india|safest-prop-firms|kaise-buy-kare|funded-account-brokers)/.test(
+    /(?:payout|tax|itr-filing|legal-india|safest-prop-firms|kaise-buy-kare|funded-account-brokers|delta-exchange|sebi-realtime-risk)/.test(
       path,
     )
   ) {

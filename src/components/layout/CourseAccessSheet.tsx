@@ -21,7 +21,12 @@ import styles from "./course-access-sheet.module.css";
 export const COURSE_BRIEF_OPEN_EVENT = "markos:course-brief-open";
 export const COURSE_BRIEF_CLOSE_EVENT = "markos:course-brief-close";
 
-const EXCLUDED_PREFIXES = ["/admin", "/api", "/join/checkout"];
+const EXCLUDED_PREFIXES = [
+  "/admin",
+  "/api",
+  "/join/checkout",
+  "/insights/free-funded-accounts-india",
+];
 // Sub-15s behavioral spotlight card:
 // 10.5s active visible dwell OR 18% scroll depth after 5s OR desktop exit intent after 4.5s.
 const DWELL_TRIGGER_MS = 10_500;

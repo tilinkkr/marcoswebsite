@@ -23,6 +23,7 @@ import {
   MarkdownArticle,
 } from "@/components/insights/MarkdownArticle";
 import { PropAlgoForensicLab } from "@/components/insights/PropAlgoForensicLab";
+import { PropTransparencyEvalLab } from "@/components/insights/PropTransparencyEvalLab";
 import { VolumeProfileFibLab } from "@/components/insights/VolumeProfileFibLab";
 import {
   AUTHOR_REGISTRATION_DISCLOSURE,
@@ -625,6 +626,49 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
+                  "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026" ? (
+                  <>
+                    <PropTransparencyEvalLab
+                      slug={post.slug}
+                      initialTab="futures-compare"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                  "instant-funding-without-evaluations-fast-scaling-plans-2026" ? (
+                  <>
+                    <PropTransparencyEvalLab
+                      slug={post.slug}
+                      initialTab="instant-cost"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
+                    "prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026" ||
+                  post.slug ===
+                    "paid-forex-trading-community-funded-account-buyers-guide-2026" ||
+                  post.slug ===
+                    "top-10-prop-firms-funded-accounts-compared" ? (
+                  <>
+                    <PropTransparencyEvalLab
+                      slug={post.slug}
+                      initialTab="rule-audit"
+                    />
+                    <FundedRiskCalculator
+                      slug={post.slug}
+                      category={post.category}
+                      preset={brief.calculatorPreset}
+                    />
+                  </>
+                ) : post.slug ===
                   "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ? (
                   <>
                     <CourseRoadmapBuilderLab slug={post.slug} />
@@ -788,6 +832,21 @@ export default async function ArticlePage({ params }: Props) {
           aria-label="Related guides and global regional hubs"
         >
           <span>CORE PILLAR GUIDES &amp; GLOBAL HUBS:</span>
+          <Link href="/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026">
+            MyFundedFutures vs. Topstep (2026): Rules, Fees &amp; 90/10 Payout Audit
+          </Link>
+          <Link href="/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026">
+            Which Prop Firms Publish All Rules + Hantec / RZR Funded Audit (2026)
+          </Link>
+          <Link href="/insights/instant-funding-without-evaluations-fast-scaling-plans-2026">
+            Instant Funding Without Evaluations &amp; $4M Fast Scaling Plans (2026)
+          </Link>
+          <Link href="/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026">
+            Delta Exchange India XAUUSD (PAXG) &amp; Real-Time Pre-Order F&amp;O Risk Brokers
+          </Link>
+          <Link href="/insights/paid-forex-trading-community-funded-account-buyers-guide-2026">
+            Best Paid Forex Community &amp; Funded Account Buyer Checklist (2026)
+          </Link>
           <Link href="/insights/best-forex-broker-claude-codex-api-raw-spreads-2026">
             Best Forex Brokers for Claude &amp; OpenAI Codex Bots (MCP &amp; Raw Spreads)
           </Link>

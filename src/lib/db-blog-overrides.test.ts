@@ -53,8 +53,8 @@ function makeStubPost(slug: string, customBody?: string): BlogPost {
 describe("DB_POST_SEO_OVERRIDES", () => {
   const entries = Object.entries(DB_POST_SEO_OVERRIDES);
 
-  it("covers the top 7 canonical DB traffic winners with valid SEO/AEO bounds and zero em/en-dashes", () => {
-    expect(entries.length).toBeGreaterThanOrEqual(7);
+  it("covers the top 10 canonical DB traffic winners with valid SEO/AEO bounds and zero em/en-dashes", () => {
+    expect(entries.length).toBeGreaterThanOrEqual(10);
     expect(DB_POST_SEO_OVERRIDES["safest-prop-firm-payout-india"]).toBeUndefined();
 
     for (const [slug, ov] of entries) {
@@ -81,6 +81,7 @@ describe("DB_POST_SEO_OVERRIDES", () => {
         ov.seo_title,
         ov.seo_description,
         ov.excerpt ?? "",
+        ov.prependMarkdown ?? "",
         ov.enrichmentBeforeFaq ?? "",
         ov.replaceContentMarkdown ?? "",
         ov.extraFaqs ?? "",
@@ -191,6 +192,25 @@ describe("DB_POST_SEO_OVERRIDES", () => {
     expect(faqIdx).toBeGreaterThan(enrichmentIdx);
     expect(once.content_markdown).toContain(
       "### Is there any legitimate best funded account under $10 in India?",
+    );
+    expect(twice.content_markdown).toBe(once.content_markdown);
+  });
+
+  it("prepends verbatim AEO direct answer and inserts extraFaqs inside FAQ section even before trailing disclaimer", () => {
+    const slug = "how-to-use-claude-ai-for-xauusd-trading";
+    const bodyWithDisclaimer =
+      "Legacy intro.\n\n## Frequently asked questions\n\n### Legacy Q?\n\nLegacy A.\n\n## Risk disclaimer\n\nRisk note.\n";
+    const once = applyDbPostOverride(makeStubPost(slug, bodyWithDisclaimer));
+    const twice = applyDbPostOverride(once);
+
+    expect(once.content_markdown.startsWith("**Direct Answer")).toBe(true);
+    const faqs = extractFaqs(once.content_markdown);
+    expect(faqs.length).toBeGreaterThanOrEqual(4);
+    expect(
+      faqs.some((f) => f.question.toLowerCase().includes("claude's capability")),
+    ).toBe(true);
+    expect(once.content_markdown.indexOf("### What do you think of Claude")).toBeLessThan(
+      once.content_markdown.indexOf("## Risk disclaimer"),
     );
     expect(twice.content_markdown).toBe(once.content_markdown);
   });

@@ -103,8 +103,8 @@ export const CURATED_BLOG_POSTS: readonly BlogPost[] = [
     featured: true,
     reading_time: 10,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     requires_regulatory_review: true,
     tags: [
       "Funded Account Company List",
@@ -281,8 +281,8 @@ Use Riseworks (Rise) to a personal bank account whose legal name matches your PA
     featured: true,
     reading_time: 8,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "Pass Funded Account",
       "Funded Account India",
@@ -396,8 +396,8 @@ Look for a clean 2-step static drawdown account with no hidden trailing traps. Y
     featured: false,
     reading_time: 9,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "NASDAQ Funded Account",
       "MNQ Futures India",
@@ -713,8 +713,8 @@ Under SEC-approved Nasdaq 23/5 rules and DTCC 24x5 clearing, any trade executed 
     featured: false,
     reading_time: 8,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "Claude Trading India",
       "AI Trading Prompts",
@@ -789,6 +789,10 @@ No. Claude does not connect directly to your broker or prop-firm terminal to pla
 
 Using an AI assistant like Claude to study charts, write Pine Script code, or review your trade journal is completely legal. However, the underlying trading venue and instruments you trade must comply with RBI, FEMA, and SEBI rules applicable to Indian residents.
 
+### Can Claude AI reliably make money trading XAUUSD on its own?
+
+No. In live real-money autonomous benchmarks such as Alpha Arena Season 1, letting frontier LLMs autonomously place leveraged trades resulted in sharp drawdowns (-30.81% for Claude Sonnet 4.5). Traders get genuine edge on XAUUSD only when using Claude as a read-only risk manager, Pine Script developer, macro-calendar filter, and CSV journal auditor while keeping trade execution strictly manual. Read our full empirical breakdown in [Can Claude AI Make Money Trading XAUUSD? Honest 2026 Audit](/insights/how-to-use-claude-ai-for-xauusd-trading).
+
 ### Can a beginner really make $1,000 a day with Claude?
 
 No beginner should expect $1,000 days. Reproducible trading results take months of demo practice, strict 0.5% risk caps, and consistent execution. Treat "$1,000" strictly as a mathematical example of a +1% day on a $100,000 account, never a promise.
@@ -817,8 +821,8 @@ Trading involves substantial risk of loss and is not suitable for every investor
     featured: false,
     reading_time: 7,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "ChatGPT Trading",
       "Trading Risk Math",
@@ -920,8 +924,8 @@ Trading forex, commodities (XAUUSD), and funded evaluations carries high financi
     featured: false,
     reading_time: 7,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "Google Gemini Trading",
       "XAUUSD India Guide",
@@ -1206,20 +1210,20 @@ The cleanest withdrawal path for Indian residents is Riseworks direct SWIFT bank
     slug: "fundingpips-rules-explained-challenge-rewards-pdf-checklist",
     hero_image: "/images/insights/fundingpips-rules-payout-checklist.jpg",
     title:
-      "FundingPips Rules Explained (2026): 2-Step 5K Math, Master Payouts & Printable Checklist",
+      "FundingPips India & Rules Explained (2026): Legal Check, How to Buy, 5K-100K Math & Checklist",
     excerpt:
-      "Updated December 2026 FundingPips rules & printable checklist: 4-model comparison, 2-Step $5K to $100K exact dollar limits, 15%/35% consistency dilution math, +/-2m news trap & Riseworks India payouts.",
-    seo_title: "FundingPips Rules 2026: $10K-$100K Drawdown & Payout Doubts",
+      "Updated Dec 2026 FundingPips India audit & printable rules checklist: RBI Alert List status (not listed), how to buy without UPI, 2-Step Pro/Std/Flex/Zero prices, 15%/35% consistency math & Riseworks payouts.",
+    seo_title: "FundingPips India 2026: Legal Check, Rules & How to Buy",
     seo_description:
-      "Updated 2026 FundingPips rules: $10K-$100K drawdown limits, 15%/35% consistency cap, +/-2m news trap, Riseworks India payouts & pre-buy checklist.",
+      "Is FundingPips legal in India in 2026? Check RBI Alert List status, exact $5K-$100K fees & rules, how to buy without UPI & Riseworks payout checklist.",
     author_name: "Linu Babu",
     author_slug: "linu-babu",
     category: "PROP FIRM RULES",
     featured: true,
-    reading_time: 10,
+    reading_time: 11,
     published_at: NOW,
-    updated_at: "2026-12-10T08:00:00.000Z",
-    last_reviewed_at: "2026-12-10T08:00:00.000Z",
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     requires_regulatory_review: true,
     tags: [
       "FundingPips Rules",
@@ -1233,9 +1237,16 @@ The cleanest withdrawal path for Indian residents is Riseworks direct SWIFT bank
       "https://www.fundingpips.com/terms-and-conditions",
       "https://www.riseworks.io/",
     ],
-    content_markdown: `## Quick Answer: FundingPips Rules Explained (December 2026 Summary)
+    content_markdown: `## Quick Answer: Is FundingPips Legal in India & How Do Rules Work in 2026?
 
-**Last verified: December 10, 2026.** **FundingPips rules** are built around four distinct account models (**2-Step Standard, 2-Step Pro, 1-Step, and Zero Instant**), strict equity-based daily drawdown caps, a +/-2 minute red-folder news execution restriction on Master accounts, and payout cycles ranging from **Tuesday Payday (60%)** to **Monthly (100%)**. Because FundingPips updates account splits, consistency caps, and country eligibility periodically, never trust random third-party PDFs circulating on Telegram without verifying your live dashboard Terms & Conditions first.
+**Last verified: December 25, 2026.** **FundingPips is NOT currently named on the Reserve Bank of India (RBI) Alert List** (unlike FTMO, which is explicitly listed on rbi.org.in), and FundingPips actively accepts Indian registrations and KYC. However, **absence from the RBI Alert List does NOT mean FundingPips is SEBI- or RBI-authorized**: offshore simulated prop evaluations operate in an unregulated grey zone where FEMA/LRS prohibits outward remittance for leveraged retail forex margin. **FundingPips rules** span four models: **2-Step Pro ($29-$544; 6%/6% targets, 3%/6% static)**, **2-Step Standard ($39-$666; 8%/5% targets, 5%/10% static)**, **1-Step Flex ($74-$666; 12% target, 3%/12% static, zero consistency/min days)**, and **Zero Instant ($60-$888; 3% daily / 5% trailing, 15% consistency, 95% split)**.
+
+### How to Buy a FundingPips Account in India (Zero-Fluff Checkout Reality)
+
+- **No Direct Native UPI:** FundingPips checkout does **not** accept native Indian UPI directly.
+- **Method 1 (Cleanest Record):** Pay with an Indian **Visa or Mastercard** (HDFC, ICICI, Axis, or SBI) with **International E-Commerce enabled** in net banking (~2% to 3.5% forex markup + GST on markup).
+- **Method 2 (Crypto Checkout):** Pay via personal wallet (**USDT TRC20/ERC20**), keeping clean purchase receipts and verifying India's 1% TDS / 30% VDA rules with a CA if sourced on Indian exchanges.
+- **Cleanest Withdrawal Rail:** Withdraw via **Riseworks direct Indian bank wire** ($500 minimum on FundingPips; 1 to 3 working days) and archive every bank **e-FIRA / FIRC** PDF. Never off-ramp USDT via anonymous P2P buyers due to cyber-cell bank freezes.
 
 **Honest Educational Disclosure:** MARKOS is an educational trading community only (not SEBI-registered, not a Chartered Accountant firm, and never a passing service or paid-signal seller). Nothing in this checklist guarantees passing or payouts; always verify live FundingPips rules inside your dashboard and consult a practicing Chartered Accountant for Indian tax and FEMA compliance.
 
@@ -1357,6 +1368,14 @@ No. Exceeding the 15% consistency cap on Zero accounts or the 35% cap on On-Dema
 ### How do I calculate the consistency dilution profit needed before withdrawing?
 
 Divide your highest single-day profit by your account's decimal consistency cap using the formula Required Total Profit = Best Single Day Profit / Cap. For example, if your biggest winning day made $600, you need at least $1,715 total profit to clear a 35% On-Demand cap or $4,000 total profit to clear a 15% Zero cap.
+
+### Is FundingPips legal in India or listed on the RBI Alert List in 2026?
+
+As of December 2026, FundingPips is not explicitly named on the RBI Alert List, and Indian traders can register and complete PAN/Passport KYC. However, FundingPips is an offshore simulated prop evaluation company, NOT a SEBI- or RBI-regulated Indian broker, and RBI LRS rules prohibit sending funds abroad for retail forex margin. Verify live checkout eligibility, withdraw strictly via Riseworks bank wire with e-FIRA records, and consult a practicing Chartered Accountant for ITR-3 and FEMA compliance.
+
+### How can I buy a FundingPips funded account from India without direct UPI?
+
+FundingPips does not support direct native UPI at checkout. Indian traders typically purchase evaluations using an Indian Visa or Mastercard (HDFC, ICICI, Axis, SBI) with International E-Commerce enabled (budgeting ~2% to 3.5% bank FX markup plus GST on the markup) or via a personal USDT TRC20/ERC20 wallet while keeping purchase invoices for accounting records.
 
 ### Is FundingPips legal in India and how do Indian traders withdraw cleanly?
 
@@ -1533,8 +1552,8 @@ Long-standing prop firms with Riseworks bank settlement and audited stablecoin r
     featured: false,
     reading_time: 8,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "TradingView Setup",
       "MT5 Login Guide",
@@ -1628,8 +1647,8 @@ Always use the prop firm's official website directly or a transparently disclose
     featured: true,
     reading_time: 6,
     published_at: NOW,
-    updated_at: NOW,
-    last_reviewed_at: NOW,
+    updated_at: "2026-12-25T18:00:00.000Z",
+    last_reviewed_at: "2026-12-25T18:00:00.000Z",
     tags: [
       "Google Meet Trading",
       "Live Trading Desk",

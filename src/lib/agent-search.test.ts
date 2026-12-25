@@ -105,5 +105,25 @@ describe("agent-search & Markdown for Agents", () => {
     const basicsRes = await searchMarcosForAgents("forex basics bid ask spread 5 risk rules 100 gold 1:300 leverage forex vs futures vs crypto", 5);
     expect(basicsRes.results.length).toBeGreaterThan(0);
     expect(basicsRes.markdown).toContain("forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027");
+
+    const mffuRes = await searchMarcosForAgents("MyFundedFutures vs Topstep 90/10 split buffers TopstepX Tradovate futures prop", 5);
+    expect(mffuRes.results.length).toBeGreaterThan(0);
+    expect(mffuRes.markdown).toContain("myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026");
+
+    const hantecRes = await searchMarcosForAgents("Hantec Trader RZR Funded publish all rules before you buy transparency FTMO India", 5);
+    expect(hantecRes.results.length).toBeGreaterThan(0);
+    expect(hantecRes.markdown).toContain("prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026");
+
+    const instantScaleRes = await searchMarcosForAgents("instant funding without evaluations EUR 2999 FTMO Instant The5ers 4M fast scaling", 5);
+    expect(instantScaleRes.results.length).toBeGreaterThan(0);
+    expect(instantScaleRes.markdown).toContain("instant-funding-without-evaluations-fast-scaling-plans-2026");
+
+    const deltaRiskRes = await searchMarcosForAgents("Delta Exchange India XAUUSD PAXGUSD real-time risk F&O Dhan Zerodha Sensibull", 5);
+    expect(deltaRiskRes.results.length).toBeGreaterThan(0);
+    expect(deltaRiskRes.markdown).toContain("delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026");
+
+    const communityBuyerRes = await searchMarcosForAgents("first-time trader sign up mirror professional traders copy trading paid forex community funded", 5);
+    expect(communityBuyerRes.results.length).toBeGreaterThan(0);
+    expect(communityBuyerRes.markdown).toContain("paid-forex-trading-community-funded-account-buyers-guide-2026");
   });
 });

@@ -1,6 +1,6 @@
 import type { BlogPost, BlogSummary } from "@/lib/blogs";
 
-const FRESH_DEC_2026 = "2026-12-10T08:00:00.000Z";
+const FRESH_DEC_2026 = "2026-12-25T18:00:00.000Z";
 const PARTNER_LINK =
   "https://affiliates.brightfunded.com/click?campaign_id=3&ref_id=103";
 
@@ -19,9 +19,11 @@ type DbPostOverride = {
   tags?: string[];
   /** Full Dec 2026 replacement body when the legacy DB article is retired. */
   replaceContentMarkdown?: string;
+  /** Verbatim AEO direct-answer capsule prepended to top of DB article (SpeakableSpecification). */
+  prependMarkdown?: string;
   /** High-value Dec 2026 Markdown block injected right before the FAQ section. */
   enrichmentBeforeFaq?: string;
-  /** Extra Q&As appended inside the FAQ section (matching extractFaqs rules). */
+  /** Extra Q&As inserted inside the FAQ section (matching extractFaqs rules). */
   extraFaqs?: string;
 };
 
@@ -34,14 +36,14 @@ export const DB_POST_SEO_OVERRIDES: Readonly<Record<string, DbPostOverride>> = {
   "top-10-prop-firms-funded-accounts-compared": {
     title:
       "Best Funded Accounts (Dec 2026): Top 10 Forex, Gold & Futures Prop Firms Scored ($10K-$100K)",
-    seo_title: "Best Funded Accounts 2026: Top 10 Firms ($10K-$100K Prices)",
+    seo_title: "Best Funded Accounts (Dec 2026): Top 10 India & Forex Firms",
     seo_description:
-      "Compare top 10 best funded accounts in 2026: verified $10K-$100K USD/INR prices, static drawdown rules, payout doubts solved & Riseworks wire scores.",
+      "Which funded account is best for forex trading in India (2026)? Compare top 10 firms, $100K prices, payout proof, rules & highest $4M scaling plans.",
     excerpt:
       "Scored December 2026 comparison of the top 10 funded accounts across Forex, Gold (XAUUSD), broker-backed funding, and CME futures with verified USD/INR fees, static drawdown rules, and Riseworks payout audits.",
     hero_image: "/images/insights/top-10-prop-firms-india-2026-compared.jpg",
     updated_at: FRESH_DEC_2026,
-    reading_time: 11,
+    reading_time: 12,
     tags: [
       "Best Funded Accounts",
       "Top 10 Prop Firms 2026",
@@ -50,7 +52,7 @@ export const DB_POST_SEO_OVERRIDES: Readonly<Record<string, DbPostOverride>> = {
       "Static Drawdown Rules",
       "Riseworks Payouts",
     ],
-    replaceContentMarkdown: `**Last audited: December 10, 2026.** The best funded accounts in December 2026 are static 2-step evaluations from **BrightFunded (92/100)**, **FTMO (91/100)**, **FundingPips (90/100)**, **The5ers (89/100)**, and **Alpha Capital Group (88/100)** for Forex/Gold, plus **Topstep (88/100)** and **Tradeify (86/100)** for CME futures. Every firm is graded on a 100-point rubric: Drawdown Structure (30 pts), Payout Rail & Longevity (25 pts), Total Cost-to-Payout (20 pts), Execution & Platforms (15 pts), and Country/India Transparency (10 pts). New to prop rules? Read our [complete funded account guide](/funded-account-guide). *Disclosure: BrightFunded is a MARKOS affiliate partner ([partner link](${PARTNER_LINK})); all 10 firms use the same rubric, no pass or payout is guaranteed, and offshore firms are not SEBI-registered.*
+    replaceContentMarkdown: `**Direct Answer (Last audited: December 25, 2026):** For forex and Gold (XAUUSD) trading from India and globally in December 2026, the best funded accounts are static 2-step evaluations from **BrightFunded (92/100)**, **FTMO (91/100; note FTMO appears on the RBI Alert List)**, **FundingPips (90/100; not on RBI Alert List)**, **The5ers (89/100; scales to $4M)**, **Alpha Capital Group (88/100)**, and **FundedNext (87/100; scales to $4M)**, plus **RZR Funded (formerly Hantec Trader, rebranded Oct 19, 2026)** for broker-backed MT5 liquidity and **Topstep (88/100)** / **MyFundedFutures** / **Tradeify (86/100)** for CME futures. A standard **$100,000 funded account costs $399 to $599 (~₹34,000 to ₹52,000)** on 2-step static tracks. New to prop rules? Read our [complete funded account guide](/funded-account-guide), inspect our [Pre-Purchase Rule Transparency Index & Hantec/RZR Audit](/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026), or compare [Instant Funding & $4M Fast Scaling Plans](/insights/instant-funding-without-evaluations-fast-scaling-plans-2026). *Disclosure: BrightFunded is a MARKOS affiliate partner ([partner link](${PARTNER_LINK})); all 10 firms use the same 100-point rubric, no pass or payout is guaranteed, and offshore firms are not SEBI-registered.*
 
 ## Top 10 Best Funded Accounts Scored (December 2026)
 
@@ -174,6 +176,18 @@ Static drawdown locks your maximum loss floor to a fixed percentage of your star
 
 Broker-backed programs offer institutional liquidity feeds and lower platform-shutdown risk than unbacked startups. Blueberry Funded works like a standard evaluation with capped upfront fee risk, while Axi Select charges zero evaluation fees but requires a live $500 brokerage deposit. Always verify your country's retail broker regulations before depositing personal live margin offshore.
 
+### Which funded account is best for forex trading in India in 2026?
+
+For Indian forex and XAUUSD traders in December 2026, static 2-step evaluations from FundingPips (not on the RBI Alert List, $29 to $599), BrightFunded (disclosed partner, $55 to $495), The5ers ($39 to $495, scales up to $4M), and FundedNext ($32 to $549) offer the cleanest Riseworks direct Indian bank wire settlement with e-FIRA documentation. FTMO (EUR 155 to EUR 540) remains an industry solvency leader post-OANDA acquisition, though Indian buyers should note that ftmo.com/en is listed on the RBI Alert List.
+
+### Which prop firms offer the highest funded account levels and verified payout proof?
+
+The highest total capital scaling ceilings in 2026 are offered by The5ers ($4,000,000 via Hyper Growth doubling every 10% profit), FundedNext ($4,000,000 ecosystem cap), Funded Trading Plus ($2,500,000 to $5,000,000), and FTMO ($2,000,000 Scaling Plan, backed by $650M+ historical payouts). Independent blockchain and payout trackers including Payout Junction and PropFirmMatch consistently confirm the highest verified settlement volume for FundedNext, FundingPips, FTMO, and The5ers.
+
+### How much does a $100K funded account cost in USD and INR in 2026?
+
+A standard $100,000 2-step static funded evaluation costs $399 to $599 USD (roughly ₹34,000 to ₹52,000 INR including 2% to 3.5% Indian card international FX markup): FundingPips (~$399-$544), BrightFunded (~$495), The5ers (~$495), FundedNext (~$519-$549), and FTMO Classic (EUR 540, roughly ₹49,000, 100% refundable on Payout #1). Direct instant-funded $100K accounts cost far more ($444 on FundingPips Zero with tight 5% trailing loss up to EUR 2,999 on FTMO Instant).
+
 ### Are paid prop-firm passing services safe for passing a $50K or $100K evaluation?
 
 No. Paid passing services routinely trigger automated IP, device fingerprint, MAC/CID, and correlated copy-trading flags during funded KYC and payout audits. Even if a third-party passer clears Phase 1 and Phase 2, prop firms frequently reject Payout #1 and close the account permanently, leaving you out both the challenge fee and the passer's charge.
@@ -183,14 +197,14 @@ No. Paid passing services routinely trigger automated IP, device fingerprint, MA
   "how-to-trade-xauusd-for-beginners": {
     title:
       "How to Trade XAUUSD (Gold) for Beginners in India (2026): Lot Math, Legal Routes & IST Sessions",
-    seo_title: "How to Trade XAUUSD in India (2026): Lot Math & Legal Guide",
+    seo_title: "How to Trade XAUUSD in India Legally (2026): Lot & Tax Math",
     seo_description:
-      "Step-by-step XAUUSD (Gold) beginner blueprint for India (2026): 0.01 lot risk table ($1/$1 move), SEBI MCX vs prop rules, IST peak hours & lot calculator.",
+      "How to trade XAUUSD (Gold) legally in India (2026): SEBI MCX Gold vs Delta Exchange PAXG vs prop rules, exact 0.01 lot ($1/$1) table & IST sessions.",
     excerpt:
-      "Complete 2026 beginner blueprint for trading XAUUSD (Gold) from India: legal SEBI MCX vs offshore prop firm matrix, exact 0.01 lot ($1/$1 move) risk tables for $5K to $100K accounts, and IST session windows.",
+      "Complete 2026 beginner blueprint for trading XAUUSD (Gold) from India: legal SEBI MCX vs Delta Exchange PAXG vs offshore prop firm matrix, exact 0.01 lot ($1/$1 move) risk tables for $5K to $100K accounts, and IST session windows.",
     hero_image: "/images/insights/how-to-trade-xauusd-india-legally-2026.jpg",
     updated_at: FRESH_DEC_2026,
-    reading_time: 10,
+    reading_time: 11,
     tags: [
       "Trade XAUUSD India",
       "XAUUSD Legal India",
@@ -198,7 +212,7 @@ No. Paid passing services routinely trigger automated IP, device fingerprint, MA
       "SEBI MCX Gold",
       "XAUUSD 0.01 Lot Math",
     ],
-    replaceContentMarkdown: `**Last verified: December 10, 2026.** On standard spot Gold, **0.01 lot XAUUSD = 1 troy oz = $1.00 per $1.00 move** (~₹85). In India, legal SEBI-regulated gold trading runs on **MCX Gold/Gold Mini**, while RBI Alert List offshore CFD apps are unauthorized. Before taking any funded Gold challenge, read our [funded trading account rulebook](/funded-account-guide).
+    replaceContentMarkdown: `**Direct Answer (Last verified: December 25, 2026):** Resident Indians cannot legally fund unauthorized offshore retail CFD brokers on the RBI Alert List to trade spot **XAUUSD**. The 100% legal SEBI-regulated route in India is **MCX Gold, Gold Mini (100g), or Gold Guinea (8g)** via brokers like **Dhan, Zerodha Kite, Upstox, or Angel One**; for 24/7 INR-settled tokenized gold derivatives, **Delta Exchange India** (FIU-IND registered) offers **PAXGUSD and XAUTUSD** perpetual futures (NOT spot OTC XAUUSD; see our [Delta Exchange India XAUUSD & Pre-Order Risk Brokers Guide](/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026)). On standard spot Gold, **0.01 lot XAUUSD = 1 troy oz = $1.00 per $1.00 move** (~₹85). Before taking any funded Gold challenge, read our [funded trading account rulebook](/funded-account-guide).
 
 ## How to Trade XAUUSD in India Legally (2026 SEBI, RBI FEMA & Prop Firm Reality)
 
@@ -292,6 +306,14 @@ Most disciplined XAUUSD beginners build their directional bias on the Daily and 
 
 You can practice XAUUSD charting and lot math for ₹0 using TradingView plus a free 14-day prop-firm practice trial. For regulated domestic gold trading on SEBI brokers, NSE Gold ETFs start under ₹100 per unit while MCX Gold Guinea or Gold Mini futures require exchange margin set by your broker. Starter $5,000 offshore prop evaluations typically cost $29 to $55 (~₹2,500 to ₹4,700).
 
+### Can I trade XAUUSD in Delta Exchange India?
+
+No, Delta Exchange India does not list traditional OTC spot forex XAUUSD. Instead, Delta Exchange India (FIU-IND registered, REID VA00041101) lists INR-settled tokenized gold perpetual futures and options tracking PAX Gold (PAXGUSD) and Tether Gold (XAUTUSD) with up to 100x leverage and UPI/bank INR deposits. Always confirm exact F&O business-income vs VDA tax reporting with a practicing Chartered Accountant.
+
+### Which broker is best for XAUUSD or gold trading in India in 2026?
+
+For 100% legal SEBI-regulated gold derivatives in INR, Dhan (with native TradingView integration and live pre-order payoff risk graphs) and Zerodha Kite (paired with Sensibull) lead on MCX Gold Mini and Gold Guinea contracts. Offshore spot XAUUSD retail brokers such as Exness, OctaFX, and IC Markets are NOT SEBI-registered and appear on or conflict with RBI FEMA Alert List guidelines for Indian residents.
+
 ### What XAUUSD spread and +/-2 minute news rules apply on prop firm accounts?
 
 Typical raw-spread prop firm feeds quote XAUUSD between $0.10 and $0.35 during London and New York liquidity, widening sharply above $1.00 during US CPI, NFP, or FOMC releases. Many standard funded accounts prohibit opening, closing, or triggering stop-loss and take-profit orders within +/-2 to +/-5 minutes of red-folder news unless you explicitly select a news-permitted Swing account tier.
@@ -301,9 +323,9 @@ Typical raw-spread prop firm feeds quote XAUUSD between $0.10 and $0.35 during L
   "free-funded-accounts-india": {
     title:
       "Free Funded Accounts in India Truth [2026]: Hidden Activation Traps vs Clean $10K+ Static Accounts",
-    seo_title: "Free Funded Account India Truth: Why $10K Static Wins [2026]",
+    seo_title: "Free Funded Account India Reality: Hidden Traps vs Paid $5K",
     seo_description:
-      "Are free or under-$10 funded accounts a trap in India? Compare hidden activation fees vs $10K+ static funded account prices, payout rules & scam flags.",
+      "Can you get a free funded account in India? Expose $1 challenge activation traps & P2P scams vs verified $29-$540 paid static prop firms for real buyers.",
     hero_image: "/images/insights/free-funded-accounts-india-under-10-2026.jpg",
     updated_at: FRESH_DEC_2026,
     reading_time: 8,
@@ -314,6 +336,7 @@ Typical raw-spread prop firm feeds quote XAUUSD between $0.10 and $0.35 during L
       "Prop Firm Competitions",
       "India Scam Check",
     ],
+    prependMarkdown: `**Direct Answer (Last verified: December 25, 2026):** **No legitimate prop firm gives away instant withdrawable cash funded accounts for ₹0 with no strings attached.** Offers advertising a "$1,000 instant funded account for $1" or "free no-deposit funded challenge" either require beating 10,000+ traders in a monthly demo competition (top 0.1% win an evaluation), or attach **$30 to $149 post-pass activation fees**, tight 3%-5% trailing drawdowns, and strict consistency caps that block Payout #1. *Important Note: MARKOS is a structured education and live execution desk for budget-ready funded buyers ($29 to $540 evaluations); we do NOT distribute free funded accounts or no-deposit giveaways.* If you are ready to compare verified paid evaluations with zero hidden traps, go directly to our [Top 10 Best Funded Accounts Comparison (2026)](/insights/top-10-prop-firms-funded-accounts-compared) or our [Paid Prop Firms $100K-$200K Scaling Guide](/insights/paid-prop-firms-100k-200k-scaling-funded-passing-community-2026).`,
     enrichmentBeforeFaq: `## Free Funded Account vs Best Funded Account Under $10 vs Cheapest 2-Step (Dec 2026 Table)
 
 If you searched **"free funded account"**, **"cheapest funded account"**, or **"best funded account under $10"** in India, compare the real catch behind every low-cost tier before spending money:
@@ -323,46 +346,56 @@ If you searched **"free funded account"**, **"cheapest funded account"**, or **"
 | **Official Monthly Trading Competitions** | **₹0 ($0)** | Tough leaderboard cut (top 3-50 win free $10K-$100K challenges) | Beginners practicing live drawdown rules at zero cost |
 | **Free 14-Day Practice Trials (e.g., FTMO)** | **₹0 ($0)** | Practice only (no cash payout), identical live spread & equity tracking | Proving 20 rule-clean trades before risking ₹2,500+ |
 | **Promotional $1-$10 Mini-Challenges** | **₹85 - ₹850 ($1-$10)** | Often charge **$30-$100+ post-pass activation fees** or tight 3%-5% trailing DD | Testing execution only after reading every checkout clause |
-| **Clean $5K 2-Step Static Evaluation** | **₹2,500 - ₹4,500 ($29-$55)** | One-time fee, static 8%-10% drawdown, zero activation fee | Serious traders ready for payout #1 via Riseworks |
+| **Clean $5K-$10K 2-Step Static Evaluation** | **₹2,500 - ₹8,500 ($29-$95)** | One-time fee, static 8%-10% drawdown, zero activation fee | Serious budget-ready traders aiming for Payout #1 via Riseworks |
 
-- **Want help picking a clean starter tier without falling for Telegram UPI scams?** [Message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am comparing free competitions, under-$10 promos, and $5K starter funded accounts in India. Can you guide me cleanly?")}), explore our [Instant Funding Tier List (A-F) & 5K Funded Journey Guide](/insights/instant-funding-tier-list-funded-account-guide-2026), or see our [Top 10 Funded Prop Firms in India Comparison](/insights/top-10-prop-firms-funded-accounts-compared).`,
+- **Ready to invest in a verified $5K to $100K paid evaluation instead of chasing freebies?** Read our [Top 10 Funded Prop Firms in India Comparison](/insights/top-10-prop-firms-funded-accounts-compared), audit [Instant Funding Without Evaluations & Fast Scaling Plans](/insights/instant-funding-without-evaluations-fast-scaling-plans-2026), or inspect our [Paid Forex Community & Funded Account Buyer Checklist](/insights/paid-forex-trading-community-funded-account-buyers-guide-2026).`,
     extraFaqs: `### Is there any legitimate best funded account under $10 in India?
 
-Occasional promotional mini-challenges run between $1 and $10, but most attach mandatory post-pass activation fees or tight trailing drawdowns that make payout #1 harder. Compare the total cost-to-payout against a standard $5,000 2-step static account (~₹2,500 to ₹4,500) or enter free official monthly prop-firm trading competitions first.`,
+Occasional promotional mini-challenges run between $1 and $10, but most attach mandatory post-pass activation fees or tight trailing drawdowns that make payout #1 harder. Compare the total cost-to-payout against a standard $5,000 2-step static account (~₹2,500 to ₹4,500) or enter free official monthly prop-firm trading competitions first.
+
+### Does MARKOS give away free funded accounts or no-deposit challenges?
+
+No. MARKOS does not sell or give away free funded accounts. We provide a free 14-day risk audit framework, a Free 12-Module Pre-Funded Video Course for traders preparing to buy a $5K to $100K paid evaluation, and a weekday live execution desk ($100 Founding Pass) for disciplined traders.`,
   },
 
   "trading-platforms-india-beginners": {
     title:
-      "Best Forex & Gold Trading Apps in India [2026]: SEBI-Registered Brokers vs RBI Alert List",
-    seo_title: "Best Forex Apps in India [2026]: SEBI-Registered & Legal",
+      "Best Forex & Gold Trading Apps in India [2026]: SEBI-Registered Brokers, Pre-Order F&O Risk & RBI Alert List",
+    seo_title: "Best Forex Apps India 2026: SEBI Brokers & Live F&O Risk",
     seo_description:
-      "Compare the best SEBI-registered forex & gold apps in India (2026): Zerodha, Dhan, Upstox & Angel One vs RBI Alert List offshore apps & prop rules.",
+      "Best SEBI-registered trading apps in India (2026): Dhan & Zerodha real-time pre-order F&O risk, RBI ETCD $5M exposure rule & RBI Alert List forex check.",
     hero_image: "/images/insights/best-forex-apps-india-sebi-registered-2026.jpg",
     updated_at: FRESH_DEC_2026,
-    reading_time: 8,
+    reading_time: 10,
     tags: [
       "Best Forex Apps India",
       "SEBI Registered Apps",
       "RBI Alert List Check",
+      "Real-Time F&O Risk",
       "MCX Gold Trading Apps",
       "TradingView India",
     ],
+    prependMarkdown: `**Direct Answer (Last verified: December 25, 2026):** For Indian beginners asking **which broker to open an account with** or **which SEBI-registered app is safest**, remember two 2026 regulatory facts: (1) **Zero offshore spot-forex CFD apps (EURUSD/XAUUSD retail brokers like Exness, OctaFX, IC Markets) are SEBI-registered** and funding them via LRS violates RBI FEMA; (2) On domestic NSE/BSE Exchange-Traded Currency Derivatives (ETCDs), the **RBI strictly enforces mandatory underlying FX exposure** (documentary proof threshold lowered from $100M to **$5M**), prohibiting pure retail USDINR speculation without declared business exposure. For 100% legal SEBI-regulated gold, equity, and F&O trading, open with **Dhan** (best native **real-time pre-order F&O payoff, Greeks & max-loss risk preview** inside Options Trader before order confirmation) or **Zerodha Kite + Sensibull** (gold-standard portfolio-level P&L-at-risk simulation before basket confirmation). Read our full breakdown in [Delta Exchange India XAUUSD & Pre-Order Risk Brokers (2026)](/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026).`,
     enrichmentBeforeFaq: `## Best Forex & Commodity Trading Apps in India (SEBI-Registered Comparison 2026)
 
-Traders searching **"best forex apps india - sebi-registered"** should start with one ironclad rule: **no offshore retail spot-forex broker (EURUSD/XAUUSD CFD app) is SEBI-registered in India.** For lawful SEBI-regulated trading apps in India, compare recognized domestic exchange brokers alongside TradingView charting:
+Traders searching **"best forex apps india - sebi-registered"** or **"which broker in india shows real-time risk across f&o positions before order confirmation"** should compare recognized domestic exchange brokers side by side:
 
-| SEBI-Registered App (India) | Regulated Exchanges | What Beginners Can Trade Legally | Best Use Case |
+| SEBI-Registered App (India) | Regulated Exchanges | Real-Time Pre-Order F&O Risk Preview | Best Use Case |
 | --- | --- | --- | --- |
-| **Zerodha Kite** | NSE, BSE, MCX | MCX Gold / Gold Mini, NSE INR-based currency pairs (subject to RBI hedging rules), NIFTY/Equities | Cleanest low-clutter UI + TradingView/ChartIQ charts |
-| **Dhan** | NSE, BSE, MCX | MCX commodities & Indian exchange derivatives with direct **TradingView web integration** | Chart-from-TradingView traders in India |
-| **Upstox & Angel One** | NSE, BSE, MCX | Full domestic commodity (Gold/Silver/Crude) & equity/ETF execution | Mobile-first beginners checking SEBI registration directly |
-| **ICICI Direct / HDFC Sky** | NSE, BSE, MCX | Bank-backed 3-in-1 domestic exchange trading | Traders preferring traditional bank-linked accounts |
+| **Dhan (Options Trader + Web)** | NSE, BSE, MCX | **#1 Native Built-In:** Live multi-leg payoff graph, Max Profit/Loss, Breakevens, POP, Greeks & basket margin right before order confirmation | Active MCX Gold & F&O traders wanting TradingView + native pre-trade risk |
+| **Zerodha Kite + Sensibull** | NSE, BSE, MCX | **#1 Portfolio Risk Suite:** Bundled Sensibull models full combined P&L at risk across existing + new F&O positions before execution | Cleanest beginner-to-pro broker UI with full portfolio scenario modeling |
+| **Upstox & Angel One** | NSE, BSE, MCX | Native Strategy Builder (Upstox) / Sensibull integration (Angel One) | Mobile-first beginners verifying SEBI registration directly |
+| **FYERS** | NSE, BSE, MCX | Fast API & TradingView charts (pairs with Sensibull/Opstra for multi-leg payoff) | Systematic & TradingView chart-native Indian traders |
 | **TradingView (Charting Only)** | Global Charting Data | Free structure markup for XAUUSD, EURUSD, NASDAQ (MNQ) & MCX | Universal analysis layer before executing on SEBI brokers or prop terminals |
 
-- **Comparing SEBI-registered apps vs global prop-firm terminals (MT5 / cTrader / Tradovate)?** Read our [Kerala Forex Trading in Malayalam (2026): Tax Niyamangal, SEBI Apps & MT5 Guide](/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026), our [How to Trade XAUUSD in India Legally Guide](/insights/how-to-trade-xauusd-for-beginners), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please clarify SEBI-registered gold/forex apps vs prop-firm platforms for Indian beginners.")}) for honest guidance with zero broker spam.`,
+- **Comparing SEBI-registered apps vs global prop-firm terminals (MT5 / cTrader / Tradovate)?** Read our [Delta Exchange India XAUUSD & Real-Time Risk Brokers Guide](/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026), [Kerala Forex Trading in Malayalam (2026)](/insights/kerala-forex-trading-malayalam-tax-mt5-community-guide-2026), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, please clarify SEBI-registered gold/F&O brokers vs prop-firm platforms for Indian beginners.")}) for honest guidance with zero broker spam.`,
     extraFaqs: `### Which are the best SEBI-registered forex apps in India in 2026?
 
-Recognized SEBI-registered Indian broker apps include Zerodha Kite, Dhan, Upstox, Angel One, and ICICI Direct for authorized domestic NSE currency contracts (subject to live RBI underlying-exposure rules) and MCX Gold/Gold Mini futures. No offshore high-leverage spot-forex CFD app is SEBI-registered, so always verify every app on SEBI's official intermediary register and RBI's Alert List.`,
+Recognized SEBI-registered Indian broker apps include Dhan, Zerodha Kite, Upstox, Angel One, and FYERS for domestic MCX Gold/Gold Mini futures and exchange-traded currency derivatives (strictly subject to RBI mandatory underlying-exposure declarations and the $5M threshold). No offshore high-leverage spot-forex CFD app is SEBI-registered, so always check SEBI's intermediary register and RBI's Alert List before depositing funds.
+
+### Which broker in India shows real-time risk across F&O positions before order confirmation?
+
+Dhan (via Dhan Options Trader Web and App with Custom Strategy Builder) leads natively by rendering live multi-leg payoff curves, Max Profit, Max Loss, Breakevens, Probability of Profit (POP), live Greeks, and basket margin directly inside the order window before you confirm. Zerodha Kite paired with free bundled Sensibull leads for portfolio-level scenario risk across both existing open positions and new basket orders.`,
   },
 
   "consistency-rule-funded-account": {
@@ -397,31 +430,160 @@ Most prop firms calculate consistency using one formula: **Consistency Score = (
 
   "ftmo-terms-guide-indian-traders-2026": {
     title:
-      "FTMO Rules & Terms Guide (2026): Drawdown, Swing Account, Payouts & India Eligibility",
-    seo_title: "FTMO Rules & Terms 2026: Drawdown, Payouts & India Check",
+      "FTMO Review & Rules Guide for India (2026): Is It Worth It? RBI Alert List, Swing & Payouts",
+    seo_title: "FTMO Review India 2026: Worth It? RBI List, Rules & Payouts",
     seo_description:
-      "Verified 2026 FTMO rules & terms: 2-Step Classic (10%/5% targets, 5%/10% static loss), Swing news/weekend rules, 80%-90% splits & India eligibility.",
+      "FTMO India review (Dec 2026): is FTMO worth it? Post-OANDA $422M deal, RBI Alert List reality, EUR 540 refundable 2-step, Instant rules & payout proof.",
     hero_image: "/images/insights/ftmo-rules-terms-2026.jpg",
     updated_at: FRESH_DEC_2026,
-    reading_time: 9,
+    reading_time: 10,
     tags: [
+      "FTMO Review India",
       "FTMO Rules 2026",
-      "FTMO India Eligibility",
+      "FTMO RBI Alert List",
       "FTMO Swing Account",
-      "FTMO Static Drawdown",
-      "FTMO Payout Split",
+      "FTMO Payout Proof",
     ],
+    prependMarkdown: `**Direct Answer: Is FTMO worth it if your location is India (December 2026)?** **Yes for disciplined $50K-$200K traders prioritizing institutional balance-sheet safety, NO for beginners chasing cheap resets or requiring local RBI/SEBI oversight.** FTMO owns the industry's strongest solvency profile after completing its **$422M acquisition of OANDA Global Corporation in December 2025** (sunsetting OANDA Prop Trader in March 2026), surpassing **$650M+ in historical payouts**, accepting Indian PAN/Aadhaar KYC, and refunding its **EUR 540 (~₹49,000) $100K 2-Step fee** on Payout #1. **Critical India Caveat:** ` + "`https://ftmo.com/en`" + ` **IS explicitly named on the RBI Alert List**, meaning Indian bank cards occasionally decline checkout and traders have zero domestic SEBI/RBI recourse. Compare FTMO side by side against non-listed alternatives like FundingPips, The5ers, BrightFunded, and RZR Funded (formerly Hantec Trader) in our [Prop Firm Rule Transparency & Verified Payout Audit (2026)](/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026).`,
     enrichmentBeforeFaq: `## December 2026 FTMO Account Comparison: Classic 2-Step vs. Swing vs. 1-Step & Instant
 
 Before paying any FTMO fee from India, UAE/GCC, UK, Europe, Australia, or Canada, compare the live structural differences across FTMO's core tracks (always confirm live country acceptance at checkout):
 
-| FTMO Track | Profit Target | Daily / Max Drawdown | News & Weekend Holding | Profit Split & Fee Refund |
+| FTMO Track | Exact 2026 Fee | Profit Target | Daily / Max Drawdown | News, Scaling & Refund |
 | --- | --- | --- | --- | --- |
-| **FTMO 2-Step Classic** | 10% Step 1 / 5% Step 2 (no time limit) | **5% Daily / 10% Static Max** | Restricted +/-2 min red-folder news & weekend close on standard funded | **80% base** (90% via Scaling Plan) + fee refunded on 1st payout |
-| **FTMO Swing Account** | 10% Step 1 / 5% Step 2 (1:30 leverage) | **5% Daily / 10% Static Max** | **Allowed** to hold across news releases & weekends cleanly | **80% base** (90% via Scaling Plan) + fee refund |
-| **FTMO 1-Step / Instant** | 10% (1-Step) or No Eval (Instant) | Tighter 3% daily / trailing limits | Verify live consistency caps (30%-50% single-day profit rules) | Up to 90% split (check live refund & activation terms) |
+| **FTMO 2-Step Classic** | EUR 155 ($10K) to **EUR 540 ($100K, ~₹49K)** | 10% Step 1 / 5% Step 2 (unlimited time) | **5% Daily / 10% Static Max** | Restricted +/-2m news; **80%->90% split**, **$2M Scaling Plan** + **100% fee refund** on Payout #1 |
+| **FTMO Swing Account** | EUR 155 ($10K) to **EUR 540 ($100K)** | 10% Step 1 / 5% Step 2 (1:30 leverage) | **5% Daily / 10% Static Max** | **Unrestricted news & weekend holding**, **$2M Scaling Plan** + **100% fee refund** |
+| **FTMO 1-Step Challenge** | **EUR 79 ($10K)** up to EUR 999 | 10% single phase | Tighter daily/max rules | Non-refundable fee; verify live consistency clauses |
+| **FTMO Instant Account (New)** | **EUR 169 ($5K)** up to **EUR 2,999 ($100K)** | No evaluation phase | **3% Daily / 10% Trailing Max** | **90% split**, **30% consistency rule**, **EXCLUDED from $2M Scaling Plan** |
 
-- **Comparing FTMO against BrightFunded, FundingPips, The5ers, and broker-backed programs?** Inspect our [Best Funded Accounts & Top 10 Prop Firms (2026) table](/insights/top-10-prop-firms-funded-accounts-compared), [Best Funded Account Brokers Audit](/insights/best-funded-account-brokers-prop-firms-vs-forex-brokers-2026), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am evaluating FTMO rules and want to compare FTMO Swing vs BrightFunded/FundingPips for my country.")}) for a free 60-second rule check.`,
+- **Comparing FTMO against BrightFunded, FundingPips, The5ers, and RZR Funded (Hantec)?** Inspect our [Best Funded Accounts & Top 10 Prop Firms (2026) table](/insights/top-10-prop-firms-funded-accounts-compared), [Instant Funding Traps & Fast Scaling Plans (2026)](/insights/instant-funding-without-evaluations-fast-scaling-plans-2026), or [message MARKOS on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS, I am evaluating FTMO from India and want to compare FTMO Swing vs FundingPips/BrightFunded before paying.")}) for a free 60-second rule check.`,
+    extraFaqs: `### FTMO review: is FTMO worth it if my location is India in 2026?
+
+FTMO is worth it for disciplined traders who value top-tier payout reliability (backed by its $422M OANDA acquisition and $650M+ payouts), static 5%/10% drawdown, unrestricted Swing accounts, and a 100% refundable EUR 540 $100K 2-Step fee. However, because ftmo.com/en is explicitly listed on the RBI Alert List and charges higher starter fees than FundingPips or The5ers, Indian beginners with small budgets often test a lower-cost Riseworks-backed 2-step firm first and consult a CA on FEMA/ITR rules.
+
+### Does the new FTMO Instant Account (EUR 169 to EUR 2,999) qualify for FTMO's $2M Scaling Plan?
+
+No. FTMO's Instant Account skips evaluation for EUR 169 ($5K) up to EUR 2,999 ($100K) with a 90% split, but enforces a tighter 3% daily loss limit, 10% trailing max drawdown, a strict 30% single-day consistency rule, and is explicitly excluded from FTMO's $2,000,000 Scaling Plan.`,
+  },
+
+  "how-to-use-claude-ai-for-xauusd-trading": {
+    title:
+      "Can Claude AI Make Money Trading XAUUSD (Gold)? Honest 2026 Empirical Audit & Risk Workflow",
+    seo_title: "Can Claude AI Make Money Trading XAUUSD? Honest 2026 Audit",
+    seo_description:
+      "What is Claude's real capability to make money trading XAUUSD? Audit live autonomous -30.8% losses vs hybrid risk-manager workflows & Pine Script prompts.",
+    excerpt:
+      "Empirical December 2026 audit of Claude AI's capability to make money trading XAUUSD (Gold): live Alpha Arena autonomous losses (-30.81%) versus high-edge Hybrid Human + Claude risk sizing, Pine Script & macro workflows.",
+    hero_image: "/images/insights/claude-code-master-xauusd-gold-trader-5-prompts.jpg",
+    updated_at: FRESH_DEC_2026,
+    reading_time: 10,
+    tags: [
+      "Claude AI XAUUSD",
+      "Claude Trading Audit",
+      "Gold Trading AI",
+      "Pine Script Claude",
+      "Prop Firm AI Rules",
+    ],
+    prependMarkdown: `**Direct Answer (Last verified: December 25, 2026):** **Claude AI CANNOT reliably make money trading XAUUSD autonomously on its own, and letting any LLM place blind leveraged gold orders loses money fast.** In verified live-capital benchmarks (Alpha Arena Season 1), autonomous frontier LLM trading with high leverage ended sharply negative (**Claude Sonnet 4.5 finished at -30.81%** while Grok 4 hit -45.38%) because LLMs lack live institutional Level-2 order-book latency and hallucinate conviction during gold liquidity sweeps. **Where Claude DOES generate measurable real-world edge on XAUUSD in 2026** is inside a **Hybrid Human + Deterministic Risk Architecture**: (1) parsing US CPI, FOMC, DXY, and real-yield catalysts into structured JSON bias cards in seconds; (2) writing and stress-testing non-repainting TradingView Pine Script v6 session/liquidity indicators; (3) auditing MT5/cTrader CSV trade journals to expose IST-session leakages; and (4) enforcing strict **0.50% XAUUSD lot-size math** inside prop-firm daily drawdown caps. Compare full Claude Code vs OpenAI Codex trading workflows in [How AI Is Used in Trading (2026)](/insights/how-ai-is-used-in-trading-claude-code-vs-openai-codex-2026), test our [funded account drawdown calculator](/funded-account-guide), or inspect [How to Trade XAUUSD Legally in India](/insights/how-to-trade-xauusd-for-beginners).`,
+    enrichmentBeforeFaq: `## Empirical Audit: Autonomous Claude XAUUSD Trading vs. Hybrid Human + Claude Desk (2026)
+
+Before paying for any "Claude 87% accuracy XAUUSD bot" on YouTube or Telegram, compare how Claude performs across autonomous versus supervised workflows:
+
+| Workflow Type | Live Performance Reality (2026) | Prop-Firm Compliance | Real Edge Source |
+| --- | --- | --- | --- |
+| **Pure Autonomous LLM Gold Bot** | **Negative EV:** Alpha Arena Season 1 live capital logged **-30.81%** on Claude Sonnet 4.5 under high leverage; API latency (300ms-2,000ms) gets torn apart during CPI gold spikes | High ban risk if using shared commercial EAs or HFT tick scripts | None: LLM text prediction is not order-flow alpha |
+| **Hybrid: Claude Risk Officer + Pine Script + Journal Auditor** | **Measurable Drawdown Reduction:** Eliminates sizing math errors, flags +/-2m red-folder news blackouts, and exposes tilt hours across 30+ CSV trades | **100% TOS-safe** across FTMO, FundingPips, The5ers, BrightFunded & Topstep | Execution discipline, faster macro parsing, zero emotional oversizing |
+| **Claude Code + External Deterministic Python Gate** | **Institutional Grade:** Claude generates and tests strategy code offline (Deflated Sharpe >0.95, walk-forward), while deterministic code executes hard daily loss kill-switches | Safe on personal-IP regulated brokers ([IBKR / cTrader MCP](/insights/best-forex-broker-claude-codex-api-raw-spreads-2026)) | Separates probabilistic LLM reasoning from deterministic capital protection |
+
+- **Want our 10-day deterministic broker-ready AI trading bot sandbox ($100 trial vs $11,000 full custom desk)?** Read our [10-Agent AI Trading Team & 87% Claude Bot Audit](/insights/multi-agent-ai-trading-team-claude-87-accuracy-56-agents-audit-2026) or [message MARKOS Engineering Desk on WhatsApp (+91 91875 87488)](${waLink("Hi MARKOS Engineering Desk, I read your honest Claude XAUUSD audit and want details on your deterministic bot trial ($100 / 10 days) and hybrid workflow.")}).`,
+    extraFaqs: `### What do you think of Claude's capability to make money with XAUUSD trading?
+
+Claude cannot reliably generate standalone profits by autonomously buying and selling XAUUSD: real-money autonomous benchmarks saw Claude lose -30.81% on leveraged volatility due to 300ms-2,000ms API latency and lack of order-book awareness. However, Claude excels as a hybrid co-pilot that parses US CPI/FOMC macro drivers, codes non-repainting TradingView Pine Script tools, calculates exact 0.50% gold lot sizes, and audits MT5/cTrader CSV trade journals to cut costly drawdown mistakes.
+
+### Will prop firms ban my funded account if I use Claude AI for XAUUSD analysis?
+
+Using Claude offline to analyze economic releases, calculate lot sizes, write your own unique Pine Script indicators, or audit your CSV journal is 100% allowed at FTMO, FundingPips, The5ers, BrightFunded, and Topstep. Violations only happen when traders plug in shared third-party AI auto-trading EAs, copy-trade across accounts, or run high-frequency tick-scalping bots.
+
+### How can Indian traders combine Claude AI with legal Gold trading in 2026?
+
+Indian residents can use Claude legally for charting logic, TradingView Pine Script indicators, MCX Gold Mini macro analysis, and CSV journaling while executing personal capital strictly on SEBI-registered domestic brokers such as Dhan or Zerodha Kite rather than unauthorized RBI Alert List offshore CFD apps.`,
+  },
+
+  "futures-prop-firm-restricted-country-options": {
+    title:
+      "Futures Prop Firms India, UAE & Global Eligibility (2026): MyFundedFutures vs Topstep vs Tradeify",
+    seo_title: "Futures Prop Firms India & Global 2026: MFFU, Topstep Rules",
+    seo_description:
+      "Compare futures prop firms accepting India, UAE & global traders in 2026: MyFundedFutures ($0 activation) vs Topstep (90/10 split), Tradeify & payouts.",
+    excerpt:
+      "December 2026 futures prop firm country eligibility, fee, and payout audit: MyFundedFutures ($0 activation, Builder/Rapid/Pro) vs Topstep (post-Jan 2026 90/10 split) vs Tradeify for India, GCC, UK, US & global traders.",
+    hero_image: "/images/insights/best-futures-prop-firms-chronos-topstep-2026.jpg",
+    updated_at: FRESH_DEC_2026,
+    reading_time: 10,
+    tags: [
+      "Futures Prop Firms 2026",
+      "MyFundedFutures India",
+      "Topstep Eligibility",
+      "CME Futures Funding",
+      "MNQ Funded Accounts",
+    ],
+    prependMarkdown: `**Direct Answer (Last verified: December 25, 2026):** Traders comparing **futures prop firms** from India, the US, UK, Canada, Australia, or the GCC in December 2026 face major rule updates: **Topstep** ended its legacy "100% on first $10,000" split for new post-Jan 12, 2026 dashboard signups (now **90/10 standard**, $49/mo + $149 activation OR $95/mo $0 activation on $50K), while **MyFundedFutures (MFFU)** retired legacy monthly Core/Scale/Flex plans in favor of **one-time evaluation fees with $0 activation** (**Builder, Rapid/Rapid EOD with 24-hour daily 90/10 payouts, and Pro with no consistency once funded**). Always verify live residency restrictions before checkout (for example, MFFU has restricted UAE/Qatar on select plans and Apex restricts Saudi/Kuwait/Qatar). Read our complete side-by-side audit in [MyFundedFutures vs Topstep (2026): Rules, Fees, Buffers & Payout Ratios](/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026) and check our [funded account guide](/funded-account-guide).`,
+    enrichmentBeforeFaq: `## December 2026 Futures Prop Firm Snapshot: MFFU vs. Topstep vs. Tradeify
+
+| Futures Prop Firm | 2026 Fee Structure ($50K) | Profit Split & Payout Speed | Drawdown & Buffer Check | Live Residency Caution |
+| --- | --- | --- | --- | --- |
+| **MyFundedFutures (Rapid / Pro)** | One-time ~$125-$159 promo (**$0 activation**) | **90/10 daily 24h** (Rapid) / **80/20** 14-day (Pro) | EOD Trailing + **$2,100 sim-funded buffer** | Verify UAE/Qatar live list before checkout |
+| **Topstep (Trading Combine)** | **$49/mo + $149 activation** OR **$95/mo ($0 activation)** | **90/10** (5 win days >=$150 Std OR 3 days <=40% Consistency) | **$2,000 EOD MLL** (locks at $0 after Payout #1) | Wise unsupported; check India/GCC wire/Rise options |
+| **Tradeify** | Monthly EOD OR One-time Straight-to-Sim | **90/10** via Riseworks / Plane wire | EOD Trailing + 20%-35% consistency on Direct Sim | Verify live country list & CME flatten time (4:45 PM ET) |
+
+- **Want the full contract-by-contract breakdown (MNQ, ES, MGC, Rithmic vs TopstepX vs Tradovate & Bookmap tools)?** Read [Topstep Quietly Ended Its 100% Split: MyFundedFutures vs Topstep 2026 Audit](/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026).`,
+    extraFaqs: `### Which futures prop firms offer the best payout ratios and transparent rules in 2026?
+
+Topstep (90/10 standard on modern XFA accounts with Standard and Consistency payout paths), MyFundedFutures Rapid (90/10 with 24-hour daily payouts and $0 activation fee), Tradeify (90/10 EOD), and Take Profit Trader (80% to 90% PRO) lead futures payout ratios in late 2026. Always factor in mandatory sim-funded buffers (such as MFFU's $2,100 buffer on $50K) and activation fees before choosing.
+
+### Where can traders learn futures trading with real funding support in 2026?
+
+Topstep (TopstepTV daily live coaching streams and TopstepX built-in lockout guardrails), Earn2Trade (structured Trader Career Path curriculum), and MARKOS's weekday live London-New York Google Meet desk (teaching 1-2 MNQ/MGC micro sizing and Order Flow execution without paid signals) provide real educational pathways into funded CME futures.`,
+  },
+
+  "fundednext-vs-fundingpips-rules": {
+    title:
+      "FundedNext vs FundingPips (Dec 2026): India Legality, Verified Payout Proof, Fees & Rules",
+    seo_title: "FundedNext vs FundingPips (2026): India Legality & Payouts",
+    seo_description:
+      "FundedNext vs FundingPips (Dec 2026): compare RBI Alert List status, verified on-chain payout proof, $5K-$100K fees, consistency rules & India buying.",
+    excerpt:
+      "Head-to-head December 2026 comparison of FundedNext vs FundingPips for Indian and global traders: RBI Alert List check, Payout Junction on-chain verification, exact $5K-$100K pricing, Riseworks withdrawals & consistency rules.",
+    hero_image: "/images/insights/fundingpips-rules-payout-checklist.jpg",
+    updated_at: FRESH_DEC_2026,
+    reading_time: 10,
+    tags: [
+      "FundedNext vs FundingPips",
+      "FundingPips India Legal",
+      "Verified Payout Proof",
+      "Prop Firm Comparison",
+      "Riseworks Payouts",
+    ],
+    prependMarkdown: `**Direct Answer (Last verified: December 25, 2026):** Both **FundedNext** and **FundingPips** lead independent on-chain payout trackers (**Payout Junction** and **PropFirmMatch**) for verified settlement volume, accept Indian PAN/Passport KYC, settle cleanly via **Riseworks direct Indian bank wire**, and are **NOT currently named on the RBI Alert List** (though neither is SEBI- or RBI-regulated). Choose **FundingPips** for the lowest starter fees (**2-Step Pro from $29; 2-Step Standard $39-$666; Zero Instant $60-$888 with 95% split** and Tuesday/Bi-Weekly/On-Demand/Monthly cycles). Choose **FundedNext** for a **24-hour payout guarantee**, **15% challenge-phase profit share** on eligible Stellar accounts, **no daily loss limit on Stellar Instant ($59.99-$299.99)**, and scaling up to **$4,000,000**. Read our full [FundingPips India Legal & Rules Checklist](/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist) and [Prop Firm Rule Transparency Audit](/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026).`,
+    enrichmentBeforeFaq: `## FundedNext vs. FundingPips Head-to-Head Matrix (December 2026)
+
+| Audit Parameter | FundingPips (Dec 2026) | FundedNext (Dec 2026) |
+| --- | --- | --- |
+| **RBI Alert List Status** | **Not currently listed** (offshore, NOT SEBI-registered) | **Not currently listed** (offshore, NOT SEBI-registered) |
+| **Verified Payout Proof** | Top-tier on **Payout Junction** & **PropFirmMatch** (1-3 working days) | Top-tier on **Payout Junction** + **24-hour payout guarantee** |
+| **2-Step Static Pricing ($5K / $10K / $100K)** | Pro: $29 / $59 / $544; Std: $39 / $72 / $599-$666 | Stellar 2-Step: ~$59 / ~$99 / ~$519-$549 |
+| **Instant Model** | **Zero:** $60 ($5K) to $888 ($200K), 95% split, 15% consistency | **Stellar Instant:** $59.99 ($2K) to $299.99 ($10K), No DLL, 6% trailing |
+| **India Checkout & Payout Rail** | Int'l Visa/Mastercard or USDT (no native UPI) -> **Riseworks SWIFT wire** ($500 min) | Int'l Visa/Mastercard or Crypto -> **Riseworks SWIFT wire** (+ e-FIRA) |
+| **Max Scaling Ceiling** | Multi-tier growth up to $2M | Up to **$4,000,000** ecosystem cap |
+
+- **Preparing your first Indian withdrawal?** Follow our [How to Take Prop Firm Payouts in India (2026): Riseworks Wire, Tax & e-FIRA Guide](/insights/prop-firm-payout-tax-india-itr-filing-firc-riseworks-2026).`,
+    extraFaqs: `### Which has better verified payout proof for Indian traders: FundedNext or FundingPips?
+
+Both FundedNext and FundingPips rank at the top of independent blockchain-verified payout ledgers on Payout Junction and India-filtered trackers on PropFirmMatch. FundedNext stands out for its 24-hour payout SLA guarantee, while FundingPips stands out for flexible Tuesday, Bi-Weekly, On-Demand, and 100% Monthly reward cycles settled via Riseworks bank wire.
+
+### Is FundingPips or FundedNext safer for Indian traders than FTMO?
+
+Neither FundingPips, FundedNext, nor FTMO is SEBI- or RBI-regulated in India. The practical compliance distinction is that ftmo.com/en is explicitly named on the RBI Alert List (which can trigger more frequent Indian card declines), whereas FundingPips and FundedNext are not currently named on that list. Always withdraw strictly via Riseworks direct bank wire with e-FIRA records and verify ITR-3 and FEMA obligations with a practicing CA.`,
   },
 
   "alpha-capital-rules-eligibility-payout-guide-2026": {
@@ -450,10 +612,15 @@ Before paying any FTMO fee from India, UAE/GCC, UK, Europe, Australia, or Canada
 
 function injectBeforeFaq(
   markdown: string,
+  prependMarkdown?: string,
   enrichmentBeforeFaq?: string,
   extraFaqs?: string,
 ): string {
   let result = markdown;
+
+  if (prependMarkdown && !result.includes(prependMarkdown.slice(0, 48))) {
+    result = `${prependMarkdown.trim()}\n\n${result.trimStart()}`;
+  }
 
   if (enrichmentBeforeFaq && !result.includes(enrichmentBeforeFaq.slice(0, 48))) {
     const faqMatch = result.match(/\r?\n(##\s+frequently asked questions\b)/i);
@@ -468,7 +635,25 @@ function injectBeforeFaq(
   }
 
   if (extraFaqs && !result.includes(extraFaqs.slice(0, 48))) {
-    result = `${result.trimEnd()}\n\n${extraFaqs}\n`;
+    const faqHeadingMatch = result.match(
+      /(?:^|\r?\n)##\s+frequently asked questions\b[^\r\n]*/i,
+    );
+    if (faqHeadingMatch && typeof faqHeadingMatch.index === "number") {
+      const afterFaqStart = faqHeadingMatch.index + faqHeadingMatch[0].length;
+      const tail = result.slice(afterFaqStart);
+      const nextH2Match = tail.match(/\r?\n##\s+/);
+      if (nextH2Match && typeof nextH2Match.index === "number") {
+        const insertAt = afterFaqStart + nextH2Match.index;
+        result =
+          result.slice(0, insertAt).trimEnd() +
+          `\n\n${extraFaqs.trim()}\n` +
+          result.slice(insertAt);
+      } else {
+        result = `${result.trimEnd()}\n\n${extraFaqs.trim()}\n`;
+      }
+    } else {
+      result = `${result.trimEnd()}\n\n## Frequently asked questions\n\n${extraFaqs.trim()}\n`;
+    }
   }
 
   return result;
@@ -506,6 +691,7 @@ export function applyDbPostOverride(post: BlogPost): BlogPost {
       ? override.replaceContentMarkdown.trim()
       : injectBeforeFaq(
           post.content_markdown,
+          override.prependMarkdown,
           override.enrichmentBeforeFaq,
           override.extraFaqs,
         ),

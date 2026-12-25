@@ -24,6 +24,228 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "free-funded-accounts-india": {
+    id: "free-funded-paid-upgrade-filter",
+    kicker: "PAID BUYER FILTER · ZERO FREE ACCOUNTS",
+    headline: "Ready to Upgrade From Free Trials to Funded Capital",
+    proof:
+      "MARKOS does NOT give away free funded accounts. If you have a ₹2,500-₹50,000 budget ($29-$540) for a clean static evaluation, claim our 12 Free Pre-Funded Modules before paying.",
+    chips: [
+      {
+        label: "Compare Clean $5K-$10K Paid Firms ($29-$95)",
+        intentTag: "paid-upgrade-5k-10k",
+        draftPreview: "Comparing clean static $5K-$10K funded accounts without activation traps",
+        message:
+          "Hi MARKOS Desk, I have a real budget ($29-$100+) for a clean static funded account (not looking for free accounts) and want your 12 Free Pre-Funded Modules + firm shortlist.",
+      },
+      {
+        label: "Audit $25K-$100K Paid Firm Before Buying",
+        intentTag: "paid-upgrade-25k-100k",
+        draftPreview: "Running 60-second rule & Riseworks audit before buying $25K-$100K",
+        message:
+          "Hi MARKOS Desk, I am ready to purchase a $25K-$100K paid evaluation and want your drawdown, RBI Alert List & Riseworks payout audit first.",
+      },
+      {
+        label: "Join Live Weekday Funded Execution Desk ($100)",
+        intentTag: "paid-upgrade-live-desk",
+        draftPreview: "Joining MARKOS weekday Google Meet live execution desk",
+        message:
+          "Hi MARKOS Desk, I want to join the $100 Founding Pass weekday live execution desk to pass my next paid evaluation cleanly.",
+      },
+    ],
+    primaryCtaLabel: "Audit a Paid Funded Account on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I am ready to invest in a paid static funded account (not looking for free accounts) and want your 12 Free Pre-Funded Modules + 60-second firm audit.",
+    placeholder: "Share budget ($29-$540), country & preferred market...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026": {
+    id: "mffu-vs-topstep-futures-2026",
+    kicker: "CME FUTURES PROP AUDIT · MFFU VS TOPSTEP",
+    headline: "Compare MFFU vs Topstep Real Drawdown Cost Cleanly",
+    proof:
+      "Topstep ended its 100% first-$10K split after Jan 12, 2026. Verify $0-activation MFFU buffers, Topstep XFA caps & live India/UAE/US eligibility before paying.",
+    chips: [
+      {
+        label: "Compare MFFU Rapid vs Topstep $50K-$150K",
+        intentTag: "futures-mffu-vs-topstep-audit",
+        draftPreview: "Auditing total cost-to-payout, $2,100 buffer & 90/10 split",
+        message:
+          "Hi MARKOS Desk, I read your MyFundedFutures vs Topstep 2026 audit and want a 60-second cost, buffer & country eligibility check for a $50K-$150K futures account. Country: ___.",
+      },
+      {
+        label: "Setup TopstepX / Tradovate + MNQ Sizing",
+        intentTag: "futures-topstepx-mnq-setup",
+        draftPreview: "Getting 1-2 MNQ/MGC micro sizing sheet & EOD drawdown guardrails",
+        message:
+          "Hi MARKOS Desk, please share your $50K-$150K MNQ/MGC micro sizing sheet and TopstepX / Tradovate EOD drawdown survival rules.",
+      },
+      {
+        label: "Join Live NY Open Futures Desk ($100 Pass)",
+        intentTag: "futures-live-ny-desk",
+        draftPreview: "Joining weekday London-NY Google Meet futures execution desk",
+        message:
+          "Hi MARKOS Desk, I want to learn futures trading with structured funding accountability on your weekday live Google Meet desk ($100 Founding Pass).",
+      },
+    ],
+    primaryCtaLabel: "Audit MFFU vs Topstep on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I am comparing MyFundedFutures vs Topstep ($50K-$150K) and want a quick 60-second cost, buffer & country check before paying.",
+    placeholder: "Share country, size ($50K/$100K/$150K) & MNQ/ES focus...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
+  "prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026": {
+    id: "prop-transparency-hantec-rzr-2026",
+    kicker: "PRE-PURCHASE TRANSPARENCY · RZR & FTMO AUDIT",
+    headline: "Audit Hidden Prop Rules Before You Swipe Your Card",
+    proof:
+      "Check RZR Funded (formerly Hantec Trader, Oct 2026), FTMO's RBI Alert List reality, Payout Junction on-chain leaders & hidden 3-minute / consistency traps in 60 seconds.",
+    chips: [
+      {
+        label: "Audit RZR (Hantec) vs FTMO vs FundingPips",
+        intentTag: "transparency-rzr-ftmo-audit",
+        draftPreview: "Comparing broker-backed RZR Funded, FTMO, The5ers & FundingPips rules",
+        message:
+          "Hi MARKOS Desk, I read your Prop Firm Transparency & RZR Funded (ex-Hantec) audit and want a 60-second hidden-rules & RBI/country check before buying. Country & firm: ___.",
+      },
+      {
+        label: "Verify India Payout Proof & Riseworks Rail",
+        intentTag: "transparency-india-payout-proof",
+        draftPreview: "Confirming Payout Junction leaders, Riseworks SWIFT & e-FIRA trail",
+        message:
+          "Hi MARKOS Desk, I am in India and want to pick a prop firm with verified payout proof, zero P2P freeze risk, and clean Riseworks e-FIRA bank wires.",
+      },
+      {
+        label: "Unlock 12 Free Pre-Funded Prep Modules",
+        intentTag: "transparency-12-modules",
+        draftPreview: "Completing 12 pre-funded prep modules before paying evaluation fee",
+        message:
+          "Hi MARKOS Desk, please share your 12 Free Pre-Funded Modules before I purchase my next $10K-$100K evaluation.",
+      },
+    ],
+    primaryCtaLabel: "Run Free 60-Second Rule Audit",
+    defaultMessage:
+      "Hi MARKOS Desk, before I pay for a prop evaluation, please run a 60-second hidden-rules, transparency & payout-rail check on my target firm.",
+    placeholder: "Ask about RZR Funded, FTMO India, FundingPips, The5ers...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 100000, instrument: "xauusd" },
+  },
+
+  "instant-funding-without-evaluations-fast-scaling-plans-2026": {
+    id: "instant-funding-fast-scaling-2026",
+    kicker: "INSTANT FUNDING MATH · $4M FAST SCALING",
+    headline: "Compare Instant Funding Traps vs Clean Fast Scaling",
+    proof:
+      "Before paying EUR 2,999 for FTMO Instant (excluded from $2M scaling) or $444 for FundingPips Zero, compare real cost per $1K drawdown against The5ers $4M doubling & static 2-step tracks.",
+    chips: [
+      {
+        label: "Audit Instant vs 2-Step for My Budget",
+        intentTag: "instant-vs-2step-budget-audit",
+        draftPreview: "Calculating cost per $1K usable drawdown across Instant & 2-Step",
+        message:
+          "Hi MARKOS Desk, I am deciding between Instant Funding (FTMO Instant / FundingPips Zero / FundedNext Instant) and a static 2-step or The5ers Hyper Growth scaling track. Budget & country: ___.",
+      },
+      {
+        label: "Plan My $100K -> $4M Fast Scaling Track",
+        intentTag: "instant-4m-scaling-plan",
+        draftPreview: "Structuring 0.25%-0.50% risk to survive trailing locks & scale fast",
+        message:
+          "Hi MARKOS Desk, I want a structured scaling roadmap for $50K-$200K funded accounts (The5ers / FundedNext / BrightFunded) plus your 12 Free Pre-Funded Modules.",
+      },
+      {
+        label: "Join Live Day-Trader Risk Accountability Desk",
+        intentTag: "instant-live-daytrader-desk",
+        draftPreview: "Joining weekday London-NY live execution reviews ($100 Founding Pass)",
+        message:
+          "Hi MARKOS Desk, I am an active day trader ready to join your weekday Google Meet live execution desk ($100 Founding Pass) to scale funded accounts cleanly.",
+      },
+    ],
+    primaryCtaLabel: "Compare Instant vs Scaling on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your Instant Funding & $4M Fast Scaling audit and want a quick cost-per-$1K-drawdown check for my budget and country.",
+    placeholder: "Share budget, target size ($10K-$200K) & firm shortlist...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 100000, instrument: "xauusd" },
+  },
+
+  "delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026": {
+    id: "delta-exchange-india-sebi-risk-2026",
+    kicker: "INDIA BROKERS & GOLD · RBI / SEBI / FIU-IND",
+    headline: "Verify Legal India Gold Routes & Pre-Order Risk",
+    proof:
+      "Compare Delta Exchange India PAXGUSD/XAUTUSD (FIU-IND) vs SEBI MCX Gold (Dhan native pre-order F&O risk & Zerodha + Sensibull) vs offshore prop rules cleanly.",
+    chips: [
+      {
+        label: "Compare MCX Gold vs Delta PAXG vs Prop",
+        intentTag: "india-mcx-delta-prop-compare",
+        draftPreview: "Choosing the cleanest legal gold & derivatives route from India",
+        message:
+          "Hi MARKOS Desk, I read your Delta Exchange India XAUUSD & Pre-Order Risk Brokers guide and want honest clarification comparing SEBI MCX Gold, Delta PAXGUSD, and prop evaluations.",
+      },
+      {
+        label: "Setup 0.5% Risk Math on Gold & F&O",
+        intentTag: "india-gold-risk-math",
+        draftPreview: "Getting 0.5% Gold Mini / XAUUSD lot-sizing sheet & pre-trade checklist",
+        message:
+          "Hi MARKOS Desk, please share your 0.5% Gold position-sizing sheet and pre-trade risk checklist for Indian traders (English or Malayalam).",
+      },
+      {
+        label: "SEBI Static-IP Algo & Live Study Desk",
+        intentTag: "india-sebi-algo-study-desk",
+        draftPreview: "Exploring white-box broker setup & weekday 6:30 PM IST Google Meet",
+        message:
+          "Hi MARKOS Desk, I trade from India and want details on your weekday 6:30 PM IST live study desk and 12 Free Starter Modules.",
+      },
+    ],
+    primaryCtaLabel: "Clarify Legal India Routes on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I am trading from India and want honest clarification on legal MCX Gold / Dhan / Zerodha setups vs Delta Exchange PAXG vs prop firms.",
+    placeholder: "Ask about Dhan, Zerodha, Delta PAXG, MCX Gold, or prop rules...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  "paid-forex-trading-community-funded-account-buyers-guide-2026": {
+    id: "paid-forex-community-buyers-2026",
+    kicker: "SERIOUS FOREX COMMUNITY · PAID BUYER DESK",
+    headline: "Join Our Live Funded Desk & 12 Free Modules",
+    proof:
+      "Built for capital-ready traders choosing a serious forex community and their first $5K-$100K funded account: zero paid signals, zero IB deposit traps, live weekday Google Meet sessions.",
+    chips: [
+      {
+        label: "Unlock 12 Free Pre-Funded Video Modules",
+        intentTag: "community-buyer-12-modules",
+        draftPreview: "Getting 12 pre-funded prep lessons before buying your first challenge",
+        message:
+          "Hi MARKOS Desk, I am preparing to buy a paid funded account and want your 12 Free Pre-Funded Video Modules before choosing a firm. Country & planned account size: ___.",
+      },
+      {
+        label: "Join Paid Weekday Live Community ($100 Pass)",
+        intentTag: "community-buyer-founding-pass",
+        draftPreview: "Joining MARKOS weekday London-NY Google Meet live trading community",
+        message:
+          "Hi MARKOS Desk, I am looking for a serious zero-signal forex & funded-account trading community and want details on the $100 Founding Pass + weekday session schedule.",
+      },
+      {
+        label: "Help Me Pick My First $5K-$50K Funded Firm",
+        intentTag: "community-buyer-pick-firm",
+        draftPreview: "Getting 60-second static drawdown & payout rail match for my budget",
+        message:
+          "Hi MARKOS Desk, I have budget ready to purchase a $5K-$50K funded account and want your 60-second firm recommendation for my country and trading schedule.",
+      },
+    ],
+    primaryCtaLabel: "Join Live Desk & Unlock 12 Modules",
+    defaultMessage:
+      "Hi MARKOS Desk, I am looking for a serious forex trading community to buy and pass a funded account cleanly. Please share the 12 Free Pre-Funded Modules and $100 Founding Pass details.",
+    placeholder: "Share country, planned account size ($5K-$100K) & session hours...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 25000, instrument: "eurusd" },
+  },
+
   "best-forex-broker-claude-codex-api-raw-spreads-2026": {
     id: "best-forex-broker-claude-codex-api-2026",
     kicker: "ECN BROKERS & CLAUDE/CODEX API · $11K -> $100",

@@ -13,22 +13,22 @@ import local from "./funded-account-guide.module.css";
 const PAGE_URL = absoluteUrl("/funded-account-guide");
 const HERO_IMAGE = "/images/insights/funded-account-meaning-india-2026.jpg";
 const PUBLISHED_AT = "2026-11-17T09:00:00.000Z";
-const MODIFIED_AT = "2026-12-21T08:30:00.000Z";
+const MODIFIED_AT = "2026-12-25T18:00:00.000Z";
 
 const DEFINED_TERM_TEXT =
   "A funded account is a proprietary trading firm account stage unlocked after passing a written risk-and-profit evaluation (or buying an instant tier). Most retail funded stages remain simulated accounts that pay verified contractual 80% to 90% profit-split rewards when traders obey daily drawdown, max loss, and consistency rules.";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
+    absolute: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
   },
   description:
-    "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant rules, static vs trailing drawdown math, payouts & doubts solved.",
+    "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
-    title: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
+    title: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
     description:
-      "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant models, static vs trailing drawdown math & payout doubts solved.",
+      "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
     url: "/funded-account-guide",
     type: "article",
     locale: "en_US",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Funded Account Guide 2026: $10K-$100K Prices, Rules & Doubts",
+    title: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
     description:
-      "Complete 2026 funded account buyer guide: $10K-$100K USD/INR prices, 2-step vs instant rules, static vs trailing drawdown math, payouts & doubts solved.",
+      "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
     images: [
       {
         url: absoluteUrl(HERO_IMAGE),
