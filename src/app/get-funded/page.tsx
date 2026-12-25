@@ -12,21 +12,44 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "../marketing.module.css";
 import local from "../gcc/gcc.module.css";
 
-const title = "Get a Funded Trading Account: India, Kerala & GCC";
+const title = "How to Get a Funded Account (2026): Real Cost, Rules & Steps";
 const description =
-  "Choose the right funded account in India, Kerala & GCC: compare prop-firm rules, avoid passing scams, and prepare with MARKOS on WhatsApp.";
+  "Ready to get a funded trading account without blowing Day-1 rules? Compare $29-$540 real costs, 4-step pass roadmap, top firms & 12 free starter modules.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} | MARKOS` },
+  title: { absolute: title },
   description,
   alternates: { canonical: "/get-funded" },
   openGraph: {
-    title: `${title} | MARKOS`,
+    title,
     description,
     url: "/get-funded",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Get Funded Guide" }],
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "How to Get a Funded Account in 2026: Real Cost, Rules and Steps" }],
   },
 };
+
+const getFundedFaqs = [
+  {
+    q: "What is a funded trading account and how much does it actually cost in 2026?",
+    a: "A funded trading account lets you pay a capped evaluation fee ($29 to $95 for a $5K-$10K starter account, or $399 to $599 for a $100K 2-step static account) to prove risk discipline on a simulated account and earn 80% to 90% profit-split rewards once funded.",
+  },
+  {
+    q: "Can a complete beginner get a funded account without blowing Day-1 rules?",
+    a: "Yes, if you treat the first 30 days as structured preparation instead of rushing checkout. Practice 20 to 30 rule-clean demo trades risking 0.5% per trade, finish MARKOS's 12 Free Pre-Funded Starter Modules, and start with a $5K or $10K static 2-step account rather than a tight trailing instant plan.",
+  },
+  {
+    q: "Which funded account is easiest and safest to start with from India or GCC?",
+    a: "Most beginners start cleanest with a static 2-step account (5% daily / 10% max static drawdown, zero activation fee) from FundingPips (not on the RBI Alert List), BrightFunded (disclosed partner), The5ers, or FundedNext, withdrawing cleanly via Riseworks direct bank wire instead of P2P crypto.",
+  },
+  {
+    q: "How much personal money should I have before buying a funded account or trading forex?",
+    a: "Keep 60% to 80% of your trading budget in cash reserve and spend only a small fraction on your first $29 to $95 evaluation so one failed attempt never causes emotional tilt. Never borrow money or pay $150-$300 to illegal passing services that trigger payout bans.",
+  },
+  {
+    q: "Why do over 85% of funded account buyers fail before reaching Payout #1?",
+    a: "Nearly 78% of breaches happen from violating the daily loss limit (oversizing XAUUSD lots or holding across +/-2 minute CPI/NFP news windows), followed by tripping 15% to 40% consistency caps or falling for third-party passing scams.",
+  },
+] as const;
 
 const steps = [
   {
@@ -60,8 +83,20 @@ export default function GetFundedPage() {
         url: absoluteUrl("/get-funded"),
         name: title,
         description,
-        dateModified: "2026-12-10T08:00:00.000Z",
+        dateModified: "2026-12-25T18:00:00.000Z",
         publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${absoluteUrl("/get-funded")}#faq`,
+        mainEntity: getFundedFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -214,6 +249,18 @@ export default function GetFundedPage() {
               </Link>
             </li>
           </ul>
+          <div className={styles.sectionHeader}>
+            <p className={styles.label}>NEWBIE &amp; BUYER QUICK ANSWERS</p>
+            <h2>Frequently asked questions before you get funded</h2>
+          </div>
+          <ol className={styles.benefits}>
+            {getFundedFaqs.map((item) => (
+              <li key={item.q}>
+                <strong>{item.q}</strong> {item.a}
+              </li>
+            ))}
+          </ol>
+
           <p className={styles.legal}>
             Prop-firm challenges are paid evaluations and most traders do not
             pass. Funded stages are often simulated and rewards depend on each

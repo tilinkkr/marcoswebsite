@@ -14,20 +14,20 @@ import { ModernTrader } from "@/components/sections/ModernTrader";
 import { VisionReveal } from "@/components/sections/VisionReveal";
 
 export const metadata: Metadata = {
-  // Brand first + high-intent $10K-$100K funded accounts, paid forex courses & 12-module prep.
+  // Brand first + exact beginner-to-buyer search intent: real cost ($29+), rules & live forex desk.
   title: {
-    absolute: "MARKOS | $10K-$100K Funded Accounts & Live Forex Course Desk",
+    absolute: "MARKOS | Funded Accounts ($29+), Real Rules & Live FX Desk",
   },
   description:
-    "MARKOS: $10K-$100K funded account prices & brokers, paid live forex courses (India, Bangalore, Kerala & GCC), 12 free pre-funded modules & 0.5% risk.",
+    "Start trading cleanly in 2026: compare $5K-$100K funded account costs ($29+), static rules, beginner forex guides, 12 free modules & live weekday desk.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MARKOS | $10K-$100K Funded Accounts & Live Forex Course Desk",
+    title: "MARKOS | Funded Accounts ($29+), Real Rules & Live FX Desk",
     description:
-      "MARKOS: $10K-$100K funded account prices & brokers, paid live forex courses (India, Bangalore, Kerala & GCC), 12 free pre-funded modules & 0.5% risk.",
+      "Start trading cleanly in 2026: compare $5K-$100K funded account costs ($29+), static rules, beginner forex guides, 12 free modules & live weekday desk.",
     url: "/",
     locale: "en_US",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Accounts and Live Forex Course Desk" }]
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Accounts, Rules and Live Forex Trading Desk" }]
   },
 };
 

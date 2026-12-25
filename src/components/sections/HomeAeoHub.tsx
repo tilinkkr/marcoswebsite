@@ -27,13 +27,13 @@ const HOME_FAQS = [
   },
   {
     q: "What are the FundingPips rules & how do payouts work in India?",
-    a: "FundingPips evaluations (1-Step, 2-Step Standard/Pro, Zero) enforce strict daily loss limits (4%–5%), max drawdown caps (6%–10%), minimum trading days, and consistency checks. Indian traders typically receive verified rewards via Rise or crypto rails and should consult a CA on income-tax & FEMA compliance.",
+    a: "FundingPips evaluations (1-Step, 2-Step Standard/Pro, Zero) enforce strict daily loss limits (3%-5%), max drawdown caps (5%-10%), minimum trading days, and consistency checks. FundingPips is not currently listed on the RBI Alert List (though it is not SEBI-regulated); Indian traders withdraw cleanly via Riseworks direct bank wire with e-FIRA documentation and consult a CA on ITR-3 & FEMA compliance.",
     href: "/insights/fundingpips-rules-explained-challenge-rewards-pdf-checklist",
     linkLabel: "FundingPips rules explained & printable PDF checklist",
   },
   {
     q: "Which prop firm is safe now, and how do FTMO rules work in 2026?",
-    a: "Online prop firms are private simulated evaluation companies, not regulated retail brokers. Traders evaluate safety by longevity, static drawdown transparency, broker backing (Axi Select, Blueberry Funded, OANDA Prop), and proven Riseworks/wire payout rails (BrightFunded, FTMO, The5ers, FundingPips, Alpha Capital). Always verify live country eligibility and local tax compliance before paying.",
+    a: "Online prop firms are private simulated evaluation companies, not regulated retail brokers. Traders evaluate safety by longevity, published rule transparency, broker backing (RZR Funded formerly Hantec Trader, Blueberry Funded, Axi Select), and verified Riseworks/wire payout rails (BrightFunded, FTMO post-$422M OANDA acquisition, The5ers, FundingPips, FundedNext, Alpha Capital). Always check live country eligibility, RBI Alert List status, and local tax compliance before paying.",
     href: "/insights/ftmo-terms-guide-indian-traders-2026",
     linkLabel: "Read FTMO rules, payouts & eligibility check",
   },
@@ -64,6 +64,31 @@ const HOME_FAQS = [
 ] as const;
 
 const FEATURED_ARTICLES = [
+  {
+    tag: "CME FUTURES PROP AUDIT · DEC 2026",
+    title: "Topstep Ended Its 100% Split: MyFundedFutures vs Topstep 2026 Rules & Cost Audit",
+    href: "/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026",
+  },
+  {
+    tag: "RULE TRANSPARENCY · HANTEC / RZR FUNDED",
+    title: "Hantec Trader Is Now RZR Funded: Which Prop Firms Publish All Rules Before You Buy?",
+    href: "/insights/prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026",
+  },
+  {
+    tag: "INSTANT FUNDING & $4M SCALING · 2026",
+    title: "Instant Funding Traps: Why EUR 2,999 Direct Accounts Fail 3x Faster vs The5ers $4M Scaling",
+    href: "/insights/instant-funding-without-evaluations-fast-scaling-plans-2026",
+  },
+  {
+    tag: "INDIA GOLD & PRE-ORDER F&O RISK · 2026",
+    title: "Can You Trade XAUUSD on Delta Exchange India? PAXG Tax, Dhan & Zerodha Pre-Order Risk",
+    href: "/insights/delta-exchange-india-xauusd-paxg-sebi-realtime-risk-brokers-2026",
+  },
+  {
+    tag: "PAID BUYER & COMMUNITY CHECKLIST · 2026",
+    title: "How Serious Traders & Beginners Pick a Funded Account & Forex Community Safely (2026)",
+    href: "/insights/paid-forex-trading-community-funded-account-buyers-guide-2026",
+  },
   {
     tag: "FOREX COURSES & 60-DAY ROADMAP · 2026",
     title: "Best Forex Trading Course in India, Bangalore & Malayalam (2026): Fees & 60-Day Roadmap",
@@ -211,24 +236,24 @@ const STUDIO_GALLERY = [
 
 const QUICK_WHATSAPP_TOPICS = [
   {
-    label: "Buying $10K-$25K Funded Account + 12 Free Modules",
-    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $10K-$25K FUNDED (~₹8.5K-₹17K Fee)] Confirmed: funding my own evaluation (no free accounts/signals). Send the Free 12-Module Pre-Funded Course & India broker check.",
+    label: "New to Funded Accounts? Get 12 Free Starter Modules",
+    msg: "Hi MARKOS, I am new to funded accounts and planning to start properly. Please share the 12 Free Starter Modules and help me understand the safest starter option.",
   },
   {
-    label: "Verify $50K-$100K Broker, Static Rules & e-FIRA",
-    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | TIER: $50K-$100K FUNDED] Before buying a $50K-$100K funded account, please verify static drawdown rules, Riseworks e-FIRA rails & send the 12 Free Pre-Funded Modules.",
+    label: "Check $10K-$100K Prop Rules, RBI Status & Payouts",
+    msg: "Hi MARKOS, I am getting ready to buy a $10K-$100K funded account. Can you run a quick 60-second check on drawdown rules, RBI status, and safe bank payouts?",
   },
   {
-    label: "Paid Forex Course & 60-Day Roadmap ($100 Pass)",
-    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | FOREX COURSE + 60-DAY ROADMAP] Confirmed: serious learner. Share your 60-Day Forex Roadmap, Free 12-Module Pre-Funded Course & 6:30 PM IST Google Meet schedule.",
+    label: "Learn Forex Step-by-Step (60-Day Live Course)",
+    msg: "Hi MARKOS, I want to learn forex systematically with live mentorship. Please share your 60-Day Roadmap, 12 Free Starter Modules, and $100 Founding Pass class timings.",
   },
   {
-    label: "Bangalore / Kerala / GCC Evening Live Desk (EN/ML)",
-    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | BANGALORE / KERALA / GCC DESK] Share timings for your after-work 6:30 PM IST / 5:00 PM Dubai live mentorship ($100 Pass) & 12 Free Pre-Funded Modules.",
+    label: "India / Kerala / GCC Evening Live Desk (EN / ML)",
+    msg: "Hi MARKOS, please share the timings for your weekday 6:30 PM IST / 5:00 PM Dubai live trading sessions in English or Malayalam and the 12 Free Starter Modules.",
   },
   {
-    label: "Futures Prop ($50K MNQ) vs Forex/Gold $10K+ Audit",
-    msg: "Hi MARKOS Desk, [QUALIFIED REQUEST | FUTURES VS FOREX $10K-$50K] Help me compare Topstep/Tradeify $50K MNQ futures vs BrightFunded/FTMO $10K-$100K forex/gold static rules.",
+    label: "Compare MFFU / Topstep Futures vs Forex/Gold Prop",
+    msg: "Hi MARKOS, help me compare CME futures prop firms (MyFundedFutures, Topstep, Tradeify) against forex/gold static accounts for my country and budget.",
   },
 ] as const;
 

@@ -1,9 +1,12 @@
 export type Faq = { question: string; answer: string };
 
-/** Markdown inline syntax → plain text for structured data. */
+/** Markdown inline syntax -> plain text for clean Schema.org FAQPage JSON-LD. */
 export function plainText(markdown: string): string {
   return markdown
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/`/g, "")
+    .replace(/\\\|/g, "|")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\*([^*]+)\*/g, "$1")
     .replace(/\s+/g, " ")

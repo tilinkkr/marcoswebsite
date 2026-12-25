@@ -3,17 +3,54 @@ import Link from "next/link";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { absoluteUrl, safeJsonLd, SITE_URL } from "@/lib/site";
 
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Editorial Standards and Corrections",
+  title: {
+    absolute: "Editorial Standards & Corrections Policy (2026) | MARKOS",
+  },
   description:
-    "How MARKOS identifies authorship and review, handles corrections, cites sources, and distinguishes automated checks from human review.",
+    "How MARKOS verifies trading & prop-firm data, credits named authors and reviewers, discloses affiliate links, and processes public error corrections.",
   alternates: { canonical: "/editorial-standards" },
 };
 
 export default function EditorialStandardsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${absoluteUrl("/editorial-standards")}#webpage`,
+        url: absoluteUrl("/editorial-standards"),
+        name: "Editorial Standards & Corrections Policy (2026) | MARKOS",
+        description:
+          "How MARKOS verifies trading & prop-firm data, credits named authors and reviewers, discloses affiliate links, and processes public error corrections.",
+        dateModified: "2026-12-25T18:00:00.000Z",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Editorial Standards & Corrections",
+            item: absoluteUrl("/editorial-standards"),
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className={styles.page}>
       <SiteHeader />
@@ -91,6 +128,10 @@ export default function EditorialStandardsPage() {
             CONTACT MARKOS ABOUT A CORRECTION <span aria-hidden="true">↗</span>
           </Link>
         </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        />
       </main>
       <SiteFooter />
     </div>

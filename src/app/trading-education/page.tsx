@@ -14,15 +14,15 @@ import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
+    absolute: "Learn Forex & Pass Funded Accounts (2026): 12 Free Modules",
   },
   description:
-    "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
+    "Beginner-to-funded forex course in India, Bangalore, Kerala & GCC: get 12 free starter modules, 60-day roadmap & weekday 6:30 PM IST live trading desk.",
   alternates: { canonical: "/trading-education" },
   openGraph: {
-    title: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
+    title: "Learn Forex & Pass Funded Accounts (2026): 12 Free Modules",
     description:
-      "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
+      "Beginner-to-funded forex course in India, Bangalore, Kerala & GCC: get 12 free starter modules, 60-day roadmap & weekday 6:30 PM IST live trading desk.",
     url: "/trading-education",
     images: [
       {
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Forex Trading Course India, Bangalore & Kerala | MARKOS",
+    title: "Learn Forex & Pass Funded Accounts (2026): 12 Free Modules",
     description:
-      "Paid live forex trading course & mentor desk in India, Bangalore & Kerala ($100 Pass): 12 free pre-funded modules, 60-day roadmap & 6:30 PM IST desk.",
+      "Beginner-to-funded forex course in India, Bangalore, Kerala & GCC: get 12 free starter modules, 60-day roadmap & weekday 6:30 PM IST live trading desk.",
     images: ["/images/brand/markos-og.jpg"],
   },
 };

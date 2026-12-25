@@ -14,14 +14,16 @@ import local from "../gcc/gcc.module.css";
 import styles from "../marketing.module.css";
 
 export const metadata: Metadata = {
-  title: "Global Forex & Funded Account Trading Community (2026)",
+  title: {
+    absolute: "Best Forex & Funded Trading Community (2026) | MARKOS",
+  },
   description:
-    "Join MARKOS's global forex, major pairs & funded-account trading community (UK, USA, UAE/GCC, EU, AU, CA, SG & India): weekday Google Meet, 0.5% risk & zero signals.",
+    "Join a zero-signal forex & funded-account trading community (India, Kerala, GCC, UK, US & global): live weekday Google Meet, 0.5% risk & 12 free modules.",
   alternates: { canonical: "/trading-community" },
   openGraph: {
-    title: "Global Forex & Funded Account Trading Community (2026) | MARKOS",
+    title: "Best Forex & Funded Trading Community (2026) | MARKOS",
     description:
-      "Process-first global forex & funded-account trading community open to any country: weekday London-NY live Google Meet, 0.5% risk calculator & zero signal spam.",
+      "Join a zero-signal forex & funded-account trading community (India, Kerala, GCC, UK, US & global): live weekday Google Meet, 0.5% risk & 12 free modules.",
     url: "/trading-community",
     locale: "en_US",
     images: [
@@ -35,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Forex & Funded Account Trading Community (2026) | MARKOS",
+    title: "Best Forex & Funded Trading Community (2026) | MARKOS",
     description:
-      "Global forex & funded-account trading community across UK, USA, UAE/GCC, EU, AU, CA, SG & India: weekday Google Meet & 0.5% risk math.",
+      "Join a zero-signal forex & funded-account trading community (India, Kerala, GCC, UK, US & global): live weekday Google Meet, 0.5% risk & 12 free modules.",
     images: ["/images/brand/markos-og.jpg"],
   },
 };

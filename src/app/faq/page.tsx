@@ -9,15 +9,18 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import local from "./faq.module.css";
 
 export const metadata: Metadata = {
-  title: "Funded Accounts & Prop-Firm FAQs for India",
+  title: {
+    absolute: "Funded Account FAQs (2026): Real Cost, Rules & Payout Truth",
+  },
   description:
-    "Straight answers on funded accounts, drawdown, payouts, passing prop-firm challenges and forex rules across India, Kerala & GCC with official sources.",
+    "New to funded accounts? Straight 2026 answers on prop-firm costs ($29-$540), drawdown traps, India RBI/SEBI legality, Riseworks payouts & getting funded.",
   alternates: { canonical: "/faq" },
   openGraph: {
-    title: "Funded Accounts & Prop-Firm FAQs for India | MARKOS",
+    title: "Funded Account FAQs (2026): Real Cost, Rules & Payout Truth",
     description:
-      "Answers on funded accounts, payout checks, prop-firm evaluations and Indian forex questions.",
-    url: "/faq", images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account & Trading Community" }]
+      "New to funded accounts? Straight 2026 answers on prop-firm costs ($29-$540), drawdown traps, India RBI/SEBI legality, Riseworks payouts & getting funded.",
+    url: "/faq",
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account FAQs: Costs, Rules & Payouts" }],
   },
 };
 const groups = [

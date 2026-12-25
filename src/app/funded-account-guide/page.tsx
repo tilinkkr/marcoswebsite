@@ -20,15 +20,15 @@ const DEFINED_TERM_TEXT =
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
+    absolute: "What Is a Funded Account? 2026 Cost ($29+), Rules & Truth",
   },
   description:
-    "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
+    "New to funded accounts? See what a funded account really is, exact $5K-$100K costs ($29-$540), static vs trailing traps, payout proof & free calculator.",
   alternates: { canonical: "/funded-account-guide" },
   openGraph: {
-    title: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
+    title: "What Is a Funded Account? 2026 Cost ($29+), Rules & Truth",
     description:
-      "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
+      "New to funded accounts? See what a funded account really is, exact $5K-$100K costs ($29-$540), static vs trailing traps, payout proof & free calculator.",
     url: "/funded-account-guide",
     type: "article",
     locale: "en_US",
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
         url: absoluteUrl(HERO_IMAGE),
         width: 1280,
         height: 720,
-        alt: "Funded account rules, drawdown mechanics, and evaluation guide",
+        alt: "What is a funded account: 2026 costs, drawdown rules, and payout calculator",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Funded Account Guide 2026: $5K-$100K Cost, Rules & Payouts",
+    title: "What Is a Funded Account? 2026 Cost ($29+), Rules & Truth",
     description:
-      "2026 funded account buyer guide: verified $5K-$100K USD/INR costs, 2-step vs instant rules, static vs trailing drawdown math, payouts & free calculator.",
+      "New to funded accounts? See what a funded account really is, exact $5K-$100K costs ($29-$540), static vs trailing traps, payout proof & free calculator.",
     images: [
       {
         url: absoluteUrl(HERO_IMAGE),

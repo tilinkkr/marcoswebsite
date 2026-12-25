@@ -18,18 +18,18 @@ import local from "./insights.module.css";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: {
-    absolute: "Funded Account Prices, Forex Courses & Strategies | MARKOS",
+    absolute: "Funded Account Guides, Prop Rules & Forex Basics | MARKOS",
   },
   description:
-    "2026 India & global trading hub: $10K-$100K funded account prices & brokers, best forex courses (Bangalore & Malayalam), 60-day roadmap & strategies.",
+    "2026 beginner-to-funded library: what a funded account is, real $29-$540 prop costs, legal India gold/forex brokers, risk math & verified payout audits.",
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Funded Account Prices, Forex Courses & Strategies | MARKOS",
+    title: "Funded Account Guides, Prop Rules & Forex Basics | MARKOS",
     description:
-      "Verified $10K-$100K funded account broker prices, forex trading courses in India/Bangalore/Malayalam, 60-day roadmap, daily market analysis & risk math.",
+      "2026 beginner-to-funded library: what a funded account is, real $29-$540 prop costs, legal India gold/forex brokers, risk math & verified payout audits.",
     url: "/insights",
     locale: "en_US",
-    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account Prices, Forex Courses & Strategy Research Guides" }]
+    images: [{ url: "/images/brand/markos-og.jpg", width: 1200, height: 630, alt: "MARKOS Funded Account Guides, Prop Firm Rules & Forex Basics" }]
   },
 };
 
@@ -219,23 +219,44 @@ export default async function InsightsPage() {
     featured: post.featured,
     rankIndex: index,
   }));
+  const insightsFaqs = [
+    ...practicalGuides.map((g) => ({ q: g.question, a: g.answer })),
+    ...indiaSearchGuides.map((g) => ({ q: g.question, a: g.answer })),
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "MARKOS Funded Account, Prop Firm & Forex Trading Guides",
-    description:
-      "Evidence-led global and regional research guides covering best funded accounts, funded account brokers, major forex pairs, prop-firm drawdown rules, and risk math.",
-    url: absoluteUrl("/insights"),
-    inLanguage: "en",
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: posts.map((post, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: post.title,
-        url: absoluteUrl(`/insights/${post.slug}`),
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${absoluteUrl("/insights")}#collection`,
+        name: "MARKOS Funded Account, Prop Firm & Forex Trading Guides",
+        description:
+          "Evidence-led global and regional research guides covering what a funded account is, real $29-$540 prop costs, funded account brokers, major forex pairs, and drawdown risk math.",
+        url: absoluteUrl("/insights"),
+        inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: posts.map((post, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: post.title,
+            url: absoluteUrl(`/insights/${post.slug}`),
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${absoluteUrl("/insights")}#faq`,
+        mainEntity: insightsFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
   };
 
   return (

@@ -35,9 +35,11 @@ describe("extractFaqs", () => {
 });
 
 describe("plainText", () => {
-  it("strips links and emphasis", () => {
-    expect(plainText("See **this** [guide](/a) and *that*.")).toBe(
-      "See this guide and that.",
-    );
+  it("strips links, inline code backticks, escaped pipes and emphasis", () => {
+    expect(
+      plainText(
+        "See **this** [guide](/a), `PAXGUSD`, `R\\|Trader Pro`, and *that*.",
+      ),
+    ).toBe("See this guide, PAXGUSD, R|Trader Pro, and that.");
   });
 });

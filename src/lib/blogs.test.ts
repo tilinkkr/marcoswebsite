@@ -150,10 +150,21 @@ describe("blog sitemap URLs", () => {
       for (const tag of post.tags) {
         expect(tag.length, `${post.slug} tag "${tag}"`).toBeLessThanOrEqual(36);
       }
+      const extractedFaqs = extractFaqs(post.content_markdown);
       expect(
-        extractFaqs(post.content_markdown).length,
+        extractedFaqs.length,
         `${post.slug} extracted FAQs`,
       ).toBeGreaterThanOrEqual(3);
+      for (const faq of extractedFaqs) {
+        expect(
+          faq.answer,
+          `${post.slug} FAQ JSON-LD must not leak raw backticks`,
+        ).not.toContain("`");
+        expect(
+          faq.answer,
+          `${post.slug} FAQ JSON-LD must not leak raw markdown links`,
+        ).not.toMatch(/\]\(https?:\/\/|\]\(\//);
+      }
     }
   });
 });
