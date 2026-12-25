@@ -22,8 +22,12 @@ export function FirstScreenBuyerBar({
   calcClassName,
   courseClassName,
 }: FirstScreenBuyerBarProps) {
+  if (slug === "free-funded-accounts-india") {
+    return null;
+  }
+
   const waHref = getWhatsAppUrl(
-    `Hi MARKOS Desk, [QUALIFIED REQUEST | $10K+ PRE-FUNDED 12 MODULES] Confirmed: I am funding my own $10K+ evaluation or structured course (no free accounts/signals). Send the Free 12-Module Pre-Funded Course & broker check. [Ref: ${slug.slice(0, 32)}]`,
+    `Hi MARKOS, I am reading your guide and planning to choose a funded account or structured course soon. Can you send the 12 Free Starter Modules and help me check the rules? [Ref: ${slug.slice(0, 32)}]`,
   );
 
   return (
@@ -32,12 +36,13 @@ export function FirstScreenBuyerBar({
         className={calcClassName}
         href={waHref}
         placement="article-first-10s-bar"
-        intentTag="first-10s-12-modules-qual"
+        intentTag="first-10s-12-modules-human-v2"
+        captionVariant="human-warm-v2"
         target="_blank"
         rel="noreferrer"
       >
         <WhatsAppIcon size={14} aria-hidden />
-        <span>12 Free Pre-Funded Modules ($10K+ Prep)</span>
+        <span>Get 12 Free Starter Modules on WhatsApp</span>
         <ArrowUpRight size={13} aria-hidden="true" />
       </WhatsAppLink>
       <button
@@ -48,7 +53,7 @@ export function FirstScreenBuyerBar({
         }}
       >
         <Sparkles size={13} aria-hidden="true" />
-        <span>Select $10K-$100K / Course Tier</span>
+        <span>Pick Your Funded Account (60s)</span>
       </button>
     </>
   );

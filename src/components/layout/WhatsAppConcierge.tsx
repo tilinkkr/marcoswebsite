@@ -76,6 +76,7 @@ export function WhatsAppConcierge() {
   const [savedTopic, setSavedTopic] = useState<string | null>(null);
   const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
   const [courseBriefOpen, setCourseBriefOpen] = useState(false);
+  const [deskCardOpen, setDeskCardOpen] = useState(false);
   const [captionBucket, setCaptionBucket] = useState<DeskCaptionBucket>("A");
   const [hintReady, setHintReady] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
@@ -182,6 +183,12 @@ export function WhatsAppConcierge() {
     const handleCourseBriefClose = () => {
       setCourseBriefOpen(false);
     };
+    const handleDeskCardOpen = () => {
+      setDeskCardOpen(true);
+    };
+    const handleDeskCardClose = () => {
+      setDeskCardOpen(false);
+    };
     window.addEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
     window.addEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
     window.addEventListener("markos:course-brief-open", handleCourseBriefOpen);
@@ -189,6 +196,8 @@ export function WhatsAppConcierge() {
       "markos:course-brief-close",
       handleCourseBriefClose,
     );
+    window.addEventListener("markos:desk-card-open", handleDeskCardOpen);
+    window.addEventListener("markos:desk-card-close", handleDeskCardClose);
     return () => {
       window.removeEventListener(OPEN_CONCIERGE_EVENT, handleOpen);
       window.removeEventListener(TOGGLE_CONCIERGE_EVENT, handleToggle);
@@ -200,8 +209,16 @@ export function WhatsAppConcierge() {
         "markos:course-brief-close",
         handleCourseBriefClose,
       );
+      window.removeEventListener("markos:desk-card-open", handleDeskCardOpen);
+      window.removeEventListener("markos:desk-card-close", handleDeskCardClose);
     };
   }, []);
+
+  // Reset desk-card yield flag when switching routes
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => setDeskCardOpen(false));
+    return () => window.cancelAnimationFrame(raf);
+  }, [pathname]);
 
   // Gentle, cookie-capped pop on non-article landing pages only (article pages use DSA EditorialDeskCard).
   useEffect(() => {
@@ -355,6 +372,9 @@ export function WhatsAppConcierge() {
       data-open={mode !== "closed" || undefined}
       data-concierge-mode={mode}
       data-article-route={isArticleRoute || undefined}
+      data-yield-launcher={
+        (courseBriefOpen || (isArticleRoute && deskCardOpen)) || undefined
+      }
     >
       {mode === "pop" ? (
         <section
@@ -447,14 +467,14 @@ export function WhatsAppConcierge() {
             <div className={styles.drawerTitleGroup}>
               <span className={styles.eyebrow}>
                 <span className={styles.liveDotPulse} aria-hidden />
-                {context.eyebrow}
+                RAHUL &amp; LINU · MARKOS DESK · REPLIES ~5 MIN
               </span>
               <h2 id="markos-concierge-title" className={styles.drawerTitle}>
-                Ask our trading desk on WhatsApp
+                Get your 60s rule check or 12 Free Modules
               </h2>
               <p className={styles.drawerSub}>
-                Pick a question or type yours. Opens directly in WhatsApp with a
-                real mentor.
+                Tap a ready message below or type your own. Opens WhatsApp
+                directly with a real mentor (no bots, no sales calls).
               </p>
             </div>
             <button
@@ -509,7 +529,7 @@ export function WhatsAppConcierge() {
           </form>
 
           <p className={styles.trustFoot}>
-            $10K+ &amp; Paid Course Desk · No free accounts or signals · +91 91875 87488
+            Real mentors · English &amp; Malayalam · Zero paid signals · +91 91875 87488
           </p>
         </section>
       ) : null}
@@ -570,7 +590,7 @@ export function WhatsAppConcierge() {
           <span className={styles.pillDot} aria-hidden />
           <WhatsAppIcon size={18} />
           <span className={styles.pillLabel}>
-            {mode === "drawer" ? "Close" : "Ask on WhatsApp"}
+            {mode === "drawer" ? "Close" : "WhatsApp Desk (~5m)"}
           </span>
         </button>
       </div>

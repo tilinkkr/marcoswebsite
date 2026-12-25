@@ -28,10 +28,10 @@ const EXCLUDED_PREFIXES = [
   "/insights/free-funded-accounts-india",
 ];
 // Sub-15s behavioral spotlight card:
-// 10.5s active visible dwell OR 18% scroll depth after 5s OR desktop exit intent after 4.5s.
+// 10.5s active visible dwell OR 15% scroll depth after 4s OR desktop exit intent after 4.5s.
 const DWELL_TRIGGER_MS = 10_500;
-const SCROLL_FALLBACK_MS = 5_000;
-const SCROLL_FALLBACK_PCT = 0.18;
+const SCROLL_FALLBACK_MS = 4_000;
+const SCROLL_FALLBACK_PCT = 0.15;
 const EXIT_INTENT_MIN_MS = 4_500;
 const DWELL_STORAGE_KEY = "markos_site_dwell_ms_v3";
 const SESSION_SEEN_KEY = "markos_course_brief_seen_v3";
@@ -573,12 +573,19 @@ export function CourseAccessSheet() {
           ))}
         </div>
 
+        <div className={styles.previewStrip} aria-live="polite">
+          <span className={styles.previewTag}>MESSAGE READY</span>
+          <span className={styles.previewText}>
+            &ldquo;{activeChip.message.slice(0, 74)}...&rdquo;
+          </span>
+        </div>
+
         <div className={styles.shortActionRow}>
           <WhatsAppLink
             href={waHref}
             placement={`page-popup:${context.vertical}`}
             intentTag={activeChip.intentTag}
-            captionVariant="short-yellow-hd-v5"
+            captionVariant="short-yellow-hd-v6-preview"
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleConvert}
@@ -588,6 +595,9 @@ export function CourseAccessSheet() {
             <span>{context.ctaLabel}</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </WhatsAppLink>
+          <p className={styles.speedProof}>
+            Live mentor reply in ~5 min · English &amp; Malayalam · Zero sales calls
+          </p>
 
           <button
             type="button"

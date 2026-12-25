@@ -17,6 +17,7 @@ import styles from "./editorial-desk-card.module.css";
 
 export const DESK_CALC_INTERACT_EVENT = "markos:desk-calc-interact";
 export const DESK_CARD_OPEN_EVENT = "markos:desk-card-open";
+export const DESK_CARD_CLOSE_EVENT = "markos:desk-card-close";
 
 export function notifyDeskCalculatorInteraction(controlId: string) {
   if (typeof window === "undefined") return;
@@ -296,12 +297,22 @@ export function EditorialDeskCard({
     };
   }, [engine, slug]);
 
-  // Notify cookie banner to yield if the card presents
+  // Notify cookie banner & floating WhatsApp pill to yield while the desk card is visibly shown
+  const deskVisiblyOpen =
+    snapshot.state === "PRESENTED" &&
+    !endBriefInView &&
+    !cookieOpen &&
+    !courseBriefOpen &&
+    !posterCooldownActive;
+
   useEffect(() => {
-    if (snapshot.state === "PRESENTED") {
-      window.dispatchEvent(new Event(DESK_CARD_OPEN_EVENT));
-    }
-  }, [snapshot.state]);
+    window.dispatchEvent(
+      new Event(deskVisiblyOpen ? DESK_CARD_OPEN_EVENT : DESK_CARD_CLOSE_EVENT),
+    );
+    return () => {
+      window.dispatchEvent(new Event(DESK_CARD_CLOSE_EVENT));
+    };
+  }, [deskVisiblyOpen]);
 
   if (snapshot.state !== "PRESENTED") {
     return null;

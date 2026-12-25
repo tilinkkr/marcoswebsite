@@ -428,11 +428,12 @@
   color: #ffffff;
 }
 
-.root[data-article-route="true"]:not([data-open="true"]) {
+/* Yield launcher cleanly when CourseAccessSheet or EditorialDeskCard is open, but keep visible on desktop articles otherwise */
+.root[data-yield-launcher="true"]:not([data-open="true"]) {
   display: none;
 }
 
-.root[data-article-route="true"] .launcherRow {
+.root[data-yield-launcher="true"] .launcherRow {
   display: none;
 }
 
