@@ -287,6 +287,34 @@ export function CountryLanding({
             <h2>Guides for {country.shortName} traders</h2>
           </div>
           <ul className={local.links}>
+            {hub.path === "/gcc" ? (
+              <li>
+                <Link href="/insights/forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027">
+                  GCC Forex &amp; XAUUSD Funded Guide 2027 (Arabic &amp; English: UAE CMA,
+                  Dubai DFSA, Saudi CMA, 0% Tax &amp; Halal Swap-Free Check)
+                </Link>
+              </li>
+            ) : null}
+            {country.slug === "usa" || country.slug === "canada" ? (
+              <li>
+                <Link href="/insights/forex-gold-futures-funded-trading-usa-canada-states-provinces-2027">
+                  USA &amp; Canada Futures, Forex &amp; Prop Guide 2027: CME Sec 1256
+                  60/40 vs 1099-NEC, State Taxes &amp; CIRO / Quebec AMF
+                </Link>
+              </li>
+            ) : null}
+            <li>
+              <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+                I Only Trade XAUUSD (2027): Gold Cheat Sheet, 5 Strategies, ICT
+                Killzones &amp; 4 Scalping Rules
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy">
+                This One Candle Starts the Real Move: 4H-1H-5M Timeframe, Daily Bias
+                &amp; Liquidity Trap Playbook
+              </Link>
+            </li>
             <li>
               <Link href="/insights/best-forex-funded-account-india-uk-usa-kerala-reddit-2026">
                 Best forex funded accounts &amp; company list for GCC, UK, AU, CA, DE &amp; India (2026)

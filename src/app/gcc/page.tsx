@@ -70,7 +70,7 @@ export default function GccHubPage() {
         "@id": `${absoluteUrl("/gcc")}#webpage`,
         url: absoluteUrl("/gcc"),
         name: title,
-        inLanguage: ["en", "ml"],
+        inLanguage: ["en", "ml", "ar"],
         publisher: { "@id": `${SITE_URL}/#organization` },
         hasPart: GCC_COUNTRIES.map((country) => ({
           "@type": "WebPage",
@@ -224,6 +224,19 @@ export default function GccHubPage() {
           </div>
           <p>
             Read our{" "}
+            <Link href="/insights/forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027">
+              GCC Forex &amp; XAUUSD Funded Guide 2027 (Arabic &amp; English: UAE CMA,
+              Dubai DFSA, Saudi CMA, 0% Tax &amp; Sharia Swap-Free Check)
+            </Link>
+            ,{" "}
+            <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+              I Only Trade XAUUSD (2027 Gold Cheat Sheet &amp; 5 Strategies)
+            </Link>
+            ,{" "}
+            <Link href="/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy">
+              One Candle Real Move &amp; 4H-1H-5M Liquidity Trap Playbook
+            </Link>
+            ,{" "}
             <Link href="/insights/wall-street-23-5-nasdaq-nyse-arca-nvda-tsla-aapl-qqq-faq-2026">
               Wall Street 23/5 Nasdaq &amp; NYSE Arca FAQ + NVDA/QQQ hub
             </Link>

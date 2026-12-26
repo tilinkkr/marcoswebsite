@@ -65,6 +65,41 @@ const HOME_FAQS = [
 
 const FEATURED_ARTICLES = [
   {
+    tag: "XAUUSD GOLD CHEAT SHEET · 2027",
+    title: "I Only Trade XAUUSD: 2027 Gold Cheat Sheet, 5 Strategies, ICT & EMA Map",
+    href: "/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027",
+  },
+  {
+    tag: "4H-1H-5M & LIQUIDITY TRAP · 2027",
+    title: "This One Candle Starts the Real Move: 4H-1H-5M Timeframe, Liquidity Trap & 2027 Strategy",
+    href: "/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy",
+  },
+  {
+    tag: "FOREX BASICS & ELI12 / ELI15 · 2027",
+    title: "Forex Basics & Fundamentals Explained Like You Are 12 & 15: 4 News Events, 3 Pairs & 5 Free Sites",
+    href: "/insights/forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027",
+  },
+  {
+    tag: "10 SKILLS & 60-DAY PLAN · 2027",
+    title: "Trading Rules at 28 I Wish I Knew at 18: 10 Skills for 2027, Psychology & 60-Day Plan",
+    href: "/insights/10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan",
+  },
+  {
+    tag: "KERALA MALAYALAM & INDIA GEO · 2027",
+    title: "Kerala Malayalam Forex & XAUUSD Gold Guide (2027): 4H-1H-5M Setup, RBI Oct 2026 & e-FIRA",
+    href: "/insights/forex-gold-trading-guide-malayalam-kerala-2027",
+  },
+  {
+    tag: "GCC ARABIC & ENGLISH HALAL · 2027",
+    title: "GCC Forex & XAUUSD Funded Guide 2027 (Arabic & English): UAE CMA, Dubai DFSA, Saudi & 0% Tax",
+    href: "/insights/forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027",
+  },
+  {
+    tag: "USA & CANADA HIGH-TICKET · 2027",
+    title: "USA & Canada Forex, Gold Futures & Prop Guide 2027: Sec 1256 vs 1099-NEC, State Tax & CIRO/AMF",
+    href: "/insights/forex-gold-futures-funded-trading-usa-canada-states-provinces-2027",
+  },
+  {
     tag: "CME FUTURES PROP AUDIT · DEC 2026",
     title: "Topstep Ended Its 100% Split: MyFundedFutures vs Topstep 2026 Rules & Cost Audit",
     href: "/insights/myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026",

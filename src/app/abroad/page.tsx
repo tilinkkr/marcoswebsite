@@ -163,6 +163,43 @@ export default function AbroadHubPage() {
             </Link>
           </div>
 
+          <div className={styles.sectionHeader} style={{ marginTop: "2.25rem" }}>
+            <p className={styles.label}>HIGH-TICKET NORTH AMERICA &amp; GLOBAL GUIDES (2027)</p>
+            <h2>Essential US, Canada &amp; Global Trading Playbooks</h2>
+          </div>
+          <ul className={local.links}>
+            <li>
+              <Link href="/insights/forex-gold-futures-funded-trading-usa-canada-states-provinces-2027">
+                USA &amp; Canada Futures, Forex &amp; Prop Guide (2027): CME Sec 1256
+                60/40 vs 1099-NEC, State Tax (TX/FL/CA/NY/IL) &amp; CIRO/Quebec AMF
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+                I Only Trade XAUUSD (2027): Gold Cheat Sheet, 5 Strategies &amp; ICT
+                Killzones
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy">
+                This One Candle Starts the Real Move: 4H-1H-5M Timeframe &amp;
+                Liquidity Trap Playbook
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027">
+                Forex Basics &amp; Fundamentals Explained Like You Are 12 &amp; 15:
+                4 Major News Catalysts &amp; 3 Uncorrelated Pairs
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan">
+                Trading Rules at 28 vs 18: 10 Skills for 2027, 5 Anti-Tilt Systems
+                &amp; 60-Day Plan
+              </Link>
+            </li>
+          </ul>
+
           <div className={local.faq} style={{ marginTop: "2rem" }}>
             {abroadFaqs.map((item) => (
               <details key={item.q}>

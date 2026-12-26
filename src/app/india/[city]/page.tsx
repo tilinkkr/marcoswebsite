@@ -212,6 +212,24 @@ export default async function IndiaCityPage({ params }: Props) {
           </div>
           <ul className={local.links}>
             <li>
+              <Link href="/insights/forex-gold-trading-guide-malayalam-kerala-2027">
+                Kerala Malayalam &amp; India State-Wise Forex &amp; Gold Guide (2027):
+                RBI Oct 2026 Rule, MCX, ₹12L Tax &amp; e-FIRA
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+                I Only Trade XAUUSD (2027): Gold Cheat Sheet, 5 Strategies, ICT
+                Killzones &amp; 4 Scalping Rules
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027">
+                Forex Basics &amp; Fundamentals Explained Like You Are 12 &amp; 15:
+                4 Major News Catalysts, 3 Pairs &amp; 5 Free Sites
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/forex-trading-community-groups-signals-mentor-india-2026">
                 Forex Trading Community, Groups, Signals &amp; Mentor in India
                 (2026): Legal &amp; Scam Audit

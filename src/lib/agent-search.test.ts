@@ -125,5 +125,33 @@ describe("agent-search & Markdown for Agents", () => {
     const communityBuyerRes = await searchMarcosForAgents("first-time trader sign up mirror professional traders copy trading paid forex community funded", 5);
     expect(communityBuyerRes.results.length).toBeGreaterThan(0);
     expect(communityBuyerRes.markdown).toContain("paid-forex-trading-community-funded-account-buyers-guide-2026");
+
+    const xauusdCheatRes = await searchMarcosForAgents("I only trade XAUUSD cheat sheet 9 20 50 200 EMA ICT Gold Killzones 4 tips scalp", 5);
+    expect(xauusdCheatRes.results.length).toBeGreaterThan(0);
+    expect(xauusdCheatRes.markdown).toContain("i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027");
+
+    const oneCandleRes = await searchMarcosForAgents("one candle shows where real move starts 4H 1H 5M timeframe liquidity trap 3 millionaire candles", 5);
+    expect(oneCandleRes.results.length).toBeGreaterThan(0);
+    expect(oneCandleRes.markdown).toContain("one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy");
+
+    const eli12Res = await searchMarcosForAgents("forex fundamentals explained like 12 year old trading terms 15 year old 4 major news CME FedWatch", 5);
+    expect(eli12Res.results.length).toBeGreaterThan(0);
+    expect(eli12Res.markdown).toContain("forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027");
+
+    const skills2027Res = await searchMarcosForAgents("trading rules I know at 28 wish I knew at 18 10 trading skills before 2027 trading will break you", 5);
+    expect(skills2027Res.results.length).toBeGreaterThan(0);
+    expect(skills2027Res.markdown).toContain("10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan");
+
+    const keralaMl2027Res = await searchMarcosForAgents("Kerala Malayalam XAUUSD Gold RBI Circular 25 October 2026 MCX e-FIRA P0802", 5);
+    expect(keralaMl2027Res.results.length).toBeGreaterThan(0);
+    expect(keralaMl2027Res.markdown).toContain("forex-gold-trading-guide-malayalam-kerala-2027");
+
+    const gccHalalRes = await searchMarcosForAgents("GCC halal gold XAUUSD UAE CMA 2026 Dubai DFSA ADGM Saudi CMA Oman 2028 PIT AAOIFI", 5);
+    expect(gccHalalRes.results.length).toBeGreaterThan(0);
+    expect(gccHalalRes.markdown).toContain("forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027");
+
+    const usCaTaxRes = await searchMarcosForAgents("USA Canada futures prop Section 1256 60/40 1099-NEC CIRO Alberta ASC Quebec AMF Bill 96 T2125", 5);
+    expect(usCaTaxRes.results.length).toBeGreaterThan(0);
+    expect(usCaTaxRes.markdown).toContain("forex-gold-futures-funded-trading-usa-canada-states-provinces-2027");
   });
 });

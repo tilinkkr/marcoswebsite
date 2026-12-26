@@ -589,7 +589,7 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
   // 2. Forex Courses, 60-Day Roadmap & Paid Training Pages
   if (
     path.startsWith("/trading-education") ||
-    /(?:forex-trading-course|60-day-roadmap|beginners-full-course|mentor-courses)/.test(
+    /(?:forex-trading-course|60-day-roadmap|60-day-plan|10-trading-skills|beginners-full-course|mentor-courses)/.test(
       path,
     )
   ) {
@@ -598,7 +598,7 @@ export function resolvePagePopupContext(pathname: string): PagePopupContext {
 
   // 3. Price Action, Trading Terms, 4 Sessions/Killzones, 5AM CRT, MSNR, Liquidity & Study Guides
   if (
-    /(?:trading-terms|killzones|5am-crt|msnr|6-level-liquidity|daily-bias|fakeouts|candlestick)/.test(
+    /(?:trading-terms|killzones|5am-crt|msnr|6-level-liquidity|daily-bias|fakeouts|candlestick|one-candle-real-move|liquidity-trap|explained-like-12-15)/.test(
       path,
     )
   ) {

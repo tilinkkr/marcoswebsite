@@ -449,6 +449,45 @@ export default function IndiaHubPage() {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
+            <p className={styles.label}>ESSENTIAL INDIA &amp; GLOBAL GUIDES (2027)</p>
+            <h2>Core XAUUSD, Forex Fundamentals &amp; State-Wise Playbooks</h2>
+          </div>
+          <ul className={local.links}>
+            <li>
+              <Link href="/insights/forex-gold-trading-guide-malayalam-kerala-2027">
+                Kerala Malayalam &amp; India State-Wise Forex &amp; Gold Guide (2027):
+                RBI Oct 2026 ETCD Rule, MCX, ₹12L Tax &amp; e-FIRA
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+                I Only Trade XAUUSD (2027): Gold Cheat Sheet, 5-Step Levels, 9/20/50/200
+                EMA &amp; 4 Scalping Rules
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy">
+                This One Candle Starts the Real Move: 4H-1H-5M Timeframe, Daily Bias
+                &amp; Liquidity Trap Exposed
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027">
+                Forex Basics &amp; Fundamentals Explained Like You Are 12 &amp; 15:
+                4 Major News Catalysts, 3 Pairs &amp; 5 Free Sites
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan">
+                Trading Rules at 28 vs 18: 10 Skills for 2027, 5 Anti-Tilt Fixes
+                &amp; 60-Day Forex Roadmap
+              </Link>
+            </li>
+          </ul>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
             <p className={styles.label}>DIRECT ANSWERS (ALL-INDIA FAQ)</p>
             <h2>
               Key Questions Indian Forex Traders Ask Before Choosing a Mentor or

@@ -77,6 +77,54 @@ function isIndiaTargetedPost(post: {
   );
 }
 
+function resolvePostLanguage(post: {
+  slug: string;
+  category: string;
+  seo_title: string;
+  in_language?: string | readonly string[];
+}): string | readonly string[] {
+  if (post.in_language) return post.in_language;
+  if (post.category === "KERALA & MALAYALAM") return ["en-IN", "ml-IN"];
+  return isIndiaTargetedPost(post) ? "en-IN" : "en";
+}
+
+function resolveOgLocale(post: {
+  slug: string;
+  category: string;
+  seo_title: string;
+  og_locale?: string;
+}): string {
+  if (post.og_locale) return post.og_locale;
+  return isIndiaTargetedPost(post) ? "en_IN" : "en_US";
+}
+
+const WIKIDATA_ENTITY_SAME_AS: ReadonlyArray<{
+  pattern: RegExp;
+  name: string;
+  sameAs: string;
+}> = [
+  {
+    pattern: /\b(forex|fx|currency|eurusd|usdjpy|gbpusd|pip|spread)\b/i,
+    name: "Foreign exchange market",
+    sameAs: "https://www.wikidata.org/wiki/Q165650",
+  },
+  {
+    pattern: /\b(xauusd|gold|mcx|bullion|mgc)\b/i,
+    name: "Gold as an investment",
+    sameAs: "https://www.wikidata.org/wiki/Q1534822",
+  },
+  {
+    pattern: /\b(prop firm|funded account|drawdown|ftmo|fundingpips|fundednext|topstep|the5ers)\b/i,
+    name: "Proprietary trading",
+    sameAs: "https://www.wikidata.org/wiki/Q7250368",
+  },
+  {
+    pattern: /\b(futures|cme|mnq|nq|nasdaq|section 1256)\b/i,
+    name: "Futures contract",
+    sameAs: "https://www.wikidata.org/wiki/Q189674",
+  },
+];
+
 const TOP_10_FUNDED_ITEMLIST = [
   { position: 1, name: "BrightFunded", url: "https://brightfunded.com/" },
   { position: 2, name: "FTMO", url: "https://ftmo.com/" },
@@ -100,7 +148,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? { width: 1280, height: 720 }
     : { width: 1200, height: 630 };
   const canonical = blogCanonicalUrl(post);
-  const isIndiaFocused = isIndiaTargetedPost(post);
+  const ogLocale = resolveOgLocale(post);
   return {
     title: { absolute: post.seo_title },
     description: post.seo_description,
@@ -111,7 +159,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.seo_description,
       url: canonical,
       siteName: "MARKOS",
-      locale: isIndiaFocused ? "en_IN" : "en_US",
+      locale: ogLocale,
+      ...(post.og_alternate_locales?.length
+        ? { alternateLocale: [...post.og_alternate_locales] }
+        : {}),
       images: [
         {
           url: absoluteUrl(socialImage),
@@ -159,11 +210,13 @@ export default async function ArticlePage({ params }: Props) {
     /faq|frequently asked/i.test(section.label),
   );
   const brief = resolveBlogLeadBrief(post.slug, post.category, post.title);
+  const postLanguage = resolvePostLanguage(post);
   const faqPage = faqs.length
     ? [
         {
           "@type": "FAQPage",
           "@id": `${articleUrl}#faq`,
+          inLanguage: postLanguage,
           mainEntity: faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
@@ -184,6 +237,14 @@ export default async function ArticlePage({ params }: Props) {
       (tag) => !/^campaign-day-\d{2}$/i.test(tag) && tag.trim().length <= 36,
     )
     .slice(0, 6);
+  const entityProbe = `${post.slug} ${post.title} ${post.category} ${cleanedTags.join(" ")}`;
+  const wikidataEntities = WIKIDATA_ENTITY_SAME_AS.filter((entity) =>
+    entity.pattern.test(entityProbe),
+  ).map((entity) => ({
+    "@type": "Thing",
+    name: entity.name,
+    sameAs: entity.sameAs,
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -230,6 +291,7 @@ export default async function ArticlePage({ params }: Props) {
         keywords: cleanedTags.join(", "),
         about: [
           { "@type": "Thing", name: post.category },
+          ...wikidataEntities,
           ...cleanedTags.map((tag) => ({ "@type": "Thing", name: tag })),
         ],
         ...(post.source_urls.length ? { citation: post.source_urls } : {}),
@@ -238,12 +300,7 @@ export default async function ArticlePage({ params }: Props) {
           cssSelector: ["h1", "article p:first-of-type"],
         },
         articleSection: post.category,
-        inLanguage:
-          post.category === "KERALA & MALAYALAM"
-            ? ["en-IN", "ml-IN"]
-            : isIndiaTargetedPost(post)
-              ? "en-IN"
-              : "en",
+        inLanguage: postLanguage,
         isAccessibleForFree: true,
         copyrightYear: 2026,
         copyrightHolder: { "@id": `${SITE_URL}/#organization` },
@@ -574,7 +631,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026" ? (
+                    "how-to-trade-forex-fundamentals-central-banks-yield-spreads-ai-2026" ||
+                  post.slug ===
+                    "forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027" ? (
                   <>
                     <ForexBrokerMacroLab
                       slug={post.slug}
@@ -626,7 +685,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026" ? (
+                    "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026" ||
+                  post.slug ===
+                    "forex-gold-futures-funded-trading-usa-canada-states-provinces-2027" ? (
                   <>
                     <PropTransparencyEvalLab
                       slug={post.slug}
@@ -656,6 +717,8 @@ export default async function ArticlePage({ params }: Props) {
                   post.slug ===
                     "paid-forex-trading-community-funded-account-buyers-guide-2026" ||
                   post.slug ===
+                    "forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027" ||
+                  post.slug ===
                     "top-10-prop-firms-funded-accounts-compared" ? (
                   <>
                     <PropTransparencyEvalLab
@@ -669,7 +732,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ? (
+                    "best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026" ||
+                  post.slug ===
+                    "10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan" ? (
                   <>
                     <CourseRoadmapBuilderLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -689,7 +754,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027" ? (
+                    "trading-terms-forex-sessions-killzones-free-tradingview-tools-2027" ||
+                  post.slug ===
+                    "forex-gold-trading-guide-malayalam-kerala-2027" ? (
                   <>
                     <KillzonePaletteLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -699,7 +766,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027" ? (
+                    "5am-crt-msnr-6-level-liquidity-map-daily-bias-fakeouts-xauusd-2027" ||
+                  post.slug ===
+                    "one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy" ? (
                   <>
                     <CrtLiquidityLab slug={post.slug} />
                     <FundedRiskCalculator
@@ -739,7 +808,9 @@ export default async function ArticlePage({ params }: Props) {
                     />
                   </>
                 ) : post.slug ===
-                  "forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027" ? (
+                    "forex-basics-spread-bid-ask-100-gold-leverage-psychology-india-gcc-2027" ||
+                  post.slug ===
+                    "i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027" ? (
                   <>
                     <GoldLeverageRiskLab slug={post.slug} />
                     <FundedRiskCalculator

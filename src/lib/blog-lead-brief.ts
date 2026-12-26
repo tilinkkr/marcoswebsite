@@ -24,6 +24,265 @@ export type BlogLeadBrief = {
 };
 
 const EXACT_BRIEF_BY_SLUG: Readonly<Record<string, BlogLeadBrief>> = {
+  "i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027": {
+    id: "xauusd-gold-cheat-sheet-2027",
+    kicker: "XAUUSD GOLD EXECUTION DESK · 2027",
+    headline: "Get Our 2027 XAUUSD Gold Sheet and Risk Plan",
+    proof:
+      "Gold averages $103 Daily ATR in late 2026. Lock 0.5% ATR-scaled lot math, 5-step levels & clean prop rules before trading XAUUSD live.",
+    chips: [
+      {
+        label: "Get XAUUSD $103 ATR Sizing Sheet",
+        intentTag: "xauusd-atr-sizing-2027",
+        draftPreview: "Getting 2027 XAUUSD lot-size table for $10K-$100K funded accounts",
+        message:
+          "Hi MARKOS Desk, I read your I Only Trade XAUUSD 2027 guide. Please share the $103 ATR lot-sizing sheet and 12 Free Pre-Funded Modules.",
+      },
+      {
+        label: "Pick Best Prop Firm for Gold",
+        intentTag: "xauusd-best-prop-firm",
+        draftPreview: "Comparing cleanest XAUUSD spreads & static drawdown firms",
+        message:
+          "Hi MARKOS Desk, I want to focus strictly on XAUUSD and need a 60-second audit of the cleanest static prop firm for Gold from my country.",
+      },
+      {
+        label: "Watch Live Gold Desk (6:30 PM IST)",
+        intentTag: "xauusd-live-google-meet",
+        draftPreview: "Joining weekday London-NY Google Meet live XAUUSD reviews",
+        message:
+          "Hi MARKOS Desk, I want to join your weekday live Google Meet desk for XAUUSD London-NY overlap execution and ICT/EMA reviews.",
+      },
+    ],
+    primaryCtaLabel: "Get XAUUSD Gold Sheet on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I just read your 2027 XAUUSD Cheat Sheet and 5 Strategies guide and want the 12 Free Pre-Funded Modules plus Gold risk sizing help.",
+    placeholder: "Share account size ($10K-$100K), country & session window...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 25000, instrument: "xauusd" },
+  },
+
+  "one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy": {
+    id: "one-candle-4h-1h-5m-liquidity-2027",
+    kicker: "4H-1H-5M LIQUIDITY DESK · 2027",
+    headline: "Master the One Candle Move and 4H-1H-5M System",
+    proof:
+      "Stop getting wicked out before expansion. Walk through real sweep-and-reclaim charts live on Google Meet before paying for an evaluation.",
+    chips: [
+      {
+        label: "Get 4H-1H-5M Pre-Trade Checklist",
+        intentTag: "one-candle-4h-1h-5m-checklist",
+        draftPreview: "Getting 5-minute daily bias & liquidity-trap filter PDF",
+        message:
+          "Hi MARKOS Desk, I read your One Candle & 4H-1H-5M Liquidity Trap guide. Please send the pre-trade checklist and 12 Free Pre-Funded Modules.",
+      },
+      {
+        label: "Setup Busy 30-Min Alert Routine",
+        intentTag: "busy-trader-4-step-routine",
+        draftPreview: "Mapping London/NY TradingView alerts around a 9-to-5 job",
+        message:
+          "Hi MARKOS Desk, I work full-time and want help setting up the 4-step 30-minute daily alert routine on a clean funded account.",
+      },
+      {
+        label: "Review My Chart Live on Meet",
+        intentTag: "liquidity-trap-live-review",
+        draftPreview: "Joining weekday Google Meet live structure & bias breakdowns",
+        message:
+          "Hi MARKOS Desk, I keep getting caught in liquidity sweeps on gold and forex. I want to join your weekday Google Meet live desk.",
+      },
+    ],
+    primaryCtaLabel: "Get 4H-1H-5M Checklist on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your One Candle & 4H-1H-5M Liquidity Trap guide and want the 12 Free Pre-Funded Modules and live session timings.",
+    placeholder: "Share your timezone, market (Gold/FX) & target account size...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 25000, instrument: "xauusd" },
+  },
+
+  "forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027": {
+    id: "forex-basics-eli12-news-2027",
+    kicker: "BEGINNER TO FUNDED BRIDGE · 2027",
+    headline: "Turn Forex Basics and News Data Into Clean Trades",
+    proof:
+      "Start with our 12 Free Pre-Funded Video Modules covering pips, spreads, CPI/FOMC news shields & 0.5% risk before risking real fees.",
+    chips: [
+      {
+        label: "Unlock 12 Free Starter Modules",
+        intentTag: "eli12-12-free-modules",
+        draftPreview: "Receiving 12 step-by-step pre-funded beginner video modules",
+        message:
+          "Hi MARKOS Desk, I just read your Forex Basics & ELI12 Fundamentals guide and want access to your 12 Free Pre-Funded Starter Modules.",
+      },
+      {
+        label: "Verify Best First Funded Account",
+        intentTag: "eli12-first-funded-account",
+        draftPreview: "Comparing beginner-safe $5K-$10K static evaluations",
+        message:
+          "Hi MARKOS Desk, I am building my foundation on the 3-pair triad and want help choosing a clean $5K-$10K static funded account when ready.",
+      },
+      {
+        label: "Join Live Weekday Beginner Desk",
+        intentTag: "eli12-live-beginner-desk",
+        draftPreview: "Learning CPI/NFP news shields & demo rules live on Google Meet",
+        message:
+          "Hi MARKOS Desk, I want to learn forex fundamentals, news filters & risk math step by step with your live weekday mentors.",
+      },
+    ],
+    primaryCtaLabel: "Unlock 12 Free Modules on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your Forex Basics & ELI12 Fundamentals guide. Please share the 12 Free Pre-Funded Starter Modules and next steps.",
+    placeholder: "Share country, experience level & learning goal...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "eurusd" },
+  },
+
+  "10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan": {
+    id: "10-skills-2027-60-day-plan",
+    kicker: "60-DAY COMPETENCY & ANTI-TILT DESK",
+    headline: "Build All 10 Trading Skills With 60-Day Accountability",
+    proof:
+      "75%-78% of prop traders blow Daily Drawdown on tilt. Pair the 60-day blueprint with daily Google Meet accountability and 12 Free Modules.",
+    chips: [
+      {
+        label: "Start the 60-Day Competency Plan",
+        intentTag: "60-day-plan-whatsapp",
+        draftPreview: "Getting the 60-day syllabus + 12 Free Pre-Funded Modules",
+        message:
+          "Hi MARKOS Desk, I read your 10 Trading Skills & 60-Day Forex Plan. Please send the 12 Free Pre-Funded Modules and 60-day tracker.",
+      },
+      {
+        label: "Fix Daily Drawdown & Tilt Leaks",
+        intentTag: "anti-tilt-drawdown-audit",
+        draftPreview: "Auditing revenge-trading leaks & setting 0.5% / 1.5% risk locks",
+        message:
+          "Hi MARKOS Desk, I want to eliminate daily drawdown breaches before buying my next funded account. Can you share your anti-tilt rules?",
+      },
+      {
+        label: "Join $100 Live Accountability Desk",
+        intentTag: "60-day-live-desk-pass",
+        draftPreview: "Joining weekday Google Meet execution & journal reviews",
+        message:
+          "Hi MARKOS Desk, I want to join the $100 Founding Pass weekday live desk so I build consistent trading habits over the next 60 days.",
+      },
+    ],
+    primaryCtaLabel: "Start 60-Day Plan on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I read your Trading Rules at 28 vs 18 and 60-Day Plan guide and want the 12 Free Pre-Funded Modules + accountability details.",
+    placeholder: "Share your biggest trading leak & target funded account...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  "forex-gold-trading-guide-malayalam-kerala-2027": {
+    id: "kerala-malayalam-geo-2027",
+    kicker: "KERALA MALAYALAM & INDIA LIVE DESK",
+    headline: "Join Kerala Malayalam Live Gold and Funded Desk",
+    proof:
+      "Malayalam & English weekday Google Meet sessions (6:30 PM IST), RBI/MCX/e-FIRA clarity & 12 Free Pre-Funded Modules before spending a rupee.",
+    chips: [
+      {
+        label: "Get 12 Free Malayalam Prep Modules",
+        intentTag: "kerala-ml-12-modules",
+        draftPreview: "Getting 12 free pre-funded video modules with Malayalam support",
+        message:
+          "Hi MARKOS Desk, ഞാൻ നിങ്ങളുടെ 2027 കേരള മലയാളം ഫോറെക്സ് & ഗോൾഡ് ഗൈഡ് വായിച്ചു. 12 Free Pre-Funded Modules-ഉം ലൈവ് സെഷൻ സമയവും അയക്കാമോ?",
+      },
+      {
+        label: "Verify India Prop Firm & e-FIRA",
+        intentTag: "kerala-ml-prop-efira",
+        draftPreview: "Checking cleanest static prop firm + Riseworks e-FIRA route for India",
+        message:
+          "Hi MARKOS Desk, എനിക്ക് ഇന്ത്യയിൽ നിന്ന് സുരക്ഷിതമായി ഒരു $10K-$100K funded account എടുക്കണം. RBI Alert List & Riseworks e-FIRA ചെക്ക് ചെയ്യാമോ?",
+      },
+      {
+        label: "Join 6:30 PM IST Malayalam Meet",
+        intentTag: "kerala-ml-live-meet",
+        draftPreview: "Joining Kochi/Kozhikode/Gulf Malayali weekday Google Meet desk",
+        message:
+          "Hi MARKOS Desk, എനിക്ക് 6:30 PM IST മലയാളം/ഇംഗ്ലീഷ് Google Meet ലൈവ് ട്രേഡിംഗ് ഡെസ്കിൽ ചേരാൻ താല്പര്യമുണ്ട്. ഡീറ്റെയിൽസ് ഷെയർ ചെയ്യാമോ?",
+      },
+    ],
+    primaryCtaLabel: "Message Kerala Malayalam Desk on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, ഞാൻ നിങ്ങളുടെ 2027 കേരള മലയാളം ഫോറെക്സ് & XAUUSD ഗോൾഡ് ഗൈഡ് വായിച്ചു. 12 Free Pre-Funded Modules & live desk details അയക്കാമോ?",
+    placeholder: "Share your Kerala district / Indian city & trading goal...",
+    showBrightFundedPartner: true,
+    calculatorPreset: { account: 10000, instrument: "xauusd" },
+  },
+
+  "forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027": {
+    id: "gcc-arabic-english-geo-2027",
+    kicker: "GCC DUBAI · SAUDI · QATAR DESK",
+    headline: "Verify GCC Halal Gold Rules and Evening Live Desk",
+    proof:
+      "After-work 5:00 PM GST / 4:00 PM AST Google Meet sessions, Sharia swap-free checks & verified GCC country prop eligibility.",
+    chips: [
+      {
+        label: "Check UAE / Saudi / Qatar Eligibility",
+        intentTag: "gcc-country-prop-check",
+        draftPreview: "Auditing live GCC prop acceptance & swap-free Gold fees",
+        message:
+          "Hi MARKOS Desk, I am based in the GCC (UAE/Saudi/Qatar/Kuwait/Oman/Bahrain) and want a 60-second check on swap-free Gold prop firms accepting my residency.",
+      },
+      {
+        label: "Claim 12 Free Pre-Funded Modules",
+        intentTag: "gcc-12-free-modules",
+        draftPreview: "Unlocking 12 free starter modules for $25K-$100K GCC buyers",
+        message:
+          "Hi MARKOS Desk, I read your 2027 GCC Halal Gold & Funded Guide and want the 12 Free Pre-Funded Modules before choosing an evaluation.",
+      },
+      {
+        label: "Join 5:00 PM GST Evening Live Desk",
+        intentTag: "gcc-evening-live-desk",
+        draftPreview: "Joining weekday London-NY Google Meet desk after office hours",
+        message:
+          "Hi MARKOS Desk, I work in the GCC and want to join your 5:00 PM GST / 4:00 PM AST weekday live Google Meet XAUUSD & futures desk.",
+      },
+    ],
+    primaryCtaLabel: "Verify GCC Funded Rules on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I am trading from the GCC and read your 2027 Arabic & English Gold/Funded guide. Please share swap-free firm checks and the 12 Free Modules.",
+    placeholder: "Share your GCC country (UAE/KSA/Qatar/etc.) & target size...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "xauusd" },
+  },
+
+  "forex-gold-futures-funded-trading-usa-canada-states-provinces-2027": {
+    id: "usa-canada-high-ticket-geo-2027",
+    kicker: "USA & CANADA FUTURES · FOREX DESK",
+    headline: "Compare USA Futures and Canada CIRO Funded Tracks",
+    proof:
+      "Built for US (CME MGC/MNQ, FTMO x OANDA) and Canada (CIRO/OSC/Alberta/Quebec AMF) traders targeting $50K-$150K funded capital.",
+    chips: [
+      {
+        label: "Audit US CME Futures Prop ($50K-$150K)",
+        intentTag: "usa-cme-futures-prop-audit",
+        draftPreview: "Comparing Topstep, MFFU & Tradeify total cost & EOD rules",
+        message:
+          "Hi MARKOS Desk, I am based in the USA and read your 2027 US/Canada guide. Can we compare $50K-$150K CME futures prop rules and MGC/MNQ sizing?",
+      },
+      {
+        label: "Check Canada / Alberta / Quebec Access",
+        intentTag: "canada-ciro-amf-check",
+        draftPreview: "Auditing compliant Canadian brokers, Riseworks CAD & funded rules",
+        message:
+          "Hi MARKOS Desk, I am in Canada (ON/BC/AB/QC) and want a quick check on compliant funded accounts, CIRO/AMF rules, and the 12 Free Modules.",
+      },
+      {
+        label: "Join 8:00 AM EST Live NY Open Desk",
+        intentTag: "us-ca-ny-open-desk",
+        draftPreview: "Trading NY AM Killzone live on Google Meet with 0.5% risk",
+        message:
+          "Hi MARKOS Desk, I am in North America and want to join your weekday 8:00 AM-11:00 AM EST Google Meet live execution desk ($100 Founding Pass).",
+      },
+    ],
+    primaryCtaLabel: "Compare USA & Canada Tracks on WhatsApp",
+    defaultMessage:
+      "Hi MARKOS Desk, I am based in the USA or Canada and read your 2027 Futures, Forex & Prop Tax guide. Please share your $50K-$150K comparison & 12 Free Modules.",
+    placeholder: "Share your US state or Canadian province & account goal...",
+    showBrightFundedPartner: false,
+    calculatorPreset: { account: 50000, instrument: "mnq" },
+  },
+
   "free-funded-accounts-india": {
     id: "free-funded-paid-upgrade-filter",
     kicker: "PAID BUYER FILTER · ZERO FREE ACCOUNTS",

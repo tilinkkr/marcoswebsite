@@ -117,6 +117,13 @@ const indiaSearchGuides = [
 // Explicit priority ordering so core global & GSC winners always stay pinned above the fold.
 const TOP_RANKED_SLUGS: readonly string[] = [
   "top-10-prop-firms-funded-accounts-compared",
+  "i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027",
+  "one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy",
+  "forex-basics-fundamentals-explained-like-12-15-news-data-3-pairs-2027",
+  "10-trading-skills-before-2027-rules-at-28-vs-18-psychology-60-day-plan",
+  "forex-gold-trading-guide-malayalam-kerala-2027",
+  "forex-xauusd-funded-trading-gcc-uae-saudi-qatar-arabic-english-2027",
+  "forex-gold-futures-funded-trading-usa-canada-states-provinces-2027",
   "myfundedfutures-vs-topstep-futures-prop-firm-evaluation-2026",
   "prop-firms-publish-all-rules-before-you-buy-hantec-rzr-audit-2026",
   "instant-funding-without-evaluations-fast-scaling-plans-2026",

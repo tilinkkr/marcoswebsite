@@ -49,6 +49,9 @@ export type BlogPost = {
   conflicts_disclosure: string;
   source_urls: string[];
   editorial_verified: boolean;
+  in_language?: string | readonly string[];
+  og_locale?: string;
+  og_alternate_locales?: readonly string[];
 };
 
 export type BlogSummary = Pick<

@@ -362,6 +362,24 @@ export default function KeralaPage() {
           </div>
           <ul className={local.links}>
             <li>
+              <Link href="/insights/forex-gold-trading-guide-malayalam-kerala-2027">
+                Kerala Malayalam Forex &amp; XAUUSD Gold Guide (2027): 4H-1H-5M
+                Setup, RBI Oct 2026 Rule, ₹12L Tax &amp; e-FIRA
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/i-only-trade-xauusd-gold-cheat-sheet-ict-ema-5-strategies-2027">
+                I Only Trade XAUUSD (2027): Gold Cheat Sheet, 5 Strategies, ICT
+                Killzones &amp; EMA Map
+              </Link>
+            </li>
+            <li>
+              <Link href="/insights/one-candle-real-move-4h-1h-5m-timeframe-liquidity-trap-2027-strategy">
+                This One Candle Starts the Real Move: 4H-1H-5M Timeframe,
+                Liquidity Trap &amp; 2027 Strategy
+              </Link>
+            </li>
+            <li>
               <Link href="/insights/best-forex-trading-course-india-bangalore-malayalam-60-day-roadmap-2026">
                 Best Forex Trading Course in India, Bangalore &amp; Malayalam
                 (2026): Fees &amp; 60-Day Roadmap
